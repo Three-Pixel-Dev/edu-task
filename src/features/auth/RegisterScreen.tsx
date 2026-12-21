@@ -2,7 +2,7 @@ import { Link } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText, Button, Icon, InlineAlert, Input } from '@/components';
-import { AUTH } from '@/constants/app';
+import { AUTH, HIDE_QUIZZES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useAuth } from '@/hooks';
 import { messageOf } from '@/services/errors';
@@ -98,7 +98,7 @@ export function RegisterScreen() {
           Create your account
         </AppText>
         <AppText variant="body" color="textSecondary">
-          Use your student email to keep quizzes and tasks in sync.
+          {HIDE_QUIZZES ? 'Use your student email to keep your tasks in sync.' : 'Use your student email to keep quizzes and tasks in sync.'}
         </AppText>
       </View>
 

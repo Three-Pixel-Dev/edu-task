@@ -17,6 +17,7 @@ import {
   StatGroup,
   StatTile,
 } from '@/components';
+import { HIDE_QUIZZES } from '@/constants/app';
 import { useAuth, useProfile, useQuizHistory, useQuizStats, useTasks, useTaskSections } from '@/hooks';
 import { messageOf } from '@/services/errors';
 import { colors, spacing } from '@/theme';
@@ -81,19 +82,20 @@ export function ProfileScreen() {
         </View>
 
         <View style={styles.right}>
-          <Card style={styles.sectionCard}>
-            <SectionHeader title="Practice statistics" />
-            {quiz.status === 'error' ? (
-              <ErrorState title="Couldn’t load quiz statistics" message={quiz.error ?? undefined} onRetry={quiz.retry} />
-            ) : (
-              <StatGroup>
-                <StatTile label="Multiple choice" value={quizLoading ? '–' : mcStats.attempts} />
-            <StatTile label="Quiz" value={quizLoading ? '–' : tfStats.attempts} valueColor="accent" />
-                <StatTile label="Average score" value={quizLoading ? '–' : `${quizStats.average}%`} valueColor="primaryDark" />
-                
-              </StatGroup>
-            )}
-          </Card>
+          {!HIDE_QUIZZES ? (
+            <Card style={styles.sectionCard}>
+              <SectionHeader title="Practice statistics" />
+              {quiz.status === 'error' ? (
+                <ErrorState title="Couldn’t load quiz statistics" message={quiz.error ?? undefined} onRetry={quiz.retry} />
+              ) : (
+                <StatGroup>
+                  <StatTile label="Multiple choice" value={quizLoading ? '–' : mcStats.attempts} />
+                  <StatTile label="Quiz" value={quizLoading ? '–' : tfStats.attempts} valueColor="accent" />
+                  <StatTile label="Average score" value={quizLoading ? '–' : `${quizStats.average}%`} valueColor="primaryDark" />
+                </StatGroup>
+              )}
+            </Card>
+          ) : null}
 
           <Card style={styles.sectionCard}>
             <SectionHeader title="Task statistics" />

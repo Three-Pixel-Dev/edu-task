@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
 import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { AppText, Button, InlineAlert, Input } from '@/components';
+import { HIDE_QUIZZES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useAuth } from '@/hooks';
 import { messageOf } from '@/services/errors';
@@ -40,7 +41,7 @@ export function LoginScreen() {
           Welcome back
         </AppText>
         <AppText variant="body" color="textSecondary">
-          Log in to continue your quizzes and tasks.
+          {HIDE_QUIZZES ? 'Log in to manage your tasks and deadlines.' : 'Log in to continue your quizzes and tasks.'}
         </AppText>
       </View>
 

@@ -78,7 +78,7 @@ export function WebTopBar({ title }: { title?: string }) {
                 <AppText variant="label">Settings</AppText>
               </Pressable>
               <View style={styles.menuDivider} />
-              <Pressable onPress={() => void auth?.logout()} style={styles.menuItem}>
+              <Pressable onPress={() => { setOpen(false); void auth?.logout(); }} style={styles.menuItem}>
                 <Icon name="log-out" size={17} color="errorText" />
                 <AppText variant="label" color="errorText">Log out</AppText>
               </Pressable>

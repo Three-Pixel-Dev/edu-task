@@ -5,6 +5,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { AppText } from '@/components/ui/AppText';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
+import { HIDE_QUIZZES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { AuthContext } from '@/providers/AuthProvider';
 import { useTaskSections } from '@/hooks';
@@ -55,6 +56,9 @@ export function WebSidebar() {
   const { counts } = useTaskSections();
   const [expanded, setExpanded] = useState(true);
   const displayName = auth?.profile?.displayName ?? auth?.user?.displayName ?? 'Student';
+  const visibleItems = HIDE_QUIZZES
+    ? ITEMS.filter((item) => item.href !== routes.quizTab && item.href !== routes.trueFalseTab)
+    : ITEMS;
 
   return (
     <View style={[styles.root, { width: expanded ? desktop.sidebarWidth : 72 }]}>
@@ -78,7 +82,7 @@ export function WebSidebar() {
       ) : null}
 
       <View style={styles.nav}>
-        {ITEMS.map((item) => {
+        {visibleItems.map((item) => {
           const active = item.match(pathname, type);
           return (
             <Pressable

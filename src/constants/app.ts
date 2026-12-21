@@ -1,5 +1,11 @@
 export const APP_NAME = 'EduTask';
 
+/**
+ * When `true`, hides multiple-choice and true/false quizzes everywhere in the app.
+ * Set to `false` to restore them.
+ */
+export const HIDE_QUIZZES: boolean = true;
+
 export const QUIZ = {
   /** Client requirement: every quiz has exactly 10 questions. */
   questionsPerQuiz: 10,

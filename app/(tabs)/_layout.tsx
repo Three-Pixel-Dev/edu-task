@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@/components';
+import { HIDE_QUIZZES } from '@/constants/app';
 import { colors, fonts, layout } from '@/theme';
 
 function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
@@ -33,11 +34,19 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="quiz"
-        options={{ title: 'Multiple choice', tabBarIcon: ({ focused }) => <TabIcon name="list" focused={focused} /> }}
+        options={{
+          title: 'Multiple choice',
+          ...(HIDE_QUIZZES ? { href: null } : {}),
+          tabBarIcon: ({ focused }) => <TabIcon name="list" focused={focused} />,
+        }}
       />
       <Tabs.Screen
         name="true-false"
-        options={{ title: 'Quiz', tabBarIcon: ({ focused }) => <TabIcon name="toggle-right" focused={focused} /> }}
+        options={{
+          title: 'Quiz',
+          ...(HIDE_QUIZZES ? { href: null } : {}),
+          tabBarIcon: ({ focused }) => <TabIcon name="toggle-right" focused={focused} />,
+        }}
       />
       <Tabs.Screen
         name="tasks"

@@ -8,6 +8,7 @@ import {
   LoadingState,
   Screen,
 } from '@/components';
+import { HIDE_QUIZZES } from '@/constants/app';
 import { useNotificationActions, useNotifications } from '@/hooks';
 import { messageOf } from '@/services/errors';
 import { colors, radius, spacing } from '@/theme';
@@ -51,7 +52,13 @@ export function NotificationsScreen() {
   } else if (status === 'error') {
     body = <ErrorState title="Couldn’t load notifications" message={error ?? undefined} onRetry={retry} />;
   } else if (notifications.length === 0) {
-    body = <EmptyState icon="bell" title="You’re all caught up" message="Task reminders and quiz results will show up here." />;
+    body = (
+      <EmptyState
+        icon="bell"
+        title="You’re all caught up"
+        message={HIDE_QUIZZES ? 'Task reminders will show up here.' : 'Task reminders and quiz results will show up here.'}
+      />
+    );
   } else {
     body = (
       <View style={styles.list}>
@@ -70,7 +77,7 @@ export function NotificationsScreen() {
             Notifications
           </AppText>
           <AppText variant="body" color="textSecondary">
-            {unreadCount ? `${unreadCount} unread` : 'Task reminders and quiz results'}
+            {unreadCount ? `${unreadCount} unread` : HIDE_QUIZZES ? 'Task reminders' : 'Task reminders and quiz results'}
           </AppText>
         </View>
         {unreadCount > 0 ? (
