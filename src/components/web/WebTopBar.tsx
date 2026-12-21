@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/ui/Avatar';
 import { AppText } from '@/components/ui/AppText';
 import { Icon } from '@/components/ui/Icon';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { AuthContext } from '@/providers/AuthProvider';
 import { NotificationsContext } from '@/providers/NotificationsProvider';
@@ -11,8 +12,8 @@ import { colors, spacing } from '@/theme';
 import { desktop } from '@/theme/desktop';
 
 function titleFor(pathname: string, type?: string): string {
-  const label = type === 'trueFalse' ? 'Quiz' : 'Multiple choice';
-  if (pathname.includes('/true-false')) return 'Quiz';
+  const label = !HIDE_TRUE_FALSE && type === 'trueFalse' ? 'Quiz' : 'Multiple choice';
+  if (!HIDE_TRUE_FALSE && pathname.includes('/true-false')) return 'Quiz';
   if (pathname.includes('/quiz/questions')) return label;
   if (pathname.includes('/quiz/result')) return 'Result';
   if (pathname.includes('/quiz/history')) return 'Attempt history';

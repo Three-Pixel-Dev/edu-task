@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { subscribeToQuizHistory } from '@/services/quizResults';
 import { subscribeToQuizSessions } from '@/services/quizzes';
 import type { AsyncStatus, QuizResult, QuizSession } from '@/types';
@@ -52,9 +53,11 @@ export function QuizProvider({ children }: PropsWithChildren) {
     const r = results?.key === key ? results : null;
     const s = sessions?.key === key ? sessions : null;
     const error = r?.error ?? s?.error ?? null;
+    const allResults = r?.items ?? [];
+    const allSessions = s?.items ?? [];
     return {
-      results: r?.items ?? [],
-      sessions: s?.items ?? [],
+      results: HIDE_TRUE_FALSE ? allResults.filter((item) => item.quizType !== 'trueFalse') : allResults,
+      sessions: HIDE_TRUE_FALSE ? allSessions.filter((item) => item.quizType !== 'trueFalse') : allSessions,
       status: error ? 'error' : r && s ? 'success' : 'loading',
       error,
       retry: () => setAttempt((n) => n + 1),

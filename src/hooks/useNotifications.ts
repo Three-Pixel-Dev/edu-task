@@ -2,7 +2,7 @@ import { useCallback, useContext, useMemo } from 'react';
 import { router } from 'expo-router';
 import { NotificationsContext } from '@/providers/NotificationsProvider';
 import * as notificationService from '@/services/notifications';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import type { AppNotification } from '@/types';
 import { useUid } from './useAuth';
@@ -38,7 +38,7 @@ export function useNotificationActions() {
         router.push(routes.taskDetail(item.taskId));
         return;
       }
-      if (!HIDE_QUIZZES && item.resultId) {
+      if (item.resultId && !(HIDE_TRUE_FALSE && item.quizType === 'trueFalse')) {
         router.push(routes.quizResult(item.resultId));
         return;
       }

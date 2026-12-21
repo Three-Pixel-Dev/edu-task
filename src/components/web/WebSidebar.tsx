@@ -5,7 +5,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { AppText } from '@/components/ui/AppText';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { AuthContext } from '@/providers/AuthProvider';
 import { useTaskSections } from '@/hooks';
@@ -14,7 +14,7 @@ import { desktop } from '@/theme/desktop';
 
 /** Quiz flow screens (/quiz/fields, /quiz/levels …) are shared; `type=trueFalse` marks the Quiz ones. */
 const isTrueFalseFlow = (p: string, type?: string) =>
-  p.includes('/true-false') || (p.includes('/quiz') && !p.includes('/quiz/history') && type === 'trueFalse');
+  !HIDE_TRUE_FALSE && (p.includes('/true-false') || (p.includes('/quiz') && !p.includes('/quiz/history') && type === 'trueFalse'));
 
 const ITEMS: { label: string; href: Href; icon: IconName; match: (path: string, type?: string) => boolean }[] = [
   {
@@ -56,9 +56,7 @@ export function WebSidebar() {
   const { counts } = useTaskSections();
   const [expanded, setExpanded] = useState(true);
   const displayName = auth?.profile?.displayName ?? auth?.user?.displayName ?? 'Student';
-  const visibleItems = HIDE_QUIZZES
-    ? ITEMS.filter((item) => item.href !== routes.quizTab && item.href !== routes.trueFalseTab)
-    : ITEMS;
+  const visibleItems = HIDE_TRUE_FALSE ? ITEMS.filter((item) => item.href !== routes.trueFalseTab) : ITEMS;
 
   return (
     <View style={[styles.root, { width: expanded ? desktop.sidebarWidth : 72 }]}>

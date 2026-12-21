@@ -12,7 +12,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OfflineBanner } from '@/components';
-import { HIDE_QUIZZES } from '@/constants/app';
 import { FirebaseSetupScreen } from '@/features/setup/FirebaseSetupScreen';
 import { useAuth } from '@/hooks';
 import { AppProviders } from '@/providers/AppProviders';
@@ -76,18 +75,16 @@ function RootNavigator({ ready }: { ready: boolean }) {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="tasks/[id]" />
-        <Stack.Screen name="tasks/create" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="tasks/edit" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="notifications/index" />
-      </Stack.Protected>
-      <Stack.Protected guard={signedIn && !HIDE_QUIZZES}>
         <Stack.Screen name="quiz/fields" />
         <Stack.Screen name="quiz/subjects" />
         <Stack.Screen name="quiz/levels" />
         <Stack.Screen name="quiz/questions" options={{ gestureEnabled: false }} />
         <Stack.Screen name="quiz/result" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="quiz/history" />
+        <Stack.Screen name="tasks/[id]" />
+        <Stack.Screen name="tasks/create" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="tasks/edit" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="notifications/index" />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(auth)" />

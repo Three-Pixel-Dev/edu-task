@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import { router } from 'expo-router';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { syncOverdueTaskNotifications, syncTaskDueReminder } from '@/services/notificationTriggers';
 import { configurePush, ensurePushPermission, subscribeToNotificationResponses } from '@/services/push';
@@ -52,8 +52,9 @@ export function NotificationEffects() {
     return subscribeToNotificationResponses((data) => {
       const taskId = typeof data.taskId === 'string' ? data.taskId : undefined;
       const resultId = typeof data.resultId === 'string' ? data.resultId : undefined;
+      const quizType = typeof data.quizType === 'string' ? data.quizType : undefined;
       if (taskId) router.push(routes.taskDetail(taskId));
-      else if (!HIDE_QUIZZES && resultId) router.push(routes.quizResult(resultId));
+      else if (resultId && !(HIDE_TRUE_FALSE && quizType === 'trueFalse')) router.push(routes.quizResult(resultId));
       else router.push(routes.notifications);
     });
   }, [signedIn]);

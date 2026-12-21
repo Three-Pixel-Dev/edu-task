@@ -12,7 +12,6 @@ import {
 } from 'react-native';
 import { WebShell } from '@/components/web/WebShell';
 import { WebQuizBar } from '@/components/web/WebQuizBar';
-import { HIDE_QUIZZES } from '@/constants/app';
 import { useResponsive } from '@/hooks/useResponsive';
 import { colors, spacing } from '@/theme';
 import { desktop } from '@/theme/desktop';
@@ -86,7 +85,7 @@ export function Screen({
 
   const framed = keyboard ? <KeyboardAvoidingView style={styles.flex}>{content}</KeyboardAvoidingView> : content;
   if (bare) return framed;
-  if (!HIDE_QUIZZES && (pathname.includes('/quiz/questions') || pathname.includes('/quiz/result'))) {
+  if (pathname.includes('/quiz/questions') || pathname.includes('/quiz/result')) {
     return (
       <View style={styles.flex}>
         <WebQuizBar />

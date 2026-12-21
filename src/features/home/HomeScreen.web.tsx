@@ -20,7 +20,7 @@ import {
   TaskCard,
   type IconName,
 } from '@/components';
-import { HIDE_QUIZZES, QUIZ, QUIZ_TYPES } from '@/constants/app';
+import { HIDE_TRUE_FALSE, QUIZ, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import {
   useActiveSession,
@@ -64,7 +64,7 @@ export function HomeScreen() {
             <AppText variant="title" accessibilityRole="header">{`Hi, ${firstName || 'there'}`}</AppText>
           )}
           <AppText variant="body" color="textSecondary">
-            {HIDE_QUIZZES ? 'Stay on top of your tasks and deadlines.' : 'Ready to test your knowledge?'}
+            Ready to test your knowledge?
           </AppText>
         </View>
         <View style={styles.headerActions}>
@@ -82,21 +82,7 @@ export function HomeScreen() {
 
       <View style={styles.columns}>
         <View style={styles.mainCol}>
-          {HIDE_QUIZZES ? (
-            <Card tone="brand" style={styles.startCard}>
-              <AppText variant="overline" color="onPrimaryMuted">
-                Task workspace
-              </AppText>
-              <AppText variant="heading" color="onPrimary">
-                {tasksLoading
-                  ? 'Organise your assignments and deadlines.'
-                  : counts.active > 0
-                    ? `You have ${pluralise(counts.active, 'active task')} on your list.`
-                    : 'Plan your assignments and stay ahead of every deadline.'}
-              </AppText>
-              <Button title="Add a task" variant="inverse" size="md" leftIcon="plus" onPress={() => router.push(routes.taskCreate)} />
-            </Card>
-          ) : quizLoading ? (
+          {quizLoading ? (
             <Skeleton height={180} rounded={radius.xxl} />
           ) : active ? (
             <ContinueQuizCard session={active} onContinue={() => router.push(routes.quizQuestions(active.subjectId, active.level, false, active.quizType))} />
@@ -112,23 +98,23 @@ export function HomeScreen() {
             </Card>
           )}
 
-          {!HIDE_QUIZZES ? (
-            <View style={styles.section}>
-              <SectionHeader title="Quick access" />
-              <View style={styles.quickRow}>
-                <QuickTile icon="list" title="Multiple choice" subtitle="A–D questions" tint={colors.primarySurface} iconColor="primary" onPress={() => router.navigate(routes.quizTab)} />
+          <View style={styles.section}>
+            <SectionHeader title="Quick access" />
+            <View style={styles.quickRow}>
+              <QuickTile icon="list" title="Multiple choice" subtitle="A–D questions" tint={colors.primarySurface} iconColor="primary" onPress={() => router.navigate(routes.quizTab)} />
+              {!HIDE_TRUE_FALSE ? (
                 <QuickTile icon="toggle-right" title="Quiz" subtitle="True or false" tint={colors.accentSurface} iconColor="accent" onPress={() => router.navigate(routes.trueFalseTab)} />
-                <QuickTile
-                  icon="check-square"
-                  title="Tasks"
-                  subtitle={tasksLoading ? 'Loading…' : pluralise(counts.active, 'active task')}
-                  tint={colors.accentSurface}
-                  iconColor="accent"
-                  onPress={() => router.navigate(routes.tasksTab)}
-                />
-              </View>
+              ) : null}
+              <QuickTile
+                icon="check-square"
+                title="Tasks"
+                subtitle={tasksLoading ? 'Loading…' : pluralise(counts.active, 'active task')}
+                tint={colors.accentSurface}
+                iconColor="accent"
+                onPress={() => router.navigate(routes.tasksTab)}
+              />
             </View>
-          ) : null}
+          </View>
 
           <View style={styles.section}>
             <SectionHeader title="Task summary" actionLabel="View all" onAction={() => router.navigate(routes.tasksTab)} />
@@ -169,57 +155,55 @@ export function HomeScreen() {
           </View>
         </View>
 
-        {!HIDE_QUIZZES ? (
-          <View style={styles.sideCol}>
-            <View style={styles.section}>
-              <SectionHeader title="Recent subjects" actionLabel="Browse" onAction={() => router.push(routes.quizFields())} />
-              {quizLoading ? (
-                <Skeleton height={140} rounded={radius.xxl} />
-              ) : recentSubjects.length === 0 ? (
-                <EmptyNote icon="book-open" text="Subjects you practise will show up here." />
-              ) : (
-                <Card padded={false} style={styles.listCard}>
-                  {recentSubjects.map((item, i) => (
-                    <Pressable
-                      key={`${item.quizType}:${item.subjectId}`}
-                      accessibilityRole="button"
-                      onPress={() => router.push(routes.quizLevels(item.subjectId, item.quizType))}
-                      style={({ pressed }) => [styles.subjectRow, i > 0 && styles.divider, pressed && styles.pressed]}
-                    >
-                      <View style={styles.flex}>
-                        <AppText variant="bodyStrong" numberOfLines={1}>
-                          {item.subjectName}
-                        </AppText>
-                        <View style={styles.subjectMeta}>
-                          {item.subjectCode ? <CodeChip code={item.subjectCode} /> : null}
-                          <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[item.quizType].label} · Level ${item.level} of ${QUIZ.levelCount}`}</AppText>
-                        </View>
+        <View style={styles.sideCol}>
+          <View style={styles.section}>
+            <SectionHeader title="Recent subjects" actionLabel="Browse" onAction={() => router.push(routes.quizFields())} />
+            {quizLoading ? (
+              <Skeleton height={140} rounded={radius.xxl} />
+            ) : recentSubjects.length === 0 ? (
+              <EmptyNote icon="book-open" text="Subjects you practise will show up here." />
+            ) : (
+              <Card padded={false} style={styles.listCard}>
+                {recentSubjects.map((item, i) => (
+                  <Pressable
+                    key={`${item.quizType}:${item.subjectId}`}
+                    accessibilityRole="button"
+                    onPress={() => router.push(routes.quizLevels(item.subjectId, item.quizType))}
+                    style={({ pressed }) => [styles.subjectRow, i > 0 && styles.divider, pressed && styles.pressed]}
+                  >
+                    <View style={styles.flex}>
+                      <AppText variant="bodyStrong" numberOfLines={1}>
+                        {item.subjectName}
+                      </AppText>
+                      <View style={styles.subjectMeta}>
+                        {item.subjectCode ? <CodeChip code={item.subjectCode} /> : null}
+                        <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[item.quizType].label} · Level ${item.level} of ${QUIZ.levelCount}`}</AppText>
                       </View>
-                      <View style={styles.miniProgress}>
-                        <ProgressBar value={item.progress} height={4} />
-                      </View>
-                    </Pressable>
-                  ))}
-                </Card>
-              )}
-            </View>
-
-            <View style={styles.section}>
-              <SectionHeader title="Recent attempts" actionLabel={quiz.results.length ? 'See all' : undefined} onAction={() => router.push(routes.quizHistory)} />
-              {quizLoading ? (
-                <Skeleton height={140} rounded={radius.xxl} />
-              ) : quiz.results.length === 0 ? (
-                <EmptyNote icon="clock" text="No attempts yet." actionLabel="Start practising" onAction={() => router.push(routes.quizFields())} />
-              ) : (
-                <Card padded={false} style={styles.listCard}>
-                  {quiz.results.slice(0, 5).map((result, i) => (
-                    <AttemptRow key={result.id} result={result} divider={i > 0} onPress={() => router.push(routes.quizResult(result.id))} />
-                  ))}
-                </Card>
-              )}
-            </View>
+                    </View>
+                    <View style={styles.miniProgress}>
+                      <ProgressBar value={item.progress} height={4} />
+                    </View>
+                  </Pressable>
+                ))}
+              </Card>
+            )}
           </View>
-        ) : null}
+
+          <View style={styles.section}>
+            <SectionHeader title="Recent attempts" actionLabel={quiz.results.length ? 'See all' : undefined} onAction={() => router.push(routes.quizHistory)} />
+            {quizLoading ? (
+              <Skeleton height={140} rounded={radius.xxl} />
+            ) : quiz.results.length === 0 ? (
+              <EmptyNote icon="clock" text="No attempts yet." actionLabel="Start practising" onAction={() => router.push(routes.quizFields())} />
+            ) : (
+              <Card padded={false} style={styles.listCard}>
+                {quiz.results.slice(0, 5).map((result, i) => (
+                  <AttemptRow key={result.id} result={result} divider={i > 0} onPress={() => router.push(routes.quizResult(result.id))} />
+                ))}
+              </Card>
+            )}
+          </View>
+        </View>
       </View>
     </Screen>
   );

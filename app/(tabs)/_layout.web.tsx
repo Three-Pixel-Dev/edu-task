@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { colors } from '@/theme';
 
 /**
@@ -16,8 +16,8 @@ export default function TabsLayoutWeb() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
-      <Tabs.Screen name="quiz" options={{ title: 'Multiple choice', ...(HIDE_QUIZZES ? { href: null } : {}) }} />
-      <Tabs.Screen name="true-false" options={{ title: 'Quiz', ...(HIDE_QUIZZES ? { href: null } : {}) }} />
+      <Tabs.Screen name="quiz" options={{ title: 'Multiple choice' }} />
+      <Tabs.Screen name="true-false" options={{ title: 'Quiz', ...(HIDE_TRUE_FALSE ? { href: null } : {}) }} />
       <Tabs.Screen name="tasks" options={{ title: 'Tasks' }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
     </Tabs>

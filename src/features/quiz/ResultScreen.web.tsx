@@ -1,8 +1,8 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Badge, Button, Card, CodeChip, ErrorState, Icon, LoadingState, QuizTypeBadge, ScoreRing, Screen } from '@/components';
-import { QUIZ_TYPES } from '@/constants/app';
+import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useAsync, useProfile, useQuizHistory, useUid } from '@/hooks';
 import { getQuizResult } from '@/services/quizResults';
@@ -12,13 +12,17 @@ import { firstNameOf } from '@/utils/format';
 import { formatClock, scoreMessage } from '@/utils/quiz';
 
 export function ResultScreen() {
-  const { resultId = '', timeUp } = useLocalSearchParams<{ resultId: string; timeUp?: string }>();
+  const { resultId = '', timeUp, type } = useLocalSearchParams<{ resultId: string; timeUp?: string; type?: string }>();
   const uid = useUid();
   const { results } = useQuizHistory();
   const fromListener = useMemo(() => results.find((result) => result.id === resultId), [results, resultId]);
   const fetched = useAsync(() => (fromListener ? Promise.resolve(fromListener) : getQuizResult(uid, resultId)), [resultId, Boolean(fromListener)]);
   const result = fromListener ?? fetched.data;
   const close = () => router.dismissTo(routes.quizTypeTab(result?.quizType));
+
+  if (HIDE_TRUE_FALSE && (type === 'trueFalse' || result?.quizType === 'trueFalse')) {
+    return <Redirect href={routes.home} />;
+  }
 
   if (!result) {
     return <Screen>{fetched.status === 'error' ? <ErrorState title="Couldn’t load this result" message={fetched.error ?? undefined} onRetry={fetched.reload} /> : <LoadingState rows={3} label="Loading result" />}</Screen>;

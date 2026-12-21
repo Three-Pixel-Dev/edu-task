@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { AttemptRow, Card, EmptyState, ErrorState, LoadingState, Screen, ScreenHeader, SegmentedControl, type Segment } from '@/components';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useQuizHistoryFor, useQuizStats } from '@/hooks';
 import type { QuizType } from '@/types';
@@ -15,13 +16,15 @@ const FILTERS: Segment<Filter>[] = [
   { value: 'trueFalse', label: 'Quiz' },
 ];
 
-const toFilter = (value: string | undefined): Filter => (value === 'multipleChoice' || value === 'trueFalse' ? value : 'all');
+const toFilter = (value: string | undefined): Filter =>
+  value === 'multipleChoice' || (!HIDE_TRUE_FALSE && value === 'trueFalse') ? value : 'all';
 
 /** Full history: quizResults where userId == uid, newest first, filterable by type. */
 export function QuizHistoryScreen() {
   const params = useLocalSearchParams<{ filter?: string }>();
   const [filter, setFilter] = useState<Filter>(toFilter(params.filter));
-  const type = filter === 'all' ? undefined : filter;
+  const activeFilter: Filter = HIDE_TRUE_FALSE ? 'all' : filter;
+  const type = HIDE_TRUE_FALSE ? 'multipleChoice' : filter === 'all' ? undefined : filter;
   const { results, status, error, retry } = useQuizHistoryFor(type);
   const stats = useQuizStats(type);
 
@@ -32,7 +35,9 @@ export function QuizHistoryScreen() {
         title="Attempt history"
         subtitle={status === 'success' && results.length ? `${pluralise(stats.attempts, 'attempt')} · ${stats.average}% average` : undefined}
       />
-      <SegmentedControl segments={FILTERS} value={filter} onChange={setFilter} accessibilityLabel="Show attempts for" />
+      {!HIDE_TRUE_FALSE ? (
+        <SegmentedControl segments={FILTERS} value={filter} onChange={setFilter} accessibilityLabel="Show attempts for" />
+      ) : null}
       {status === 'loading' ? (
         <LoadingState rows={6} label="Loading attempt history" />
       ) : status === 'error' ? (
@@ -40,11 +45,11 @@ export function QuizHistoryScreen() {
       ) : results.length === 0 ? (
         <EmptyState
           icon="clock"
-          title={filter === 'trueFalse' ? 'No quiz attempts yet.' : filter === 'multipleChoice' ? 'No multiple choice attempts yet.' : 'No attempts yet.'}
+          title={activeFilter === 'trueFalse' ? 'No quiz attempts yet.' : activeFilter === 'multipleChoice' ? 'No multiple choice attempts yet.' : 'No attempts yet.'}
           message="Finish your first set and your scores will show up here."
           actionLabel="Start practising"
           actionIcon="play"
-          onAction={() => router.push(routes.quizFields(filter === 'trueFalse' ? 'trueFalse' : 'multipleChoice'))}
+          onAction={() => router.push(routes.quizFields(activeFilter === 'trueFalse' ? 'trueFalse' : 'multipleChoice'))}
         />
       ) : (
         <Card padded={false} style={styles.list}>

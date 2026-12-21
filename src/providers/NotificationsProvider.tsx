@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { subscribeToNotifications } from '@/services/notifications';
 import type { AppNotification, AsyncStatus } from '@/types';
 import { AuthContext } from './AuthProvider';
@@ -36,7 +36,7 @@ export function NotificationsProvider({ children }: PropsWithChildren) {
   const value = useMemo<NotificationsContextValue>(() => {
     const current = state?.key === key ? state : null;
     const raw = current?.notifications ?? [];
-    const notifications = HIDE_QUIZZES ? raw.filter((n) => n.type !== 'quizCompleted' && !n.resultId) : raw;
+    const notifications = HIDE_TRUE_FALSE ? raw.filter((n) => n.quizType !== 'trueFalse') : raw;
     return {
       notifications,
       unreadCount: notifications.filter((n) => !n.read).length,

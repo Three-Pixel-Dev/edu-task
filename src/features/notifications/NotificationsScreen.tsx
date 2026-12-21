@@ -9,7 +9,6 @@ import {
   Screen,
   ScreenHeader,
 } from '@/components';
-import { HIDE_QUIZZES } from '@/constants/app';
 import { useNotificationActions, useNotifications } from '@/hooks';
 import { messageOf } from '@/services/errors';
 import { colors, radius, spacing } from '@/theme';
@@ -57,7 +56,7 @@ export function NotificationsScreen() {
       <EmptyState
         icon="bell"
         title="You’re all caught up"
-        message={HIDE_QUIZZES ? 'Task reminders will show up here.' : 'Task reminders and quiz results will show up here.'}
+        message="Task reminders and quiz results will show up here."
       />
     );
   } else {

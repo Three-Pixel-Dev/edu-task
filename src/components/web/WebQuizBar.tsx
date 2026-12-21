@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { colors, spacing } from '@/theme';
 
@@ -11,7 +12,7 @@ export function WebQuizBar() {
   const pathname = usePathname();
   const params = useLocalSearchParams<{ level?: string; type?: string }>();
   const result = pathname.includes('/quiz/result');
-  const isQuiz = params.type === 'trueFalse';
+  const isQuiz = !HIDE_TRUE_FALSE && params.type === 'trueFalse';
 
   return (
     <View style={styles.root}>

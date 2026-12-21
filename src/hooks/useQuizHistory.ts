@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useContext, useMemo } from 'react';
-import { QUIZ } from '@/constants/app';
+import { HIDE_TRUE_FALSE, QUIZ } from '@/constants/app';
 import { QuizContext } from '@/providers/QuizProvider';
 import type { QuizResult, QuizSession, QuizType } from '@/types';
 import { levelProgressFor, ofType } from '@/utils/quiz';
@@ -18,6 +18,7 @@ export function useQuizHistory() {
  */
 export function useQuizType(): QuizType {
   const { type } = useLocalSearchParams<{ type?: string }>();
+  if (HIDE_TRUE_FALSE) return 'multipleChoice';
   return type === 'trueFalse' ? 'trueFalse' : 'multipleChoice';
 }
 

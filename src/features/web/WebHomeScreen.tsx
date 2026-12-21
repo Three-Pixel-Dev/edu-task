@@ -11,7 +11,7 @@ import {
   Screen,
   Skeleton,
 } from '@/components';
-import { HIDE_QUIZZES, QUIZ_TYPES } from '@/constants/app';
+import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import {
   useActiveSession,
@@ -27,7 +27,7 @@ import {
 import { colors, fonts, radius, spacing } from '@/theme';
 import type { Task, TaskUrgency } from '@/types';
 import { dueLabel, greetingFor, taskUrgency } from '@/utils/date';
-import { firstNameOf, pluralise } from '@/utils/format';
+import { firstNameOf } from '@/utils/format';
 
 const urgencyColors: Record<TaskUrgency, { ring: string; bg: string; fg: 'errorText' | 'warningText' | 'textSubtle' | 'successText' }> = {
   overdue: { ring: colors.error, bg: colors.errorSurfaceStrong, fg: 'errorText' },
@@ -49,63 +49,20 @@ export function WebHomeScreen() {
   const { completeTask } = useTaskActions();
   const { groups, counts } = useTaskSections();
   const catalog = useSubjectCatalog();
-  const recentTasks = [...groups.today, ...groups.upcoming].slice(0, HIDE_QUIZZES ? 6 : 4);
+  const recentTasks = [...groups.today, ...groups.upcoming].slice(0, 4);
   const firstName = firstNameOf(displayName || 'there');
   const activeSubject = active ? catalog.subjectById.get(active.subjectId) : undefined;
   const activeField = activeSubject ? catalog.fieldById.get(activeSubject.fieldId) : undefined;
-  const completionRate = counts.total ? counts.completed / counts.total : 0;
 
   return (
     <Screen inTabs gap={28}>
       <View>
         <AppText style={styles.pageTitle}>{`${greetingFor()}, ${firstName} 👋`}</AppText>
-        <AppText style={styles.pageSubtitle}>
-          {HIDE_QUIZZES ? 'Stay on top of your tasks and deadlines.' : 'Ready to test your knowledge?'}
-        </AppText>
+        <AppText style={styles.pageSubtitle}>Ready to test your knowledge?</AppText>
       </View>
 
       <View style={styles.split}>
-        {HIDE_QUIZZES ? (
-          <Card tone="brand" style={styles.continueCard}>
-            <View style={styles.continueTop}>
-              <AppText variant="overline" color="onPrimaryMuted">Task workspace</AppText>
-              {counts.overdue > 0 ? (
-                <View style={styles.levelPill}>
-                  <AppText variant="captionStrong" color="onPrimary">{`${pluralise(counts.overdue, 'overdue task')}`}</AppText>
-                </View>
-              ) : null}
-            </View>
-            <View style={styles.continueInfo}>
-              <AppText style={styles.continueTitle} color="onPrimary">
-                {tasks.status === 'loading'
-                  ? 'Loading your tasks…'
-                  : counts.active > 0
-                    ? `You have ${pluralise(counts.active, 'active task')} on your list.`
-                    : 'Plan your assignments and stay ahead of every deadline.'}
-              </AppText>
-            </View>
-            <View style={styles.continueBottom}>
-              {counts.total > 0 ? (
-                <View style={styles.progressBlock}>
-                  <View style={styles.progressLabels}>
-                    <AppText variant="label" color="onPrimaryMuted">{`${counts.completed} of ${counts.total} tasks completed`}</AppText>
-                    <AppText variant="label" color="onPrimaryMuted">{`${Math.round(completionRate * 100)}%`}</AppText>
-                  </View>
-                  <ProgressBar value={completionRate} height={8} color={colors.onPrimary} trackColor={colors.onPrimaryTrack} />
-                </View>
-              ) : (
-                <View style={styles.progressBlock} />
-              )}
-              <Button
-                title="Add task"
-                variant="inverse"
-                leftIcon="plus"
-                fullWidth={false}
-                onPress={() => router.push(routes.taskCreate)}
-              />
-            </View>
-          </Card>
-        ) : quiz.status === 'loading' ? (
+        {quiz.status === 'loading' ? (
           <View style={styles.continueCard}><Skeleton height={224} rounded={radius.xxl} /></View>
         ) : active ? (
           <Card tone="brand" style={styles.continueCard}>
@@ -148,74 +105,60 @@ export function WebHomeScreen() {
         )}
 
         <View style={styles.summary}>
-          <AppText style={styles.sectionHeading}>{HIDE_QUIZZES ? 'Task summary' : 'Academic summary'}</AppText>
+          <AppText style={styles.sectionHeading}>Academic summary</AppText>
           <View style={styles.summaryGrid}>
-            <SummaryTile label="Tasks due today" value={counts.dueToday} dot={colors.warning} wide={HIDE_QUIZZES} onPress={() => router.navigate(routes.tasksTab)} />
-            {HIDE_QUIZZES ? (
-              <SummaryTile label="Overdue tasks" value={counts.overdue} dot={colors.error} wide onPress={() => router.navigate(routes.tasksTab)} />
+            <SummaryTile label="Tasks due today" value={counts.dueToday} dot={colors.warning} onPress={() => router.navigate(routes.tasksTab)} />
+            <SummaryTile label="Upcoming tasks" value={counts.upcoming} dot={colors.primary} onPress={() => router.navigate(routes.tasksTab)} />
+            <SummaryTile label="Completed tasks" value={counts.completed} dot={colors.success} onPress={() => router.navigate(routes.tasksTab)} />
+            <SummaryTile label="Multiple choice attempts" value={mcStats.attempts} dot={colors.primary} onPress={() => router.navigate(routes.quizTab)} />
+            {!HIDE_TRUE_FALSE ? (
+              <SummaryTile label="Quiz attempts" value={tfStats.attempts} dot={colors.accent} onPress={() => router.navigate(routes.trueFalseTab)} />
             ) : null}
-            <SummaryTile label="Upcoming tasks" value={counts.upcoming} dot={colors.primary} wide={HIDE_QUIZZES} onPress={() => router.navigate(routes.tasksTab)} />
-            <SummaryTile label="Completed tasks" value={counts.completed} dot={colors.success} wide={HIDE_QUIZZES} onPress={() => router.navigate(routes.tasksTab)} />
-            {!HIDE_QUIZZES ? (
-              <>
-                <SummaryTile label="Multiple choice attempts" value={mcStats.attempts} dot={colors.primary} onPress={() => router.navigate(routes.quizTab)} />
-                <SummaryTile label="Quiz attempts" value={tfStats.attempts} dot={colors.accent} onPress={() => router.navigate(routes.trueFalseTab)} />
-                <SummaryTile label="Average score %" value={quizStats.average} dot={colors.success} onPress={() => router.push(routes.quizHistory)} />
-              </>
-            ) : null}
+            <SummaryTile label="Average score %" value={quizStats.average} dot={colors.success} onPress={() => router.push(routes.quizHistory)} />
           </View>
         </View>
       </View>
 
       <View style={styles.split}>
-        {!HIDE_QUIZZES ? (
-          <Card padded={false} style={styles.listPanel}>
-            <View style={styles.panelHeader}>
-              <AppText style={styles.sectionHeading}>Recent subjects</AppText>
-              <Pressable onPress={() => router.push(routes.quizFields())} style={styles.panelLink}>
-                <AppText variant="label" color="primaryDark">Browse subjects</AppText>
-              </Pressable>
-            </View>
-            {quiz.status === 'error' ? (
-              <ErrorState title="Couldn’t load subjects" message={quiz.error ?? undefined} onRetry={quiz.retry} />
-            ) : recentSubjects.length ? (
-              recentSubjects.map((subject) => (
-                <Card
-                  key={`${subject.quizType}:${subject.subjectId}`}
-                  padded={false}
-                  onPress={() => router.push(routes.quizLevels(subject.subjectId, subject.quizType))}
-                  style={[styles.subjectRow, styles.rowBorder]}
-                >
-                  <View style={styles.rowText}>
-                    <AppText variant="bodyStrong" numberOfLines={1}>{subject.subjectName}</AppText>
-                    <View style={styles.subjectMeta}>
-                      <CodeChip code={subject.subjectCode} />
-                      <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[subject.quizType].label} · Level ${subject.level} of 15`}</AppText>
-                    </View>
+        <Card padded={false} style={styles.listPanel}>
+          <View style={styles.panelHeader}>
+            <AppText style={styles.sectionHeading}>Recent subjects</AppText>
+            <Pressable onPress={() => router.push(routes.quizFields())} style={styles.panelLink}>
+              <AppText variant="label" color="primaryDark">Browse subjects</AppText>
+            </Pressable>
+          </View>
+          {quiz.status === 'error' ? (
+            <ErrorState title="Couldn’t load subjects" message={quiz.error ?? undefined} onRetry={quiz.retry} />
+          ) : recentSubjects.length ? (
+            recentSubjects.map((subject) => (
+              <Card
+                key={`${subject.quizType}:${subject.subjectId}`}
+                padded={false}
+                onPress={() => router.push(routes.quizLevels(subject.subjectId, subject.quizType))}
+                style={[styles.subjectRow, styles.rowBorder]}
+              >
+                <View style={styles.rowText}>
+                  <AppText variant="bodyStrong" numberOfLines={1}>{subject.subjectName}</AppText>
+                  <View style={styles.subjectMeta}>
+                    <CodeChip code={subject.subjectCode} />
+                    <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[subject.quizType].label} · Level ${subject.level} of 15`}</AppText>
                   </View>
-                  <View style={styles.subjectProgress}><ProgressBar value={subject.progress} height={6} /></View>
-                  <Icon name="chevron-right" size={18} color="textDisabled" />
-                </Card>
-              ))
-            ) : (
-              <View style={styles.empty}><AppText color="textSecondary">Subjects you practise will show up here.</AppText></View>
-            )}
-          </Card>
-        ) : null}
+                </View>
+                <View style={styles.subjectProgress}><ProgressBar value={subject.progress} height={6} /></View>
+                <Icon name="chevron-right" size={18} color="textDisabled" />
+              </Card>
+            ))
+          ) : (
+            <View style={styles.empty}><AppText color="textSecondary">Subjects you practise will show up here.</AppText></View>
+          )}
+        </Card>
 
         <Card padded={false} style={styles.listPanel}>
           <View style={styles.panelHeader}>
-            <AppText style={styles.sectionHeading}>{HIDE_QUIZZES ? 'Upcoming tasks' : 'Recent tasks'}</AppText>
-            <View style={styles.panelLinks}>
-              {HIDE_QUIZZES ? (
-                <Pressable onPress={() => router.push(routes.taskCreate)} style={styles.panelLink}>
-                  <AppText variant="label" color="primaryDark">Add task</AppText>
-                </Pressable>
-              ) : null}
-              <Pressable onPress={() => router.navigate(routes.tasksTab)} style={styles.panelLink}>
-                <AppText variant="label" color="primaryDark">View all tasks</AppText>
-              </Pressable>
-            </View>
+            <AppText style={styles.sectionHeading}>Recent tasks</AppText>
+            <Pressable onPress={() => router.navigate(routes.tasksTab)} style={styles.panelLink}>
+              <AppText variant="label" color="primaryDark">View all tasks</AppText>
+            </Pressable>
           </View>
           {tasks.status === 'error' ? (
             <ErrorState title="Couldn’t load tasks" message={tasks.error ?? undefined} onRetry={tasks.retry} />
@@ -241,9 +184,9 @@ export function WebHomeScreen() {
   );
 }
 
-function SummaryTile({ label, value, dot, wide = false, onPress }: { label: string; value: number; dot: string; wide?: boolean; onPress: () => void }) {
+function SummaryTile({ label, value, dot, onPress }: { label: string; value: number; dot: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.summaryTile, wide && styles.summaryTileWide, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.summaryTile, pressed && styles.pressed]}>
       <View style={styles.summaryLabel}>
         <View style={[styles.summaryDot, { backgroundColor: dot }]} />
         <AppText variant="caption" color="textSecondary" numberOfLines={1}>{label}</AppText>
@@ -292,14 +235,12 @@ const styles = StyleSheet.create({
   sectionHeading: { fontFamily: fonts.semibold, fontSize: 18, lineHeight: 24 },
   summaryGrid: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   summaryTile: { width: '30%', flexGrow: 1, minWidth: 150, borderWidth: 1, borderColor: colors.border, borderRadius: radius.xl, backgroundColor: colors.card, padding: spacing.lg, gap: 10 },
-  summaryTileWide: { width: '45%' },
   pressed: { opacity: 0.75 },
   summaryLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   summaryDot: { width: 8, height: 8, borderRadius: 4 },
   summaryValue: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 34, letterSpacing: -0.5 },
   listPanel: { flex: 1, minWidth: 0, overflow: 'hidden' },
   panelHeader: { minHeight: 58, paddingHorizontal: spacing.xl, paddingTop: 18, paddingBottom: spacing.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  panelLinks: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   panelLink: { minHeight: 32, justifyContent: 'center' },
   subjectRow: { minHeight: 75, paddingHorizontal: spacing.xl, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: spacing.lg, borderRadius: 0, borderWidth: 0 },
   rowBorder: { borderTopWidth: 1, borderTopColor: colors.divider },

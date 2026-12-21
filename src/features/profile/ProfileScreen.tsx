@@ -19,7 +19,7 @@ import {
   StatGroup,
   StatTile,
 } from '@/components';
-import { HIDE_QUIZZES } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useAuth, useProfile, useQuizHistory, useQuizStats, useTasks, useTaskSections } from '@/hooks';
 import { messageOf } from '@/services/errors';
@@ -91,47 +91,45 @@ export function ProfileScreen() {
         </ListGroup>
       </View>
 
-      {!HIDE_QUIZZES ? (
-        <View style={styles.section}>
-          <SectionHeader title="Practice statistics" />
-          {quiz.status === 'error' ? (
-            <Card>
-              <ErrorState title="Couldn’t load quiz statistics" message={quiz.error ?? undefined} onRetry={quiz.retry} />
-            </Card>
-          ) : (
-            <StatGroup>
-              <StatTile label="Multiple choice" value={quizLoading ? '–' : mcStats.attempts} />
+      <View style={styles.section}>
+        <SectionHeader title="Practice statistics" />
+        {quiz.status === 'error' ? (
+          <Card>
+            <ErrorState title="Couldn’t load quiz statistics" message={quiz.error ?? undefined} onRetry={quiz.retry} />
+          </Card>
+        ) : (
+          <StatGroup>
+            <StatTile label="Multiple choice" value={quizLoading ? '–' : mcStats.attempts} />
+            {!HIDE_TRUE_FALSE ? (
               <StatTile label="Quiz" value={quizLoading ? '–' : tfStats.attempts} valueColor="accent" />
-              <StatTile label="Average score" value={quizLoading ? '–' : `${quizStats.average}%`} valueColor="primaryDark" />
-            </StatGroup>
-          )}
-        </View>
-      ) : null}
+            ) : null}
+            <StatTile label="Average score" value={quizLoading ? '–' : `${quizStats.average}%`} valueColor="primaryDark" />
+          </StatGroup>
+        )}
+      </View>
 
-      {!HIDE_QUIZZES ? (
-        <View style={styles.section}>
-          <SectionHeader
-            title="Attempt history"
-            actionLabel={quiz.results.length > HISTORY_PREVIEW ? 'See all' : undefined}
-            onAction={() => router.push(routes.quizHistory)}
-          />
-          {quizLoading ? (
-            <Skeleton height={140} rounded={radius.xxl} />
-          ) : quiz.status === 'error' ? null : quiz.results.length === 0 ? (
-            <Card tone="muted">
-              <AppText variant="body" color="textSecondary">
-                No attempts yet.
-              </AppText>
-            </Card>
-          ) : (
-            <Card padded={false} style={styles.list}>
-              {quiz.results.slice(0, HISTORY_PREVIEW).map((result, i) => (
-                <AttemptRow key={result.id} result={result} divider={i > 0} onPress={() => router.push(routes.quizResult(result.id))} />
-              ))}
-            </Card>
-          )}
-        </View>
-      ) : null}
+      <View style={styles.section}>
+        <SectionHeader
+          title="Attempt history"
+          actionLabel={quiz.results.length > HISTORY_PREVIEW ? 'See all' : undefined}
+          onAction={() => router.push(routes.quizHistory)}
+        />
+        {quizLoading ? (
+          <Skeleton height={140} rounded={radius.xxl} />
+        ) : quiz.status === 'error' ? null : quiz.results.length === 0 ? (
+          <Card tone="muted">
+            <AppText variant="body" color="textSecondary">
+              No attempts yet.
+            </AppText>
+          </Card>
+        ) : (
+          <Card padded={false} style={styles.list}>
+            {quiz.results.slice(0, HISTORY_PREVIEW).map((result, i) => (
+              <AttemptRow key={result.id} result={result} divider={i > 0} onPress={() => router.push(routes.quizResult(result.id))} />
+            ))}
+          </Card>
+        )}
+      </View>
 
       <View style={styles.section}>
         <SectionHeader title="Task statistics" actionLabel="My tasks" onAction={() => router.navigate(routes.tasksTab)} />
