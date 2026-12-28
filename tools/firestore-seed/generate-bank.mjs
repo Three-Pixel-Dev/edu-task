@@ -14,6 +14,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const bankDir = path.join(here, 'bank');
 const outDir = path.join(here, 'data', 'questions');
 
+/** Subjects with a chapter list are written by hand per chapter — never overwrite them with generated levels. */
+const CHAPTERS = JSON.parse(await readFile(path.join(here, 'data', 'chapters.json'), 'utf8'));
+
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -125,7 +128,7 @@ function buildLevels(subjectId, concepts) {
 }
 
 async function main() {
-  const files = (await readdir(bankDir)).filter((f) => f.endsWith('.json')).sort();
+  const files = (await readdir(bankDir)).filter((f) => f.endsWith('.json') && !CHAPTERS[f.replace(/\.json$/, '')]).sort();
   if (!files.length) throw new Error('No bank files found');
   for (const file of files) {
     const subjectId = file.replace(/\.json$/, '');

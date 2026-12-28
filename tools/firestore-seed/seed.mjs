@@ -15,6 +15,8 @@
  *   node seed.mjs --dry-run                   validate data/ only (no credentials needed)
  *   node seed.mjs --project <projectId>       validate, then write MCQ + catalogue
  *   node seed.mjs --project <id> --prune      also delete MCQ that were removed from data/
+ *                                             (this removes the old level questions of subjects that now
+ *                                             have chapters — only once every student has the new app)
  *
  * Credentials: set GOOGLE_APPLICATION_CREDENTIALS to the service-account JSON
  * path (Firebase console → Project settings → Service accounts → Generate new
@@ -25,7 +27,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSeedData } from './lib/load.mjs';
-import { coverage, QUESTIONS_PER_QUIZ, validateSeed } from './lib/validate.mjs';
+import { coverage, validateSeed } from './lib/validate.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -65,15 +67,15 @@ async function knownFeatherIcons() {
 }
 
 function printCoverage(data, title) {
-  console.log(`\n${title} coverage (levels with ≥ 10 active questions are playable):`);
-  for (const { subject, levels, playable } of coverage(data)) {
+  console.log(`\n${title} coverage (playable = at least 5 active questions per chapter, or 10 per level):`);
+  for (const { subject, unit, required, levels, playable } of coverage(data)) {
     const detail = levels
       .filter((l) => l.count > 0)
-      .map((l) => `L${l.level}:${l.count}${l.count < QUESTIONS_PER_QUIZ ? '!' : ''}`)
+      .map((l) => `${unit === 'chapter' ? 'C' : 'L'}${l.level}:${l.count}${l.count < required ? '!' : ''}`)
       .join(' ');
-    console.log(`  ${subject.code.padEnd(10)} ${subject.name.padEnd(34)} ${String(playable).padStart(2)}/15 playable  ${detail}`);
+    console.log(`  ${subject.code.padEnd(10)} ${subject.name.padEnd(34)} ${String(playable).padStart(2)}/${levels.length} ${unit}s playable  ${detail}`);
   }
-  console.log('  (! = fewer than 10 questions — the app shows "Not enough questions" for that level)');
+  console.log('  (! = too few questions — the app shows "Not enough questions" there)');
 }
 
 async function main() {
@@ -99,7 +101,7 @@ async function main() {
   console.log('✓ Data is valid.');
   printCoverage(data, 'Multiple choice');
   if (data.trueFalseQuestions.length || flag('--show-quiz')) {
-    printCoverage({ subjects: data.subjects, questions: data.trueFalseQuestions }, 'Quiz (true / false)');
+    printCoverage({ subjects: data.subjects, chapters: data.chapters, questions: data.trueFalseQuestions }, 'Quiz (true / false)');
   } else {
     console.log('\nQuiz (true / false): no statements in data/true-false/ yet — see docs/true-false-question-plan.md');
   }

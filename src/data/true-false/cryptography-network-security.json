@@ -1,784 +1,687 @@
 {
   "subjectId": "cryptography-network-security",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Symmetric encryption is encryption that uses the same secret key both to encrypt data and to decrypt it.",
-        "answer": true,
-        "explanation": "Both parties share one secret, so that same key undoes the encryption."
-      },
-      {
-        "statement": "A Public-key encryption is a checksum stored beside a file so accidental bit flips can be noticed.",
+        "statement": "It is easy to prevent active attacks completely, so detecting them is not important.",
         "answer": false,
-        "explanation": "Anyone may encrypt with the published key, but only the private-key holder can decrypt."
+        "explanation": "Absolute prevention is very hard. The goal is to detect active attacks and recover from the damage."
       },
       {
-        "statement": "An AES is a symmetric block cipher that encrypts 128-bit blocks using a 128-, 192-, or 256-bit key.",
-        "answer": true,
-        "explanation": "AES is the standard symmetric block cipher used to encrypt bulk data with one shared key."
-      },
-      {
-        "statement": "A RSA is aES.",
+        "statement": "A security mechanism and a security service are two names for the same thing.",
         "answer": false,
-        "explanation": "RSA builds a public and private key from two large primes and their product."
+        "explanation": "A service is the protection provided. It is built from one or more mechanisms."
       },
       {
-        "statement": "A Cryptographic hash function is a one-way function that maps data of any length to a fixed-size digest.",
-        "answer": true,
-        "explanation": "The digest has a fixed length, and the input should not be recoverable from it."
-      },
-      {
-        "statement": "A Digital signature is a VPN tunnel address.",
+        "statement": "Data origin authentication also protects a data unit against duplication and modification.",
         "answer": false,
-        "explanation": "Only the private-key holder can create a signature that the matching public key accepts."
+        "explanation": "It only confirms the source of a data unit. It gives no protection against copying or changing it."
       },
       {
-        "statement": "A TLS is a protocol that authenticates an endpoint and encrypts application data on a network connection.",
-        "answer": true,
-        "explanation": "After the handshake checks the server, TLS protects the confidentiality and integrity of the session data."
-      },
-      {
-        "statement": "A Firewall is a hash stored in a certificate so a browser can rebuild a private key.",
+        "statement": "The OSI security architecture is a specific encryption algorithm standardized for the OSI protocol layers.",
         "answer": false,
-        "explanation": "A firewall compares traffic with rules and then permits or denies each connection."
+        "explanation": "It is a framework (X.800) that defines security attacks, mechanisms and services."
       },
       {
-        "statement": "An Intrusion detection system is a monitor that analyzes traffic or host activity and raises alerts about suspected attacks.",
+        "statement": "A masquerade occurs when one entity pretends to be a different entity.",
         "answer": true,
-        "explanation": "An intrusion detection system reports suspicious events and does not by itself block them."
+        "explanation": "It is an active attack, often combined with replay of captured authentication data."
       },
       {
-        "statement": "A VPN is an open FTP server.",
+        "statement": "Trusted functionality and audit trails are mechanisms that are not tied to one protocol layer or service.",
+        "answer": true,
+        "explanation": "X.800 lists them as pervasive security mechanisms, unlike specific ones such as encipherment."
+      },
+      {
+        "statement": "A digital signature is a mechanism used mainly to hide the contents of a message from eavesdroppers.",
         "answer": false,
-        "explanation": "The tunnel encrypts packets so outsiders on the shared network cannot read the private traffic."
+        "explanation": "A signature lets the receiver check the source and integrity of data. Hiding contents needs encryption."
+      },
+      {
+        "statement": "Nonrepudiation of origin proves that the intended receiver got the message.",
+        "answer": false,
+        "explanation": "It proves that the specified party sent the message. Proof of receipt is nonrepudiation of destination."
+      },
+      {
+        "statement": "A connection-oriented integrity service can address replay and reordering of data as well as modification.",
+        "answer": true,
+        "explanation": "It applies to a stream of messages, so it can check sequence, duplication, insertion and deletion."
+      },
+      {
+        "statement": "Denial of service can be caused by overloading a network with messages so that its performance falls.",
+        "answer": true,
+        "explanation": "It prevents or slows the normal use of communication facilities."
+      },
+      {
+        "statement": "A threat is a possible danger that might exploit a vulnerability, while an attack is a deliberate act to violate security.",
+        "answer": true,
+        "explanation": "A threat is the potential for harm. An attack is an actual intelligent attempt to evade security services."
+      },
+      {
+        "statement": "Security mechanisms usually need some secret information, which raises questions about how to create, distribute and protect it.",
+        "answer": true,
+        "explanation": "Secret keys are needed by most mechanisms, so their management is part of the design."
+      },
+      {
+        "statement": "One security mechanism, encipherment, can be used to help provide several different security services.",
+        "answer": true,
+        "explanation": "Encryption can support confidentiality, integrity and authentication."
       }
     ],
     "2": [
       {
-        "statement": "A Public key infrastructure is the authorities, policies, and certificates used to bind public keys to checked identities.",
-        "answer": true,
-        "explanation": "Relying parties trust a public key because a certificate authority has vouched for the binding."
-      },
-      {
-        "statement": "A Diffie-Hellman is reusing a static password as the ciphertext.",
+        "statement": "Most practical ciphers, such as modern block ciphers, are unconditionally secure.",
         "answer": false,
-        "explanation": "Each side combines its own private value with the other side's public value to compute the same secret."
+        "explanation": "Among classical and modern schemes, only the one-time pad is unconditionally secure. Others aim to be computationally secure."
       },
       {
-        "statement": "A Plaintext is the original readable data before encryption, or the readable data restored by decryption.",
-        "answer": true,
-        "explanation": "Plaintext is the meaningful message that a cipher is meant to hide and later restore."
-      },
-      {
-        "statement": "A Ciphertext is a public key listed in a directory.",
+        "statement": "Steganography needs no extra data, so it can hide a large message with very little overhead.",
         "answer": false,
-        "explanation": "Ciphertext should be unreadable unless the proper decryption key is applied."
+        "explanation": "It usually needs much cover data to hide a few bits of secret information."
       },
       {
-        "statement": "A Block cipher is a symmetric cipher that encrypts fixed-size groups of bits under a secret key.",
-        "answer": true,
-        "explanation": "Block ciphers such as AES work on a fixed block length rather than a continuous stream of bytes."
-      },
-      {
-        "statement": "A Stream cipher is a block cipher used only on whole files.",
+        "statement": "The letters I and J get separate cells in the usual 5 × 5 Playfair matrix.",
         "answer": false,
-        "explanation": "A keystream is generated from the key and combined with the plaintext to produce ciphertext."
+        "explanation": "There are 25 cells for 26 letters, so I and J are counted as one letter."
       },
       {
-        "statement": "A Message authentication code is a keyed tag that lets a receiver check that a message is unchanged and came from a holder of the key.",
+        "statement": "Playfair hides single-letter frequencies better than a monoalphabetic cipher, but it still leaks some plaintext structure.",
         "answer": true,
-        "explanation": "Only a party that knows the shared key can produce a tag the receiver will accept."
+        "explanation": "It encrypts digrams, yet digram frequencies of the language still show and help analysis."
       },
       {
-        "statement": "A Salt is the server's port number.",
+        "statement": "A polyalphabetic cipher uses one fixed substitution alphabet for the whole message.",
         "answer": false,
-        "explanation": "A different salt forces each stored hash to differ even when the passwords are the same."
+        "explanation": "It switches between several alphabets, and the key decides which one is used for each letter."
       },
       {
-        "statement": "A Certificate authority is an organization that checks identities and issues signed digital certificates for public keys.",
+        "statement": "A Caesar cipher can be broken quickly by trying all of its 25 useful shift values.",
         "answer": true,
-        "explanation": "Others trust the certificate because it was signed by an authority they already accept."
+        "explanation": "The key space is very small and the plaintext language is easy to recognize."
       },
       {
-        "statement": "A Digital certificate is an alert record produced by a network sensor.",
+        "statement": "Distributing keys is easy with a one-time pad because one short key can be reused for many messages.",
         "answer": false,
-        "explanation": "The issuer's signature lets others rely on the name-to-key binding inside the certificate."
+        "explanation": "Each message needs new random key material of its own length, which makes distribution very hard."
+      },
+      {
+        "statement": "In the Vernam system, ciphertext bits are produced by XORing plaintext bits with key bits.",
+        "answer": true,
+        "explanation": "Decryption XORs the same key bits again to recover the plaintext."
+      },
+      {
+        "statement": "The Hill cipher needs a key matrix that has an inverse modulo 26, otherwise decryption fails.",
+        "answer": true,
+        "explanation": "Decryption multiplies the ciphertext by the inverse of the key matrix."
+      },
+      {
+        "statement": "A pure transposition cipher produces ciphertext with the same letter frequencies as the plaintext.",
+        "answer": true,
+        "explanation": "It only moves letters to new positions, so the letters themselves do not change."
+      },
+      {
+        "statement": "The autokey system builds the key stream from a keyword followed by the plaintext itself.",
+        "answer": true,
+        "explanation": "This avoids a repeating keyword, though key and plaintext still share frequency statistics."
+      },
+      {
+        "statement": "Applying a columnar transposition a second time makes the cipher easier to break than applying it once.",
+        "answer": false,
+        "explanation": "A second stage gives a much more complex permutation, which is harder to reconstruct."
+      },
+      {
+        "statement": "The security of symmetric encryption depends mainly on keeping the encryption algorithm secret.",
+        "answer": false,
+        "explanation": "It depends on the secrecy of the key. The algorithm may be public."
+      },
+      {
+        "statement": "In a chosen-plaintext attack, the analyst can obtain the ciphertext for messages that the analyst selects.",
+        "answer": true,
+        "explanation": "Choosing the input lets the analyst use patterns that reveal information about the key."
+      },
+      {
+        "statement": "Rotor machines work by applying several stages of changing substitution.",
+        "answer": true,
+        "explanation": "Each cylinder performs a substitution, and the cylinders rotate as letters are typed."
       }
     ],
     "3": [
       {
-        "statement": "A Perfect forward secrecy is a property where later exposure of a long-term key does not reveal the keys of past sessions.",
+        "statement": "A block cipher mapping must be reversible so that each ciphertext block can be decrypted to one plaintext block.",
         "answer": true,
-        "explanation": "Each session uses an ephemeral secret that is discarded and cannot be derived from the long-term key alone."
+        "explanation": "If two plaintext blocks gave the same ciphertext, the receiver could not tell which was sent."
       },
       {
-        "statement": "A Confidentiality is availability alone.",
+        "statement": "The round function F of a Feistel cipher must be invertible, or decryption is impossible.",
         "answer": false,
-        "explanation": "Confidentiality is about secrecy of content, usually enforced by access control or encryption."
+        "explanation": "Decryption recomputes F and XORs it again, so F does not need an inverse."
       },
       {
-        "statement": "An Integrity is the security goal of detecting or preventing unauthorized changes to data.",
+        "statement": "Confusion is obtained mainly by permuting bit positions without using any key-dependent operation.",
+        "answer": false,
+        "explanation": "Confusion hides how the key affects the ciphertext and relies on complex substitution."
+      },
+      {
+        "statement": "DES applies an initial permutation before the first round and its inverse after the last round.",
         "answer": true,
-        "explanation": "Hashes, message authentication codes, and signatures provide evidence about whether data changed."
+        "explanation": "The inverse initial permutation is the final step that produces the ciphertext block."
       },
       {
-        "statement": "An Authentication is address translation.",
+        "statement": "A larger block size in a Feistel cipher reduces diffusion and increases encryption speed.",
         "answer": false,
-        "explanation": "Authentication examines evidence such as a password, key, or certificate for the claimed identity."
+        "explanation": "A larger block gives greater diffusion and security, usually at the cost of speed."
       },
       {
-        "statement": "A Non-repudiation is evidence that a party cannot convincingly deny having signed or sent a particular message.",
+        "statement": "In DES, the permutation after the S-boxes spreads each S-box output so that it affects several S-boxes in the next round.",
         "answer": true,
-        "explanation": "A digital signature tied to a controlled private key is evidence that the signer approved the message."
+        "explanation": "This spreading of output bits helps to give diffusion from round to round."
       },
       {
-        "statement": "A Hybrid cryptosystem is a design that uses only packet filters and never encrypts data.",
-        "answer": false,
-        "explanation": "Public-key operations are slower, so they wrap a short key while a symmetric cipher handles the data."
-      },
-      {
-        "statement": "A Session key is a short-lived symmetric key used to protect the data of one communication session.",
+        "statement": "When the design of DES was published, critics worried because the design criteria for the S-boxes were classified.",
         "answer": true,
-        "explanation": "Limiting a key to one session reduces how much data is exposed if that key later leaks."
+        "explanation": "Users could not check that the internal structure had no hidden weakness."
       },
       {
-        "statement": "An Initialization vector is the same starting block every time.",
-        "answer": false,
-        "explanation": "Modes such as CBC use this value so identical messages do not always produce identical ciphertext."
-      },
-      {
-        "statement": "An Authenticated encryption is encryption that hides the data and also produces a tag that detects tampering with the ciphertext.",
+        "statement": "An ideal block cipher with a large block size is impractical partly because its key would be enormous.",
         "answer": true,
-        "explanation": "Constructions such as GCM encrypt the plaintext and create an authentication tag together."
+        "explanation": "Defining an arbitrary mapping needs about n × 2^n bits of key."
       },
       {
-        "statement": "A SHA-256 is diffie-Hellman.",
-        "answer": false,
-        "explanation": "SHA-256 maps any input to a 256-bit digest and is widely used for integrity checks."
-      }
-    ],
-    "4": [
-      {
-        "statement": "A HMAC is a message authentication code constructed from a cryptographic hash and a secret key.",
+        "statement": "A stronger key schedule makes it harder to deduce one subkey from another or to work back to the main key.",
         "answer": true,
-        "explanation": "The secret key is mixed into the hash computation so an outsider cannot forge the tag."
+        "explanation": "Complex subkey generation increases the difficulty of cryptanalysis."
       },
       {
-        "statement": "A Certificate revocation is encrypting a certificate with a block cipher for storage.",
+        "statement": "Linear cryptanalysis of DES needs chosen plaintexts, while differential cryptanalysis needs only known plaintexts.",
         "answer": false,
-        "explanation": "Revocation covers keys that were exposed, lost, or issued by mistake while the dates still look valid."
+        "explanation": "It is the reverse: linear uses known plaintexts (about 2^43) and differential uses chosen ones (about 2^47)."
       },
       {
-        "statement": "An IPsec is a suite that can authenticate and encrypt IP packets between hosts or security gateways.",
+        "statement": "DES shows a strong avalanche effect for a one-bit change in the key as well as in the plaintext.",
         "answer": true,
-        "explanation": "IPsec protects traffic at the IP layer using security associations and protocols such as ESP."
+        "explanation": "In both cases about half of the ciphertext bits differ."
       },
       {
-        "statement": "A Stateful inspection is allowing every inbound packet.",
+        "statement": "DES uses 8 rounds, and each round uses the same 56-bit key.",
         "answer": false,
-        "explanation": "The firewall records the connection and then accepts packets that match that remembered state."
+        "explanation": "DES uses 16 rounds, each with its own 48-bit subkey."
       },
       {
-        "statement": "An Intrusion prevention system is an inline control that detects suspected attacks and blocks the matching traffic.",
+        "statement": "The strict avalanche criterion says that flipping one S-box input bit should change any output bit with probability 1/2.",
         "answer": true,
-        "explanation": "Unlike a detection-only monitor, this control sits in the traffic path so it can stop the activity."
+        "explanation": "It should hold for every input bit and output bit pair, which gives good diffusion."
       },
       {
-        "statement": "A Defense in depth is encryption with access checks removed.",
+        "statement": "DES derives each 48-bit round key by taking the next unused 48 bits of the original key.",
         "answer": false,
-        "explanation": "Independent layers, such as network filtering, authentication, and encryption, cover different failures."
+        "explanation": "Round keys come from shifting two 28-bit halves and applying a permuted choice, so key bits are reused."
       },
       {
-        "statement": "A Least privilege is the principle that each account or process gets only the access its task requires.",
-        "answer": true,
-        "explanation": "Narrow rights limit the damage if that account is misused or taken over."
-      },
-      {
-        "statement": "A DMZ is a client program that encrypts one laptop's disk.",
+        "statement": "With modern hardware, the short key of DES is no longer a practical concern.",
         "answer": false,
-        "explanation": "Services in that segment can be reached from outside while stricter rules protect internal systems."
-      },
-      {
-        "statement": "An End-to-end encryption is encryption in which only the communicating endpoints can read the content, not the servers that forward it.",
-        "answer": true,
-        "explanation": "Forwarding servers may see ciphertext, but they do not hold the keys needed to read the message."
-      },
-      {
-        "statement": "A Key management is font selection.",
-        "answer": false,
-        "explanation": "Even a strong cipher fails if its keys are generated poorly, leaked, or never changed."
-      }
-    ],
-    "5": [
-      {
-        "statement": "An Elliptic-curve cryptography is public-key cryptography based on the difficulty of the elliptic-curve discrete logarithm problem.",
-        "answer": true,
-        "explanation": "Elliptic-curve schemes provide public-key security with shorter keys than RSA at a similar strength."
-      },
-      {
-        "statement": "A Challenge-response authentication is skipping any random challenge.",
-        "answer": false,
-        "explanation": "A fresh challenge means an old captured reply will not match the next exchange."
-      },
-      {
-        "statement": "A Kerberos is a network authentication system that uses a trusted ticket service and time-limited tickets.",
-        "answer": true,
-        "explanation": "A user authenticates to the trusted service and then presents tickets to application servers."
-      },
-      {
-        "statement": "A Role-based access control is an encryption mode that grants access by hashing the file name.",
-        "answer": false,
-        "explanation": "Rights stay attached to the role, so a job change is handled by changing role membership."
-      },
-      {
-        "statement": "A Multi-factor authentication is authentication that requires proof from at least two different categories of evidence.",
-        "answer": true,
-        "explanation": "The factors come from different categories, such as a secret, a device, or a biometric."
-      },
-      {
-        "statement": "A Network segmentation is one flat network for every system.",
-        "answer": false,
-        "explanation": "Separate zones limit how far a problem on one part of the network can spread."
-      },
-      {
-        "statement": "An Availability is the security goal that authorized users can reach systems and data when they need them.",
-        "answer": true,
-        "explanation": "Availability completes the confidentiality-integrity-availability triad by focusing on reliable access."
-      },
-      {
-        "statement": "A Nonce is a constant block of zeros.",
-        "answer": false,
-        "explanation": "Because the value is fresh, a message captured earlier will not match the current exchange."
-      },
-      {
-        "statement": "A Collision resistance is the hash property that it is infeasible to find two different inputs with the same digest.",
-        "answer": true,
-        "explanation": "Signatures and integrity checks fail if an attacker can swap in a second input with the same digest."
-      },
-      {
-        "statement": "A Code signing is publishing source code with an unsigned checksum and no publisher key.",
-        "answer": false,
-        "explanation": "The signature covers the software bytes, and the publisher certificate identifies who signed them."
-      }
-    ],
-    "6": [
-      {
-        "statement": "In standard textbooks, a one-way function that maps data to a fixed-length digest that cannot be reversed is called Symmetric encryption.",
-        "answer": false,
-        "explanation": "Both parties share one secret, so that same key undoes the encryption."
-      },
-      {
-        "statement": "A browser encrypts a short secret with a bank site's published key so only the bank can read it.",
-        "answer": true,
-        "explanation": "Anyone may encrypt with the published key, but only the private-key holder can decrypt."
-      },
-      {
-        "statement": "In standard textbooks, rSA is called AES.",
-        "answer": false,
-        "explanation": "AES is the standard symmetric block cipher used to encrypt bulk data with one shared key."
-      },
-      {
-        "statement": "An email program encrypts a short message key with the recipient's RSA public key.",
-        "answer": true,
-        "explanation": "RSA builds a public and private key from two large primes and their product."
-      },
-      {
-        "statement": "In standard textbooks, a firewall log of the download is called Cryptographic hash function.",
-        "answer": false,
-        "explanation": "The digest has a fixed length, and the input should not be recoverable from it."
-      },
-      {
-        "statement": "A software vendor signs a release so customers can confirm the package came from that vendor.",
-        "answer": true,
-        "explanation": "Only the private-key holder can create a signature that the matching public key accepts."
-      },
-      {
-        "statement": "In standard textbooks, a host filter that drops packets with private source addresses is called TLS.",
-        "answer": false,
-        "explanation": "After the handshake checks the server, TLS protects the confidentiality and integrity of the session data."
-      },
-      {
-        "statement": "A lab server allows inbound TCP port 443 from campus and drops every other inbound connection.",
-        "answer": true,
-        "explanation": "A firewall compares traffic with rules and then permits or denies each connection."
-      },
-      {
-        "statement": "In standard textbooks, a one-time pad is called Intrusion detection system.",
-        "answer": false,
-        "explanation": "An intrusion detection system reports suspicious events and does not by itself block them."
-      },
-      {
-        "statement": "A remote employee opens the company VPN and then reaches an internal file server as if on the office LAN.",
-        "answer": true,
-        "explanation": "The tunnel encrypts packets so outsiders on the shared network cannot read the private traffic."
+        "explanation": "Faster hardware makes brute-force search of 56-bit keys even easier, so DES is considered insecure."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, a network address translation table is called Public key infrastructure.",
+        "statement": "Skew in a true random source means that its output arrives too slowly to be used.",
         "answer": false,
-        "explanation": "Relying parties trust a public key because a certificate authority has vouched for the binding."
+        "explanation": "Skew is bias, for example more ones than zeros. Deskewing methods reduce it."
       },
       {
-        "statement": "A TLS handshake uses ephemeral Diffie-Hellman so the browser and server agree a fresh session key.",
-        "answer": true,
-        "explanation": "Each side combines its own private value with the other side's public value to compute the same secret."
-      },
-      {
-        "statement": "In standard textbooks, the public certificate that names a server is called Plaintext.",
+        "statement": "A session key is used for a long period and protects the delivery of master keys.",
         "answer": false,
-        "explanation": "Plaintext is the meaningful message that a cipher is meant to hide and later restore."
+        "explanation": "Master keys protect the delivery of session keys, which are used only briefly."
       },
       {
-        "statement": "A messaging app stores an encrypted chat blob on a server, and only the users' devices hold the keys.",
-        "answer": true,
-        "explanation": "Ciphertext should be unreadable unless the proper decryption key is applied."
-      },
-      {
-        "statement": "In standard textbooks, a stream cipher is called Block cipher.",
+        "statement": "Optical fiber is more exposed to inductive taps than copper cable because it emits strong signals.",
         "answer": false,
-        "explanation": "Block ciphers such as AES work on a fixed block length rather than a continuous stream of bytes."
+        "explanation": "Fiber gives off no electromagnetic emissions, so it is not vulnerable to inductive taps."
       },
       {
-        "statement": "A radio link encrypts each outgoing byte by combining it with the next byte of a keystream.",
+        "statement": "In a transparent key control scheme, a session security module obtains the session key on behalf of its host.",
         "answer": true,
-        "explanation": "A keystream is generated from the key and combined with the plaintext to produce ciphertext."
+        "explanation": "The module handles the KDC exchange and encryption, so end users need not take part."
       },
       {
-        "statement": "In standard textbooks, a second copy of the plaintext is called Message authentication code.",
+        "statement": "With end-to-end encryption, the user has to trust the security of each intermediate switch to keep the data secret.",
         "answer": false,
-        "explanation": "Only a party that knows the shared key can produce a tag the receiver will accept."
+        "explanation": "The data stay encrypted through the intermediate nodes, so their security does not affect data secrecy."
       },
       {
-        "statement": "Two students choose the same password, but the login table stores different hashes because each row has its own salt.",
-        "answer": true,
-        "explanation": "A different salt forces each stored hash to differ even when the passwords are the same."
-      },
-      {
-        "statement": "In standard textbooks, a sensor that only raises alerts and never issues credentials is called Certificate authority.",
+        "statement": "A sequence that passes tests for uniform distribution is therefore safe to use for making keys.",
         "answer": false,
-        "explanation": "Others trust the certificate because it was signed by an authority they already accept."
+        "explanation": "It must also be unpredictable: earlier values should not let an opponent work out later ones."
       },
       {
-        "statement": "A server presents a certificate that names its domain and contains the public key browsers should use.",
+        "statement": "End-to-end encryption gives the receiver a degree of authentication of the sender.",
         "answer": true,
-        "explanation": "The issuer's signature lets others rely on the name-to-key binding inside the certificate."
+        "explanation": "If only the two end systems share the key, a correctly encrypted message must come from the other end."
+      },
+      {
+        "statement": "In link encryption, every link along the path must be protected for the strategy to be effective.",
+        "answer": true,
+        "explanation": "Any unprotected link exposes the traffic that passes over it."
+      },
+      {
+        "statement": "If the parameters of a linear congruential generator and one output are known, later outputs can be computed.",
+        "answer": true,
+        "explanation": "The algorithm is deterministic, so one value fixes all that follow."
+      },
+      {
+        "statement": "The security of the Blum Blum Shub generator is based on the difficulty of factoring n.",
+        "answer": true,
+        "explanation": "Predicting its bits is as hard as factoring the product of the two primes."
+      },
+      {
+        "statement": "Fully decentralized key distribution among n end systems may need up to n(n − 1)/2 master keys.",
+        "answer": true,
+        "explanation": "Without a KDC, each pair of systems needs its own shared master key."
+      },
+      {
+        "statement": "Passing the output of a biased random source through a hash function is one way to reduce the bias.",
+        "answer": true,
+        "explanation": "Hashing blocks of input bits is a known deskewing technique."
+      },
+      {
+        "statement": "A control vector limits how a key may be used by means of one unused bit in each byte of the key.",
+        "answer": false,
+        "explanation": "That describes a key tag using DES parity bits. A control vector is a separate field set of variable length, bound to the key."
+      },
+      {
+        "statement": "A good choice of multiplier has little effect on the period of a linear congruential generator.",
+        "answer": false,
+        "explanation": "The values of a, c, m strongly affect the period and quality. A poor choice gives a very short cycle."
+      },
+      {
+        "statement": "Satellite transmissions can be intercepted by a passive attacker with little risk of being detected.",
+        "answer": true,
+        "explanation": "They cover a broad area, so listening is easy and leaves no trace."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, reusing one session key forever is called Perfect forward secrecy.",
+        "statement": "Every positive integer has at least one primitive root.",
         "answer": false,
-        "explanation": "Each session uses an ephemeral secret that is discarded and cannot be derived from the long-term key alone."
+        "explanation": "Only integers of the form 2, 4, p^α and 2p^α, with p an odd prime, have primitive roots."
       },
       {
-        "statement": "A clinic encrypts patient notes so only staff with the proper keys can read the diagnoses.",
-        "answer": true,
-        "explanation": "Confidentiality is about secrecy of content, usually enforced by access control or encryption."
-      },
-      {
-        "statement": "In standard textbooks, link speed is called Integrity.",
+        "statement": "The number 1 is usually counted as the smallest prime number.",
         "answer": false,
-        "explanation": "Hashes, message authentication codes, and signatures provide evidence about whether data changed."
+        "explanation": "By convention 1 is not prime. The smallest prime is 2."
       },
       {
-        "statement": "A student portal asks for a password and a phone code before it treats the session as that student.",
+        "statement": "The Chinese remainder theorem requires the moduli to be pairwise relatively prime.",
         "answer": true,
-        "explanation": "Authentication examines evidence such as a password, key, or certificate for the claimed identity."
+        "explanation": "Without this condition a system may have no solution or no unique solution modulo the product."
       },
       {
-        "statement": "In standard textbooks, evidence that two users memorized the same symmetric password is called Non-repudiation.",
+        "statement": "φ(p × q) = (p × q) − 1 for two different primes p and q.",
         "answer": false,
-        "explanation": "A digital signature tied to a controlled private key is evidence that the signer approved the message."
+        "explanation": "Multiples of p and q are not coprime to pq, so φ(pq) = (p − 1)(q − 1)."
       },
       {
-        "statement": "A mail program encrypts a letter with AES and encrypts that AES key with the recipient's RSA public key.",
-        "answer": true,
-        "explanation": "Public-key operations are slower, so they wrap a short key while a symmetric cipher handles the data."
-      },
-      {
-        "statement": "In standard textbooks, the root authority's private key is called Session key.",
+        "statement": "When Miller-Rabin returns \"inconclusive\", it has proved that the number is prime.",
         "answer": false,
-        "explanation": "Limiting a key to one session reduces how much data is exposed if that key later leaks."
+        "explanation": "Some composite numbers also give this result, so primality is only probable."
       },
       {
-        "statement": "A file vault chooses a fresh starting value for each memo so two copies of the same memo encrypt differently.",
-        "answer": true,
-        "explanation": "Modes such as CBC use this value so identical messages do not always produce identical ciphertext."
-      },
-      {
-        "statement": "In standard textbooks, a public digest of the plaintext only is called Authenticated encryption.",
+        "statement": "Computing a discrete logarithm modulo a large prime is about as easy as computing the modular power.",
         "answer": false,
-        "explanation": "Constructions such as GCM encrypt the plaintext and create an authentication tag together."
+        "explanation": "Modular exponentiation is fast, but the inverse problem is considered infeasible for large primes."
       },
       {
-        "statement": "A package mirror prints a SHA-256 digest beside each download so students can verify the file.",
+        "statement": "For a prime p, the totient φ(p) equals p − 1.",
         "answer": true,
-        "explanation": "SHA-256 maps any input to a 256-bit digest and is widely used for integrity checks."
+        "explanation": "Every positive integer below a prime is relatively prime to it."
+      },
+      {
+        "statement": "If a divides both b and c, then a also divides b + c.",
+        "answer": true,
+        "explanation": "Both b and c are multiples of a, so their sum is a multiple too."
+      },
+      {
+        "statement": "If a is a primitive root of a prime p, then a¹, a², ..., a^(p−1) mod p are all different.",
+        "answer": true,
+        "explanation": "They run through every integer from 1 to p − 1 in some order."
+      },
+      {
+        "statement": "Two integers are relatively prime when their greatest common divisor is 1.",
+        "answer": true,
+        "explanation": "They share no prime factor, even if neither is itself prime, such as 8 and 15."
+      },
+      {
+        "statement": "Any integer greater than 1 can be written as a product of prime powers in only one way.",
+        "answer": true,
+        "explanation": "This is the fundamental theorem of arithmetic, ignoring the order of factors."
+      },
+      {
+        "statement": "The AKS algorithm, published in 2002, is a deterministic primality test that runs efficiently.",
+        "answer": true,
+        "explanation": "It proves primality without random choices, though it is slower in practice than Miller-Rabin."
+      },
+      {
+        "statement": "AKS has completely replaced Miller-Rabin in practice because it is much faster.",
+        "answer": false,
+        "explanation": "Miller-Rabin remains the common choice because AKS is less efficient."
+      },
+      {
+        "statement": "Euler's theorem a^φ(n) ≡ 1 (mod n) holds even when a and n share a factor greater than 1.",
+        "answer": false,
+        "explanation": "The theorem requires a and n to be relatively prime."
+      },
+      {
+        "statement": "Testing that a number has no divisor below 10 is enough to show that it is prime.",
+        "answer": false,
+        "explanation": "A composite such as 121 = 11 × 11 passes. Trial division must reach the square root of the number."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, an extension field inside a public certificate is called HMAC.",
-        "answer": false,
-        "explanation": "The secret key is mixed into the hash computation so an outsider cannot forge the tag."
-      },
-      {
-        "statement": "After a laptop holding a client certificate is stolen, the campus authority revokes that certificate the same day.",
+        "statement": "The square-and-multiply method computes a^b mod n with a number of multiplications that grows with the bit length of b.",
         "answer": true,
-        "explanation": "Revocation covers keys that were exposed, lost, or issued by mistake while the dates still look valid."
+        "explanation": "It processes the exponent bit by bit instead of multiplying b times."
       },
       {
-        "statement": "In standard textbooks, sMTP is called IPsec.",
+        "statement": "Public-key schemes remove the need for any protocol to distribute keys.",
         "answer": false,
-        "explanation": "IPsec protects traffic at the IP layer using security associations and protocols such as ESP."
+        "explanation": "Users still need a trustworthy way to obtain authentic public keys."
       },
       {
-        "statement": "A firewall allows an outbound web request and then permits the matching replies without a separate inbound allow rule.",
-        "answer": true,
-        "explanation": "The firewall records the connection and then accepts packets that match that remembered state."
-      },
-      {
-        "statement": "In standard textbooks, a password hash store is called Intrusion prevention system.",
+        "statement": "Choosing a very small d is a safe way to speed up RSA.",
         "answer": false,
-        "explanation": "Unlike a detection-only monitor, this control sits in the traffic path so it can stop the activity."
+        "explanation": "A d that is small compared with n can be recovered, so it weakens the key."
       },
       {
-        "statement": "A records system sits behind a firewall, requires a second login factor, and encrypts the database disk.",
+        "statement": "In RSA, the plaintext block, treated as a number, must be smaller than n.",
         "answer": true,
-        "explanation": "Independent layers, such as network filtering, authentication, and encryption, cover different failures."
+        "explanation": "Arithmetic is modulo n, so larger values could not be recovered uniquely."
       },
       {
-        "statement": "In standard textbooks, the principle that encryption keys should be published to all staff is called Least privilege.",
+        "statement": "Encrypting a whole message with the sender's private key gives no confidentiality.",
+        "answer": true,
+        "explanation": "Anyone with the sender's public key can decrypt it."
+      },
+      {
+        "statement": "In RSA, the value φ(n) can be published safely along with the public key.",
         "answer": false,
-        "explanation": "Narrow rights limit the damage if that account is misused or taken over."
+        "explanation": "Knowing φ(n) allows d to be computed from e, so it must stay secret."
       },
       {
-        "statement": "The university web server sits on a screened segment, and the firewall blocks it from opening connections to the student database.",
-        "answer": true,
-        "explanation": "Services in that segment can be reached from outside while stricter rules protect internal systems."
-      },
-      {
-        "statement": "In standard textbooks, encryption that the provider can decrypt is called End-to-end encryption.",
+        "statement": "A timing attack on RSA needs the attacker to factor the modulus first.",
         "answer": false,
-        "explanation": "Forwarding servers may see ciphertext, but they do not hold the keys needed to read the message."
+        "explanation": "It infers the private exponent from how long decryptions take, using only ciphertexts and timing."
       },
       {
-        "statement": "A clinic rotates database encryption keys each year and keeps the previous key only to read old backups.",
+        "statement": "It should be computationally infeasible to determine the private key from the public key.",
         "answer": true,
-        "explanation": "Even a strong cipher fails if its keys are generated poorly, leaked, or never changed."
+        "explanation": "This is a basic requirement, since the public key is available to everyone."
+      },
+      {
+        "statement": "Progress in factoring algorithms and computing power forces RSA key sizes to grow over time.",
+        "answer": true,
+        "explanation": "Moduli that were once safe have been factored, so longer keys are recommended."
+      },
+      {
+        "statement": "Public-key encryption is by nature more secure against cryptanalysis than symmetric encryption.",
+        "answer": false,
+        "explanation": "Security depends on key length and the work needed to break the scheme, in both kinds."
+      },
+      {
+        "statement": "The RSA primes p and q should be similar in size, differing in length by only a few digits.",
+        "answer": true,
+        "explanation": "This is a recommended constraint that helps to keep n hard to factor."
+      },
+      {
+        "statement": "Textbook RSA without padding is deterministic: the same plaintext and public key give the same ciphertext.",
+        "answer": true,
+        "explanation": "C = M^e mod n has no random part, which is one reason padding is used."
+      },
+      {
+        "statement": "RSA private-key operations are generally faster than public-key operations when e is very small.",
+        "answer": false,
+        "explanation": "With a small e the public operation is fast, while d is large, so private operations are slower."
+      },
+      {
+        "statement": "The Chinese remainder theorem can speed up RSA decryption for someone who knows p and q.",
+        "answer": true,
+        "explanation": "Exponentiation is done modulo p and q separately with smaller numbers, then combined."
+      },
+      {
+        "statement": "Making the RSA key larger resists brute force without slowing down encryption or decryption.",
+        "answer": false,
+        "explanation": "A larger key resists attack but makes key generation, encryption and decryption slower."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, a short key in ECB mode is called Elliptic-curve cryptography.",
-        "answer": false,
-        "explanation": "Elliptic-curve schemes provide public-key security with shorter keys than RSA at a similar strength."
-      },
-      {
-        "statement": "A door reader sends a random challenge, and a smart card returns a signed reply that the reader checks.",
+        "statement": "Public-key encryption is often used to deliver a secret key that then protects the bulk of the data.",
         "answer": true,
-        "explanation": "A fresh challenge means an old captured reply will not match the next exchange."
+        "explanation": "Symmetric encryption is much faster, so public-key methods are used mainly for key delivery."
       },
       {
-        "statement": "In standard textbooks, a hash function designed for storing passwords is called Kerberos.",
-        "answer": false,
-        "explanation": "A user authenticates to the trusted service and then presents tickets to application servers."
-      },
-      {
-        "statement": "A registrar gives instructors a grade-editor role and gives advisers a view-only role.",
+        "statement": "In Diffie-Hellman, the base α should be a primitive root of the prime q.",
         "answer": true,
-        "explanation": "Rights stay attached to the role, so a job change is handled by changing role membership."
+        "explanation": "Then the powers of α cover all values from 1 to q − 1."
       },
       {
-        "statement": "In standard textbooks, typing one password twice is called Multi-factor authentication.",
+        "statement": "An elliptic curve used in cryptography has the shape of an ellipse.",
         "answer": false,
-        "explanation": "The factors come from different categories, such as a secret, a device, or a biometric."
+        "explanation": "The name comes from cubic equations related to computing the arc length of an ellipse."
       },
       {
-        "statement": "A college puts lab instruments on a segment that cannot open connections to the finance segment.",
-        "answer": true,
-        "explanation": "Separate zones limit how far a problem on one part of the network can spread."
-      },
-      {
-        "statement": "In standard textbooks, compression is called Availability.",
+        "statement": "Any user can create or update a valid certificate for their own public key without the certificate authority.",
         "answer": false,
-        "explanation": "Availability completes the confidentiality-integrity-availability triad by focusing on reliable access."
+        "explanation": "Only the certificate authority can create and update certificates, since they carry its signature."
       },
       {
-        "statement": "A login server sends a new random number, and the client includes that number in its signed reply.",
-        "answer": true,
-        "explanation": "Because the value is fresh, a message captured earlier will not match the current exchange."
-      },
-      {
-        "statement": "In standard textbooks, the property that every short file is stored unchanged inside the digest is called Collision resistance.",
+        "statement": "Basic Diffie-Hellman authenticates both parties, so a man-in-the-middle attack is impossible.",
         "answer": false,
-        "explanation": "Signatures and integrity checks fail if an attacker can swap in a second input with the same digest."
+        "explanation": "It has no authentication. An attacker can run separate exchanges with each side."
       },
       {
-        "statement": "An operating system warns about an unsigned installer but runs a campus app that carries a trusted signature.",
+        "statement": "Point addition on an elliptic curve is done by simply adding the x values and the y values modulo p.",
+        "answer": false,
+        "explanation": "It uses a slope λ through the points to compute the new coordinates."
+      },
+      {
+        "statement": "The fastest known method for the elliptic curve logarithm is much faster than the best factoring method for equal key sizes.",
+        "answer": false,
+        "explanation": "It is the reverse: the elliptic curve problem is harder for the same size, so shorter keys suffice."
+      },
+      {
+        "statement": "X.509 is a widely used standard format for public-key certificates.",
         "answer": true,
-        "explanation": "The signature covers the software bytes, and the publisher certificate identifies who signed them."
+        "explanation": "It is used in IPSec, SSL, SET and many other applications."
+      },
+      {
+        "statement": "The point at infinity acts as the identity element for elliptic curve point addition.",
+        "answer": true,
+        "explanation": "Adding the zero point O to any point P gives P."
+      },
+      {
+        "statement": "The Diffie-Hellman algorithm can be used directly to sign a document.",
+        "answer": false,
+        "explanation": "It only lets two parties establish a shared secret value."
+      },
+      {
+        "statement": "In elliptic curve encryption, a random value k makes the same message encrypt to different ciphertexts.",
+        "answer": true,
+        "explanation": "A new k changes both points of the ciphertext."
+      },
+      {
+        "statement": "A timestamp in a request to a public-key authority helps the requester check that the reply is not an old message.",
+        "answer": true,
+        "explanation": "The authority returns the original request, so the requester can match it and reject a stale reply."
+      },
+      {
+        "statement": "A publicly available key directory needs no protection, because public keys are not secret.",
+        "answer": false,
+        "explanation": "If an attacker alters an entry or steals the authority's private key, false keys can be spread."
+      },
+      {
+        "statement": "Digital signatures and certificates can be used to protect Diffie-Hellman against man-in-the-middle attacks.",
+        "answer": true,
+        "explanation": "They let each side check that a public value really came from the other side."
+      },
+      {
+        "statement": "Elliptic curve cryptography uses variables and coefficients from a finite field, not the real numbers.",
+        "answer": true,
+        "explanation": "Real arithmetic has rounding errors, so curves over Zp or GF(2^m) are used."
       }
     ],
-    "11": [
+    "16": [
       {
-        "statement": "When alice and Bob already share a secret key. Which property lets Bob read a file Alice encrypted with that key, the correct result is a different public key decrypts it.",
+        "statement": "A security association bundle must have all of its associations ending at the same endpoints.",
         "answer": false,
-        "explanation": "Symmetric encryption decrypts with the same secret key that was used to encrypt."
+        "explanation": "The associations in a bundle may end at the same or at different endpoints."
       },
       {
-        "statement": "When a website publishes one key and keeps another secret. Which key should visitors use to encrypt data for that site, the correct result is a hash of the home page.",
+        "statement": "In transport mode, ESP encrypts the original IP header together with the payload.",
         "answer": false,
-        "explanation": "Public-key encryption lets anyone encrypt to the owner with the published key."
+        "explanation": "Transport mode leaves the IP header in the clear and protects the payload."
       },
       {
-        "statement": "When a product must encrypt large files quickly with one shared secret. The algorithm fits that job, the correct result is aES.",
-        "answer": true,
-        "explanation": "AES is a symmetric block cipher built for fast bulk encryption with a shared key."
-      },
-      {
-        "statement": "When a protocol needs a public-key operation based on the hardness of integer factoring. The algorithm matches, the correct result is rSA.",
-        "answer": true,
-        "explanation": "RSA is the classic public-key algorithm whose trapdoor is related to factoring."
-      },
-      {
-        "statement": "When a team must detect a changed file without being able to rebuild the file from the check value. What should they store, the correct result is the file's private key.",
+        "statement": "The Padding field in ESP is used to carry a second copy of the integrity value.",
         "answer": false,
-        "explanation": "A cryptographic hash is a one-way fingerprint of the file contents."
+        "explanation": "Padding aligns data to the cipher block size or 32-bit boundary and can hide the true length."
       },
       {
-        "statement": "When customers must confirm that a patch came from the vendor and was not edited. What should the vendor attach, the correct result is a VPN tunnel address.",
+        "statement": "ISAKMP requires Diffie-Hellman and cannot work with any other key exchange algorithm.",
         "answer": false,
-        "explanation": "A digital signature ties the vendor's private key to the exact bytes of the patch."
+        "explanation": "ISAKMP defines message formats and procedures and can carry various key exchange algorithms."
       },
       {
-        "statement": "When a web app must encrypt HTTP and let browsers check the server certificate. The protocol should it use, the correct result is tLS.",
+        "statement": "A sequence number counter in a security association is used to create the sequence number field of AH or ESP headers.",
         "answer": true,
-        "explanation": "TLS is the protocol that secures web sessions and authenticates the server certificate."
+        "explanation": "The sender increments it for each packet on that association."
       },
       {
-        "statement": "When an admin must permit only HTTPS into a server and reject other inbound ports. The control does that, the correct result is a firewall rule.",
-        "answer": true,
-        "explanation": "A firewall rule can allow one service port and deny the remaining inbound traffic."
-      },
-      {
-        "statement": "When the team wants warnings about odd scans, while a person still decides whether to block them. What should they deploy, the correct result is a root certificate.",
+        "statement": "Oakley leaves the Diffie-Hellman exchange unauthenticated in order to stay fast.",
         "answer": false,
-        "explanation": "A detection system raises alerts for people to review instead of automatically blocking traffic."
+        "explanation": "It authenticates the exchange to stop man-in-the-middle attacks."
       },
       {
-        "statement": "When staff at home must reach internal servers over the internet without exposing that traffic. In this case they use, the correct result is a VPN.",
+        "statement": "The AH integrity value can be an HMAC that is truncated to 96 bits.",
         "answer": true,
-        "explanation": "A VPN encrypts the path between the remote computer and the internal network."
+        "explanation": "HMAC-MD5-96 and HMAC-SHA-1-96 compute the full value and keep the first 96 bits."
+      },
+      {
+        "statement": "Iterated tunneling allows several levels of nesting of security protocols.",
+        "answer": true,
+        "explanation": "Each tunnel can start and end at different IPSec sites along the path."
+      },
+      {
+        "statement": "ESP can optionally add authentication, in which case the check covers the ciphertext.",
+        "answer": true,
+        "explanation": "The receiver can verify the data before decrypting it."
+      },
+      {
+        "statement": "IPSec can be used with both IPv4 and IPv6.",
+        "answer": true,
+        "explanation": "It is added through extension headers in either version of IP."
+      },
+      {
+        "statement": "A security association can have a lifetime set as a time interval or a byte count.",
+        "answer": true,
+        "explanation": "When it expires, the SA is replaced or terminated."
+      },
+      {
+        "statement": "The anti-replay check rejects every packet that arrives out of order.",
+        "answer": false,
+        "explanation": "Packets inside the window that are not yet marked are accepted even if they are late."
+      },
+      {
+        "statement": "Oakley uses nonces to protect against replay attacks.",
+        "answer": true,
+        "explanation": "Fresh pseudorandom numbers show that a message belongs to the current exchange."
+      },
+      {
+        "statement": "When the sequence number counter is about to overflow, it may safely wrap to zero and the same SA continues.",
+        "answer": false,
+        "explanation": "With anti-replay in use, a new SA with a new key must be set up before the counter cycles."
+      },
+      {
+        "statement": "Using ESP in tunnel mode between gateways can hide the original source and destination addresses from outsiders.",
+        "answer": true,
+        "explanation": "The inner header is encrypted, and only gateway addresses appear outside."
       }
     ],
-    "12": [
+    "17": [
       {
-        "statement": "When an organization must issue and revoke certificates that tie employee names to public keys. What system does that, the correct result is a host intrusion log.",
+        "statement": "The SSL Record Protocol provides confidentiality but no message integrity.",
         "answer": false,
-        "explanation": "Public key infrastructure is the set of authorities and certificates that bind keys to identities."
+        "explanation": "It provides both, using symmetric encryption and a MAC with separate keys."
       },
       {
-        "statement": "When two hosts have never shared a key and must agree one while an eavesdropper can see their messages. Which method fits, the correct result is reusing a static password as the ciphertext.",
+        "statement": "SET offers a wide choice of algorithms for each cryptographic function, like SSL/TLS does.",
         "answer": false,
-        "explanation": "Diffie-Hellman derives a shared secret from public values without sending that secret."
+        "explanation": "SET fixes one choice for each algorithm, because it is a single application with one set of needs."
       },
       {
-        "statement": "When after Bob decrypts a message with the correct key, what form is the recovered message in, the correct result is plaintext.",
+        "statement": "TLS 1.0 is an IETF protocol that is very similar to SSLv3.",
         "answer": true,
-        "explanation": "Decryption restores the original readable plaintext."
+        "explanation": "It was published by the IETF with only small differences from SSLv3."
       },
       {
-        "statement": "When an observer records the bytes leaving a laptop after encryption and before they reach the server. In this case those bytes, the correct result is ciphertext.",
+        "statement": "Ephemeral Diffie-Hellman in SSL creates temporary keys and authenticates the public values with signatures.",
         "answer": true,
-        "explanation": "Encryption turns the readable message into ciphertext before it crosses the network."
+        "explanation": "The parameters are signed with RSA or DSS and certificates verify the signing key."
       },
       {
-        "statement": "When a designer picks a cipher that always processes 128-bit chunks with one secret key. What kind of cipher is that, the correct result is a certificate authority.",
+        "statement": "SSL connection state includes separate write keys and MAC secrets for the server and the client.",
+        "answer": true,
+        "explanation": "Each direction is protected with its own keys."
+      },
+      {
+        "statement": "In SSLv3, compression is applied after encryption to make the ciphertext smaller.",
         "answer": false,
-        "explanation": "A block cipher encrypts fixed-size blocks under a symmetric key."
+        "explanation": "Compression is optional and comes before the MAC and encryption."
       },
       {
-        "statement": "When a link encrypts a continuous byte stream by combining each byte with a keystream. Which cipher type is that, the correct result is a block cipher used only on whole files.",
+        "statement": "A new SSL master secret is created for each record that is sent.",
         "answer": false,
-        "explanation": "A stream cipher encrypts a running sequence with a keystream rather than fixed blocks."
+        "explanation": "It is a 48-byte secret kept for the session and used to generate keys for its connections."
       },
       {
-        "statement": "When two servers share a secret and must notice if a status message changes in transit. In this case they append, the correct result is a message authentication code.",
-        "answer": true,
-        "explanation": "A message authentication code uses the shared secret so an outsider cannot forge a valid tag."
-      },
-      {
-        "statement": "When a login database must keep identical passwords from producing identical stored hashes. In this case be mixed in before hashing, the correct result is a unique salt.",
-        "answer": true,
-        "explanation": "A unique salt makes each stored password hash different even for matching passwords."
-      },
-      {
-        "statement": "When a company wants ordinary browsers to trust its new website certificate. Who should sign that certificate, the correct result is any anonymous visitor.",
+        "statement": "The SSL protocol requires the client to have a certificate in every handshake.",
         "answer": false,
-        "explanation": "Browsers trust a site certificate when a recognized certificate authority has signed it."
+        "explanation": "Client authentication is optional and happens only if the server requests it."
       },
       {
-        "statement": "When during a handshake the server must show The public key belongs to its domain name. In this case it send, the correct result is a digital certificate.",
+        "statement": "An attack on the integrity of Web traffic, such as changing a message in transit, is an active threat.",
         "answer": true,
-        "explanation": "A digital certificate binds the domain name to a public key under an issuer's signature."
-      }
-    ],
-    "13": [
+        "explanation": "Active threats alter data or behaviour, while passive ones only eavesdrop."
+      },
       {
-        "statement": "When designers want a stolen long-term server key to be useless for reading recorded past sessions. Which property is that, the correct result is disabling certificate checks.",
+        "statement": "The SSL handshake is used before any application data are sent.",
+        "answer": true,
+        "explanation": "It authenticates the parties and negotiates algorithms and keys first."
+      },
+      {
+        "statement": "TLS 1.0 supports the no_certificate alert in the same way as SSLv3.",
         "answer": false,
-        "explanation": "Forward secrecy keeps past session keys independent of the long-term private key."
+        "explanation": "TLS 1.0 drops no_certificate and adds several other alert codes."
       },
       {
-        "statement": "When a hospital must stop outsiders from reading stored lab results. Which security goal is that, the correct result is availability alone.",
+        "statement": "SET uses X.509v3 certificates to authenticate cardholders and merchants.",
+        "answer": true,
+        "explanation": "Certificates with RSA signatures let each side check the other."
+      },
+      {
+        "statement": "In SSLv3, a sender may add far more padding than the block cipher needs, in order to hide the message length.",
         "answer": false,
-        "explanation": "Keeping unauthorized people from reading the data is confidentiality."
+        "explanation": "SSLv3 uses the minimum padding. TLS 1.0 allows extra padding, up to 255 bytes."
       },
       {
-        "statement": "When auditors must notice if a grade file changes after the instructor saves it. The goal are they protecting, the correct result is integrity.",
+        "statement": "In SET, the merchant should not learn the cardholder's payment card number.",
         "answer": true,
-        "explanation": "Noticing an unauthorized change is the integrity goal."
+        "explanation": "The payment information is encrypted so that only the bank side can read it."
       },
       {
-        "statement": "When a mail server must check that a person really is the account holder before showing the inbox. What process is that, the correct result is authentication.",
+        "statement": "The finished message is the first message protected with the newly negotiated algorithms and keys.",
         "answer": true,
-        "explanation": "Authentication checks the identity claim before the server grants access."
-      },
-      {
-        "statement": "When a dispute needs evidence that one specific manager approved a purchase order. Which goal supplies that evidence, the correct result is packet fragmentation.",
-        "answer": false,
-        "explanation": "Non-repudiation gives evidence that the identified manager signed the order."
-      },
-      {
-        "statement": "When a large video must be encrypted quickly, yet only the recipient's private key should unlock it. Which design fits, the correct result is encrypting every video byte with RSA alone.",
-        "answer": false,
-        "explanation": "The hybrid design uses public-key encryption for a short AES key and AES for the video."
-      },
-      {
-        "statement": "When a call should be protected by a key that will not be reused for tomorrow's call. What kind of key is that, the correct result is a session key.",
-        "answer": true,
-        "explanation": "A session key is created for one conversation and then discarded."
-      },
-      {
-        "statement": "When two identical messages encrypted with the same key must not produce the same ciphertext. What extra non-secret value is needed, the correct result is a fresh initialization vector.",
-        "answer": true,
-        "explanation": "A new initialization vector changes the ciphertext even when the key and plaintext stay the same."
-      },
-      {
-        "statement": "When a link must hide packet contents and reject packets that are edited on the way. Which construction fits, the correct result is an unkeyed checksum with no secret.",
-        "answer": false,
-        "explanation": "Authenticated encryption supplies secrecy and a tag that reveals tampering."
-      },
-      {
-        "statement": "When a release process needs a 256-bit one-way fingerprint of a binary, not encryption. The function fits, the correct result is sHA-256.",
-        "answer": true,
-        "explanation": "SHA-256 is a hash function, and its output is a 256-bit digest."
-      }
-    ],
-    "14": [
-      {
-        "statement": "When an API already has SHA-256 and a shared secret and must authenticate request bodies. Which construction matches, the correct result is a bare SHA-256 with no key.",
-        "answer": false,
-        "explanation": "HMAC is the standard way to build a keyed tag from a hash function and a secret."
-      },
-      {
-        "statement": "When a private key on a lost laptop may be misused, and the certificate dates are still valid. What should the authority do, the correct result is publish the private key.",
-        "answer": false,
-        "explanation": "Revocation tells relying parties to stop trusting the certificate before it expires."
-      },
-      {
-        "statement": "When two site routers must encrypt IP packets between their networks, not only web traffic. The suite fits, the correct result is iPsec.",
-        "answer": true,
-        "explanation": "IPsec protects IP packets between gateways and therefore covers many applications."
-      },
-      {
-        "statement": "When replies to connections a host started should pass, while unexpected inbound connections stay blocked. The firewall behavior is that, the correct result is stateful inspection.",
-        "answer": true,
-        "explanation": "Stateful inspection remembers legitimate connections and permits their return traffic."
-      },
-      {
-        "statement": "When a device in the traffic path must stop a matching attack at once, not merely record it. What role is it filling, the correct result is a certificate authority.",
-        "answer": false,
-        "explanation": "An intrusion prevention system can block traffic it classifies as an attack."
-      },
-      {
-        "statement": "When architects refuse to trust the firewall alone and also require login checks and encrypted storage. Which strategy is that, the correct result is encryption with access checks removed.",
-        "answer": false,
-        "explanation": "Defense in depth stacks separate controls so bypassing one of them is not enough."
-      },
-      {
-        "statement": "When a print service only needs to write to the print queue. The principle says it should not be an administrator, the correct result is least privilege.",
-        "answer": true,
-        "explanation": "Least privilege limits the print account to the access its job actually needs."
-      },
-      {
-        "statement": "When a public website must be reachable from the internet but must not share a segment with payroll systems. Where should it be placed, the correct result is in a DMZ.",
-        "answer": true,
-        "explanation": "A DMZ separates public-facing hosts from sensitive internal systems."
-      },
-      {
-        "statement": "When users want a chat provider to forward messages without being able to read them. Which protection fits, the correct result is hashing only the recipient's display name.",
-        "answer": false,
-        "explanation": "End-to-end encryption leaves the readable message only on the users' endpoints."
-      },
-      {
-        "statement": "When a team selected AES but has no process for issuing, storing, or retiring keys. The discipline is missing, the correct result is key management.",
-        "answer": true,
-        "explanation": "Key management covers the life cycle of the keys the cipher depends on."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When a small device needs public-key security with shorter keys than a typical RSA modulus. Which approach fits, the correct result is sHA-1 used as a cipher.",
-        "answer": false,
-        "explanation": "Elliptic-curve public-key schemes reach strong security with comparatively short keys."
-      },
-      {
-        "statement": "When a door reader must make yesterday's captured unlock message useless today. Which authentication pattern helps, the correct result is skipping any random challenge.",
-        "answer": false,
-        "explanation": "A new challenge binds the reply to this attempt, so a replayed old reply fails."
-      },
-      {
-        "statement": "When a domain needs single sign-on with time-limited tickets from a trusted service. The system matches, the correct result is kerberos.",
-        "answer": true,
-        "explanation": "Kerberos issues time-limited tickets after authentication by a trusted service."
-      },
-      {
-        "statement": "When when a clerk becomes a supervisor, access should change by moving the person between job roles. The model is that, the correct result is role-based access control.",
-        "answer": true,
-        "explanation": "Role-based access control attaches permissions to roles instead of copying them onto each person."
-      },
-      {
-        "statement": "When a policy says a password alone is not enough for payroll and a phone code is also required. What control is that, the correct result is removing the second check.",
-        "answer": false,
-        "explanation": "A password and a phone code are two different kinds of authentication evidence."
-      },
-      {
-        "statement": "When a compromised lab machine must still be unable to reach finance servers directly. Which design goal is that, the correct result is one flat network for every system.",
-        "answer": false,
-        "explanation": "Segmentation puts the lab and finance systems in zones with controlled paths between them."
-      },
-      {
-        "statement": "When during maintenance, an exam site must stay reachable for students who are allowed to use it. The goal is that, the correct result is availability.",
-        "answer": true,
-        "explanation": "Keeping an authorized service usable when it is needed is availability."
-      },
-      {
-        "statement": "When a login protocol must make a captured reply useless on the next attempt. The value should change every time, the correct result is a nonce.",
-        "answer": true,
-        "explanation": "A new nonce ties the reply to the current attempt, so a replay fails."
-      },
-      {
-        "statement": "When a signature covers the hash of a contract. Which hash property stops someone from swapping in a different contract with that same hash, the correct result is reversibility of the hash.",
-        "answer": false,
-        "explanation": "Collision resistance makes it infeasible to find a second contract that hashes to the signed digest."
-      },
-      {
-        "statement": "When students should detect a changed lab installer and see The department published it. In this case the department attach, the correct result is a code signature.",
-        "answer": true,
-        "explanation": "Code signing binds the installer bytes to the department's certified signing key."
+        "explanation": "It follows change_cipher_spec and confirms that the key exchange succeeded."
       }
     ]
   }

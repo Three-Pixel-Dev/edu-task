@@ -1,1684 +1,1599 @@
 {
   "subjectId": "digital-electronics",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "question": "What is an AND gate?",
+        "question": "How many different values can a single Boolean variable take?",
         "options": [
-          "A gate whose output is the opposite of its single input.",
-          "A logic gate whose output is 1 only when every input is 1.",
-          "A gate whose output is 1 only when its two inputs differ.",
-          "A gate whose output is 1 when at least one input is 1."
+          "Sixteen",
+          "Two",
+          "Ten",
+          "Four"
         ],
-        "correctAnswer": "A logic gate whose output is 1 only when every input is 1.",
-        "explanation": "The AND operation is 1 only for the input combination in which all inputs are 1."
+        "correctAnswer": "Two",
+        "explanation": "Boolean algebra describes a two-state system, so a variable is either 0 or 1."
       },
       {
-        "question": "What is an OR gate?",
+        "question": "Which set lists the three basic operators of Boolean algebra?",
         "options": [
-          "A logic gate whose output is 1 when at least one input is 1.",
-          "A gate whose output is 0 when any input is 1.",
-          "A gate whose output copies the complement of one input.",
-          "A gate whose output is 1 only when every input is 1."
+          "NOT, NAND, NOR",
+          "AND, OR, XOR",
+          "NOT, AND, OR",
+          "AND, XOR, NOR"
         ],
-        "correctAnswer": "A logic gate whose output is 1 when at least one input is 1.",
-        "explanation": "OR is 0 only when every input is 0, so any 1 forces the output to 1."
+        "correctAnswer": "NOT, AND, OR",
+        "explanation": "Boolean algebra is built on NOT, AND and OR. Other functions such as XOR and NAND can be expressed with these."
       },
       {
-        "question": "What is a NOT gate?",
+        "question": "Using Boolean algebra, what does A + A·B simplify to?",
         "options": [
-          "A gate that outputs 1 only when both inputs are 1.",
-          "A gate that stores one bit on a clock edge.",
-          "A gate that outputs 1 when the inputs differ.",
-          "A one-input gate whose output is the complement of its input."
+          "A",
+          "A·B",
+          "B",
+          "A + B"
         ],
-        "correctAnswer": "A one-input gate whose output is the complement of its input.",
-        "explanation": "Negation swaps 0 and 1, which is the inverter function."
+        "correctAnswer": "A",
+        "explanation": "A + A·B = A·(1 + B) = A·1 = A. This is the absorption rule."
       },
       {
-        "question": "What is a NAND gate?",
+        "question": "Which expression is equal to the complement of A + B, by De Morgan's theorem?",
         "options": [
-          "A gate that performs AND and then complements the result, so the output is 0 only when every input is 1.",
-          "A gate that outputs 1 only when every input is 1.",
-          "A gate that outputs 1 only when every input is 0.",
-          "A gate that outputs 1 only when the inputs differ."
+          "(NOT A)·(NOT B)",
+          "(NOT A) + (NOT B)",
+          "A·B",
+          "NOT (A·B)"
         ],
-        "correctAnswer": "A gate that performs AND and then complements the result, so the output is 0 only when every input is 1.",
-        "explanation": "NAND is the complement of AND, so the all-ones input is the only case with output 0."
+        "correctAnswer": "(NOT A)·(NOT B)",
+        "explanation": "Complementing an OR gives the AND of the complemented variables."
       },
       {
-        "question": "What is a NOR gate?",
+        "question": "A two-input XOR gate receives A = 1 and B = 1. What is its output, and why?",
         "options": [
-          "A gate that outputs 0 only when every input is 1.",
-          "A gate that outputs 1 when the inputs are equal.",
-          "A gate that performs OR and then complements the result, so the output is 1 only when every input is 0.",
-          "A gate that outputs 1 when at least one input is 1."
+          "0, because XOR inverts the output of AND",
+          "1, because at least one of the inputs is 1",
+          "0, because an even number of inputs are 1",
+          "1, because both of the inputs are equal"
         ],
-        "correctAnswer": "A gate that performs OR and then complements the result, so the output is 1 only when every input is 0.",
-        "explanation": "NOR is the complement of OR, so only the all-zero input produces a 1."
+        "correctAnswer": "0, because an even number of inputs are 1",
+        "explanation": "XOR outputs 1 only when an odd number of inputs are 1. Two ones is an even number."
       },
       {
-        "question": "What is an XOR gate?",
+        "question": "A three-input XOR gate has inputs A = 1, B = 1 and C = 1. What is the output?",
         "options": [
-          "A two-input gate whose output is 1 only when the inputs differ.",
-          "A gate whose output is 1 only when both inputs are 0.",
-          "A two-input gate whose output is 1 only when the inputs are the same.",
-          "A gate whose output is 1 only when both inputs are 1."
+          "1",
+          "It stays at its previous value",
+          "It cannot be decided without a clock",
+          "0"
         ],
-        "correctAnswer": "A two-input gate whose output is 1 only when the inputs differ.",
-        "explanation": "Exclusive OR excludes the case where both inputs are 1, so it is true only for differing inputs."
+        "correctAnswer": "1",
+        "explanation": "Three inputs are 1, which is an odd number, so the XOR output is 1."
       },
       {
-        "question": "What is an XNOR gate?",
+        "question": "How many rows are needed in a truth table for a circuit with four inputs?",
         "options": [
-          "A gate whose output is 1 when at least one input is 1.",
-          "A one-input gate that complements its input.",
-          "A two-input gate whose output is 1 only when the inputs are the same.",
-          "A two-input gate whose output is 1 only when the inputs differ."
+          "8",
+          "16",
+          "4",
+          "32"
         ],
-        "correctAnswer": "A two-input gate whose output is 1 only when the inputs are the same.",
-        "explanation": "XNOR is the complement of XOR, so matching inputs produce 1."
+        "correctAnswer": "16",
+        "explanation": "Each input has two states, so there are 2⁴ = 16 input combinations."
       },
       {
-        "question": "What is a universal gate?",
+        "question": "What does a timing diagram of a logic circuit show?",
         "options": [
-          "A gate type that can build only XOR functions.",
-          "A memory element that stores one bit.",
-          "A gate type that can build only AND functions.",
-          "A gate type, such as NAND or NOR, from which any Boolean function can be built."
+          "How much power each gate uses at each voltage",
+          "How gates are placed physically on a silicon chip",
+          "How input and output logic levels change over time",
+          "How a Boolean expression is factorised step by step"
         ],
-        "correctAnswer": "A gate type, such as NAND or NOR, from which any Boolean function can be built.",
-        "explanation": "NAND alone, and NOR alone, can implement NOT, AND, and OR, and therefore any Boolean function."
+        "correctAnswer": "How input and output logic levels change over time",
+        "explanation": "A timing diagram plots the logic levels of signals against time."
       },
       {
-        "question": "What is a truth table?",
+        "question": "What is the dual of the Boolean identity A + 0 = A?",
         "options": [
-          "A plot of signals against time.",
-          "A binary code in which neighbors differ by one bit.",
-          "A table that lists every input combination of a logic function and the output for each combination.",
-          "A grid that groups adjacent 1s to simplify an expression."
+          "A + 1 = 1",
+          "A·1 = A",
+          "A·0 = 0",
+          "A + A = A"
         ],
-        "correctAnswer": "A table that lists every input combination of a logic function and the output for each combination.",
-        "explanation": "Two inputs have four rows, and each row states the output for that combination."
+        "correctAnswer": "A·1 = A",
+        "explanation": "The dual is formed by swapping OR with AND and swapping 0 with 1."
       },
       {
-        "question": "What is Boolean algebra?",
+        "question": "A signal is described as active-LOW. What does this mean?",
         "options": [
-          "The algebra of the values 0 and 1 using AND, OR, and NOT, together with laws for simplifying expressions.",
-          "A table of voltages versus time for an analog filter.",
-          "A method that solves circuits with mesh currents.",
-          "The algebra of real numbers using addition and multiplication only."
+          "It consumes less power than an active-HIGH signal",
+          "A logic 1 on it is the significant or asserting level",
+          "It can only ever carry a logic 0 during operation",
+          "A logic 0 on it is the significant or asserting level"
         ],
-        "correctAnswer": "The algebra of the values 0 and 1 using AND, OR, and NOT, together with laws for simplifying expressions.",
-        "explanation": "Switching functions obey identities such as idempotent, complement, and distributive laws on 0 and 1."
+        "correctAnswer": "A logic 0 on it is the significant or asserting level",
+        "explanation": "Active-LOW means the signal signifies its action when it is 0."
+      },
+      {
+        "question": "A NOR gate drawn with its alternative (dual) symbol is which of these?",
+        "options": [
+          "An OR gate with inverted inputs",
+          "An XOR gate with inverted inputs",
+          "An AND gate with an inverted output",
+          "An AND gate with inverted inputs"
+        ],
+        "correctAnswer": "An AND gate with inverted inputs",
+        "explanation": "By De Morgan's theorem, NOT(A + B) = (NOT A)·(NOT B), which is an AND with both inputs bubbled."
+      },
+      {
+        "question": "Why are NAND and NOR called universal gates?",
+        "options": [
+          "Any logic function can be built using only one of these types",
+          "They are the only gates that can be made with transistors",
+          "Each of them can accept any number of inputs without limit",
+          "They work at every supply voltage used by logic families"
+        ],
+        "correctAnswer": "Any logic function can be built using only one of these types",
+        "explanation": "NOT, AND and OR can all be made from NAND gates alone, or from NOR gates alone."
+      },
+      {
+        "question": "How can a NOT function be obtained from a single two-input NAND gate?",
+        "options": [
+          "Connect one input permanently to logic 0",
+          "Connect the output back to one of the inputs",
+          "Connect both inputs to the same signal",
+          "Leave both inputs connected to logic 0"
+        ],
+        "correctAnswer": "Connect both inputs to the same signal",
+        "explanation": "NOT(A·A) = NOT A, so tying the inputs together gives an inverter."
+      },
+      {
+        "question": "Which expression is a sum of products?",
+        "options": [
+          "(A + B)·C",
+          "(A + B)·(B + C)",
+          "A·(B + C)",
+          "A·B + B·C"
+        ],
+        "correctAnswer": "A·B + B·C",
+        "explanation": "A sum of products ORs together terms that are each formed with AND."
+      },
+      {
+        "question": "What is the result of expanding (A + B)·(C + D)?",
+        "options": [
+          "A·C + B·D",
+          "A·C + A·D + B·C + B·D",
+          "A·B·C + A·B·D",
+          "A·B + C·D"
+        ],
+        "correctAnswer": "A·C + A·D + B·C + B·D",
+        "explanation": "By the distributive law each term of the first bracket is ANDed with each term of the second."
       }
     ],
     "2": [
       {
-        "question": "What is De Morgan's law?",
+        "question": "What is the decimal value of the binary number 101101?",
         "options": [
-          "The rule that a K-map group must contain six cells.",
-          "The rule that a flip-flop samples data only while the clock is low for the whole pulse.",
-          "The claim that AND and OR are the same operation.",
-          "The pair of identities that a complemented AND equals the OR of complements, and a complemented OR equals the AND of complements."
+          "43",
+          "53",
+          "45",
+          "37"
         ],
-        "correctAnswer": "The pair of identities that a complemented AND equals the OR of complements, and a complemented OR equals the AND of complements.",
-        "explanation": "Breaking a bubble on an AND or OR gate swaps the operation and complements the inputs."
+        "correctAnswer": "45",
+        "explanation": "32 + 8 + 4 + 1 = 45."
       },
       {
-        "question": "What is a sum of products?",
+        "question": "What is the hexadecimal form of the binary number 10101111?",
         "options": [
-          "A Boolean form written as an OR of AND terms.",
-          "A Boolean form written as an AND of OR terms.",
-          "A sequential circuit that stores state in flip-flops.",
-          "A counter whose stages share one clock."
+          "BF",
+          "AF",
+          "FA",
+          "A7"
         ],
-        "correctAnswer": "A Boolean form written as an OR of AND terms.",
-        "explanation": "Each product term is an AND, and the function ORs those terms together."
+        "correctAnswer": "AF",
+        "explanation": "Split into groups of four bits: 1010 is A and 1111 is F."
       },
       {
-        "question": "What is a product of sums?",
+        "question": "How is the decimal number 59 written in BCD?",
         "options": [
-          "A code in which successive values differ by one bit.",
-          "A Boolean form written as an OR of AND terms.",
-          "A Boolean form written as an AND of OR terms.",
-          "A gate output that can disconnect into high impedance."
+          "0101 1001",
+          "0011 1011",
+          "1001 0101",
+          "0101 1011"
         ],
-        "correctAnswer": "A Boolean form written as an AND of OR terms.",
-        "explanation": "Each sum term is an OR, and the function ANDs those terms together."
+        "correctAnswer": "0101 1001",
+        "explanation": "BCD codes each decimal digit separately: 5 is 0101 and 9 is 1001."
       },
       {
-        "question": "What is a Karnaugh map?",
+        "question": "What is the two's complement of the four-bit number 0101?",
         "options": [
-          "A programmable array used only as a memory chip.",
-          "A bistable circuit that stores one bit.",
-          "A listing of signals plotted against time.",
-          "A grid that simplifies a Boolean function by grouping adjacent cells of 1s or don't-cares in powers of two."
+          "1010",
+          "1011",
+          "1101",
+          "0110"
         ],
-        "correctAnswer": "A grid that simplifies a Boolean function by grouping adjacent cells of 1s or don't-cares in powers of two.",
-        "explanation": "Neighboring cells differ by one variable, so a power-of-two group eliminates the changing variables."
+        "correctAnswer": "1011",
+        "explanation": "Invert the bits to get 1010, then add 1 to get 1011."
       },
       {
-        "question": "What is a don't-care condition?",
+        "question": "What is the key property of Gray code?",
         "options": [
-          "An input combination whose output may be treated as either 0 or 1 because it never occurs or does not matter.",
-          "A timing pulse that clocks every flip-flop.",
-          "An input combination that must always produce 1.",
-          "An input combination that must always produce 0."
+          "Every code word has an even number of ones",
+          "Adjacent values differ in only one bit",
+          "Each bit has a fixed binary weight",
+          "The sign is stored in the lowest bit"
         ],
-        "correctAnswer": "An input combination whose output may be treated as either 0 or 1 because it never occurs or does not matter.",
-        "explanation": "Unused combinations can be assigned whichever value makes larger simplification groups."
+        "correctAnswer": "Adjacent values differ in only one bit",
+        "explanation": "Only one bit changes between successive values, which avoids false intermediate codes."
       },
       {
-        "question": "What is a combinational circuit?",
+        "question": "In offset binary with four bits, which code represents the value zero?",
         "options": [
-          "A circuit whose outputs depend on stored state as well as the inputs.",
-          "A logic circuit whose outputs depend only on the present inputs and not on stored state.",
-          "A counter built from clocked flip-flops.",
-          "A register that shifts bits on each clock."
+          "1000",
+          "1111",
+          "0111",
+          "0000"
         ],
-        "correctAnswer": "A logic circuit whose outputs depend only on the present inputs and not on stored state.",
-        "explanation": "With no memory elements, the same inputs always produce the same outputs."
+        "correctAnswer": "1000",
+        "explanation": "Offset binary shifts the range so that 1000 (decimal 8) stands for zero."
       },
       {
-        "question": "What is a sequential circuit?",
+        "question": "What is the binary sum of 0111 and 0101?",
         "options": [
-          "A circuit whose outputs depend only on the present inputs.",
-          "A truth table with no clock.",
-          "A logic circuit whose outputs depend on the present inputs and on state stored in memory elements.",
-          "A gate network with no feedback and no storage."
+          "1010",
+          "1110",
+          "1101",
+          "1100"
         ],
-        "correctAnswer": "A logic circuit whose outputs depend on the present inputs and on state stored in memory elements.",
-        "explanation": "Flip-flops or latches remember prior inputs, so the output can differ for the same present input."
+        "correctAnswer": "1100",
+        "explanation": "7 + 5 = 12, which is 1100 in binary."
       },
       {
-        "question": "What is a half adder?",
+        "question": "A 4-bit two's complement system stores 1110. What signed value is this?",
         "options": [
-          "A circuit that adds two bits plus a carry input.",
-          "A circuit that stores an eight-bit word.",
-          "A circuit that selects one of many data inputs.",
-          "A combinational circuit that adds two bits and produces a sum and a carry, with no carry input."
+          "-2",
+          "-1",
+          "-6",
+          "14"
         ],
-        "correctAnswer": "A combinational circuit that adds two bits and produces a sum and a carry, with no carry input.",
-        "explanation": "The sum is the XOR of the two bits, and the carry is their AND."
+        "correctAnswer": "-2",
+        "explanation": "The top bit is 1, so the value is negative: invert to 0001, add 1 to get 0010, giving -2."
       },
       {
-        "question": "What is a full adder?",
+        "question": "What is the decimal number 100 written in base 7?",
         "options": [
-          "A circuit that only compares two numbers.",
-          "A combinational circuit that adds two bits and a carry-in, and produces a sum and a carry-out.",
-          "A circuit that routes one input to many outputs.",
-          "A circuit that adds two bits and has no carry input."
+          "144",
+          "201",
+          "220",
+          "202"
         ],
-        "correctAnswer": "A combinational circuit that adds two bits and a carry-in, and produces a sum and a carry-out.",
-        "explanation": "The sum is the XOR of the three inputs, and the carry-out is the majority function of those inputs."
+        "correctAnswer": "202",
+        "explanation": "100 = 2 × 49 + 0 × 7 + 2, so it is 202 in base 7."
       },
       {
-        "question": "What is a multiplexer?",
+        "question": "Why is subtraction in digital hardware often done with two's complement numbers?",
         "options": [
-          "A circuit that turns one active line into a binary code.",
-          "A circuit that routes one data input to one of several outputs.",
-          "A combinational circuit that forwards one of several data inputs to a single output, chosen by select lines.",
-          "A circuit that turns a binary code into one active line."
+          "It removes any possibility of arithmetic overflow",
+          "It converts the operands into decimal form for display",
+          "Subtraction becomes addition, so an adder can be reused",
+          "Each number then needs only half as many bits to store"
         ],
-        "correctAnswer": "A combinational circuit that forwards one of several data inputs to a single output, chosen by select lines.",
-        "explanation": "The select inputs choose which data input is connected to the output."
+        "correctAnswer": "Subtraction becomes addition, so an adder can be reused",
+        "explanation": "A - B is computed as A plus the two's complement of B using ordinary adder circuits."
       }
     ],
     "3": [
       {
-        "question": "What is a demultiplexer?",
+        "question": "What defines a combinational logic circuit?",
         "options": [
-          "A circuit that adds three bits.",
-          "A circuit that forwards one of several data inputs to a single output.",
-          "A combinational circuit that routes one data input to one of several outputs, chosen by select lines.",
-          "A circuit that stores a bit on a clock edge."
+          "Its output changes only on a clock edge",
+          "Its output depends on the order of past inputs",
+          "Its output is fed back to store one bit",
+          "Its output depends only on the present inputs"
         ],
-        "correctAnswer": "A combinational circuit that routes one data input to one of several outputs, chosen by select lines.",
-        "explanation": "The select inputs choose which output receives the single data input."
+        "correctAnswer": "Its output depends only on the present inputs",
+        "explanation": "A combinational circuit has no memory, so only the current input values matter."
       },
       {
-        "question": "What is an encoder?",
+        "question": "In a fundamental sum of products expression, what does each product term contain?",
         "options": [
-          "A combinational circuit that converts one active input line into the binary number of that line.",
-          "A circuit that compares two unsigned numbers.",
-          "A circuit that converts a binary code into one active output line.",
-          "A circuit that adds a carry-in to two data bits."
+          "Only the variables that are equal to 1 in that row",
+          "Each variable twice, both true and complemented",
+          "Every input variable once, true or complemented",
+          "Exactly two variables joined by an AND operation"
         ],
-        "correctAnswer": "A combinational circuit that converts one active input line into the binary number of that line.",
-        "explanation": "If input line k is the active line, the encoder outputs the binary representation of k."
+        "correctAnswer": "Every input variable once, true or complemented",
+        "explanation": "A fundamental product term (minterm) includes all input variables."
       },
       {
-        "question": "What is a decoder?",
+        "question": "How do you form the fundamental sum of products from a truth table?",
         "options": [
-          "A circuit that converts one active input line into a binary code.",
-          "A circuit that selects one of several data inputs.",
-          "A shift register that moves bits each clock.",
-          "A combinational circuit that converts a binary code into one active output line."
+          "AND together the product terms for rows where the output is 1",
+          "XOR together the product terms for every row of the table",
+          "OR together the product terms for rows where the output is 1",
+          "OR together the product terms for rows where the output is 0"
         ],
-        "correctAnswer": "A combinational circuit that converts a binary code into one active output line.",
-        "explanation": "An n-bit code can activate one of up to 2 to the power n output lines."
+        "correctAnswer": "OR together the product terms for rows where the output is 1",
+        "explanation": "Each row with output 1 gives one product term, and these terms are ORed."
       },
       {
-        "question": "What is a magnitude comparator?",
+        "question": "How many gate levels does a sum of products circuit need, ignoring any inverters?",
         "options": [
-          "A circuit that stores one bit and toggles when T is 1.",
-          "A circuit that generates an even parity bit only.",
-          "A circuit that adds two bits and a carry-in.",
-          "A combinational circuit that compares two binary numbers and reports which is larger or that they are equal."
+          "Three: AND, then NOT, then OR gates",
+          "Two: AND gates feeding an OR gate",
+          "One: a single OR gate for all inputs",
+          "One level for each input variable"
         ],
-        "correctAnswer": "A combinational circuit that compares two binary numbers and reports which is larger or that they are equal.",
-        "explanation": "The outputs indicate the three relations greater-than, equal, and less-than."
+        "correctAnswer": "Two: AND gates feeding an OR gate",
+        "explanation": "The products form the first level and their sum forms the second."
       },
       {
-        "question": "What is an SR latch?",
+        "question": "What does A·B + A·(NOT B) simplify to?",
         "options": [
-          "A counter that cycles through ten states.",
-          "A bistable circuit that stores one bit and is set or reset by two inputs, with both inputs active disallowed.",
-          "A gate network with no storage.",
-          "An edge-triggered element that copies D to Q on the clock edge."
+          "A",
+          "A·B",
+          "B",
+          "A + B"
         ],
-        "correctAnswer": "A bistable circuit that stores one bit and is set or reset by two inputs, with both inputs active disallowed.",
-        "explanation": "Cross-coupled NOR or NAND gates hold a bit until a set or reset input changes it."
+        "correctAnswer": "A",
+        "explanation": "A·(B + NOT B) = A·1 = A."
       },
       {
-        "question": "What is a D flip-flop?",
+        "question": "In what order are the row and column labels of a Karnaugh map arranged?",
         "options": [
-          "A level-sensitive latch that is set or reset by two inputs.",
-          "An element that toggles when both J and K are 1.",
-          "An edge-triggered element that copies its D input to Q on the active clock edge.",
-          "A gate that outputs the AND of its inputs."
+          "Random order, since the grouping rules do not depend on it",
+          "Binary counting order, so minterm numbers increase evenly",
+          "Decimal order, so that the largest values are at the edges",
+          "Gray code, so neighbouring cells differ in one variable"
         ],
-        "correctAnswer": "An edge-triggered element that copies its D input to Q on the active clock edge.",
-        "explanation": "The data input is sampled at the clock edge and then held until the next active edge."
+        "correctAnswer": "Gray code, so neighbouring cells differ in one variable",
+        "explanation": "Gray code ordering makes physically adjacent cells logically adjacent."
       },
       {
-        "question": "What is a JK flip-flop?",
+        "question": "A four-variable Karnaugh map has a group of four adjacent 1s (a quad). How many variables are in its product term?",
         "options": [
-          "A memoryless gate with no clock.",
-          "A decoder with eight outputs.",
-          "An element that only copies D to Q and cannot toggle.",
-          "A bistable element that can set, reset, hold, or toggle, and that toggles when J and K are both active."
+          "One",
+          "Two",
+          "Three",
+          "Four"
         ],
-        "correctAnswer": "A bistable element that can set, reset, hold, or toggle, and that toggles when J and K are both active.",
-        "explanation": "J = 1 and K = 0 sets the flip-flop, J = 0 and K = 1 resets it, and J = K = 1 toggles it."
+        "correctAnswer": "Two",
+        "explanation": "A group of 2ᵏ cells removes k variables. A quad removes two of the four."
       },
       {
-        "question": "What is a T flip-flop?",
+        "question": "In a three-variable function, which minimal expression covers minterms 4, 5, 6 and 7, with A as the most significant bit?",
         "options": [
-          "A clocked bistable element that toggles its stored bit when T is active and holds it when T is inactive.",
-          "A combinational adder with no clock.",
-          "A latch with separate set and reset inputs.",
-          "An element that copies a data input and never toggles on its own."
+          "A",
+          "C",
+          "B",
+          "A·B"
         ],
-        "correctAnswer": "A clocked bistable element that toggles its stored bit when T is active and holds it when T is inactive.",
-        "explanation": "T stands for toggle: an active T changes Q on the clock event, and an inactive T leaves Q unchanged."
+        "correctAnswer": "A",
+        "explanation": "Minterms 4 to 7 are all the combinations with A = 1, so B and C drop out."
       },
       {
-        "question": "What is edge triggering?",
+        "question": "What is a \"don't care\" condition in logic design?",
         "options": [
-          "Sampling of a flip-flop input only during a clock transition, not during the whole time the clock is active.",
-          "A delay measured from an input change to a valid output.",
-          "A requirement that data stay stable after the clock edge.",
-          "Sampling that continues for the entire time the clock level is high."
+          "An input variable that is disconnected from every gate",
+          "An output that changes too quickly to be measured",
+          "An input combination whose output may be chosen as 0 or 1",
+          "A gate whose propagation delay can safely be ignored"
         ],
-        "correctAnswer": "Sampling of a flip-flop input only during a clock transition, not during the whole time the clock is active.",
-        "explanation": "A rising-edge or falling-edge device ignores the data input except at that transition."
+        "correctAnswer": "An input combination whose output may be chosen as 0 or 1",
+        "explanation": "Such inputs never occur or do not matter, so they can be used to make larger groups."
       },
       {
-        "question": "What is setup time?",
+        "question": "What is a prime implicant?",
         "options": [
-          "The high time of a periodic clock waveform.",
-          "The delay from a gate input change until the output is valid.",
-          "The minimum time that data must be stable before the active clock edge for reliable capture.",
-          "The minimum time that data must remain stable after the active clock edge."
+          "A group that covers exactly one cell of the map",
+          "A term that contains every one of the input variables",
+          "A product term that cannot be merged into a larger group",
+          "A minterm whose decimal number is a prime number"
         ],
-        "correctAnswer": "The minimum time that data must be stable before the active clock edge for reliable capture.",
-        "explanation": "The internal sampling nodes of a flip-flop need the data to be valid before the clock arrives."
+        "correctAnswer": "A product term that cannot be merged into a larger group",
+        "explanation": "A prime implicant is a group that is not contained in any bigger valid group."
+      },
+      {
+        "question": "What makes a prime implicant essential?",
+        "options": [
+          "It covers only cells marked as don't care conditions",
+          "It covers a minterm that no other prime implicant covers",
+          "It contains the fewest number of complemented variables",
+          "It is the largest group that can be drawn on the map"
+        ],
+        "correctAnswer": "It covers a minterm that no other prime implicant covers",
+        "explanation": "Without it that minterm would be left uncovered, so it must be included."
+      },
+      {
+        "question": "What is the main advantage of the Quine-McCluskey method over Karnaugh maps?",
+        "options": [
+          "It always produces circuits that have no time delays",
+          "It needs no list of minterms before it can start",
+          "It is quicker by hand for functions of two variables",
+          "It is systematic and handles many variables by computer"
+        ],
+        "correctAnswer": "It is systematic and handles many variables by computer",
+        "explanation": "The tabular procedure can be programmed and does not depend on visual pattern spotting."
+      },
+      {
+        "question": "In Quine-McCluskey, how are minterms first grouped?",
+        "options": [
+          "By the order in which they appear in the circuit",
+          "By the number of variables that are complemented twice",
+          "By whether their decimal numbers are odd or even",
+          "By the number of 1s in their binary codes"
+        ],
+        "correctAnswer": "By the number of 1s in their binary codes",
+        "explanation": "Only terms from neighbouring groups can differ in a single bit, so this organises the merging."
+      },
+      {
+        "question": "To obtain a product of sums expression from a Karnaugh map, which cells are grouped?",
+        "options": [
+          "Only the cells on the diagonal",
+          "The cells containing 0",
+          "Only the four corner cells",
+          "The cells containing 1"
+        ],
+        "correctAnswer": "The cells containing 0",
+        "explanation": "Grouping the 0s gives an expression for NOT Y, and De Morgan's theorem turns it into a product of sums."
+      },
+      {
+        "question": "Which pair of cells cannot be combined on the Karnaugh map of a two-input XOR function?",
+        "options": [
+          "The two cells holding 1, as they are only diagonal",
+          "The two cells holding 1, as they share both variables",
+          "The two cells holding 1, as a group needs four cells",
+          "The two cells holding 0, as they wrap around the edge"
+        ],
+        "correctAnswer": "The two cells holding 1, as they are only diagonal",
+        "explanation": "AB' and A'B differ in two variables, so they are not logically adjacent."
       }
     ],
     "4": [
       {
-        "question": "What is hold time?",
+        "question": "What is the function of a multiplexer?",
         "options": [
-          "The minimum time that data must remain stable after the active clock edge for reliable capture.",
-          "The minimum time that data must be stable before the active clock edge.",
-          "The number of states in a counter cycle.",
-          "The number of gate inputs one output can drive."
+          "To convert one active line into a binary code",
+          "To route one of several inputs to a single output",
+          "To route a single input to one of several outputs",
+          "To add two binary words and produce a carry"
         ],
-        "correctAnswer": "The minimum time that data must remain stable after the active clock edge for reliable capture.",
-        "explanation": "After the clock edge, the flip-flop still needs a short interval before D is allowed to change."
+        "correctAnswer": "To route one of several inputs to a single output",
+        "explanation": "The control lines select which input appears on the output."
       },
       {
-        "question": "What is propagation delay?",
+        "question": "How many control lines does a 16-to-1 multiplexer need?",
         "options": [
-          "The time data must be stable before a clock edge.",
-          "The period of the system clock.",
-          "The time from an input change until the corresponding output becomes valid.",
-          "The time data must remain stable after a clock edge."
+          "4",
+          "8",
+          "16",
+          "2"
         ],
-        "correctAnswer": "The time from an input change until the corresponding output becomes valid.",
-        "explanation": "Gates and flip-flops cannot respond instantly, so the output lags the input by a specified delay."
+        "correctAnswer": "4",
+        "explanation": "m control lines select among 2ᵐ inputs, and 2⁴ = 16."
       },
       {
-        "question": "What is a register?",
+        "question": "Which circuit sends a single data input to one of several outputs chosen by select lines?",
         "options": [
-          "A group of flip-flops that stores a multi-bit value and shares a common clock.",
-          "A single gate that computes AND.",
-          "A memoryless decoder.",
-          "A truth table written on paper."
+          "Parity generator",
+          "Multiplexer",
+          "Demultiplexer",
+          "Priority encoder"
         ],
-        "correctAnswer": "A group of flip-flops that stores a multi-bit value and shares a common clock.",
-        "explanation": "Each flip-flop holds one bit, so n flip-flops hold an n-bit word."
+        "correctAnswer": "Demultiplexer",
+        "explanation": "A demultiplexer does the reverse of a multiplexer."
       },
       {
-        "question": "What is a shift register?",
+        "question": "How can a demultiplexer be used as a decoder?",
         "options": [
-          "A gate with a high-impedance output state.",
-          "A combinational circuit that adds two bits.",
-          "A register that moves its stored bits one position to the left or the right on each clock.",
-          "A register that only loads all bits in parallel and never moves them."
+          "Feed one output back to the data input to store the code",
+          "Connect all the outputs together to form the decoded signal",
+          "Hold the select lines fixed and apply the code to the data input",
+          "Hold the data input active and use the select lines as the code"
         ],
-        "correctAnswer": "A register that moves its stored bits one position to the left or the right on each clock.",
-        "explanation": "Each clock moves every bit into the neighboring flip-flop, which builds serial-to-parallel conversion."
+        "correctAnswer": "Hold the data input active and use the select lines as the code",
+        "explanation": "With the data input fixed, only the output addressed by the select lines becomes active."
       },
       {
-        "question": "What is a ripple counter?",
+        "question": "What does a priority encoder output when two of its inputs are active together?",
         "options": [
-          "A counter in which every flip-flop receives the same clock.",
-          "A combinational comparator.",
-          "An asynchronous counter in which each flip-flop is clocked by the output of the previous stage.",
-          "A register that does not count."
+          "The code of whichever input became active first",
+          "The code of the input with the higher priority",
+          "The arithmetic sum of the two input codes",
+          "The XOR of the two codes on the output lines"
         ],
-        "correctAnswer": "An asynchronous counter in which each flip-flop is clocked by the output of the previous stage.",
-        "explanation": "The clock ripples from stage to stage, so the outputs do not all change at the same instant."
+        "correctAnswer": "The code of the input with the higher priority",
+        "explanation": "A priority encoder ranks its inputs and encodes only the highest priority active one."
       },
       {
-        "question": "What is a synchronous counter?",
+        "question": "A full adder has inputs A = 1, B = 1 and carry-in = 0. What are its outputs?",
         "options": [
-          "A latch with no clock at all.",
-          "A counter in which every flip-flop receives the same clock, so state bits change together.",
-          "A gate delay called a hazard.",
-          "A counter whose clock ripples from one stage to the next."
+          "Sum 0, carry-out 0",
+          "Sum 0, carry-out 1",
+          "Sum 1, carry-out 1",
+          "Sum 1, carry-out 0"
         ],
-        "correctAnswer": "A counter in which every flip-flop receives the same clock, so state bits change together.",
-        "explanation": "A common clock removes the accumulated ripple delay between stages."
+        "correctAnswer": "Sum 0, carry-out 1",
+        "explanation": "1 + 1 + 0 = 2, which is binary 10."
       },
       {
-        "question": "What is a modulo counter?",
+        "question": "Which expression gives the sum output of a full adder with inputs A, B and Cin?",
         "options": [
-          "A register that only shifts and never returns to a count.",
-          "A decoder with a fixed number of outputs but no state.",
-          "A gate whose delay is fixed.",
-          "A counter that returns to its starting state after a fixed number of distinct states."
+          "A XOR B XOR Cin",
+          "A + B + Cin",
+          "A·B + A·Cin + B·Cin",
+          "(A XOR B)·Cin"
         ],
-        "correctAnswer": "A counter that returns to its starting state after a fixed number of distinct states.",
-        "explanation": "A modulo-n counter has n states, so a decade counter has modulus 10."
+        "correctAnswer": "A XOR B XOR Cin",
+        "explanation": "The sum bit is 1 when an odd number of the three inputs are 1."
       },
       {
-        "question": "What is TTL?",
+        "question": "What limits the speed of a ripple carry adder?",
         "options": [
-          "A logic family built from complementary n-channel and p-channel MOSFETs.",
-          "A current-steering family known for very small voltage swings.",
-          "A bipolar-transistor logic family, typified by the 74xx series, that uses a multi-emitter transistor input.",
-          "A historical family that used only resistors and diodes at the input."
+          "The number of inputs to each gate grows with width",
+          "The sum bits are produced serially on one wire",
+          "The carry must pass through each stage in turn",
+          "Each stage must wait for a clock pulse to start"
         ],
-        "correctAnswer": "A bipolar-transistor logic family, typified by the 74xx series, that uses a multi-emitter transistor input.",
-        "explanation": "Classic transistor-transistor logic uses bipolar transistors and a multi-emitter input stage."
+        "correctAnswer": "The carry must pass through each stage in turn",
+        "explanation": "A higher bit cannot settle until the carry from all lower bits has arrived."
       },
       {
-        "question": "What is CMOS?",
+        "question": "How does a look-ahead carry adder increase speed?",
         "options": [
-          "A logic family that uses complementary n-channel and p-channel MOSFETs and draws almost no static current.",
-          "A vacuum-tube logic family.",
-          "A bipolar family typified by the 7400 NAND gate.",
-          "A diode-only logic family with no transistors."
+          "It removes the carry signals from the addition",
+          "It computes each carry directly from the initial inputs",
+          "It adds the two words one bit per clock cycle",
+          "It stores all possible results in flip-flops"
         ],
-        "correctAnswer": "A logic family that uses complementary n-channel and p-channel MOSFETs and draws almost no static current.",
-        "explanation": "In a static CMOS gate, one of the complementary networks is off, so almost no current flows from supply to ground."
+        "correctAnswer": "It computes each carry directly from the initial inputs",
+        "explanation": "Carries are formed from generate and propagate terms, at the cost of more gates."
       },
       {
-        "question": "What is fan-out?",
+        "question": "In a look-ahead adder, when does stage i generate a carry regardless of its carry-in?",
         "options": [
-          "The delay from input to output.",
-          "The noise voltage a gate can tolerate.",
-          "The number of states in a counter.",
-          "The largest number of similar gate inputs that one output can drive while meeting its voltage specifications."
+          "When Aᵢ and Bᵢ are both 0",
+          "When the sum bit of the stage is 1",
+          "When exactly one of Aᵢ and Bᵢ is 1",
+          "When Aᵢ and Bᵢ are both 1"
         ],
-        "correctAnswer": "The largest number of similar gate inputs that one output can drive while meeting its voltage specifications.",
-        "explanation": "Each added input draws current or capacitance, and too many inputs pull the output out of its valid voltage range."
+        "correctAnswer": "When Aᵢ and Bᵢ are both 1",
+        "explanation": "The generate term is Gᵢ = Aᵢ·Bᵢ, since 1 + 1 carries whatever comes in."
+      },
+      {
+        "question": "A comparator XORs each pair of bits of two words and ORs the results. What does an output of 0 mean?",
+        "options": [
+          "The first word is larger than the second",
+          "The two words differ in every bit position",
+          "Both words contain an even number of ones",
+          "The two words are identical"
+        ],
+        "correctAnswer": "The two words are identical",
+        "explanation": "Each XOR gives 0 only when its pair of bits match."
+      },
+      {
+        "question": "A sender uses even parity. Which parity bit is added to the data 1011?",
+        "options": [
+          "11",
+          "10",
+          "1",
+          "0"
+        ],
+        "correctAnswer": "1",
+        "explanation": "1011 has three ones, so a 1 is added to make the total four, an even number."
+      },
+      {
+        "question": "What is the cause of a hazard in a combinational circuit?",
+        "options": [
+          "Signals taking paths with different delays",
+          "Gates of the same type connected in series",
+          "A truth table containing don't care entries",
+          "Too few product terms on a Karnaugh map"
+        ],
+        "correctAnswer": "Signals taking paths with different delays",
+        "explanation": "Unequal delays let copies of a signal race each other, giving a brief wrong output."
+      },
+      {
+        "question": "An output should stay at 0 but briefly goes to 1 and returns. What is this?",
+        "options": [
+          "A static-0 hazard",
+          "A dynamic hazard",
+          "A static-1 hazard",
+          "A critical race"
+        ],
+        "correctAnswer": "A static-0 hazard",
+        "explanation": "The name of a static hazard states the level that should have been held."
+      },
+      {
+        "question": "How can a static hazard in a minimised sum of products circuit be removed?",
+        "options": [
+          "Remove one essential prime implicant from the expression",
+          "Replace each AND gate with an AND gate of more inputs",
+          "Add two inverters in series to the output of the circuit",
+          "Add the redundant prime implicant that bridges the two groups"
+        ],
+        "correctAnswer": "Add the redundant prime implicant that bridges the two groups",
+        "explanation": "The extra non-essential term holds the output steady while the changing variable switches."
       }
     ],
     "5": [
       {
-        "question": "What is noise margin?",
+        "question": "What distinguishes a sequential logic circuit from a combinational one?",
         "options": [
-          "The clock frequency of a counter.",
-          "The largest noise voltage that can be added to a valid logic level and still be interpreted correctly.",
-          "The number of cells in a K-map group.",
-          "The number of inputs one gate output can drive."
+          "Its outputs depend only on present inputs",
+          "Its outputs can depend on past inputs",
+          "Its gates have no propagation delay",
+          "It uses only NAND and NOR gates"
         ],
-        "correctAnswer": "The largest noise voltage that can be added to a valid logic level and still be interpreted correctly.",
-        "explanation": "The gap between a guaranteed output level and the required input threshold is the noise margin."
+        "correctAnswer": "Its outputs can depend on past inputs",
+        "explanation": "Feedback gives a sequential circuit a form of memory."
       },
       {
-        "question": "What is a clock signal?",
+        "question": "What is the general structure of a sequential circuit?",
         "options": [
-          "A one-time power-on reset pulse.",
-          "A periodic waveform that tells sequential elements when to sample their inputs.",
-          "A data bit stored in a register.",
-          "A don't-care entry in a truth table."
+          "A memory chip that is addressed by a binary counter",
+          "Combinational logic with some outputs fed back as inputs",
+          "A chain of gates in which signals travel only forward",
+          "Two combinational circuits with no shared signals"
         ],
-        "correctAnswer": "A periodic waveform that tells sequential elements when to sample their inputs.",
-        "explanation": "Edge-triggered flip-flops change state in step with the active edge of this waveform."
+        "correctAnswer": "Combinational logic with some outputs fed back as inputs",
+        "explanation": "The fed back signals are the state variables of the circuit."
       },
       {
-        "question": "What is a static hazard?",
+        "question": "In a sequential circuit, what do the present state variables represent?",
         "options": [
-          "A momentary false pulse on an output that should have stayed constant when a single input changes.",
-          "A correct change from 0 to 1 that is meant to happen.",
-          "A missing power connection.",
-          "A repeated toggle of a level-sensitive JK while its clock stays high."
+          "The fed back values that define the current state",
+          "The external outputs that drive other circuits",
+          "The supply voltages of the individual logic gates",
+          "The external inputs that are applied to the circuit"
         ],
-        "correctAnswer": "A momentary false pulse on an output that should have stayed constant when a single input changes.",
-        "explanation": "Unequal gate delays can briefly break a covering term before another term turns on."
+        "correctAnswer": "The fed back values that define the current state",
+        "explanation": "They are the internal inputs returned through the feedback path."
       },
       {
-        "question": "What is a race-around condition?",
+        "question": "When is an asynchronous circuit in a stable state?",
         "options": [
-          "A single brief glitch caused by unequal combinational delays.",
-          "Repeated toggling of a level-sensitive JK flip-flop while the clock stays active and both J and K are 1.",
-          "A setup-time violation on an edge-triggered D flip-flop.",
-          "A don't-care used to enlarge a K-map group."
+          "When all of its external inputs are equal to zero",
+          "When a clock pulse has just been applied to it",
+          "When the next state equals the present state",
+          "When the external output is equal to logic one"
         ],
-        "correctAnswer": "Repeated toggling of a level-sensitive JK flip-flop while the clock stays active and both J and K are 1.",
-        "explanation": "While the clock level remains enabling, the toggled output feeds back and toggles again if the pulse is longer than the delay."
+        "correctAnswer": "When the next state equals the present state",
+        "explanation": "If Y = y, the feedback causes no further change until an input changes."
       },
       {
-        "question": "What is Gray code?",
+        "question": "What is meant by fundamental mode operation?",
         "options": [
-          "A code in which successive values may change many bits, such as ordinary binary.",
-          "A 7-bit code for English letters.",
-          "A binary code in which two successive values differ in exactly one bit.",
-          "A parity scheme that adds one extra bit."
+          "Each input is held at zero until the output changes",
+          "All inputs change together on each rising edge of a clock",
+          "The circuit is built from only one type of logic gate",
+          "Only one input changes at a time, after the circuit is stable"
         ],
-        "correctAnswer": "A binary code in which two successive values differ in exactly one bit.",
-        "explanation": "Changing only one bit between counts avoids false intermediate codes on mechanical or asynchronous sensors."
+        "correctAnswer": "Only one input changes at a time, after the circuit is stable",
+        "explanation": "This restriction avoids races between external inputs."
       },
       {
-        "question": "What is a parity bit?",
+        "question": "In a flow table, what does a change of an external input cause first?",
         "options": [
-          "A bit that corrects every possible multi-bit error by itself.",
-          "An extra bit added so the total number of 1s in a group is even, or odd, in order to detect errors.",
-          "A sign bit in a two's-complement integer.",
-          "A clock bit that synchronizes flip-flops."
+          "A reset of all the state variables",
+          "A diagonal movement to a stable cell",
+          "A horizontal movement to another column",
+          "A vertical movement to another row"
         ],
-        "correctAnswer": "An extra bit added so the total number of 1s in a group is even, or odd, in order to detect errors.",
-        "explanation": "A single flipped bit changes the parity, so the receiver can detect that one-bit error."
+        "correctAnswer": "A horizontal movement to another column",
+        "explanation": "Columns correspond to input values. Any vertical movement follows if the new cell is unstable."
       },
       {
-        "question": "What is a programmable logic array?",
+        "question": "A column of a flow table contains no stable state. What happens with that input applied?",
         "options": [
-          "A device with a programmable AND array and a programmable OR array used to realize sum-of-products functions.",
-          "A device with a programmable AND array and a fixed OR array.",
-          "A field-programmable gate array made only of lookup tables and routing.",
-          "A read-only memory whose address lines fully decode every minterm."
+          "The circuit oscillates between unstable states",
+          "The circuit settles in the state numbered zero",
+          "The circuit holds its last output without changing",
+          "The circuit ignores the input until a clock arrives"
         ],
-        "correctAnswer": "A device with a programmable AND array and a programmable OR array used to realize sum-of-products functions.",
-        "explanation": "Both the product terms and the sums that use them can be programmed in a PLA."
+        "correctAnswer": "The circuit oscillates between unstable states",
+        "explanation": "Each state leads to a different next state, so the feedback keeps switching."
       },
       {
-        "question": "What is a timing diagram?",
+        "question": "What mainly determines the frequency of an oscillating asynchronous circuit?",
         "options": [
-          "A plot of digital signals against time that shows their order, duration, and delays.",
-          "A pin diagram of a chip package.",
-          "A Karnaugh map used for simplification.",
-          "A truth table that has no time axis."
+          "The frequency of the external system clock",
+          "The order in which the gates were drawn",
+          "The number of rows in the truth table used",
+          "The propagation delay around the feedback loop"
         ],
-        "correctAnswer": "A plot of digital signals against time that shows their order, duration, and delays.",
-        "explanation": "Designers read setup, hold, and propagation relationships from waveforms drawn versus time."
+        "correctAnswer": "The propagation delay around the feedback loop",
+        "explanation": "Each change of state takes the time needed to pass through the gates and feedback."
       },
       {
-        "question": "What is a tri-state output?",
+        "question": "What is a non-critical race?",
         "options": [
-          "An output that stores four bits.",
-          "An output that can drive 0, drive 1, or disconnect into a high-impedance state.",
-          "An output that drives only analog voltages.",
-          "An output that can drive only 0 or 1 and cannot disconnect."
+          "The final stable state is the same whichever signal wins",
+          "The output oscillates because no stable state can exist",
+          "Only one variable changes, so nothing can go wrong",
+          "The final stable state depends on which signal arrives first"
         ],
-        "correctAnswer": "An output that can drive 0, drive 1, or disconnect into a high-impedance state.",
-        "explanation": "The high-impedance state lets several devices share a bus without fighting."
+        "correctAnswer": "The final stable state is the same whichever signal wins",
+        "explanation": "The signals race, but every order leads to the same result."
       },
       {
-        "question": "What is a Boolean variable?",
+        "question": "Why is a critical race unacceptable in a design?",
         "options": [
-          "A variable that stores a 32-bit floating-point value.",
-          "A variable that can take any real number.",
-          "A variable that must be a character from an alphabet.",
-          "A variable that can take only the two logic values 0 and 1."
+          "The gates are damaged by the change",
+          "The final state is unpredictable",
+          "The circuit draws no power at all",
+          "The output is permanently zero"
         ],
-        "correctAnswer": "A variable that can take only the two logic values 0 and 1.",
-        "explanation": "Switching algebra assigns each variable one of two values, matching a digital signal."
+        "correctAnswer": "The final state is unpredictable",
+        "explanation": "Small delay differences decide which stable state is reached."
+      },
+      {
+        "question": "In a NOR-based SR flip-flop, what happens when S = 1 and R = 0?",
+        "options": [
+          "The output Q keeps its value",
+          "The output Q is reset to 0",
+          "The output Q is set to 1",
+          "The output Q toggles"
+        ],
+        "correctAnswer": "The output Q is set to 1",
+        "explanation": "S means set, so the stored bit becomes 1."
+      },
+      {
+        "question": "In a NOR-based SR flip-flop, what happens when S = 0 and R = 0?",
+        "options": [
+          "The output Q changes to its complement",
+          "The output Q is forced to logic 0",
+          "The output Q is forced to logic 1",
+          "The output Q keeps its previous value"
+        ],
+        "correctAnswer": "The output Q keeps its previous value",
+        "explanation": "With both inputs inactive the feedback holds the stored bit."
+      },
+      {
+        "question": "Why is S = R = 1 not allowed in an SR flip-flop?",
+        "options": [
+          "Releasing both together leads to a critical race",
+          "It erases the circuit's ability to be set again",
+          "It makes both outputs toggle at clock speed",
+          "It draws a current that destroys the gates"
+        ],
+        "correctAnswer": "Releasing both together leads to a critical race",
+        "explanation": "If both inputs return to 0 at once, the resulting stored value is unpredictable."
+      },
+      {
+        "question": "A NOR SR flip-flop starts with Q = 0. The (S, R) inputs are (1,0), then (0,0), then (0,1), then (0,0). What is Q at the end?",
+        "options": [
+          "1",
+          "Oscillating",
+          "0",
+          "Unpredictable"
+        ],
+        "correctAnswer": "0",
+        "explanation": "(1,0) sets Q to 1, (0,0) holds it, (0,1) resets it to 0 and (0,0) holds 0."
+      },
+      {
+        "question": "What does a state diagram of an asynchronous circuit show?",
+        "options": [
+          "Input variables as nodes and product terms as arrows",
+          "Gate positions as nodes and connecting wires as arrows",
+          "Voltages on the vertical axis against time along the other",
+          "States as nodes and input-driven transitions as arrows"
+        ],
+        "correctAnswer": "States as nodes and input-driven transitions as arrows",
+        "explanation": "It holds the same information as the flow table in graphical form."
       }
     ],
     "6": [
       {
-        "question": "Which situation illustrates an AND gate?",
+        "question": "Which flip-flop type simply stores the value on its data input when clocked?",
         "options": [
-          "An alarm lamp is dark while a sensor wire is high, and it lights when that wire goes low.",
-          "A lab safe opens only when the key switch and the PIN switch are both closed.",
-          "A hallway lamp lights if either the north switch or the south switch is closed.",
-          "A warning LED stays lit unless two enable switches are both on, in which case the LED goes dark."
+          "JK-type",
+          "T-type",
+          "SR-type",
+          "D-type"
         ],
-        "correctAnswer": "A lab safe opens only when the key switch and the PIN switch are both closed.",
-        "explanation": "The AND operation is 1 only for the input combination in which all inputs are 1."
+        "correctAnswer": "D-type",
+        "explanation": "For a D-type the next state equals the D input, Q+ = D."
       },
       {
-        "question": "Which situation illustrates an OR gate?",
+        "question": "What happens to a JK flip-flop when J = 1 and K = 1 at an active clock edge?",
         "options": [
-          "A hallway lamp lights if either the north switch or the south switch is closed.",
-          "An alarm lamp is dark while a sensor wire is high, and it lights when that wire goes low.",
-          "A green ready lamp lights only when both fault sensors are inactive.",
-          "A warning LED stays lit unless two enable switches are both on, in which case the LED goes dark."
+          "The output stays the same",
+          "The output is set to 1",
+          "The output is reset to 0",
+          "The output toggles"
         ],
-        "correctAnswer": "A hallway lamp lights if either the north switch or the south switch is closed.",
-        "explanation": "OR is 0 only when every input is 0, so any 1 forces the output to 1."
+        "correctAnswer": "The output toggles",
+        "explanation": "Unlike the SR type, the JK defines the 1,1 input as toggle."
       },
       {
-        "question": "Which situation illustrates a NOT gate?",
+        "question": "A T flip-flop with T held at 1 is clocked at 8 kHz. What is the frequency of its output Q?",
         "options": [
-          "A warning LED stays lit unless two enable switches are both on, in which case the LED goes dark.",
-          "An alarm lamp is dark while a sensor wire is high, and it lights when that wire goes low.",
-          "A green ready lamp lights only when both fault sensors are inactive.",
-          "A comparator lamp lights when two sensor bits disagree and stays dark when they match."
+          "8 kHz",
+          "4 kHz",
+          "16 kHz",
+          "2 kHz"
         ],
-        "correctAnswer": "An alarm lamp is dark while a sensor wire is high, and it lights when that wire goes low.",
-        "explanation": "Negation swaps 0 and 1, which is the inverter function."
+        "correctAnswer": "4 kHz",
+        "explanation": "It toggles once per active edge, so two clock periods make one output period."
       },
       {
-        "question": "Which situation illustrates a NAND gate?",
+        "question": "What is the setup time of a flip-flop?",
         "options": [
-          "An equality lamp lights only when two one-bit flags have the same value.",
-          "A warning LED stays lit unless two enable switches are both on, in which case the LED goes dark.",
-          "A comparator lamp lights when two sensor bits disagree and stays dark when they match.",
-          "A green ready lamp lights only when both fault sensors are inactive."
+          "Time the data must be stable before the active clock edge",
+          "Time between two successive active edges of the clock",
+          "Time the data must be stable after the active clock edge",
+          "Time from the clock edge until the output has changed"
         ],
-        "correctAnswer": "A warning LED stays lit unless two enable switches are both on, in which case the LED goes dark.",
-        "explanation": "NAND is the complement of AND, so the all-ones input is the only case with output 0."
+        "correctAnswer": "Time the data must be stable before the active clock edge",
+        "explanation": "Data must be settled for this interval before the edge to be captured reliably."
       },
       {
-        "question": "Which situation illustrates a NOR gate?",
+        "question": "What does a flip-flop's asynchronous clear input do when it is activated?",
         "options": [
-          "A green ready lamp lights only when both fault sensors are inactive.",
-          "An equality lamp lights only when two one-bit flags have the same value.",
-          "A lab stocked only with NAND chips still builds an inverter, an AND, and a full adder.",
-          "A comparator lamp lights when two sensor bits disagree and stays dark when they match."
+          "Forces Q to 0 at the next active edge of the clock",
+          "Stops the clock so that Q keeps its present value",
+          "Forces Q to 0 at once, without waiting for the clock",
+          "Forces Q to 1 at once, without waiting for the clock"
         ],
-        "correctAnswer": "A green ready lamp lights only when both fault sensors are inactive.",
-        "explanation": "NOR is the complement of OR, so only the all-zero input produces a 1."
+        "correctAnswer": "Forces Q to 0 at once, without waiting for the clock",
+        "explanation": "Asynchronous inputs act immediately. Clear resets the output to 0."
       },
       {
-        "question": "Which situation illustrates an XOR gate?",
+        "question": "Why is a flip-flop used to debounce a mechanical switch?",
         "options": [
-          "A lab stocked only with NAND chips still builds an inverter, an AND, and a full adder.",
-          "A sheet lists 00, 01, 10, and 11, and beside 11 it records an output of 1 for a two-input AND.",
-          "A comparator lamp lights when two sensor bits disagree and stays dark when they match.",
-          "An equality lamp lights only when two one-bit flags have the same value."
+          "It slows the clock until the contacts stop physically moving",
+          "It counts the bounces so that software can subtract them",
+          "It changes once and ignores the repeated contact bounces",
+          "It raises the switch voltage high enough for the gates"
         ],
-        "correctAnswer": "A comparator lamp lights when two sensor bits disagree and stays dark when they match.",
-        "explanation": "Exclusive OR excludes the case where both inputs are 1, so it is true only for differing inputs."
+        "correctAnswer": "It changes once and ignores the repeated contact bounces",
+        "explanation": "An SR flip-flop is set or reset by the first contact and holds while the contact bounces."
       },
       {
-        "question": "Which situation illustrates an XNOR gate?",
+        "question": "Which shift register type is suited to converting serial data into parallel form?",
         "options": [
-          "A sheet lists 00, 01, 10, and 11, and beside 11 it records an output of 1 for a two-input AND.",
-          "An equality lamp lights only when two one-bit flags have the same value.",
-          "A designer replaces A OR (A AND B) with A by applying an absorption identity before drawing the gates.",
-          "A lab stocked only with NAND chips still builds an inverter, an AND, and a full adder."
+          "Serial in, serial out",
+          "Serial in, parallel out",
+          "Parallel in, parallel out",
+          "Parallel in, serial out"
         ],
-        "correctAnswer": "An equality lamp lights only when two one-bit flags have the same value.",
-        "explanation": "XNOR is the complement of XOR, so matching inputs produce 1."
+        "correctAnswer": "Serial in, parallel out",
+        "explanation": "Bits enter one at a time and are then read from all the flip-flop outputs together."
       },
       {
-        "question": "Which situation illustrates a universal gate?",
+        "question": "A 4-bit ring counter is loaded with a single 1. How many clock pulses bring the 1 back to its starting position?",
         "options": [
-          "A lab stocked only with NAND chips still builds an inverter, an AND, and a full adder.",
-          "A designer replaces a bubbled AND, with inputs already complemented, by a plain OR of those complemented inputs.",
-          "A sheet lists 00, 01, 10, and 11, and beside 11 it records an output of 1 for a two-input AND.",
-          "A designer replaces A OR (A AND B) with A by applying an absorption identity before drawing the gates."
+          "16",
+          "4",
+          "8",
+          "2"
         ],
-        "correctAnswer": "A lab stocked only with NAND chips still builds an inverter, an AND, and a full adder.",
-        "explanation": "NAND alone, and NOR alone, can implement NOT, AND, and OR, and therefore any Boolean function."
+        "correctAnswer": "4",
+        "explanation": "The single bit moves one stage per clock and recirculates after four stages."
       },
       {
-        "question": "Which situation illustrates a truth table?",
+        "question": "What does a flip-flop's next state equation express?",
         "options": [
-          "A designer replaces A OR (A AND B) with A by applying an absorption identity before drawing the gates.",
-          "A designer replaces a bubbled AND, with inputs already complemented, by a plain OR of those complemented inputs.",
-          "A sheet lists 00, 01, 10, and 11, and beside 11 it records an output of 1 for a two-input AND.",
-          "The expression A·B + A·C is drawn as two AND gates feeding one OR gate."
+          "The new output in terms of the inputs and present output",
+          "The clock frequency in terms of the number of stages",
+          "The present inputs in terms of all the earlier inputs",
+          "The delay of the output in terms of the supply voltage"
         ],
-        "correctAnswer": "A sheet lists 00, 01, 10, and 11, and beside 11 it records an output of 1 for a two-input AND.",
-        "explanation": "Two inputs have four rows, and each row states the output for that combination."
-      },
-      {
-        "question": "Which situation illustrates Boolean algebra?",
-        "options": [
-          "The expression A·B + A·C is drawn as two AND gates feeding one OR gate.",
-          "A designer replaces a bubbled AND, with inputs already complemented, by a plain OR of those complemented inputs.",
-          "A designer replaces A OR (A AND B) with A by applying an absorption identity before drawing the gates.",
-          "The expression (A + B)·(C + D) is drawn as two OR gates feeding one AND gate."
-        ],
-        "correctAnswer": "A designer replaces A OR (A AND B) with A by applying an absorption identity before drawing the gates.",
-        "explanation": "Switching functions obey identities such as idempotent, complement, and distributive laws on 0 and 1."
+        "correctAnswer": "The new output in terms of the inputs and present output",
+        "explanation": "It gives Q+ as a Boolean function of the data inputs and Q."
       }
     ],
     "7": [
       {
-        "question": "Which situation illustrates De Morgan's law?",
+        "question": "What is the \"mod\" of a counter?",
         "options": [
-          "The expression (A + B)·(C + D) is drawn as two OR gates feeding one AND gate.",
-          "On a 4-variable grid, a designer circles a block of four adjacent 1s and drops two literals from that term.",
-          "A designer replaces a bubbled AND, with inputs already complemented, by a plain OR of those complemented inputs.",
-          "The expression A·B + A·C is drawn as two AND gates feeding one OR gate."
+          "The number of gates in its steering logic",
+          "The number of states it cycles through",
+          "The highest frequency it can be clocked at",
+          "The number of flip-flops it contains"
         ],
-        "correctAnswer": "A designer replaces a bubbled AND, with inputs already complemented, by a plain OR of those complemented inputs.",
-        "explanation": "Breaking a bubble on an AND or OR gate swaps the operation and complements the inputs."
+        "correctAnswer": "The number of states it cycles through",
+        "explanation": "A mod-N counter passes through N states and then repeats."
       },
       {
-        "question": "Which situation illustrates a sum of products?",
+        "question": "What is the minimum number of flip-flops needed for a mod-10 counter?",
         "options": [
-          "The expression (A + B)·(C + D) is drawn as two OR gates feeding one AND gate.",
-          "On a 4-variable grid, a designer circles a block of four adjacent 1s and drops two literals from that term.",
-          "A BCD function never receives the codes 1010 through 1111, so those cells may be circled or ignored.",
-          "The expression A·B + A·C is drawn as two AND gates feeding one OR gate."
+          "4",
+          "3",
+          "5",
+          "10"
         ],
-        "correctAnswer": "The expression A·B + A·C is drawn as two AND gates feeding one OR gate.",
-        "explanation": "Each product term is an AND, and the function ORs those terms together."
+        "correctAnswer": "4",
+        "explanation": "Three flip-flops give only 8 states, while four give 16, which covers 10."
       },
       {
-        "question": "Which situation illustrates a product of sums?",
+        "question": "How are the flip-flops clocked in an asynchronous (ripple) counter?",
         "options": [
-          "A decoder built only from gates drives one of eight lamps, and the lamps depend only on the three input bits right now.",
-          "A BCD function never receives the codes 1010 through 1111, so those cells may be circled or ignored.",
-          "On a 4-variable grid, a designer circles a block of four adjacent 1s and drops two literals from that term.",
-          "The expression (A + B)·(C + D) is drawn as two OR gates feeding one AND gate."
+          "All stages share one master clock signal",
+          "Each stage has its own independent oscillator",
+          "Each stage is clocked by the stage before it",
+          "Only the last stage receives any clock signal"
         ],
-        "correctAnswer": "The expression (A + B)·(C + D) is drawn as two OR gates feeding one AND gate.",
-        "explanation": "Each sum term is an OR, and the function ANDs those terms together."
+        "correctAnswer": "Each stage is clocked by the stage before it",
+        "explanation": "The change ripples along the chain from one flip-flop to the next."
       },
       {
-        "question": "Which situation illustrates a Karnaugh map?",
+        "question": "What is the main drawback of a ripple counter?",
         "options": [
-          "A turnstile controller stays locked or unlocked according to coins already inserted, not only the button pressed now.",
-          "A BCD function never receives the codes 1010 through 1111, so those cells may be circled or ignored.",
-          "On a 4-variable grid, a designer circles a block of four adjacent 1s and drops two literals from that term.",
-          "A decoder built only from gates drives one of eight lamps, and the lamps depend only on the three input bits right now."
+          "It can only count downwards from its maximum",
+          "Delays add up stage by stage, so it is slow",
+          "It needs far more gates than a synchronous one",
+          "It requires JK flip-flops with no clear input"
         ],
-        "correctAnswer": "On a 4-variable grid, a designer circles a block of four adjacent 1s and drops two literals from that term.",
-        "explanation": "Neighboring cells differ by one variable, so a power-of-two group eliminates the changing variables."
+        "correctAnswer": "Delays add up stage by stage, so it is slow",
+        "explanation": "The last bit settles only after all earlier stages have switched."
       },
       {
-        "question": "Which situation illustrates a don't-care condition?",
+        "question": "How is a mod-6 ripple counter usually made from three flip-flops with clear inputs?",
         "options": [
-          "Adding the bits 1 and 1 in a two-input adder block yields sum 0 and carry 1.",
-          "A turnstile controller stays locked or unlocked according to coins already inserted, not only the button pressed now.",
-          "A decoder built only from gates drives one of eight lamps, and the lamps depend only on the three input bits right now.",
-          "A BCD function never receives the codes 1010 through 1111, so those cells may be circled or ignored."
+          "Remove the clock connection to the third flip-flop",
+          "Decode the count of 5 and use it to stop the clock",
+          "Decode the count of 7 and use it to preset all stages",
+          "Decode the count of 6 and use it to clear all stages"
         ],
-        "correctAnswer": "A BCD function never receives the codes 1010 through 1111, so those cells may be circled or ignored.",
-        "explanation": "Unused combinations can be assigned whichever value makes larger simplification groups."
+        "correctAnswer": "Decode the count of 6 and use it to clear all stages",
+        "explanation": "When state 110 appears, the decoding logic resets the counter to 000."
       },
       {
-        "question": "Which situation illustrates a combinational circuit?",
+        "question": "In a synchronous binary up-counter built from T flip-flops, when should stage n toggle?",
         "options": [
-          "Adding the bits 1 and 1 in a two-input adder block yields sum 0 and carry 1.",
-          "Adding 1, 1, and a carry-in of 1 in a three-input adder yields sum 1 and carry-out 1.",
-          "A turnstile controller stays locked or unlocked according to coins already inserted, not only the button pressed now.",
-          "A decoder built only from gates drives one of eight lamps, and the lamps depend only on the three input bits right now."
+          "When all the lower order outputs are 0",
+          "When any one of the lower outputs is 1",
+          "When all the lower order outputs are 1",
+          "When the next higher stage has toggled"
         ],
-        "correctAnswer": "A decoder built only from gates drives one of eight lamps, and the lamps depend only on the three input bits right now.",
-        "explanation": "With no memory elements, the same inputs always produce the same outputs."
+        "correctAnswer": "When all the lower order outputs are 1",
+        "explanation": "A bit flips on the next count only if every bit below it is 1."
       },
       {
-        "question": "Which situation illustrates a sequential circuit?",
+        "question": "What does the steering logic of a synchronous counter do?",
         "options": [
-          "Adding the bits 1 and 1 in a two-input adder block yields sum 0 and carry 1.",
-          "Adding 1, 1, and a carry-in of 1 in a three-input adder yields sum 1 and carry-out 1.",
-          "A turnstile controller stays locked or unlocked according to coins already inserted, not only the button pressed now.",
-          "A four-input data selector uses two select switches to pass exactly one of four sensor signals onward."
+          "Converts the binary count into a decimal display",
+          "Selects which of several counters receives the clock",
+          "Sends the clock to each flip-flop at a different time",
+          "Sets each flip-flop's inputs to produce the next count"
         ],
-        "correctAnswer": "A turnstile controller stays locked or unlocked according to coins already inserted, not only the button pressed now.",
-        "explanation": "Flip-flops or latches remember prior inputs, so the output can differ for the same present input."
+        "correctAnswer": "Sets each flip-flop's inputs to produce the next count",
+        "explanation": "Combinational logic on the flip-flop inputs determines the next state."
       },
       {
-        "question": "Which situation illustrates a half adder?",
+        "question": "A mod-6 counter uses three flip-flops. How many unused states does it have?",
         "options": [
-          "Adding the bits 1 and 1 in a two-input adder block yields sum 0 and carry 1.",
-          "A four-input data selector uses two select switches to pass exactly one of four sensor signals onward.",
-          "One serial data wire is steered to exactly one of eight lamps by three address switches.",
-          "Adding 1, 1, and a carry-in of 1 in a three-input adder yields sum 1 and carry-out 1."
+          "6",
+          "3",
+          "2",
+          "0"
         ],
-        "correctAnswer": "Adding the bits 1 and 1 in a two-input adder block yields sum 0 and carry 1.",
-        "explanation": "The sum is the XOR of the two bits, and the carry is their AND."
+        "correctAnswer": "2",
+        "explanation": "Three flip-flops give 8 states, and 8 - 6 = 2."
       },
       {
-        "question": "Which situation illustrates a full adder?",
+        "question": "How can unused states help when designing a synchronous counter?",
         "options": [
-          "A four-input data selector uses two select switches to pass exactly one of four sensor signals onward.",
-          "One serial data wire is steered to exactly one of eight lamps by three address switches.",
-          "When only input line 5 of an 8-line encoder is active, the outputs show the binary value 101.",
-          "Adding 1, 1, and a carry-in of 1 in a three-input adder yields sum 1 and carry-out 1."
+          "They act as don't cares that simplify the logic",
+          "They store the carry for the following counter",
+          "They reduce the number of flip-flops required",
+          "They allow the clock to run at twice the speed"
         ],
-        "correctAnswer": "Adding 1, 1, and a carry-in of 1 in a three-input adder yields sum 1 and carry-out 1.",
-        "explanation": "The sum is the XOR of the three inputs, and the carry-out is the majority function of those inputs."
+        "correctAnswer": "They act as don't cares that simplify the logic",
+        "explanation": "The next state from an unused state may be chosen to enlarge Karnaugh map groups."
       },
       {
-        "question": "Which situation illustrates a multiplexer?",
+        "question": "A 100 kHz clock drives a mod-10 counter. What is the frequency of its most significant output?",
         "options": [
-          "One serial data wire is steered to exactly one of eight lamps by three address switches.",
-          "A four-input data selector uses two select switches to pass exactly one of four sensor signals onward.",
-          "The code 011 on a 3-to-8 decoder makes output line 3 active and leaves the other seven inactive.",
-          "When only input line 5 of an 8-line encoder is active, the outputs show the binary value 101."
+          "10 kHz",
+          "1 MHz",
+          "50 kHz",
+          "1 kHz"
         ],
-        "correctAnswer": "A four-input data selector uses two select switches to pass exactly one of four sensor signals onward.",
-        "explanation": "The select inputs choose which data input is connected to the output."
+        "correctAnswer": "10 kHz",
+        "explanation": "A mod-N counter repeats every N clock pulses, so 100 kHz / 10 = 10 kHz."
+      },
+      {
+        "question": "A 3-bit binary up-counter starts at 000. What does it show after 11 clock pulses?",
+        "options": [
+          "111",
+          "011",
+          "101",
+          "010"
+        ],
+        "correctAnswer": "011",
+        "explanation": "The count is modulo 8, and 11 mod 8 = 3, which is 011."
       }
     ],
     "8": [
       {
-        "question": "Which situation illustrates a demultiplexer?",
+        "question": "What determines the state of a synchronous sequential circuit?",
         "options": [
-          "When only input line 5 of an 8-line encoder is active, the outputs show the binary value 101.",
-          "Comparing 1010 with 1001 raises the greater-than output and leaves equal and less-than inactive.",
-          "The code 011 on a 3-to-8 decoder makes output line 3 active and leaves the other seven inactive.",
-          "One serial data wire is steered to exactly one of eight lamps by three address switches."
+          "The present values of its external inputs",
+          "The pattern stored in its flip-flops",
+          "The number of gates in its output logic",
+          "The frequency of the clock that drives it"
         ],
-        "correctAnswer": "One serial data wire is steered to exactly one of eight lamps by three address switches.",
-        "explanation": "The select inputs choose which output receives the single data input."
+        "correctAnswer": "The pattern stored in its flip-flops",
+        "explanation": "The flip-flop contents are the internal state."
       },
       {
-        "question": "Which situation illustrates an encoder?",
+        "question": "How many states can a synchronous circuit with five flip-flops have at most?",
         "options": [
-          "Comparing 1010 with 1001 raises the greater-than output and leaves equal and less-than inactive.",
-          "The code 011 on a 3-to-8 decoder makes output line 3 active and leaves the other seven inactive.",
-          "When only input line 5 of an 8-line encoder is active, the outputs show the binary value 101.",
-          "Pressing Set makes a NOR latch output stay 1 after the button is released, until Reset is pressed."
+          "5",
+          "32",
+          "25",
+          "10"
         ],
-        "correctAnswer": "When only input line 5 of an 8-line encoder is active, the outputs show the binary value 101.",
-        "explanation": "If input line k is the active line, the encoder outputs the binary representation of k."
+        "correctAnswer": "32",
+        "explanation": "n flip-flops give 2ⁿ states, so 2⁵ = 32."
       },
       {
-        "question": "Which situation illustrates a decoder?",
+        "question": "What is an autonomous synchronous circuit?",
         "options": [
-          "On the rising clock edge, a register bit changes from 0 to 1 because its D pin was 1 just before that edge.",
-          "Pressing Set makes a NOR latch output stay 1 after the button is released, until Reset is pressed.",
-          "Comparing 1010 with 1001 raises the greater-than output and leaves equal and less-than inactive.",
-          "The code 011 on a 3-to-8 decoder makes output line 3 active and leaves the other seven inactive."
+          "One that runs without any clock or other timing signal",
+          "One whose output depends only on the external inputs",
+          "One whose next state depends only on the present state",
+          "One that chooses its own state codes while running"
         ],
-        "correctAnswer": "The code 011 on a 3-to-8 decoder makes output line 3 active and leaves the other seven inactive.",
-        "explanation": "An n-bit code can activate one of up to 2 to the power n output lines."
+        "correctAnswer": "One whose next state depends only on the present state",
+        "explanation": "It has no external data inputs and steps through a set cycle when clocked."
       },
       {
-        "question": "Which situation illustrates a magnitude comparator?",
+        "question": "In a Moore model circuit, what do the external outputs depend on?",
         "options": [
-          "Pressing Set makes a NOR latch output stay 1 after the button is released, until Reset is pressed.",
-          "Comparing 1010 with 1001 raises the greater-than output and leaves equal and less-than inactive.",
-          "With J and K both held at 1, the stored bit flips on every active clock edge.",
-          "On the rising clock edge, a register bit changes from 0 to 1 because its D pin was 1 just before that edge."
+          "The present state only",
+          "The inputs only",
+          "The next state only",
+          "The present state and inputs"
         ],
-        "correctAnswer": "Comparing 1010 with 1001 raises the greater-than output and leaves equal and less-than inactive.",
-        "explanation": "The outputs indicate the three relations greater-than, equal, and less-than."
+        "correctAnswer": "The present state only",
+        "explanation": "Moore outputs are functions of the flip-flop state alone."
       },
       {
-        "question": "Which situation illustrates an SR latch?",
+        "question": "In a Mealy model circuit, what do the external outputs depend on?",
         "options": [
-          "On the rising clock edge, a register bit changes from 0 to 1 because its D pin was 1 just before that edge.",
-          "A divide-by-two stage uses a toggle flip-flop with T tied to 1, so Q flips on every clock.",
-          "With J and K both held at 1, the stored bit flips on every active clock edge.",
-          "Pressing Set makes a NOR latch output stay 1 after the button is released, until Reset is pressed."
+          "The present state and no external signal",
+          "The clock frequency and the state codes",
+          "The previous inputs but never the state",
+          "The present state and the present inputs"
         ],
-        "correctAnswer": "Pressing Set makes a NOR latch output stay 1 after the button is released, until Reset is pressed.",
-        "explanation": "Cross-coupled NOR or NAND gates hold a bit until a set or reset input changes it."
+        "correctAnswer": "The present state and the present inputs",
+        "explanation": "Mealy outputs combine the state with the current inputs."
       },
       {
-        "question": "Which situation illustrates a D flip-flop?",
+        "question": "What is state assignment?",
         "options": [
-          "Data may chatter while the clock is high, but a rising-edge flip-flop changes only at the upward crossing.",
-          "With J and K both held at 1, the stored bit flips on every active clock edge.",
-          "A divide-by-two stage uses a toggle flip-flop with T tied to 1, so Q flips on every clock.",
-          "On the rising clock edge, a register bit changes from 0 to 1 because its D pin was 1 just before that edge."
+          "Drawing the arrows between states on a state diagram",
+          "Choosing the clock rate at which states are changed",
+          "Choosing the binary codes that represent each state",
+          "Loading a starting value into the output gates"
         ],
-        "correctAnswer": "On the rising clock edge, a register bit changes from 0 to 1 because its D pin was 1 just before that edge.",
-        "explanation": "The data input is sampled at the clock edge and then held until the next active edge."
+        "correctAnswer": "Choosing the binary codes that represent each state",
+        "explanation": "Each state in the diagram is given a flip-flop bit pattern."
       },
       {
-        "question": "Which situation illustrates a JK flip-flop?",
+        "question": "What is the usual starting point for designing a general synchronous sequential circuit?",
         "options": [
-          "A divide-by-two stage uses a toggle flip-flop with T tied to 1, so Q flips on every clock.",
-          "With J and K both held at 1, the stored bit flips on every active clock edge.",
-          "Data may chatter while the clock is high, but a rising-edge flip-flop changes only at the upward crossing.",
-          "A datasheet requires D to be steady for 5 ns before the rising clock, or the captured bit may be wrong."
+          "A layout of the gates on the circuit board",
+          "A minimised expression for each flip-flop input",
+          "A timing analysis of the slowest logic gate",
+          "A state diagram of the required behaviour"
         ],
-        "correctAnswer": "With J and K both held at 1, the stored bit flips on every active clock edge.",
-        "explanation": "J = 1 and K = 0 sets the flip-flop, J = 0 and K = 1 resets it, and J = K = 1 toggles it."
+        "correctAnswer": "A state diagram of the required behaviour",
+        "explanation": "The diagram leads to a state table, state assignment and then the next state logic."
       },
       {
-        "question": "Which situation illustrates a T flip-flop?",
+        "question": "Two D flip-flops have D0 = NOT Q1 and D1 = Q0. From state Q1Q0 = 00, what is the next state?",
         "options": [
-          "Data may chatter while the clock is high, but a rising-edge flip-flop changes only at the upward crossing.",
-          "A datasheet requires D to be steady for 5 ns before the rising clock, or the captured bit may be wrong.",
-          "A datasheet requires D to stay unchanged for 2 ns after the rising edge, even if the next value is already available.",
-          "A divide-by-two stage uses a toggle flip-flop with T tied to 1, so Q flips on every clock."
+          "01",
+          "11",
+          "10",
+          "00"
         ],
-        "correctAnswer": "A divide-by-two stage uses a toggle flip-flop with T tied to 1, so Q flips on every clock.",
-        "explanation": "T stands for toggle: an active T changes Q on the clock event, and an inactive T leaves Q unchanged."
-      },
-      {
-        "question": "Which situation illustrates edge triggering?",
-        "options": [
-          "A gate input switches at time zero, and the output crosses its valid level 8 ns later.",
-          "Data may chatter while the clock is high, but a rising-edge flip-flop changes only at the upward crossing.",
-          "A datasheet requires D to be steady for 5 ns before the rising clock, or the captured bit may be wrong.",
-          "A datasheet requires D to stay unchanged for 2 ns after the rising edge, even if the next value is already available."
-        ],
-        "correctAnswer": "Data may chatter while the clock is high, but a rising-edge flip-flop changes only at the upward crossing.",
-        "explanation": "A rising-edge or falling-edge device ignores the data input except at that transition."
-      },
-      {
-        "question": "Which situation illustrates setup time?",
-        "options": [
-          "A gate input switches at time zero, and the output crosses its valid level 8 ns later.",
-          "A datasheet requires D to stay unchanged for 2 ns after the rising edge, even if the next value is already available.",
-          "Eight rising-edge flip-flops share one clock and together hold the value loaded from eight data pins.",
-          "A datasheet requires D to be steady for 5 ns before the rising clock, or the captured bit may be wrong."
-        ],
-        "correctAnswer": "A datasheet requires D to be steady for 5 ns before the rising clock, or the captured bit may be wrong.",
-        "explanation": "The internal sampling nodes of a flip-flop need the data to be valid before the clock arrives."
+        "correctAnswer": "01",
+        "explanation": "D0 = NOT 0 = 1 and D1 = Q0 = 0, so Q1Q0 becomes 01."
       }
     ],
     "9": [
       {
-        "question": "Which situation illustrates hold time?",
+        "question": "Which logic technology is known for very low power consumption at low and moderate frequencies?",
         "options": [
-          "A gate input switches at time zero, and the output crosses its valid level 8 ns later.",
-          "A four-bit serial input 1101 enters one pin, and after four clocks the four flip-flops hold 1101.",
-          "Eight rising-edge flip-flops share one clock and together hold the value loaded from eight data pins.",
-          "A datasheet requires D to stay unchanged for 2 ns after the rising edge, even if the next value is already available."
+          "Schottky TTL",
+          "ECL",
+          "Standard TTL",
+          "CMOS"
         ],
-        "correctAnswer": "A datasheet requires D to stay unchanged for 2 ns after the rising edge, even if the next value is already available.",
-        "explanation": "After the clock edge, the flip-flop still needs a short interval before D is allowed to change."
+        "correctAnswer": "CMOS",
+        "explanation": "A CMOS gate draws very little current except while it is switching."
       },
       {
-        "question": "Which situation illustrates propagation delay?",
+        "question": "Why are Schottky clamped TTL gates faster than standard TTL gates?",
         "options": [
-          "A gate input switches at time zero, and the output crosses its valid level 8 ns later.",
-          "In a 3-bit up counter, the first flip-flop's output clocks the second, and the second clocks the third.",
-          "A four-bit serial input 1101 enters one pin, and after four clocks the four flip-flops hold 1101.",
-          "Eight rising-edge flip-flops share one clock and together hold the value loaded from eight data pins."
+          "Their outputs swing over a much larger voltage",
+          "Their transistors operate at a lower temperature",
+          "Their transistors are kept out of saturation",
+          "Their inputs have no protection diodes at all"
         ],
-        "correctAnswer": "A gate input switches at time zero, and the output crosses its valid level 8 ns later.",
-        "explanation": "Gates and flip-flops cannot respond instantly, so the output lags the input by a specified delay."
+        "correctAnswer": "Their transistors are kept out of saturation",
+        "explanation": "A saturated transistor stores base charge that must be removed before it can switch off."
       },
       {
-        "question": "Which situation illustrates a register?",
+        "question": "What does the fan-out of a logic gate tell a designer?",
         "options": [
-          "A four-bit serial input 1101 enters one pin, and after four clocks the four flip-flops hold 1101.",
-          "In a 3-bit up counter, the first flip-flop's output clocks the second, and the second clocks the third.",
-          "All three flip-flops of a binary up counter share one clock pin, and combinational logic forms the next state.",
-          "Eight rising-edge flip-flops share one clock and together hold the value loaded from eight data pins."
+          "How much noise voltage an input can tolerate",
+          "How many gate inputs one output can drive reliably",
+          "How long the output takes to respond to an input",
+          "How many inputs the gate itself can accept at once"
         ],
-        "correctAnswer": "Eight rising-edge flip-flops share one clock and together hold the value loaded from eight data pins.",
-        "explanation": "Each flip-flop holds one bit, so n flip-flops hold an n-bit word."
+        "correctAnswer": "How many gate inputs one output can drive reliably",
+        "explanation": "It is limited by the output's current capability and the input current of each load."
       },
       {
-        "question": "Which situation illustrates a shift register?",
+        "question": "A gate has VOH(min) = 2.4 V and the driven gate has VIH(min) = 2.0 V. What is the HIGH noise margin?",
         "options": [
-          "A decade counter visits ten states, 0 through 9, and then returns to 0.",
-          "A four-bit serial input 1101 enters one pin, and after four clocks the four flip-flops hold 1101.",
-          "All three flip-flops of a binary up counter share one clock pin, and combinational logic forms the next state.",
-          "In a 3-bit up counter, the first flip-flop's output clocks the second, and the second clocks the third."
+          "4.4 V",
+          "0.4 V",
+          "2.0 V",
+          "0.8 V"
         ],
-        "correctAnswer": "A four-bit serial input 1101 enters one pin, and after four clocks the four flip-flops hold 1101.",
-        "explanation": "Each clock moves every bit into the neighboring flip-flop, which builds serial-to-parallel conversion."
+        "correctAnswer": "0.4 V",
+        "explanation": "The HIGH noise margin is VOH(min) - VIH(min) = 0.4 V."
       },
       {
-        "question": "Which situation illustrates a ripple counter?",
+        "question": "A gate output can sink 16 mA when LOW, and each driven input supplies 1.6 mA. Considering the LOW state, what is the fan-out?",
         "options": [
-          "All three flip-flops of a binary up counter share one clock pin, and combinational logic forms the next state.",
-          "A decade counter visits ten states, 0 through 9, and then returns to 0.",
-          "In a 3-bit up counter, the first flip-flop's output clocks the second, and the second clocks the third.",
-          "A 7400 package contains four bipolar NAND gates and is powered near 5 V."
+          "8",
+          "16",
+          "25",
+          "10"
         ],
-        "correctAnswer": "In a 3-bit up counter, the first flip-flop's output clocks the second, and the second clocks the third.",
-        "explanation": "The clock ripples from stage to stage, so the outputs do not all change at the same instant."
+        "correctAnswer": "10",
+        "explanation": "16 mA divided by 1.6 mA gives 10 loads."
       },
       {
-        "question": "Which situation illustrates a synchronous counter?",
+        "question": "How are the two PMOS transistors of a two-input CMOS NOR gate connected?",
         "options": [
-          "All three flip-flops of a binary up counter share one clock pin, and combinational logic forms the next state.",
-          "A decade counter visits ten states, 0 through 9, and then returns to 0.",
-          "A 7400 package contains four bipolar NAND gates and is powered near 5 V.",
-          "A battery-powered door lock uses complementary MOSFET gates so the idle circuit draws almost no current."
+          "In parallel between the supply and the output",
+          "In parallel between the output and ground",
+          "In series between the supply and the output",
+          "In series between the output and ground"
         ],
-        "correctAnswer": "All three flip-flops of a binary up counter share one clock pin, and combinational logic forms the next state.",
-        "explanation": "A common clock removes the accumulated ripple delay between stages."
+        "correctAnswer": "In series between the supply and the output",
+        "explanation": "The output goes HIGH only when both inputs are LOW, so both PMOS devices must conduct in series."
       },
       {
-        "question": "Which situation illustrates a modulo counter?",
+        "question": "In a complex CMOS gate, how are OR terms built in the NMOS pull-down network?",
         "options": [
-          "A 7400 package contains four bipolar NAND gates and is powered near 5 V.",
-          "A decade counter visits ten states, 0 through 9, and then returns to 0.",
-          "A datasheet allows one output to drive ten inputs of the same family, and an eleventh input would violate the voltage levels.",
-          "A battery-powered door lock uses complementary MOSFET gates so the idle circuit draws almost no current."
+          "As transistors in parallel",
+          "As transistors in series",
+          "As cross-coupled transistors",
+          "As transistors with tied gates"
         ],
-        "correctAnswer": "A decade counter visits ten states, 0 through 9, and then returns to 0.",
-        "explanation": "A modulo-n counter has n states, so a decade counter has modulus 10."
+        "correctAnswer": "As transistors in parallel",
+        "explanation": "Parallel paths let any one input pull the node down. AND terms use series transistors."
       },
       {
-        "question": "Which situation illustrates TTL?",
+        "question": "What is the role of a CMOS transmission gate?",
         "options": [
-          "A battery-powered door lock uses complementary MOSFET gates so the idle circuit draws almost no current.",
-          "A datasheet allows one output to drive ten inputs of the same family, and an eleventh input would violate the voltage levels.",
-          "A 7400 package contains four bipolar NAND gates and is powered near 5 V.",
-          "A gate's lowest valid high output is 4.4 V and the next gate accepts a high above 3.5 V, leaving 0.9 V of margin."
+          "It stores one bit by using two cross-coupled gates",
+          "It acts as a switch that passes or blocks a signal",
+          "It inverts a signal and boosts its output current",
+          "It converts TTL voltage levels into ECL levels"
         ],
-        "correctAnswer": "A 7400 package contains four bipolar NAND gates and is powered near 5 V.",
-        "explanation": "Classic transistor-transistor logic uses bipolar transistors and a multi-emitter input stage."
+        "correctAnswer": "It acts as a switch that passes or blocks a signal",
+        "explanation": "An NMOS and PMOS pair in parallel is switched on or off by complementary controls."
       },
       {
-        "question": "Which situation illustrates CMOS?",
+        "question": "Lowering a CMOS supply from 5 V to 2.5 V at the same load and frequency changes dynamic power to what fraction?",
         "options": [
-          "A datasheet allows one output to drive ten inputs of the same family, and an eleventh input would violate the voltage levels.",
-          "A square wave at 10 MHz is wired to every flip-flop clock pin on a counter board.",
-          "A battery-powered door lock uses complementary MOSFET gates so the idle circuit draws almost no current.",
-          "A gate's lowest valid high output is 4.4 V and the next gate accepts a high above 3.5 V, leaving 0.9 V of margin."
+          "One eighth",
+          "The same value",
+          "One quarter",
+          "One half"
         ],
-        "correctAnswer": "A battery-powered door lock uses complementary MOSFET gates so the idle circuit draws almost no current.",
-        "explanation": "In a static CMOS gate, one of the complementary networks is off, so almost no current flows from supply to ground."
+        "correctAnswer": "One quarter",
+        "explanation": "Dynamic power is proportional to V², so halving V gives (1/2)² = 1/4."
       },
       {
-        "question": "Which situation illustrates fan-out?",
+        "question": "What does BiCMOS technology aim to combine?",
         "options": [
-          "A gate's lowest valid high output is 4.4 V and the next gate accepts a high above 3.5 V, leaving 0.9 V of margin.",
-          "An output that should stay 1 glitches to 0 for a few nanoseconds when one input changes and two paths have different delays.",
-          "A square wave at 10 MHz is wired to every flip-flop clock pin on a counter board.",
-          "A datasheet allows one output to drive ten inputs of the same family, and an eleventh input would violate the voltage levels."
+          "ECL noise margins with the small size of TTL",
+          "Bipolar low cost with the high speed of GaAs",
+          "CMOS simplicity with the high current of ECL",
+          "Bipolar drive speed with the low power of CMOS"
         ],
-        "correctAnswer": "A datasheet allows one output to drive ten inputs of the same family, and an eleventh input would violate the voltage levels.",
-        "explanation": "Each added input draws current or capacitance, and too many inputs pull the output out of its valid voltage range."
+        "correctAnswer": "Bipolar drive speed with the low power of CMOS",
+        "explanation": "CMOS logic is paired with bipolar output stages, at the price of a more complex process."
+      },
+      {
+        "question": "Which output type lets several gates share a wire by using an external pull-up resistor?",
+        "options": [
+          "Open collector or open drain",
+          "Emitter follower with feedback",
+          "CMOS complementary output",
+          "Totem pole (active pull-up)"
+        ],
+        "correctAnswer": "Open collector or open drain",
+        "explanation": "Each output can only pull LOW and the resistor supplies the HIGH level, giving a wired connection."
+      },
+      {
+        "question": "What are the possible conditions of a three-state output?",
+        "options": [
+          "Positive, negative and zero current",
+          "HIGH, LOW and high impedance",
+          "HIGH, LOW and half supply voltage",
+          "SET, RESET and toggle condition"
+        ],
+        "correctAnswer": "HIGH, LOW and high impedance",
+        "explanation": "In the high impedance state the output is effectively disconnected from the bus."
+      },
+      {
+        "question": "What should be done with an unused input of a CMOS gate?",
+        "options": [
+          "Leave it unconnected and floating",
+          "Connect it to the gate's own output",
+          "Connect it to a long unterminated wire",
+          "Tie it to a valid logic level"
+        ],
+        "correctAnswer": "Tie it to a valid logic level",
+        "explanation": "A floating CMOS input can drift to any voltage, causing erratic output and extra current."
+      },
+      {
+        "question": "Why are decoupling capacitors placed close to logic chips?",
+        "options": [
+          "To store the logic state while the power is switched off",
+          "To slow the clock signal so that setup times are met",
+          "To supply brief current demands and reduce supply noise",
+          "To raise the supply voltage above its rated value"
+        ],
+        "correctAnswer": "To supply brief current demands and reduce supply noise",
+        "explanation": "Switching causes current spikes that would otherwise disturb the supply lines."
+      },
+      {
+        "question": "What is the power-delay product used for?",
+        "options": [
+          "Comparing the energy efficiency of logic families",
+          "Measuring the noise voltage on an input pin",
+          "Finding how many gates fit on one silicon chip",
+          "Working out the number of inputs on each gate"
+        ],
+        "correctAnswer": "Comparing the energy efficiency of logic families",
+        "explanation": "It multiplies power by propagation delay, so a lower value is better."
       }
     ],
     "10": [
       {
-        "question": "Which situation illustrates noise margin?",
+        "question": "What does it mean for a memory to be non-volatile?",
         "options": [
-          "An output that should stay 1 glitches to 0 for a few nanoseconds when one input changes and two paths have different delays.",
-          "A gate's lowest valid high output is 4.4 V and the next gate accepts a high above 3.5 V, leaving 0.9 V of margin.",
-          "A square wave at 10 MHz is wired to every flip-flop clock pin on a counter board.",
-          "A level-sensitive JK with J = K = 1 flips several times during one long clock-high pulse."
+          "Its access time is the same at any address",
+          "It keeps its data when power is removed",
+          "It loses its data unless it is refreshed",
+          "Its contents can never be changed at all"
         ],
-        "correctAnswer": "A gate's lowest valid high output is 4.4 V and the next gate accepts a high above 3.5 V, leaving 0.9 V of margin.",
-        "explanation": "The gap between a guaranteed output level and the required input threshold is the noise margin."
+        "correctAnswer": "It keeps its data when power is removed",
+        "explanation": "ROM-type devices are non-volatile, while ordinary RAM is not."
       },
       {
-        "question": "Which situation illustrates a clock signal?",
+        "question": "When is the data of a mask programmed ROM fixed?",
         "options": [
-          "A square wave at 10 MHz is wired to every flip-flop clock pin on a counter board.",
-          "An output that should stay 1 glitches to 0 for a few nanoseconds when one input changes and two paths have different delays.",
-          "A rotary encoder moves from 01 to 11, changing only the higher bit, as the shaft turns to the next angle.",
-          "A level-sensitive JK with J = K = 1 flips several times during one long clock-high pulse."
+          "By exposure to ultraviolet light",
+          "By the user, who blows small fuses",
+          "During manufacture at the factory",
+          "Each time the power is switched on"
         ],
-        "correctAnswer": "A square wave at 10 MHz is wired to every flip-flop clock pin on a counter board.",
-        "explanation": "Edge-triggered flip-flops change state in step with the active edge of this waveform."
+        "correctAnswer": "During manufacture at the factory",
+        "explanation": "The contents are defined by the masks used to fabricate the chip."
       },
       {
-        "question": "Which situation illustrates a static hazard?",
+        "question": "How is a fuse PROM programmed?",
         "options": [
-          "An output that should stay 1 glitches to 0 for a few nanoseconds when one input changes and two paths have different delays.",
-          "A level-sensitive JK with J = K = 1 flips several times during one long clock-high pulse.",
-          "The data 1011 has three 1s, so an even-parity extra bit of 1 makes the total number of 1s even.",
-          "A rotary encoder moves from 01 to 11, changing only the higher bit, as the shaft turns to the next angle."
+          "By setting flip-flops at every power-up",
+          "By trapping charge that light removes",
+          "By blowing selected fuses, once only",
+          "By charging capacitors and refreshing them"
         ],
-        "correctAnswer": "An output that should stay 1 glitches to 0 for a few nanoseconds when one input changes and two paths have different delays.",
-        "explanation": "Unequal gate delays can briefly break a covering term before another term turns on."
+        "correctAnswer": "By blowing selected fuses, once only",
+        "explanation": "A blown fuse cannot be restored, so it is one-time programmable."
       },
       {
-        "question": "Which situation illustrates a race-around condition?",
+        "question": "How is a classic EPROM erased?",
         "options": [
-          "A rotary encoder moves from 01 to 11, changing only the higher bit, as the shaft turns to the next angle.",
-          "The data 1011 has three 1s, so an even-parity extra bit of 1 makes the total number of 1s even.",
-          "A designer programs which inputs enter each AND term and which of those terms enter each OR output.",
-          "A level-sensitive JK with J = K = 1 flips several times during one long clock-high pulse."
+          "By blowing a second set of internal fuses",
+          "By exposing the chip to ultraviolet light",
+          "By applying a pulse to the write enable pin",
+          "By switching off its power supply briefly"
         ],
-        "correctAnswer": "A level-sensitive JK with J = K = 1 flips several times during one long clock-high pulse.",
-        "explanation": "While the clock level remains enabling, the toggled output feeds back and toggles again if the pulse is longer than the delay."
+        "correctAnswer": "By exposing the chip to ultraviolet light",
+        "explanation": "UV light gives the trapped electrons energy to leave the floating gate."
       },
       {
-        "question": "Which situation illustrates Gray code?",
+        "question": "Where is the charge that records a bit held in an EPROM cell?",
         "options": [
-          "A rotary encoder moves from 01 to 11, changing only the higher bit, as the shaft turns to the next angle.",
-          "The data 1011 has three 1s, so an even-parity extra bit of 1 makes the total number of 1s even.",
-          "A lab sheet draws the clock, D, and Q, showing Q changing 3 ns after the rising clock edge.",
-          "A designer programs which inputs enter each AND term and which of those terms enter each OR output."
+          "On a floating gate",
+          "In a flip-flop",
+          "On a fuse link",
+          "On the bit line"
         ],
-        "correctAnswer": "A rotary encoder moves from 01 to 11, changing only the higher bit, as the shaft turns to the next angle.",
-        "explanation": "Changing only one bit between counts avoids false intermediate codes on mechanical or asynchronous sensors."
+        "correctAnswer": "On a floating gate",
+        "explanation": "Electrons trapped on the insulated floating gate change the transistor's behaviour."
       },
       {
-        "question": "Which situation illustrates a parity bit?",
+        "question": "How does EEPROM differ from UV-erasable EPROM?",
         "options": [
-          "Two memory chips share a data bus, and only the selected chip drives the lines while the other disconnects.",
-          "The data 1011 has three 1s, so an even-parity extra bit of 1 makes the total number of 1s even.",
-          "A designer programs which inputs enter each AND term and which of those terms enter each OR output.",
-          "A lab sheet draws the clock, D, and Q, showing Q changing 3 ns after the rising clock edge."
+          "It loses its contents when the power is turned off",
+          "It needs periodic refresh to keep the data",
+          "It can be programmed only once by the factory",
+          "It can be erased electrically, without UV light"
         ],
-        "correctAnswer": "The data 1011 has three 1s, so an even-parity extra bit of 1 makes the total number of 1s even.",
-        "explanation": "A single flipped bit changes the parity, so the receiver can detect that one-bit error."
+        "correctAnswer": "It can be erased electrically, without UV light",
+        "explanation": "Both programming and erasing are electrical in an EEPROM."
       },
       {
-        "question": "Which situation illustrates a programmable logic array?",
+        "question": "How does Flash memory typically erase data?",
         "options": [
-          "In the expression A + B, the letter A stands for a signal that is either low or high.",
-          "A designer programs which inputs enter each AND term and which of those terms enter each OR output.",
-          "Two memory chips share a data bus, and only the selected chip drives the lines while the other disconnects.",
-          "A lab sheet draws the clock, D, and Q, showing Q changing 3 ns after the rising clock edge."
+          "Electrically, one single bit at a time",
+          "Electrically, in a large block at a time",
+          "With ultraviolet light through a window",
+          "By removing the supply for a short period"
         ],
-        "correctAnswer": "A designer programs which inputs enter each AND term and which of those terms enter each OR output.",
-        "explanation": "Both the product terms and the sums that use them can be programmed in a PLA."
+        "correctAnswer": "Electrically, in a large block at a time",
+        "explanation": "Bulk or sector erase is what makes it quick."
       },
       {
-        "question": "Which situation illustrates a timing diagram?",
+        "question": "A memory is specified as 2K × 8. How many bits can it store?",
         "options": [
-          "Two memory chips share a data bus, and only the selected chip drives the lines while the other disconnects.",
-          "In the expression A + B, the letter A stands for a signal that is either low or high.",
-          "A lab safe opens only when the key switch and the PIN switch are both closed.",
-          "A lab sheet draws the clock, D, and Q, showing Q changing 3 ns after the rising clock edge."
+          "16384",
+          "16000",
+          "2008",
+          "2048"
         ],
-        "correctAnswer": "A lab sheet draws the clock, D, and Q, showing Q changing 3 ns after the rising clock edge.",
-        "explanation": "Designers read setup, hold, and propagation relationships from waveforms drawn versus time."
+        "correctAnswer": "16384",
+        "explanation": "2K = 2048 locations, and 2048 × 8 = 16384 bits."
       },
       {
-        "question": "Which situation illustrates a tri-state output?",
+        "question": "How many address lines are needed to select one of 2K locations?",
         "options": [
-          "Two memory chips share a data bus, and only the selected chip drives the lines while the other disconnects.",
-          "A lab safe opens only when the key switch and the PIN switch are both closed.",
-          "In the expression A + B, the letter A stands for a signal that is either low or high.",
-          "A hallway lamp lights if either the north switch or the south switch is closed."
+          "16",
+          "8",
+          "11",
+          "2"
         ],
-        "correctAnswer": "Two memory chips share a data bus, and only the selected chip drives the lines while the other disconnects.",
-        "explanation": "The high-impedance state lets several devices share a bus without fighting."
+        "correctAnswer": "11",
+        "explanation": "2K = 2048 = 2¹¹."
       },
       {
-        "question": "Which situation illustrates a Boolean variable?",
+        "question": "How does a static RAM cell store its bit?",
         "options": [
-          "In the expression A + B, the letter A stands for a signal that is either low or high.",
-          "An alarm lamp is dark while a sensor wire is high, and it lights when that wire goes low.",
-          "A lab safe opens only when the key switch and the PIN switch are both closed.",
-          "A hallway lamp lights if either the north switch or the south switch is closed."
+          "In a flip-flop circuit",
+          "As charge on a floating gate",
+          "As charge on a small capacitor",
+          "In a blown or intact fuse"
         ],
-        "correctAnswer": "In the expression A + B, the letter A stands for a signal that is either low or high.",
-        "explanation": "Switching algebra assigns each variable one of two values, matching a digital signal."
+        "correctAnswer": "In a flip-flop circuit",
+        "explanation": "The cross-coupled circuit holds the bit as long as power is applied."
+      },
+      {
+        "question": "Why must dynamic RAM be refreshed?",
+        "options": [
+          "Its flip-flops toggle on every read of the chip",
+          "Its address decoder forgets the last row used",
+          "Its fuses slowly reconnect after they are blown",
+          "The charge on its storage capacitors leaks away"
+        ],
+        "correctAnswer": "The charge on its storage capacitors leaks away",
+        "explanation": "The charge lasts only milliseconds, so it must be rewritten regularly."
+      },
+      {
+        "question": "Why can DRAM offer more bits per chip than SRAM?",
+        "options": [
+          "It needs no address decoding circuits",
+          "Each cell stores eight bits at a time",
+          "It runs from a much higher voltage",
+          "Each cell needs far fewer components"
+        ],
+        "correctAnswer": "Each cell needs far fewer components",
+        "explanation": "A DRAM cell is essentially one transistor and one capacitor."
+      },
+      {
+        "question": "What are the RAS and CAS signals of a DRAM used for?",
+        "options": [
+          "Switching the chip between SRAM and ROM modes",
+          "Selecting between reading and erasing the array",
+          "Reporting that a write cycle has been completed",
+          "Latching the row and column parts of the address"
+        ],
+        "correctAnswer": "Latching the row and column parts of the address",
+        "explanation": "The address pins are multiplexed, which halves the number of pins needed."
+      },
+      {
+        "question": "What is the access time of a memory?",
+        "options": [
+          "Delay from a valid address until the data is available",
+          "Time between two refresh operations of the same row",
+          "Number of times a location can be rewritten in total",
+          "Time the data is retained after the power is removed"
+        ],
+        "correctAnswer": "Delay from a valid address until the data is available",
+        "explanation": "It is a key figure of merit for memory speed."
+      },
+      {
+        "question": "Which memory type is usually chosen for a small, very fast cache?",
+        "options": [
+          "Mask ROM",
+          "Dynamic RAM",
+          "Static RAM",
+          "Flash memory"
+        ],
+        "correctAnswer": "Static RAM",
+        "explanation": "SRAM is faster than DRAM and needs no refresh, though it costs more per bit."
       }
     ],
     "11": [
       {
-        "question": "A two-input gate receives 1 and 0. Its output is 1 only if both inputs are 1. State the output.",
+        "question": "What is an ASIC?",
         "options": [
-          "0",
-          "1",
-          "Z",
-          "X"
+          "An integrated circuit customised for a specific application",
+          "A standard logic chip sold to many different customers",
+          "A software tool that simulates the timing of circuits",
+          "A memory module that holds the program of a computer"
         ],
-        "correctAnswer": "0",
-        "explanation": "Because one input is 0, an AND of 1 and 0 is 0."
+        "correctAnswer": "An integrated circuit customised for a specific application",
+        "explanation": "ASIC stands for application specific integrated circuit."
       },
       {
-        "question": "A two-input gate outputs 1 when either input is 1. Both inputs are 0. State the output.",
+        "question": "Which factor strongly influences whether a mask programmed chip is economical?",
         "options": [
-          "2",
-          "Hi-Z",
-          "0",
-          "1"
+          "The number base used in the design",
+          "The colour of the chip's package",
+          "The order in which gates are drawn",
+          "The number of units to be produced"
         ],
-        "correctAnswer": "0",
-        "explanation": "OR is 1 only when at least one input is 1, so two zeros produce 0."
+        "correctAnswer": "The number of units to be produced",
+        "explanation": "High mask costs are only worthwhile when spread over large volumes."
       },
       {
-        "question": "An inverter receives a 1 on its only input. State the output.",
+        "question": "In a mask programmable gate array, what is customised for each design?",
         "options": [
-          "Hi-Z",
-          "0",
-          "2",
-          "1"
+          "The position of every transistor",
+          "The silicon wafer's crystal structure",
+          "The size of every transistor used",
+          "The metal interconnection layers"
         ],
-        "correctAnswer": "0",
-        "explanation": "An inverter complements its input, so an input of 1 produces 0."
+        "correctAnswer": "The metal interconnection layers",
+        "explanation": "The transistor array is prefabricated and only the wiring is added."
       },
       {
-        "question": "A two-input NAND gate receives 1 and 1. State the output.",
+        "question": "How does a standard cell design differ from a gate array design?",
         "options": [
-          "1",
-          "2",
-          "Hi-Z",
-          "0"
+          "Every transistor must be drawn by hand by the designer",
+          "Unused transistors remain on a prefabricated array chip",
+          "Only the needed cells are placed and all masks are made",
+          "The user programs it in the laboratory after purchase"
         ],
-        "correctAnswer": "0",
-        "explanation": "NAND of 1 and 1 is the complement of 1, which is 0."
+        "correctAnswer": "Only the needed cells are placed and all masks are made",
+        "explanation": "Standard cell chips are smaller and faster but need a full mask set."
       },
       {
-        "question": "A two-input NOR gate receives 0 and 0. State the output.",
+        "question": "Which ASIC route gives the designer control over every transistor, at the highest design effort?",
         "options": [
-          "Hi-Z",
-          "1",
-          "0",
-          "2"
+          "Full custom",
+          "Field programmable",
+          "Gate array",
+          "Standard cell"
         ],
-        "correctAnswer": "1",
-        "explanation": "NOR is 1 only when every input is 0."
+        "correctAnswer": "Full custom",
+        "explanation": "In full custom design the designer starts with bare silicon and lays out everything."
       },
       {
-        "question": "A two-input XOR gate receives 1 and 1. State the output.",
+        "question": "What is the defining feature of field programmable logic?",
         "options": [
-          "Hi-Z",
-          "2",
-          "1",
-          "0"
+          "Its function changes by itself as temperature varies",
+          "The user configures it after it has been manufactured",
+          "The factory fixes its function with a final metal mask",
+          "It contains only analogue resistors and capacitors"
         ],
-        "correctAnswer": "0",
-        "explanation": "XOR is 1 only when the inputs differ, and 1 with 1 is not a difference."
+        "correctAnswer": "The user configures it after it has been manufactured",
+        "explanation": "No mask charges are needed, and prototypes can be made quickly."
       },
       {
-        "question": "A two-input XNOR gate receives 1 and 0. State the output.",
+        "question": "In a PAL, which planes are programmable?",
         "options": [
-          "0",
-          "1",
-          "Hi-Z",
-          "2"
+          "The OR plane, with a fixed AND plane",
+          "The AND plane, with a fixed OR plane",
+          "Neither the AND plane nor the OR plane",
+          "Both the AND plane and the OR plane"
         ],
-        "correctAnswer": "0",
-        "explanation": "XNOR is 1 only when both inputs match, and 1 and 0 do not match."
+        "correctAnswer": "The AND plane, with a fixed OR plane",
+        "explanation": "PAL users choose the product terms, which feed fixed OR gates."
       },
       {
-        "question": "A lab has only NAND chips. Can every Boolean function still be built?",
+        "question": "In a PLA, which planes are programmable?",
         "options": [
-          "Only OR functions",
-          "Only XOR functions",
-          "Yes",
-          "No"
+          "Only the output inverters of the chip",
+          "Only the OR plane, with fixed AND",
+          "Only the AND plane, with fixed OR",
+          "Both the AND plane and the OR plane"
         ],
-        "correctAnswer": "Yes",
-        "explanation": "NAND is universal, so every Boolean function can be built from NAND chips alone."
+        "correctAnswer": "Both the AND plane and the OR plane",
+        "explanation": "Programming both planes gives the most flexibility among these AND-OR devices."
       },
       {
-        "question": "A designer lists all four input pairs of a two-input function and writes the output beside each pair. Name that listing.",
+        "question": "Viewed as programmable logic, what is a ROM?",
         "options": [
-          "A complete input-output listing",
-          "A plot of signals versus time",
-          "A code whose neighbors differ by one bit",
-          "A simplification grid"
+          "A programmable AND plane with a fixed OR plane",
+          "A fixed AND plane with a programmable OR plane",
+          "A device with neither AND nor OR planes present",
+          "A device with both AND and OR planes programmable"
         ],
-        "correctAnswer": "A complete input-output listing",
-        "explanation": "Listing every input combination with its output is a truth table."
+        "correctAnswer": "A fixed AND plane with a programmable OR plane",
+        "explanation": "The address decoder produces all minterms and the stored data selects which are ORed."
       },
       {
-        "question": "A designer simplifies A + A·B to A using switching identities on 0 and 1. Name that algebra.",
+        "question": "What size of ROM implements a truth table with 4 inputs and 3 outputs?",
         "options": [
-          "The algebra of 0 and 1 with AND, OR, and NOT",
-          "Mesh-current circuit analysis",
-          "A voltage-versus-time plot",
-          "Ordinary algebra of real numbers"
+          "12 words × 1 bit",
+          "8 words × 4 bits",
+          "16 words × 3 bits",
+          "4 words × 3 bits"
         ],
-        "correctAnswer": "The algebra of 0 and 1 with AND, OR, and NOT",
-        "explanation": "Identities that simplify expressions in AND, OR, and NOT belong to Boolean algebra."
-      }
-    ],
-    "12": [
-      {
-        "question": "A circuit needs the complement of A AND B. Which expression is equal to it?",
-        "options": [
-          "NOT A AND NOT B",
-          "A AND B",
-          "NOT A OR NOT B",
-          "A OR B"
-        ],
-        "correctAnswer": "NOT A OR NOT B",
-        "explanation": "De Morgan's law says the complement of a product is the sum of the complements."
+        "correctAnswer": "16 words × 3 bits",
+        "explanation": "There are 2⁴ = 16 input combinations, each needing 3 output bits."
       },
       {
-        "question": "An expression is written as A·B + C·D. Which form is that?",
+        "question": "Why is no logic minimisation needed when a function is built with a ROM?",
         "options": [
-          "AND of OR terms",
-          "A counter with one shared clock",
-          "A stored-state circuit",
-          "OR of AND terms"
+          "Only one product term is ever allowed in a ROM",
+          "Every input combination has its own stored output",
+          "The ROM minimises the expression while it operates",
+          "The outputs of a ROM do not depend on its inputs"
         ],
-        "correctAnswer": "OR of AND terms",
-        "explanation": "A·B and C·D are products, and the plus sign ORs them, so the form is a sum of products."
+        "correctAnswer": "Every input combination has its own stored output",
+        "explanation": "The truth table is stored directly, one word per minterm."
       },
       {
-        "question": "An expression is written as (A + B)·(C + D). Which form is that?",
+        "question": "What does a monostable (one shot) produce when triggered?",
         "options": [
-          "OR of AND terms",
-          "AND of OR terms",
-          "A high-impedance output",
-          "A one-bit-change code"
+          "A single pulse of a set width",
+          "A permanent change of state",
+          "A continuous square wave",
+          "A binary count of the triggers"
         ],
-        "correctAnswer": "AND of OR terms",
-        "explanation": "(A + B) and (C + D) are sums, and they are multiplied, so the form is a product of sums."
+        "correctAnswer": "A single pulse of a set width",
+        "explanation": "The width is usually set by an external resistor and capacitor."
       },
       {
-        "question": "Adjacent cells of a simplification grid differ by how many input bits?",
+        "question": "Why are RC-based monostables discouraged in careful digital design?",
         "options": [
-          "3",
-          "1",
-          "2",
-          "0"
+          "They need a clock of at least twice the data rate",
+          "They can only be triggered once in the circuit's life",
+          "Pulse width varies with temperature, supply and device",
+          "They cannot produce any pulse shorter than a second"
         ],
-        "correctAnswer": "1",
-        "explanation": "Karnaugh-map neighbors are placed so they differ by exactly one bit."
+        "correctAnswer": "Pulse width varies with temperature, supply and device",
+        "explanation": "Their analogue behaviour also makes them sensitive to noise and hard to move into an ASIC."
       },
       {
-        "question": "Codes 1010 through 1111 never occur in a BCD function. How may their outputs be treated during simplification?",
+        "question": "What is the safer way to generate a short control pulse in a synchronous design?",
         "options": [
-          "As either 0 or 1",
-          "Only as 1",
-          "As high impedance",
-          "Only as 0"
+          "Gate the clock with an unsynchronised input signal",
+          "Pass the signal through a long chain of inverters",
+          "Charge a capacitor through an external resistor",
+          "Derive it from a higher frequency clock using flip-flops"
         ],
-        "correctAnswer": "As either 0 or 1",
-        "explanation": "Combinations that never occur are don't-cares, so either output value is allowed."
+        "correctAnswer": "Derive it from a higher frequency clock using flip-flops",
+        "explanation": "The pulse width is then fixed by clock periods, not by uncertain delays."
       },
       {
-        "question": "A gate network has no feedback and no stored bits, so the same inputs always give the same outputs. Which class of circuit is it?",
+        "question": "What is clock tree buffering used for?",
         "options": [
-          "Output depends only on present inputs",
-          "A clocked counter",
-          "A shifting register",
-          "Output depends on stored state"
+          "To double the frequency of the master clock signal",
+          "To convert an asynchronous input into a clock signal",
+          "To drive a large clock load with small, balanced delay",
+          "To stop the clock so that parts of a chip can sleep"
         ],
-        "correctAnswer": "Output depends only on present inputs",
-        "explanation": "No memory means the outputs are a function of the present inputs alone."
-      },
-      {
-        "question": "A controller gives different outputs for the same button press because it remembers earlier coins. Which class of circuit is it?",
-        "options": [
-          "A table with no clock",
-          "Output depends only on present inputs",
-          "A memoryless gate network",
-          "Output depends on stored state"
-        ],
-        "correctAnswer": "Output depends on stored state",
-        "explanation": "Remembering earlier inputs means the circuit is sequential."
-      },
-      {
-        "question": "A block adds the bits 1 and 1 and has no carry input. State the sum and carry as sum,carry.",
-        "options": [
-          "1,1",
-          "0,0",
-          "1,0",
-          "0,1"
-        ],
-        "correctAnswer": "0,1",
-        "explanation": "1 plus 1 is 0 with a carry of 1, which is what a half adder produces."
-      },
-      {
-        "question": "A block adds bits 1 and 1 together with a carry-in of 1. State the sum and carry-out as sum,carry.",
-        "options": [
-          "1,0",
-          "1,1",
-          "0,1",
-          "0,0"
-        ],
-        "correctAnswer": "1,1",
-        "explanation": "1 + 1 + 1 equals 3, which is sum 1 and carry-out 1."
-      },
-      {
-        "question": "A data selector has four data inputs. How many select lines does it need?",
-        "options": [
-          "8",
-          "2",
-          "1",
-          "4"
-        ],
-        "correctAnswer": "2",
-        "explanation": "Four inputs require two select bits because 2 to the power 2 is 4."
-      }
-    ],
-    "13": [
-      {
-        "question": "One data wire must be steered to exactly one of eight outputs. How many select lines are required?",
-        "options": [
-          "8",
-          "3",
-          "4",
-          "1"
-        ],
-        "correctAnswer": "3",
-        "explanation": "Eight outputs require three select bits because 2 to the power 3 is 8."
-      },
-      {
-        "question": "Only input line 5 is active on an 8-to-3 encoder. State the 3-bit output.",
-        "options": [
-          "101",
-          "001",
-          "110",
-          "011"
-        ],
-        "correctAnswer": "101",
-        "explanation": "Decimal 5 is binary 101, so the encoder outputs 101."
-      },
-      {
-        "question": "A 3-to-8 decoder receives the code 011. Which output line becomes active, numbering lines from 0?",
-        "options": [
-          "6",
-          "7",
-          "3",
-          "1"
-        ],
-        "correctAnswer": "3",
-        "explanation": "Binary 011 is decimal 3, so output line 3 is the active line."
-      },
-      {
-        "question": "A comparator receives A = 1010 and B = 1001. Which relation output is active?",
-        "options": [
-          "A less than B",
-          "A plus B",
-          "A equal to B",
-          "A greater than B"
-        ],
-        "correctAnswer": "A greater than B",
-        "explanation": "Binary 1010 is decimal 10 and 1001 is decimal 9, so A is greater."
-      },
-      {
-        "question": "A NOR latch has S = 1 and R = 0. What happens to Q?",
-        "options": [
-          "Q is reset to 0",
-          "The latch output disconnects",
-          "Q is set to 1",
-          "Q toggles repeatedly"
-        ],
-        "correctAnswer": "Q is set to 1",
-        "explanation": "For a NOR SR latch, S = 1 and R = 0 sets Q to 1."
-      },
-      {
-        "question": "Just before the active clock edge, D is 1 and Q is 0. Immediately after that edge, what is Q?",
-        "options": [
-          "Hi-Z",
-          "0",
-          "1",
-          "Toggling"
-        ],
-        "correctAnswer": "1",
-        "explanation": "A D flip-flop copies D to Q on the active clock edge."
-      },
-      {
-        "question": "J and K are both 1 at an active clock edge. What does the flip-flop do?",
-        "options": [
-          "It toggles Q",
-          "It disconnects Q",
-          "It holds Q",
-          "It clears Q and stays cleared"
-        ],
-        "correctAnswer": "It toggles Q",
-        "explanation": "J = K = 1 is the toggle condition of a JK flip-flop."
-      },
-      {
-        "question": "T is tied to 1. How does Q change on the next active clock edge?",
-        "options": [
-          "Q flips",
-          "Q is forced to 0 only",
-          "Q stays the same",
-          "Q becomes high impedance"
-        ],
-        "correctAnswer": "Q flips",
-        "explanation": "With T held active, a T flip-flop toggles on each active clock edge."
-      },
-      {
-        "question": "A flip-flop ignores D while the clock is high and samples D only on the rising crossing. Name that sampling style.",
-        "options": [
-          "Sampling on a clock transition",
-          "Sampling during the whole high level",
-          "Stability required after the edge",
-          "A delay until the output is valid"
-        ],
-        "correctAnswer": "Sampling on a clock transition",
-        "explanation": "Sampling only at the rising crossing is edge triggering."
-      },
-      {
-        "question": "A datasheet says D must be stable for 5 ns before the rising clock. Name that 5 ns requirement.",
-        "options": [
-          "Stability before the clock edge",
-          "Stability after the clock edge",
-          "The clock's high duration",
-          "Delay until the output is valid"
-        ],
-        "correctAnswer": "Stability before the clock edge",
-        "explanation": "Time that data must be stable before the active edge is setup time."
-      }
-    ],
-    "14": [
-      {
-        "question": "A datasheet says D must remain stable for 2 ns after the rising clock. Name that 2 ns requirement.",
-        "options": [
-          "How many inputs one output can drive",
-          "Stability after the clock edge",
-          "How many states a counter has",
-          "Stability before the clock edge"
-        ],
-        "correctAnswer": "Stability after the clock edge",
-        "explanation": "Time that data must stay stable after the active edge is hold time."
-      },
-      {
-        "question": "A gate input changes, and the output becomes valid 8 ns later. What is that 8 ns interval called?",
-        "options": [
-          "Data stability after the clock",
-          "The clock period",
-          "Input-to-output lag",
-          "Data stability before the clock"
-        ],
-        "correctAnswer": "Input-to-output lag",
-        "explanation": "The lag from an input change to a valid output is propagation delay."
-      },
-      {
-        "question": "Eight flip-flops share one clock and together hold one loaded word. Name that structure.",
-        "options": [
-          "A multi-bit storage group",
-          "A single AND gate",
-          "A paper listing of inputs",
-          "A memoryless decoder"
-        ],
-        "correctAnswer": "A multi-bit storage group",
-        "explanation": "Clocked flip-flops that store a word form a register."
-      },
-      {
-        "question": "Bits enter one pin, and each clock moves every stored bit one position toward the next flip-flop. Name that register.",
-        "options": [
-          "A register that never moves bits",
-          "A register that moves bits each clock",
-          "A two-bit adder",
-          "A high-impedance gate"
-        ],
-        "correctAnswer": "A register that moves bits each clock",
-        "explanation": "Moving stored bits one position per clock is the behavior of a shift register."
-      },
-      {
-        "question": "In a counter, flip-flop 1 is clocked by the output of flip-flop 0 rather than by the system clock. Which counter style is that?",
-        "options": [
-          "Clock ripples from stage to stage",
-          "Every stage shares one clock",
-          "A memoryless comparator",
-          "A register that does not count"
-        ],
-        "correctAnswer": "Clock ripples from stage to stage",
-        "explanation": "Clocking each stage from the previous output is a ripple counter."
-      },
-      {
-        "question": "All flip-flops of a counter share one clock pin, and logic computes the next state. Which counter style is that?",
-        "options": [
-          "A momentary false pulse",
-          "The clock ripples between stages",
-          "All stages share one clock",
-          "A latch with no clock"
-        ],
-        "correctAnswer": "All stages share one clock",
-        "explanation": "A shared clock for every stage makes the counter synchronous."
-      },
-      {
-        "question": "A counter visits the states 0 through 9 and then returns to 0. State its modulus.",
-        "options": [
-          "16",
-          "9",
-          "8",
-          "10"
-        ],
-        "correctAnswer": "10",
-        "explanation": "Ten distinct states mean the modulus is 10."
-      },
-      {
-        "question": "A 7400 chip uses bipolar transistors and a multi-emitter input for its NAND gates. Name that logic family.",
-        "options": [
-          "Resistor-diode input logic",
-          "Bipolar 74-series logic",
-          "Complementary MOSFET logic",
-          "Current-steering logic with tiny swings"
-        ],
-        "correctAnswer": "Bipolar 74-series logic",
-        "explanation": "The 74xx bipolar family with a multi-emitter input is TTL."
-      },
-      {
-        "question": "A gate uses paired n-channel and p-channel MOSFETs and draws almost no current while idle. Name that family.",
-        "options": [
-          "Complementary MOSFET logic",
-          "Vacuum-tube logic",
-          "Bipolar 74-series logic",
-          "Diode-only logic"
-        ],
-        "correctAnswer": "Complementary MOSFET logic",
-        "explanation": "Complementary n-channel and p-channel MOSFETs with almost no static current identify CMOS."
-      },
-      {
-        "question": "One output may drive at most ten inputs of the same family before voltage levels fail. Which limit is ten?",
-        "options": [
-          "How many inputs one output can drive",
-          "The input-to-output delay",
-          "How many counter states exist",
-          "How much noise voltage is allowed"
-        ],
-        "correctAnswer": "How many inputs one output can drive",
-        "explanation": "The maximum number of similar inputs one output can drive is the fan-out."
-      }
-    ],
-    "15": [
-      {
-        "question": "The lowest valid high output is 4.4 V, and the next input treats a high as valid above 3.5 V. How much high-side noise margin, in volts, is there?",
-        "options": [
-          "0.9",
-          "7.9",
-          "3.5",
-          "4.4"
-        ],
-        "correctAnswer": "0.9",
-        "explanation": "Noise margin is the difference 4.4 V minus 3.5 V, which is 0.9 V."
-      },
-      {
-        "question": "A 10 MHz square wave is wired to every flip-flop clock pin so they sample together. Name that waveform's role.",
-        "options": [
-          "It is a stored data bit",
-          "It is a one-time reset",
-          "It is an unused truth-table entry",
-          "It times when state is sampled"
-        ],
-        "correctAnswer": "It times when state is sampled",
-        "explanation": "A periodic waveform that tells flip-flops when to sample is the clock."
-      },
-      {
-        "question": "An output should stay 1, but unequal delays make it glitch to 0 for a few nanoseconds when one input changes. Name that fault.",
-        "options": [
-          "A missing power connection",
-          "Repeated toggling while the clock is high",
-          "An intended change from 0 to 1",
-          "A momentary false pulse"
-        ],
-        "correctAnswer": "A momentary false pulse",
-        "explanation": "A brief incorrect pulse while the static output should be constant is a static hazard."
-      },
-      {
-        "question": "A level-sensitive JK has J = K = 1, and the clock stays high much longer than the flip-flop delay. What can Q do during that pulse?",
-        "options": [
-          "Become a don't-care in a map",
-          "Toggle more than once",
-          "Stay high impedance",
-          "Ignore J and K"
-        ],
-        "correctAnswer": "Toggle more than once",
-        "explanation": "A long enabling clock with J = K = 1 lets a level-sensitive JK toggle repeatedly, which is race-around."
-      },
-      {
-        "question": "In 2-bit reflected Gray code, which code immediately follows 01?",
-        "options": [
-          "10",
-          "11",
-          "01",
-          "00"
-        ],
-        "correctAnswer": "11",
-        "explanation": "The 2-bit Gray sequence is 00, 01, 11, 10, so 01 is followed by 11."
-      },
-      {
-        "question": "Data bits are 1011, which contain three 1s. State the even-parity extra bit.",
-        "options": [
-          "0",
-          "2",
-          "1",
-          "Hi-Z"
-        ],
-        "correctAnswer": "1",
-        "explanation": "Even parity needs an even number of 1s, so three data 1s require an extra 1."
-      },
-      {
-        "question": "A chip lets the designer program both which AND terms exist and which of those terms feed each OR output. Name that device style.",
-        "options": [
-          "Lookup tables with programmable routing",
-          "Programmable AND and programmable OR",
-          "A fully decoded read-only memory",
-          "Programmable AND and fixed OR"
-        ],
-        "correctAnswer": "Programmable AND and programmable OR",
-        "explanation": "Programmable product terms and programmable sums describe a PLA."
-      },
-      {
-        "question": "A sheet draws clock, D, and Q as waveforms and shows Q changing a few nanoseconds after the rising edge. Name that drawing.",
-        "options": [
-          "Signals plotted against time",
-          "A table of input combinations",
-          "A package pin drawing",
-          "A simplification grid"
-        ],
-        "correctAnswer": "Signals plotted against time",
-        "explanation": "Waveforms of clock, D, and Q versus time form a timing diagram."
-      },
-      {
-        "question": "Two chips share a data bus, and the unselected chip must release the wires. Which output state lets it release them?",
-        "options": [
-          "High impedance",
-          "A stored nibble",
-          "Forced 1",
-          "Forced 0"
-        ],
-        "correctAnswer": "High impedance",
-        "explanation": "High impedance disconnects the driver so another chip can use the bus."
-      },
-      {
-        "question": "In a switching expression, signal A may be low or high and no other value. What kind of variable is A?",
-        "options": [
-          "A floating-point variable",
-          "A character variable",
-          "A two-valued logic variable",
-          "A real-valued variable"
-        ],
-        "correctAnswer": "A two-valued logic variable",
-        "explanation": "A signal restricted to low or high is a Boolean variable."
+        "correctAnswer": "To drive a large clock load with small, balanced delay",
+        "explanation": "Each buffer drives a similar load, so clock skew is kept low."
       }
     ]
   }

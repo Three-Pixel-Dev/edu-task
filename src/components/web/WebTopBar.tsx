@@ -6,18 +6,19 @@ import { AppText } from '@/components/ui/AppText';
 import { Icon } from '@/components/ui/Icon';
 import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitOf } from '@/data/chapters';
 import { AuthContext } from '@/providers/AuthProvider';
 import { NotificationsContext } from '@/providers/NotificationsProvider';
 import { colors, spacing } from '@/theme';
 import { desktop } from '@/theme/desktop';
 
-function titleFor(pathname: string, type?: string): string {
+function titleFor(pathname: string, type?: string, subjectId = ''): string {
   const label = !HIDE_TRUE_FALSE && type === 'trueFalse' ? 'Quiz' : 'Multiple choice';
   if (!HIDE_TRUE_FALSE && pathname.includes('/true-false')) return 'Quiz';
   if (pathname.includes('/quiz/questions')) return label;
   if (pathname.includes('/quiz/result')) return 'Result';
   if (pathname.includes('/quiz/history')) return 'Attempt history';
-  if (pathname.includes('/quiz/levels')) return `${label} · Choose level`;
+  if (pathname.includes('/quiz/levels')) return `${label} · Choose ${unitOf(subjectId)}`;
   if (pathname.includes('/quiz/subjects')) return `${label} · Subjects`;
   if (pathname.includes('/quiz/fields')) return `${label} · Choose a field`;
   if (pathname.includes('/quiz')) return 'Multiple choice';
@@ -33,14 +34,14 @@ function titleFor(pathname: string, type?: string): string {
 
 export function WebTopBar({ title }: { title?: string }) {
   const pathname = usePathname();
-  const { type } = useGlobalSearchParams<{ type?: string }>();
+  const { type, subjectId } = useGlobalSearchParams<{ type?: string; subjectId?: string }>();
   const auth = useContext(AuthContext);
   const notifications = useContext(NotificationsContext);
   const unreadCount = notifications?.unreadCount ?? 0;
   const [open, setOpen] = useState(false);
   const displayName = auth?.profile?.displayName ?? auth?.user?.displayName ?? '';
   const email = auth?.profile?.email ?? auth?.user?.email ?? '';
-  const heading = title ?? titleFor(pathname, type);
+  const heading = title ?? titleFor(pathname, type, subjectId);
   const firstName = displayName.trim().split(/\s+/)[0] || 'Student';
 
   return (

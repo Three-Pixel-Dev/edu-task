@@ -17,6 +17,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bankDir = path.join(here, 'bank');
 const outDir = path.join(here, 'data', 'true-false');
+
+/** Subjects with a chapter list are written by hand per chapter — never overwrite them with generated levels. */
+const CHAPTERS = JSON.parse(await readFile(path.join(here, 'data', 'chapters.json'), 'utf8'));
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const onlyArg = (() => {
@@ -200,7 +203,7 @@ function buildSubject(subjectId, concepts) {
 }
 
 async function main() {
-  const files = (await readdir(bankDir)).filter((f) => f.endsWith('.json')).sort();
+  const files = (await readdir(bankDir)).filter((f) => f.endsWith('.json') && !CHAPTERS[f.replace(/\.json$/, '')]).sort();
   await mkdir(outDir, { recursive: true });
 
   let total = 0;

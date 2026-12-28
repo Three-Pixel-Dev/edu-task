@@ -1,784 +1,1208 @@
 {
   "subjectId": "information-theory",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Self-information is the information of one outcome, which is larger when that outcome is less probable.",
-        "answer": true,
-        "explanation": "A rare event is more surprising, so its information, minus the log of its probability, is larger."
-      },
-      {
-        "statement": "An Entropy is the highest rate of a noisy channel.",
+        "statement": "Mutual information between two variables is zero only when the two variables are equal.",
         "answer": false,
-        "explanation": "Entropy averages self-information over the source distribution and is the lossless coding limit."
+        "explanation": "It is zero exactly when the two variables are independent."
       },
       {
-        "statement": "A Binary entropy is the entropy of a binary source that emits one symbol with probability p and the other with probability 1-p.",
-        "answer": true,
-        "explanation": "It depends only on p, is zero at the extremes, and reaches one bit when p is one half."
-      },
-      {
-        "statement": "A Joint entropy is 1 bit.",
+        "statement": "The Kolmogorov complexity of a string depends so strongly on the computer used that it has no general meaning.",
         "answer": false,
-        "explanation": "It is the entropy of the combined outcome, not the leftover uncertainty or the shared part."
+        "explanation": "Between universal computers it differs only by an additive constant that does not depend on the string."
       },
       {
-        "statement": "A Conditional entropy is the uncertainty that remains about one random variable after another variable is observed.",
+        "statement": "Entropy can be read as a measure of the average uncertainty of a random variable.",
         "answer": true,
-        "explanation": "Conditioning cannot raise uncertainty, and independent side information leaves entropy unchanged."
+        "explanation": "A more uncertain variable has larger entropy and needs more bits on average to describe."
       },
       {
-        "statement": "A Mutual information is half a bit.",
+        "statement": "For a noisy binary channel, the only way to make errors rarer is to lower the information rate toward zero.",
         "answer": false,
-        "explanation": "It equals the drop in uncertainty about one variable when the other is observed, and it is zero if they are independent."
+        "explanation": "Good codes can make errors arbitrarily rare while the rate stays fixed, as long as it is below capacity."
       },
       {
-        "statement": "A Conditional mutual information is the information that two variables still share after a third variable is already known.",
+        "statement": "A source with equally likely symbols can be compressed to fewer bits than its entropy without any loss.",
+        "answer": false,
+        "explanation": "Entropy is a lower bound on the average length of lossless descriptions, for uniform sources too."
+      },
+      {
+        "statement": "Before Shannon's work, it was widely accepted that error probability could be made almost zero at a fixed positive rate.",
+        "answer": false,
+        "explanation": "The common belief was the opposite. Shannon showed it is possible for every rate below capacity."
+      },
+      {
+        "statement": "Information theory has contributions to fields beyond communication, such as statistics, physics and computer science.",
         "answer": true,
-        "explanation": "It measures dependence that remains once the known variable's contribution is removed."
+        "explanation": "Its ideas apply to hypothesis testing, thermodynamics, algorithmic complexity and gambling, among others."
       },
       {
-        "statement": "A Chain rule of entropy is conditional entropy is always larger than joint entropy.",
-        "answer": false,
-        "explanation": "Uncertainty of a pair splits into uncertainty of the first outcome plus what the second still adds."
-      },
-      {
-        "statement": "A KL divergence is the extra average information cost of using an assumed distribution instead of the true one.",
+        "statement": "Occam's Razor, preferring the simplest explanation, is connected with the idea of shortest descriptions.",
         "answer": true,
-        "explanation": "It is the expected log ratio of the true probabilities to the assumed ones, and it is not symmetric."
+        "explanation": "Kolmogorov complexity measures simplicity by description length, which gives a formal version of the principle."
       },
       {
-        "statement": "A Cross-entropy is entropy of p alone.",
-        "answer": false,
-        "explanation": "It equals the true entropy plus the divergence caused by the mismatched code."
+        "statement": "Data compression and reliable transmission are described by two different limits: entropy and channel capacity.",
+        "answer": true,
+        "explanation": "Entropy answers how far data can be compressed, and capacity answers how fast it can be sent reliably."
       }
     ],
     "2": [
       {
-        "statement": "An Entropy rate is the average uncertainty per symbol of a long sequence from a random process.",
-        "answer": true,
-        "explanation": "For a stationary process it is the limit of the joint entropy of n symbols divided by n."
-      },
-      {
-        "statement": "A Discrete memoryless source is a binary symmetric channel.",
+        "statement": "If q(x) = 0 for some x with p(x) > 0, then D(p||q) is zero.",
         "answer": false,
-        "explanation": "Each symbol is drawn afresh from the same distribution, so the entropy rate equals one symbol's entropy."
+        "explanation": "In that case D(p||q) is infinite, because the term p log(p/q) grows without bound."
       },
       {
-        "statement": "A Source coding is representing source symbols with bit strings so the average number of bits is reduced.",
+        "statement": "For i.i.d. fair coin flips, the number of heads is a sufficient statistic for the bias parameter.",
         "answer": true,
-        "explanation": "Source coding exploits uneven probabilities or repetition; it does not protect against channel noise."
+        "explanation": "Given the number of heads, all sequences with that count are equally likely, whatever the bias."
       },
       {
-        "statement": "A Source coding theorem is reliable communication is possible above channel capacity.",
-        "answer": false,
-        "explanation": "Shannon showed entropy is the greatest lower bound on average length for lossless recovery."
-      },
-      {
-        "statement": "A Huffman coding is a method that builds an optimal prefix code by repeatedly merging the two least probable symbols.",
+        "statement": "For a discrete X on a finite alphabet, H(X) equals log |alphabet| only when X is uniformly distributed.",
         "answer": true,
-        "explanation": "Merging rare symbols first yields a prefix code with the smallest average length for those symbol probabilities."
+        "explanation": "log |alphabet| is the maximum entropy, and only the uniform distribution reaches it."
       },
       {
-        "statement": "A Prefix-free code is no, because 0 prefixes 10.",
+        "statement": "Fano's inequality gives an upper bound on the error probability when H(X|Y) is large.",
         "answer": false,
-        "explanation": "The decoder recognises a complete word as soon as it arrives, without looking ahead."
+        "explanation": "It gives a lower bound: a large conditional entropy forces the error probability to be large."
       },
       {
-        "statement": "A Kraft inequality is a length test that says whether a binary prefix code with those codeword lengths can exist.",
+        "statement": "Conditional mutual information I(X; Y|Z) can never exceed I(X; Y).",
+        "answer": false,
+        "explanation": "It can, for example when Z is the sum of two independent bits X and Y. It cannot if X → Y → Z is Markov."
+      },
+      {
+        "statement": "The entropy of a discrete random variable depends on its probabilities, not on the actual values it takes.",
         "answer": true,
-        "explanation": "For binary prefix codes the sum of two to the minus each length must be at most one."
+        "explanation": "Relabelling the outcomes one-to-one leaves the entropy unchanged."
       },
       {
-        "statement": "A Source redundancy is 4 bits.",
+        "statement": "Entropy measured in bits uses the natural logarithm.",
         "answer": false,
-        "explanation": "A uniform source has no redundancy; bias or structure leaves room for compression."
+        "explanation": "Bits use log base 2. The natural logarithm gives entropy in nats."
       },
       {
-        "statement": "A Lossless compression is compression that allows the original symbol sequence to be reconstructed exactly.",
+        "statement": "The mutual information of a discrete random variable with itself equals its entropy.",
         "answer": true,
-        "explanation": "The mapping is reversible, so the average rate cannot beat the source entropy."
+        "explanation": "I(X; X) = H(X) - H(X|X) = H(X), so entropy is sometimes called self-information."
       },
       {
-        "statement": "A Lossy compression is a prefix code that only shortens frequent symbols.",
+        "statement": "If X → Y → Z is a Markov chain, then X and Z are conditionally independent given Y.",
+        "answer": true,
+        "explanation": "This is the defining property: p(x, z|y) = p(x|y) p(z|y)."
+      },
+      {
+        "statement": "Entropy is a concave function of the probability distribution.",
+        "answer": true,
+        "explanation": "Mixing distributions cannot lower the average entropy, which is the meaning of concavity here."
+      },
+      {
+        "statement": "Pairwise independence of three random variables implies that their joint entropy equals the sum of the three entropies.",
         "answer": false,
-        "explanation": "Discarding imperceptible or tolerable detail removes information on purpose."
+        "explanation": "Additivity needs mutual independence. With Z = X XOR Y for fair bits, H(X,Y,Z) = 2 bits, not 3."
+      },
+      {
+        "statement": "For any discrete variables X and Y, H(X|Y) equals H(Y|X).",
+        "answer": false,
+        "explanation": "They are generally different. What is symmetric is H(X) - H(X|Y) = H(Y) - H(Y|X)."
+      },
+      {
+        "statement": "For a fixed channel p(y|x), mutual information I(X; Y) is a convex function of the input distribution p(x).",
+        "answer": false,
+        "explanation": "It is concave in p(x) for fixed p(y|x). It is convex in p(y|x) for fixed p(x)."
+      },
+      {
+        "statement": "A discrete random variable has zero entropy exactly when one of its values has probability 1.",
+        "answer": true,
+        "explanation": "Every term -p log p is zero only when each p is 0 or 1."
+      },
+      {
+        "statement": "The joint entropy of several variables is at most the sum of their entropies, with equality when they are independent.",
+        "answer": true,
+        "explanation": "This independence bound follows from the chain rule and the fact that conditioning reduces entropy."
       }
     ],
     "3": [
       {
-        "statement": "A Rate-distortion theory is the study of the lowest rate needed to represent a source within a chosen average distortion.",
+        "statement": "For a uniformly distributed finite source, every sequence of length n is typical.",
         "answer": true,
-        "explanation": "It gives the fundamental limit for lossy compression at a specified fidelity."
+        "explanation": "Each sequence has probability exactly 2^-nH with H = log |alphabet|."
       },
       {
-        "statement": "A Lempel-Ziv coding is huffman coding.",
-        "answer": false,
-        "explanation": "It builds a dictionary from the data itself and is universal for a wide class of sources."
-      },
-      {
-        "statement": "A Typical set is the set of long sequences whose probability is close to two to the minus n times the entropy.",
+        "statement": "For large n, the typical set of an i.i.d. source has probability close to 1.",
         "answer": true,
-        "explanation": "For a large n, almost all the probability sits on this set, which has about two to the nH sequences."
+        "explanation": "For any ε > 0, Pr(typical set) > 1 - ε once n is large enough."
       },
       {
-        "statement": "An Asymptotic equipartition property is noise vanishes with n.",
-        "answer": false,
-        "explanation": "The law of large numbers makes the sample entropy close to the true entropy for typical sequences."
-      },
-      {
-        "statement": "A Discrete memoryless channel is a channel whose output symbol depends only on the current input, through fixed transition probabilities.",
+        "statement": "For δ < 1/2, the typical set and the smallest set of probability 1 - δ must share much of their probability when n is large.",
         "answer": true,
-        "explanation": "There is no memory: each use is an independent draw from the same input-output distribution."
+        "explanation": "Each has high probability, so their intersection has probability at least about 1 - ε - δ."
       },
       {
-        "statement": "A Shannon capacity is the bandwidth of the wire measured in hertz only.",
-        "answer": false,
-        "explanation": "Maximising mutual information over input probabilities gives the supremum of rates with vanishing error."
-      },
-      {
-        "statement": "A Noisy-channel coding theorem is rates below capacity can be made arbitrarily reliable with long codes, while rates above capacity cannot.",
+        "statement": "Typical-set coding gives an expected length per source symbol that can be made close to the entropy.",
         "answer": true,
-        "explanation": "Shannon proved capacity is both achievable in the limit and a hard upper bound."
+        "explanation": "For large n the expected length per symbol is at most H + ε' for any small ε'."
       },
       {
-        "statement": "A Binary symmetric channel is 1 bit.",
+        "statement": "The most probable individual sequence must belong to the typical set.",
         "answer": false,
-        "explanation": "The two possible errors, zero to one and one to zero, are equally likely at the crossover probability."
+        "explanation": "For a biased source it usually does not, because its sample entropy is far from H."
       },
       {
-        "statement": "A Binary erasure channel is a binary channel that either delivers the input correctly or replaces it with a known erasure.",
+        "statement": "Sequences in the typical set have nearly equal probabilities to first order in the exponent.",
         "answer": true,
-        "explanation": "The receiver knows which positions were erased, so those positions are lost but not misleading."
+        "explanation": "All are about 2^-nH, which is why the property is called equipartition."
       },
       {
-        "statement": "An Additive white Gaussian noise is one known sinusoid.",
+        "statement": "The typical set always contains most of all the possible sequences of length n.",
         "answer": false,
-        "explanation": "Whiteness means a flat spectrum and independent samples; Gaussian noise is fully described by its variance."
+        "explanation": "It has about 2^nH sequences, a tiny fraction of the |X|^n total unless the source is uniform."
+      },
+      {
+        "statement": "The AEP holds for every finite n exactly, so no limit is needed.",
+        "answer": false,
+        "explanation": "It is an asymptotic statement: the sample entropy approaches H only as n grows."
+      },
+      {
+        "statement": "A code built from typical sets must lose information whenever a sequence is not typical.",
+        "answer": false,
+        "explanation": "Atypical sequences get longer indices with a different flag bit, so every sequence is still decoded exactly."
       }
     ],
     "4": [
       {
-        "statement": "A Shannon-Hartley theorem is the capacity of a band-limited Gaussian channel rises with bandwidth and with signal-to-noise ratio.",
-        "answer": true,
-        "explanation": "The theorem gives capacity as bandwidth times the log of one plus the signal-to-noise ratio."
-      },
-      {
-        "statement": "A Channel coding is mapping bits to carrier phases.",
+        "statement": "The entropy rate of a stationary Markov chain equals the entropy of its stationary distribution.",
         "answer": false,
-        "explanation": "The extra structure lets the decoder recognise which codeword was most likely sent."
+        "explanation": "It is H(X2|X1), which is at most H(X1). They are equal only if successive states are independent."
       },
       {
-        "statement": "A Code rate is the fraction of a codeword's symbols that carry information, usually k divided by n.",
-        "answer": true,
-        "explanation": "A lower rate means more redundancy and usually more ability to fight noise."
-      },
-      {
-        "statement": "A Hamming distance is 1.",
+        "statement": "In a stationary process, the variables at different times must be independent.",
         "answer": false,
-        "explanation": "Each mismatch counts as one, which is the right distance for symbol errors on a discrete channel."
+        "explanation": "They only need time-shift invariant joint distributions. A stationary Markov chain is usually dependent."
       },
       {
-        "statement": "A Minimum distance is the smallest Hamming distance between any two different codewords of a code.",
+        "statement": "If Yi is a function of a stationary Markov chain, the upper and lower conditional entropy bounds on its entropy rate converge together.",
         "answer": true,
-        "explanation": "A larger minimum distance separates codewords so more errors are needed to confuse them."
+        "explanation": "Both H(Yn|Yn-1..Y1) and H(Yn|Yn-1..Y1,X1) tend to the entropy rate of Y."
       },
       {
-        "statement": "A Parity bit is 2.",
-        "answer": false,
-        "explanation": "A single flip changes the parity, so the check fails, but the bit does not say which position flipped."
-      },
-      {
-        "statement": "A Repetition code is a code that repeats each information bit several times and decodes by majority vote.",
+        "statement": "A stationary random walk on an undirected weighted graph is time-reversible.",
         "answer": true,
-        "explanation": "Repeating a bit n times can correct up to floor of (n-1)/2 errors by choosing the majority value."
+        "explanation": "The probability of crossing an edge is the same in both directions, so forward and backward paths look alike."
       },
       {
-        "statement": "A Hamming code is a convolutional code with a sliding memory.",
-        "answer": false,
-        "explanation": "The (7,4) Hamming code has minimum distance 3, so one error produces a unique syndrome."
-      },
-      {
-        "statement": "An Error detection is recognising that a received word is not a valid codeword, without necessarily repairing it.",
+        "statement": "In a first-order Markov chain, the next state is conditionally independent of the past given the present state.",
         "answer": true,
-        "explanation": "A failed parity or checksum shows that an error happened even when the correct bits are still unknown."
+        "explanation": "That is the Markov property: p(x(n+1) | x(n), ..., x1) = p(x(n+1) | x(n))."
       },
       {
-        "statement": "An Error correction is error detection only.",
+        "statement": "The entropy rate exists for every stochastic process.",
         "answer": false,
-        "explanation": "If the number of errors is within the code's correcting power, one codeword is the clear choice."
+        "explanation": "Some non-stationary sequences have per-symbol entropy that keeps oscillating, so no limit exists."
+      },
+      {
+        "statement": "For a stationary process, (1/n) H(X1, ..., Xn) increases as n grows.",
+        "answer": false,
+        "explanation": "It is non-increasing: each new symbol adds no more entropy than the average of the earlier ones."
+      },
+      {
+        "statement": "The relative entropy between a Markov chain's current distribution and a stationary distribution does not increase over time.",
+        "answer": true,
+        "explanation": "This is one form of the second law for Markov chains."
+      },
+      {
+        "statement": "A function of a Markov chain is always itself a Markov chain.",
+        "answer": false,
+        "explanation": "Merging states can destroy the Markov property, which is why bounds are needed for its entropy rate."
+      },
+      {
+        "statement": "For a stationary Markov chain, H(Xn | X1) does not decrease as n increases.",
+        "answer": true,
+        "explanation": "As time passes, the first state tells us less and less about the current one."
+      },
+      {
+        "statement": "A random walk in which a king moves on an infinite chessboard uniformly among its neighbours has entropy rate log2 8 = 3 bits.",
+        "answer": true,
+        "explanation": "Every square has 8 equally likely moves, so there are no edge effects."
+      },
+      {
+        "statement": "For every Markov chain, the entropy H(Xn) increases with time.",
+        "answer": false,
+        "explanation": "If the stationary distribution is not uniform, starting from a uniform state can make entropy decrease."
+      },
+      {
+        "statement": "Every time-invariant Markov chain is a stationary process, whatever its initial distribution.",
+        "answer": false,
+        "explanation": "It is stationary only if the initial distribution is a stationary distribution of the chain."
+      },
+      {
+        "statement": "A finite Markov chain that is irreducible and aperiodic has a unique stationary distribution that is approached from any start.",
+        "answer": true,
+        "explanation": "The distribution at time n converges to it regardless of the initial state."
+      },
+      {
+        "statement": "For a stationary process, the two definitions of entropy rate, per-symbol and conditional, give the same value.",
+        "answer": true,
+        "explanation": "The Cesàro mean argument shows that (1/n)H(X1..Xn) has the same limit as H(Xn|past)."
       }
     ],
     "5": [
       {
-        "statement": "A Syndrome is the pattern of parity-check failures that is zero for a codeword and identifies the error otherwise.",
-        "answer": true,
-        "explanation": "Multiplying by the parity-check matrix yields zero on the code and a fingerprint of a correctable error."
-      },
-      {
-        "statement": "A Data processing inequality is only on a noiseless channel.",
+        "statement": "A code is uniquely decodable as soon as different symbols get different codewords.",
         "answer": false,
-        "explanation": "If the source, the observation, and the processed result form a Markov chain, mutual information cannot rise."
+        "explanation": "That only makes it nonsingular. Concatenations of codewords may still be ambiguous, as in {0, 1, 01}."
       },
       {
-        "statement": "A Fano's inequality is a bound showing that a small decoding-error probability requires little leftover uncertainty about the input.",
+        "statement": "In an optimal prefix code, a more probable symbol does not get a longer codeword than a less probable one.",
         "answer": true,
-        "explanation": "If the chance of guessing wrong is small, the conditional entropy of the input given the observation must be small."
+        "explanation": "Otherwise swapping the two codewords would reduce the expected length."
       },
       {
-        "statement": "A Differential entropy is the mutual information of two discrete bits.",
-        "answer": false,
-        "explanation": "It is the integral analogue of entropy; shifting or scaling a density changes it, and small variance can make it negative."
-      },
-      {
-        "statement": "A Quantisation is mapping a continuous amplitude to one of a finite set of reconstruction levels.",
+        "statement": "For a skewed binary source, coding one symbol at a time wastes up to almost 1 bit per symbol, and block coding reduces this.",
         "answer": true,
-        "explanation": "Many nearby amplitudes share one level, which introduces quantisation error before digital coding."
+        "explanation": "A symbol needs at least 1 bit even if the entropy is tiny. Blocks spread the overhead over many symbols."
       },
       {
-        "statement": "A Systematic code is a nonsystematic mix.",
+        "statement": "Arithmetic-style codes such as Shannon-Fano-Elias require the probabilities to be sorted in decreasing order.",
         "answer": false,
-        "explanation": "The message can be read directly from the systematic part when the decoder finds no error."
+        "explanation": "They use the cumulative distribution in any fixed order of symbols."
       },
       {
-        "statement": "A Block code is a code that maps each fixed block of k information symbols to a codeword of n symbols.",
+        "statement": "If integer lengths satisfy the Kraft inequality, a prefix code with those lengths exists.",
         "answer": true,
-        "explanation": "Successive blocks are encoded separately, as in Hamming and many algebraic codes."
+        "explanation": "Codewords can be taken from the code tree in order of increasing length."
       },
       {
-        "statement": "A Convolutional code is a one-bit repetition.",
+        "statement": "The expected length of a Huffman code always equals the entropy of the source.",
         "answer": false,
-        "explanation": "Shift-register memory ties each output to several input bits, and Viterbi decoding searches the resulting trellis."
+        "explanation": "In general H ≤ L < H + 1. Equality L = H needs probabilities that are powers of 1/D."
       },
       {
-        "statement": "An Interleaving is reordering coded symbols so a burst of channel errors is spread into isolated errors.",
+        "statement": "A Huffman code always gives every symbol a length no greater than its Shannon code length.",
+        "answer": false,
+        "explanation": "Huffman is shorter on average, but an individual symbol can receive a longer codeword."
+      },
+      {
+        "statement": "In some optimal binary prefix code, the two least likely symbols are siblings with the longest length.",
         "answer": true,
-        "explanation": "A code that corrects scattered errors can then handle a burst after the symbols are restored to order."
+        "explanation": "This property justifies merging them in Huffman's algorithm."
       },
       {
-        "statement": "A Noise is the information carried by a rare source symbol.",
+        "statement": "No uniquely decodable code for a source has a smaller expected length than its Huffman code.",
+        "answer": true,
+        "explanation": "Huffman coding is optimal for symbol-by-symbol codes with a known distribution."
+      },
+      {
+        "statement": "A fair coin can be used to generate a random variable with probabilities 2/3 and 1/3, although no fixed number of flips suffices.",
+        "answer": true,
+        "explanation": "Using the binary expansion of 2/3 stops after a random number of flips, 2 on average."
+      },
+      {
+        "statement": "Every uniquely decodable code is also a prefix code.",
         "answer": false,
-        "explanation": "Noise is unpredictable and is not part of the intended signal or the code's deliberate redundancy."
+        "explanation": "Some codes, such as {0, 01}, are uniquely decodable but need look-ahead to decode."
+      },
+      {
+        "statement": "For a stationary process, the minimum expected code length per symbol tends to the entropy of a single symbol.",
+        "answer": false,
+        "explanation": "It tends to the entropy rate, which can be much smaller when symbols are dependent."
+      },
+      {
+        "statement": "A D-ary Huffman code may need dummy symbols of zero probability so that the tree can be filled properly.",
+        "answer": true,
+        "explanation": "Each merge combines D nodes, so the symbol count should equal 1 plus a multiple of D - 1."
+      },
+      {
+        "statement": "Every prefix code is uniquely decodable.",
+        "answer": true,
+        "explanation": "Each codeword is recognised as soon as it ends, so a string of codewords has only one parsing."
+      },
+      {
+        "statement": "Allowing a code to be uniquely decodable but not instantaneous lowers the best achievable expected length.",
+        "answer": false,
+        "explanation": "By McMillan's theorem the same lengths are available, so the optimum is unchanged."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, the number of bits in a fixed-length computer word is called Self-information.",
-        "answer": false,
-        "explanation": "A rare event is more surprising, so its information, minus the log of its probability, is larger."
-      },
-      {
-        "statement": "A fair coin has entropy of one bit, while a coin that always lands heads has entropy zero.",
+        "statement": "The same predictive probabilities can serve both for gambling on a sequence and for compressing it.",
         "answer": true,
-        "explanation": "Entropy averages self-information over the source distribution and is the lossless coding limit."
+        "explanation": "Compression with arithmetic-style coding and proportional gambling use the same conditional distribution."
       },
       {
-        "statement": "In standard textbooks, 0.01 is called Binary entropy.",
-        "answer": false,
-        "explanation": "It depends only on p, is zero at the extremes, and reaches one bit when p is one half."
-      },
-      {
-        "statement": "The joint entropy of two fair independent coin tosses is two bits.",
+        "statement": "With fair odds, a gambler who bets using the wrong distribution loses doubling rate equal to D(p||b).",
         "answer": true,
-        "explanation": "It is the entropy of the combined outcome, not the leftover uncertainty or the shared part."
+        "explanation": "W(b,p) = W*(p) - D(p||b)."
       },
       {
-        "statement": "In standard textbooks, infinite uncertainty is called Conditional entropy.",
+        "statement": "A human gambling experiment can only give a lower bound on the entropy of English.",
         "answer": false,
-        "explanation": "Conditioning cannot raise uncertainty, and independent side information leaves entropy unchanged."
+        "explanation": "A subject's imperfect probabilities add a relative entropy penalty, so the estimate is an upper bound on average."
       },
       {
-        "statement": "A noiseless link has mutual information equal to the input entropy, because the output reveals the input fully.",
-        "answer": true,
-        "explanation": "It equals the drop in uncertainty about one variable when the other is observed, and it is zero if they are independent."
-      },
-      {
-        "statement": "In standard textbooks, the entropy of the third variable alone is called Conditional mutual information.",
+        "statement": "The log-optimal betting fractions depend mainly on the odds and very little on the win probabilities.",
         "answer": false,
-        "explanation": "It measures dependence that remains once the known variable's contribution is removed."
+        "explanation": "For a fully invested gambler the optimum is b = p, independent of the odds."
       },
       {
-        "statement": "For two dependent bits, the pair's entropy is the first bit's entropy plus the second bit's entropy given the first.",
+        "statement": "When Σ 1/oi < 1, a gambler can make a certain profit whatever the outcome.",
         "answer": true,
-        "explanation": "Uncertainty of a pair splits into uncertainty of the first outcome plus what the second still adds."
+        "explanation": "Betting bi proportional to 1/oi returns 1/Σ(1/oj) > 1 for every winner, a Dutch book."
       },
       {
-        "statement": "In standard textbooks, hamming distance is called KL divergence.",
+        "statement": "A race with low entropy offers a higher optimal doubling rate than a high-entropy race under the same uniform fair odds.",
+        "answer": true,
+        "explanation": "W* = log m - H(p), so less uncertainty means faster growth."
+      },
+      {
+        "statement": "If English is stationary, its entropy rate is at most the entropy of a single letter.",
+        "answer": true,
+        "explanation": "Dependence between letters can only lower the uncertainty per letter."
+      },
+      {
+        "statement": "In dependent horse races with uniform m-for-1 odds, W* plus the entropy rate equals the entropy of the first race.",
         "answer": false,
-        "explanation": "It is the expected log ratio of the true probabilities to the assumed ones, and it is not symmetric."
+        "explanation": "The sum equals log2 m: the doubling rate is log m minus the entropy rate."
       },
       {
-        "statement": "An English model trained on news uses more bits per character on poetry than the poetry source's own entropy.",
+        "statement": "Putting all wealth on the most likely horse maximizes one-race expected wealth under uniform odds but risks ruin over many races.",
         "answer": true,
-        "explanation": "It equals the true entropy plus the divergence caused by the mismatched code."
+        "explanation": "A single loss gives zero wealth, so the doubling rate is minus infinity unless that horse is certain."
+      },
+      {
+        "statement": "In the card colour game with optimal proportional betting, betting card by card gives a random final wealth that depends on the order of the cards.",
+        "answer": false,
+        "explanation": "Optimal sequential betting is equivalent to betting on whole sequences, so every order gives 2^52/C(52,26)."
+      },
+      {
+        "statement": "The entropy of English can be computed exactly from single-letter frequencies.",
+        "answer": false,
+        "explanation": "Single-letter frequencies ignore dependence between letters, so they only give an upper bound."
+      },
+      {
+        "statement": "Under proportional betting, wealth is guaranteed to increase after every race.",
+        "answer": false,
+        "explanation": "It grows in the long run when W > 0, but a single race can reduce wealth."
+      },
+      {
+        "statement": "Odds are called fair with respect to some distribution when Σ 1/oi = 1.",
+        "answer": true,
+        "explanation": "Then one can bet b_i = 1/o_i and get back exactly the money staked, whatever horse wins."
+      },
+      {
+        "statement": "The doubling rate measures the exponential growth rate of a gambler's wealth over many independent races.",
+        "answer": true,
+        "explanation": "By the law of large numbers, wealth after n races is about 2^(nW)."
+      },
+      {
+        "statement": "Side information that is independent of the race outcome still raises the optimal doubling rate a little.",
+        "answer": false,
+        "explanation": "The increase is I(X; Y), which is zero for independent side information."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, one bit regardless of H is called Entropy rate.",
-        "answer": false,
-        "explanation": "For a stationary process it is the limit of the joint entropy of n symbols divided by n."
-      },
-      {
-        "statement": "Repeated independent tosses of one biased coin form a discrete memoryless source.",
+        "statement": "The capacity of a discrete memoryless channel is zero when the output is independent of the input for every input distribution.",
         "answer": true,
-        "explanation": "Each symbol is drawn afresh from the same distribution, so the entropy rate equals one symbol's entropy."
+        "explanation": "Then I(X; Y) = 0 for every p(x)."
       },
       {
-        "statement": "In standard textbooks, modulating bits onto a radio carrier is called Source coding.",
+        "statement": "Shannon's achievability proof constructs an explicit, efficient code for every channel.",
         "answer": false,
-        "explanation": "Source coding exploits uneven probabilities or repetition; it does not protect against channel noise."
+        "explanation": "It averages over random codebooks to show a good code exists; it gives no practical construction."
       },
       {
-        "statement": "A source of entropy 0.5 bit per symbol cannot be losslessly compressed to 0.2 bit per symbol on average.",
-        "answer": true,
-        "explanation": "Shannon showed entropy is the greatest lower bound on average length for lossless recovery."
-      },
-      {
-        "statement": "In standard textbooks, lempel-Ziv coding is called Huffman coding.",
+        "statement": "For any channel, the capacity-achieving input distribution is the uniform one.",
         "answer": false,
-        "explanation": "Merging rare symbols first yields a prefix code with the smallest average length for those symbol probabilities."
+        "explanation": "Uniform inputs are optimal for symmetric channels, but asymmetric channels may need other distributions."
       },
       {
-        "statement": "The set {0, 10, 11} is prefix-free, while {0, 01} is not because 0 begins 01.",
+        "statement": "In a linear code, the sum of any two codewords is again a codeword.",
         "answer": true,
-        "explanation": "The decoder recognises a complete word as soon as it arrives, without looking ahead."
+        "explanation": "The code is a vector subspace, which makes minimum distance equal to the smallest nonzero weight."
       },
       {
-        "statement": "In standard textbooks, only for a Huffman tree of English is called Kraft inequality.",
+        "statement": "Mutual information is a concave function of p(x), so capacity is a convex optimization problem over inputs.",
+        "answer": true,
+        "explanation": "Any local maximum over the input distributions is therefore the global maximum."
+      },
+      {
+        "statement": "The capacity of a binary symmetric channel with crossover probability p is 1 - H(p) bits per use.",
+        "answer": true,
+        "explanation": "I(X;Y) = H(Y) - H(p), which is largest when the output is uniform."
+      },
+      {
+        "statement": "If a code has small average error probability, discarding the worst half of its codewords gives small maximal error.",
+        "answer": true,
+        "explanation": "The rate drops only by 1/n bit, which vanishes for long blocks."
+      },
+      {
+        "statement": "Feedback can simplify coding on an erasure channel by retransmitting each erased bit until it arrives.",
+        "answer": true,
+        "explanation": "This achieves rate 1 - α, which equals the capacity without feedback."
+      },
+      {
+        "statement": "A Hamming code of length 7 with 4 information bits has 7 parity checks.",
         "answer": false,
-        "explanation": "For binary prefix codes the sum of two to the minus each length must be at most one."
+        "explanation": "It has 3 parity checks, leaving 2^4 = 16 codewords."
       },
       {
-        "statement": "A two-symbol source with entropy 0.5 bit has half a bit of redundancy relative to one uncompressed bit.",
+        "statement": "Using a source code followed by a separate channel code loses nothing asymptotically for a single point-to-point link.",
         "answer": true,
-        "explanation": "A uniform source has no redundancy; bias or structure leaves room for compression."
+        "explanation": "This is the source-channel separation theorem."
       },
       {
-        "statement": "In standard textbooks, coding that only detects channel bit flips is called Lossless compression.",
+        "statement": "Jointly typical decoding declares message w if only its codeword is jointly typical with the received sequence.",
+        "answer": true,
+        "explanation": "If no codeword or more than one qualifies, an error is declared."
+      },
+      {
+        "statement": "For a binary erasure channel without feedback, capacity is reached by sending mostly zeros.",
         "answer": false,
-        "explanation": "The mapping is reversible, so the average rate cannot beat the source entropy."
+        "explanation": "It is reached by a uniform input, p = 1/2, giving C = 1 - α."
       },
       {
-        "statement": "A lecture recording saved as a low-rate audio file does not match the original samples exactly.",
-        "answer": true,
-        "explanation": "Discarding imperceptible or tolerable detail removes information on purpose."
+        "statement": "The zero-error capacity of a channel is always equal to its ordinary capacity.",
+        "answer": false,
+        "explanation": "It can be much smaller. A BSC with 0 < p < 1 has zero-error capacity 0 but positive capacity if p ≠ 1/2."
+      },
+      {
+        "statement": "For rates above capacity, the error probability can still be driven to zero with a long enough block length.",
+        "answer": false,
+        "explanation": "For R > C the error probability is bounded away from zero."
+      },
+      {
+        "statement": "A binary symmetric channel that flips every bit (p = 1) has zero capacity.",
+        "answer": false,
+        "explanation": "The output is a deterministic inverse of the input, so the capacity is 1 bit."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, lossless source coding alone is called Rate-distortion theory.",
-        "answer": false,
-        "explanation": "It gives the fundamental limit for lossy compression at a specified fidelity."
-      },
-      {
-        "statement": "A compressor stores a repeated sentence by pointing at an earlier matching phrase in the file.",
+        "statement": "Mutual information of continuous variables is the limit of the mutual information of their finely quantized versions.",
         "answer": true,
-        "explanation": "It builds a dictionary from the data itself and is universal for a wide class of sources."
+        "explanation": "The -log Δ terms cancel between H(X) and H(X|Y)."
       },
       {
-        "statement": "In standard textbooks, the minimum-distance codewords is called Typical set.",
-        "answer": false,
-        "explanation": "For a large n, almost all the probability sits on this set, which has about two to the nH sequences."
-      },
-      {
-        "statement": "Long tosses of a biased coin almost surely land near the expected fraction of heads, not at all heads.",
+        "statement": "The chain rule h(X1, ..., Xn) = Σ h(Xi | X1, ..., Xi-1) holds for differential entropy.",
         "answer": true,
-        "explanation": "The law of large numbers makes the sample entropy close to the true entropy for typical sequences."
+        "explanation": "It follows from factoring the joint density into conditionals, when these entropies exist."
       },
       {
-        "statement": "In standard textbooks, a source that emits independent symbols is called Discrete memoryless channel.",
-        "answer": false,
-        "explanation": "There is no memory: each use is an independent draw from the same input-output distribution."
-      },
-      {
-        "statement": "A noiseless binary channel has capacity one bit per use because the output can match a full bit of input.",
+        "statement": "Relative entropy between two densities is nonnegative.",
         "answer": true,
-        "explanation": "Maximising mutual information over input probabilities gives the supremum of rates with vanishing error."
+        "explanation": "D(f||g) ≥ 0 by Jensen's inequality, with equality when f = g almost everywhere."
       },
       {
-        "statement": "In standard textbooks, 0.6 bit per use is called Noisy-channel coding theorem.",
+        "statement": "Adding a constant c to a continuous random variable increases its differential entropy by log |c|.",
         "answer": false,
-        "explanation": "Shannon proved capacity is both achievable in the limit and a hard upper bound."
+        "explanation": "Translation leaves h unchanged. It is scaling by a that adds log |a|."
       },
       {
-        "statement": "Each transmitted bit is inverted with probability 0.1 and left unchanged otherwise.",
+        "statement": "Differential entropy can be negative.",
         "answer": true,
-        "explanation": "The two possible errors, zero to one and one to zero, are equally likely at the crossover probability."
+        "explanation": "A uniform density on an interval shorter than 1 has log(length) < 0."
       },
       {
-        "statement": "In standard textbooks, 0 bits is called Binary erasure channel.",
+        "statement": "For a Gaussian vector, a larger determinant of the covariance matrix means larger differential entropy.",
+        "answer": true,
+        "explanation": "h = (1/2) log((2πe)^n |K|) increases with |K|."
+      },
+      {
+        "statement": "h(X) is the average number of bits needed to describe a continuous X exactly.",
         "answer": false,
-        "explanation": "The receiver knows which positions were erased, so those positions are lost but not misleading."
+        "explanation": "An exact real number needs infinitely many bits. h(X) + n bits give about n-bit accuracy."
       },
       {
-        "statement": "A baseband receiver sees the sent sample plus an independent normal random variable of fixed variance.",
-        "answer": true,
-        "explanation": "Whiteness means a flat spectrum and independent samples; Gaussian noise is fully described by its variance."
+        "statement": "For an invertible matrix A, h(AX) equals h(X) + log of the trace of A.",
+        "answer": false,
+        "explanation": "h(AX) = h(X) + log |det A|."
+      },
+      {
+        "statement": "Every random variable with a continuous CDF has a finite differential entropy.",
+        "answer": false,
+        "explanation": "A density may not exist, or the entropy integral may fail to exist."
+      },
+      {
+        "statement": "Mutual information between continuous variables can be negative because differential entropy can be.",
+        "answer": false,
+        "explanation": "I(X;Y) is a relative entropy between joint and product densities, so it is never negative."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a noiseless binary channel always has capacity equal to its bandwidth in hertz is called Shannon-Hartley theorem.",
-        "answer": false,
-        "explanation": "The theorem gives capacity as bandwidth times the log of one plus the signal-to-noise ratio."
-      },
-      {
-        "statement": "A radio frame adds parity bits so a single flipped bit inside the frame can be corrected.",
+        "statement": "The water-filling idea also applies across frequencies when the noise spectrum is not flat.",
         "answer": true,
-        "explanation": "The extra structure lets the decoder recognise which codeword was most likely sent."
+        "explanation": "More power goes to the frequency bands where the noise spectral density is lower."
       },
       {
-        "statement": "In standard textbooks, 7/4 is called Code rate.",
+        "statement": "In the sphere-packing view, raising the noise power lets more codewords be packed reliably.",
         "answer": false,
-        "explanation": "A lower rate means more redundancy and usually more ability to fight noise."
+        "explanation": "The noise spheres grow faster than the output sphere in relative terms, so fewer distinguishable codewords fit."
       },
       {
-        "statement": "The strings 10110 and 10011 differ in two positions, so their Hamming distance is 2.",
-        "answer": true,
-        "explanation": "Each mismatch counts as one, which is the right distance for symbol errors on a discrete channel."
-      },
-      {
-        "statement": "In standard textbooks, 0 is called Minimum distance.",
+        "statement": "Feedback never increases the capacity of any Gaussian channel, even when the noise is correlated in time.",
         "answer": false,
-        "explanation": "A larger minimum distance separates codewords so more errors are needed to confuse them."
+        "explanation": "With white noise it does not help, but with colored noise it can increase capacity a little."
       },
       {
-        "statement": "Even parity turns the data bits 1011 into 10111 because three ones need one more one.",
+        "statement": "When noise variance is zero, one real-valued channel use can convey any number of bits.",
         "answer": true,
-        "explanation": "A single flip changes the parity, so the check fails, but the bit does not say which position flipped."
+        "explanation": "The receiver gets the exact real number, so the capacity is infinite."
       },
       {
-        "statement": "In standard textbooks, a dictionary compressor for repeated phrases is called Repetition code.",
+        "statement": "A Gaussian channel with average power P and noise N has the same capacity formula whether its mean noise is zero or a known constant.",
+        "answer": true,
+        "explanation": "The receiver can subtract a known offset, leaving zero-mean noise of the same variance."
+      },
+      {
+        "statement": "At low SNR, the capacity of a Gaussian channel grows roughly with the square of P/N.",
         "answer": false,
-        "explanation": "Repeating a bit n times can correct up to floor of (n-1)/2 errors by choosing the majority value."
+        "explanation": "For small P/N it is nearly linear: (1/2)(P/N) log2 e."
       },
       {
-        "statement": "Four data bits are encoded into seven bits so that any one flipped bit among the seven can be corrected.",
+        "statement": "With very large total power, water-filling allocates nearly equal relative shares to the parallel channels.",
         "answer": true,
-        "explanation": "The (7,4) Hamming code has minimum distance 3, so one error produces a unique syndrome."
+        "explanation": "The fixed noise differences become small compared with the water level."
       },
       {
-        "statement": "In standard textbooks, error correction is called Error detection.",
+        "statement": "The Gaussian input distribution achieves capacity on the power-constrained additive Gaussian noise channel.",
+        "answer": true,
+        "explanation": "It makes the output Gaussian, which maximizes h(Y)."
+      },
+      {
+        "statement": "Halving both the signal power P and the noise variance N lowers the capacity per transmission.",
         "answer": false,
-        "explanation": "A failed parity or checksum shows that an error happened even when the correct bits are still unknown."
+        "explanation": "C = 0.5 log(1 + P/N) depends only on the ratio P/N, which is unchanged."
       },
       {
-        "statement": "A Hamming decoder sees a nonzero syndrome and flips the single bit that syndrome identifies.",
+        "statement": "Parallel independent Gaussian channels with a shared power budget have capacity equal to that of the single best channel.",
+        "answer": false,
+        "explanation": "The capacities of all used channels add, and water-filling usually uses several."
+      },
+      {
+        "statement": "The noise in the standard Gaussian channel is assumed to be correlated with the transmitted signal.",
+        "answer": false,
+        "explanation": "The noise is assumed independent of the input."
+      },
+      {
+        "statement": "Under the same power limit, non-Gaussian additive noise of variance N allows at least the capacity of Gaussian noise of variance N.",
         "answer": true,
-        "explanation": "If the number of errors is within the code's correcting power, one codeword is the clear choice."
+        "explanation": "Gaussian noise is the worst additive noise of a given variance."
+      },
+      {
+        "statement": "Water-filling always gives some power to every parallel channel.",
+        "answer": false,
+        "explanation": "A channel whose noise is above the water level gets zero power."
+      },
+      {
+        "statement": "At high SNR, doubling the power adds about half a bit per real transmission.",
+        "answer": true,
+        "explanation": "0.5 log2(1 + 2P/N) - 0.5 log2(1 + P/N) approaches 0.5."
+      },
+      {
+        "statement": "A band-limited signal of bandwidth W is determined by samples taken 2W times per second.",
+        "answer": true,
+        "explanation": "This Nyquist-Shannon sampling result lets the continuous channel be treated as 2W uses per second."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, the carrier was erased is called Syndrome.",
+        "statement": "For independent Gaussian components, the best way to share a small total distortion is in proportion to their variances.",
         "answer": false,
-        "explanation": "Multiplying by the parity-check matrix yields zero on the code and a fingerprint of a correctable error."
+        "explanation": "When D is small, each gets the same distortion; this is the reverse water-filling solution."
       },
       {
-        "statement": "Quantising a channel output cannot reveal more about the input than the unquantised output already did.",
+        "statement": "In the Bernoulli case, the optimal test channel can be seen as a binary symmetric channel from X̂ to X with crossover D.",
         "answer": true,
-        "explanation": "If the source, the observation, and the processed result form a Markov chain, mutual information cannot rise."
+        "explanation": "Then H(X|X̂) = H(D), which meets the lower bound H(p) - H(D)."
       },
       {
-        "statement": "In standard textbooks, a limit that ignores error probability entirely is called Fano's inequality.",
+        "statement": "For i.i.d. sources, describing independent variables jointly gives no advantage over separate quantization.",
         "answer": false,
-        "explanation": "If the chance of guessing wrong is small, the conditional entropy of the input given the observation must be small."
+        "explanation": "Joint (vector) descriptions fill space more efficiently and achieve lower distortion at the same rate."
       },
       {
-        "statement": "A very narrow uniform density on a tiny interval has negative differential entropy.",
+        "statement": "Rates below R(D) cannot achieve average distortion D, however long the blocks are.",
         "answer": true,
-        "explanation": "It is the integral analogue of entropy; shifting or scaling a density changes it, and small variance can make it negative."
+        "explanation": "This is the converse part of the rate distortion theorem."
       },
       {
-        "statement": "In standard textbooks, channel coding is called Quantisation.",
+        "statement": "Lossless compression of a discrete source can be seen as a special case of rate distortion theory.",
+        "answer": true,
+        "explanation": "It corresponds to D = 0 with a measure that counts errors."
+      },
+      {
+        "statement": "For a discrete source with a measure that penalizes every error, R(0) equals the source entropy.",
+        "answer": true,
+        "explanation": "Zero distortion means lossless description, which needs H(X) bits per symbol."
+      },
+      {
+        "statement": "A Bernoulli(1/2) source needs less than 1 bit per symbol if a positive fraction of errors is allowed.",
+        "answer": true,
+        "explanation": "R(D) = 1 - H(D) < 1 for 0 < D ≤ 1/2."
+      },
+      {
+        "statement": "Representing an arbitrary real number exactly needs an infinite number of bits.",
+        "answer": true,
+        "explanation": "So continuous sources must be described with some distortion at finite rate."
+      },
+      {
+        "statement": "Lloyd's algorithm is guaranteed to find the globally optimal quantizer for every distribution.",
         "answer": false,
-        "explanation": "Many nearby amplitudes share one level, which introduces quantisation error before digital coding."
+        "explanation": "It improves the distortion at each step but may stop at a local optimum."
       },
       {
-        "statement": "A codeword stores four data bits in front and three parity bits after them.",
-        "answer": true,
-        "explanation": "The message can be read directly from the systematic part when the decoder finds no error."
-      },
-      {
-        "statement": "In standard textbooks, uncoded signalling is called Block code.",
+        "statement": "If a source is sent over a noisy channel, separating compression from channel coding must increase the achievable distortion.",
         "answer": false,
-        "explanation": "Successive blocks are encoded separately, as in Hamming and many algebraic codes."
+        "explanation": "For a single memoryless link, separation is asymptotically optimal."
       },
       {
-        "statement": "Each new input bit shifts into a register and two parity streams are formed from the bits currently stored.",
+        "statement": "For a Gaussian source with squared error, the rate is zero once D is at least the variance.",
         "answer": true,
-        "explanation": "Shift-register memory ties each output to several input bits, and Viterbi decoding searches the resulting trellis."
+        "explanation": "Reproducing every sample by the mean already gives distortion σ²."
       },
       {
-        "statement": "In standard textbooks, repeating the same bit in adjacent positions on purpose is called Interleaving.",
+        "statement": "Among sources of equal variance, the Gaussian is the easiest to describe under squared error.",
         "answer": false,
-        "explanation": "A code that corrects scattered errors can then handle a burst after the symbols are restored to order."
+        "explanation": "It is the hardest: it needs the highest rate for a given distortion."
       },
       {
-        "statement": "Thermal motion of electrons in a receiver adds a small random voltage to every sample.",
+        "statement": "A code that achieves the rate distortion limit must assign a different codeword to every source sequence.",
+        "answer": false,
+        "explanation": "Many source sequences share one reproduction word; that is how rate is saved at the cost of distortion."
+      },
+      {
+        "statement": "Strong typicality requires the empirical frequency of each symbol to be close to its true probability.",
         "answer": true,
-        "explanation": "Noise is unpredictable and is not part of the intended signal or the code's deliberate redundancy."
+        "explanation": "It also forbids symbols of probability zero, and it applies to finite alphabets."
+      },
+      {
+        "statement": "The function R(D) increases as the allowed distortion D becomes larger.",
+        "answer": false,
+        "explanation": "A looser requirement needs no more bits, so R(D) does not increase."
       }
     ],
     "11": [
       {
-        "statement": "When event A has probability 1/2 and event B has probability 1/16. Which event carries more self-information, the correct result is event A.",
-        "answer": false,
-        "explanation": "The rarer event has the larger self-information."
-      },
-      {
-        "statement": "When a source symbol is certain to be the same value every time. What is that source's entropy, the correct result is infinite.",
-        "answer": false,
-        "explanation": "A source with no uncertainty has entropy zero."
-      },
-      {
-        "statement": "When for a coin, binary entropy is largest when the probability of heads equals The value, the correct result is 0.5.",
+        "statement": "An estimator that meets the Cramér-Rao bound with equality is called efficient.",
         "answer": true,
-        "explanation": "A fair binary source is the most uncertain, so its entropy peaks at one half."
+        "explanation": "Such an estimator has the smallest variance possible among unbiased estimators."
       },
       {
-        "statement": "When two fair coins are independent. How many bits of joint entropy do the two tosses have, the correct result is 2 bits.",
-        "answer": true,
-        "explanation": "Independent fair bits add, so the pair has two bits of joint entropy."
-      },
-      {
-        "statement": "When y is an exact copy of X. Once Y is observed, how much uncertainty about X remains, the correct result is one extra bit.",
+        "statement": "The Chernoff information changes with the prior probabilities of the two hypotheses, even as n grows.",
         "answer": false,
-        "explanation": "Knowing an exact copy removes all uncertainty, so the conditional entropy is zero."
+        "explanation": "The effect of nonzero priors disappears from the exponent for large n."
       },
       {
-        "statement": "When x and Y are independent fair bits. How much mutual information do they share, the correct result is half a bit.",
+        "statement": "A biased estimator can have a smaller mean squared error than every efficient unbiased one in some cases.",
+        "answer": true,
+        "explanation": "Mean squared error is variance plus squared bias, so a small bias may buy a large drop in variance."
+      },
+      {
+        "statement": "The method of types applies directly to any continuous alphabet with the same polynomial bound on types.",
         "answer": false,
-        "explanation": "Independent variables reveal nothing about each other, so mutual information is zero."
+        "explanation": "It relies on a finite alphabet, so that the number of types is polynomial in n."
       },
       {
-        "statement": "Z already fixes everything X and Y share, so they are independent once Z is known. Their conditional mutual information is:. The correct outcome is zero.",
-        "answer": true,
-        "explanation": "If nothing remains between X and Y after Z is known, conditional mutual information is zero."
-      },
-      {
-        "statement": "When h(X) is 1 bit and H(Y|X) is 0.5 bit. In this case the joint entropy H(X,Y), the correct result is 1.5 bits.",
-        "answer": true,
-        "explanation": "The chain rule adds H(X) and H(Y|X), giving 1.5 bits."
-      },
-      {
-        "statement": "When a code is designed for distribution q while the source really follows p. Which quantity is the extra bit cost, the correct result is a symmetric Euclidean distance.",
+        "statement": "The number of sequences in the type class of P is about 2^(n D(P||Q)).",
         "answer": false,
-        "explanation": "The penalty for assuming the wrong distribution is the KL divergence."
+        "explanation": "It is about 2^(nH(P)). D(P||Q) governs the class probability under Q."
       },
       {
-        "statement": "When symbols are drawn from p but encoded with ideal code lengths for a different distribution q. The average length is that, the correct result is cross-entropy.",
+        "statement": "The Cramér-Rao inequality guarantees that some unbiased estimator always reaches the bound.",
+        "answer": false,
+        "explanation": "It is only a lower bound; for many families no estimator attains it."
+      },
+      {
+        "statement": "Relative entropy between distributions bounds their L1 distance, so D near zero forces the distributions to be close.",
         "answer": true,
-        "explanation": "The average length of a code matched to the wrong distribution is cross-entropy."
+        "explanation": "Pinsker-type inequality: D ≥ (1/(2 ln 2)) ||P1 - P2||₁², with D in bits."
+      },
+      {
+        "statement": "Universal source coding by types needs the source distribution in order to choose the set of sequences to encode.",
+        "answer": false,
+        "explanation": "It only needs the rate R: it encodes sequences whose type entropy is low enough."
+      },
+      {
+        "statement": "In Sanov's theorem, the dominant contribution comes from the point of the set E that is farthest from Q.",
+        "answer": false,
+        "explanation": "It comes from the closest point P*, which minimizes D(P||Q)."
+      },
+      {
+        "statement": "An estimator is consistent if it converges in probability to the true parameter as the sample size grows.",
+        "answer": true,
+        "explanation": "This is the standard definition of consistency."
+      },
+      {
+        "statement": "For large n, the empirical distribution of an i.i.d. sample is close to the true distribution with high probability.",
+        "answer": true,
+        "explanation": "D(type||Q) tends to 0 with probability 1, a form of the law of large numbers."
+      },
+      {
+        "statement": "The log-likelihood ratio of an i.i.d. sample can be written as a difference of two relative entropies to the sample's type.",
+        "answer": true,
+        "explanation": "log(P1/P2) = n[D(Px||P2) - D(Px||P1)]."
+      },
+      {
+        "statement": "Fisher information becomes smaller when more independent samples are observed.",
+        "answer": false,
+        "explanation": "It adds: n i.i.d. samples carry n times the information of one."
+      },
+      {
+        "statement": "All sequences of the same type have the same probability under an i.i.d. distribution.",
+        "answer": true,
+        "explanation": "The probability is a product that depends only on how often each symbol appears."
+      },
+      {
+        "statement": "The two error probabilities of a test cannot in general both be made smaller by moving the likelihood threshold.",
+        "answer": true,
+        "explanation": "Raising the threshold reduces one kind of error and increases the other."
       }
     ],
     "12": [
       {
-        "statement": "When a memoryless source has symbol entropy H. What is its entropy rate per symbol, the correct result is twice H.",
-        "answer": false,
-        "explanation": "With no dependence between symbols, the entropy rate equals the single-symbol entropy."
-      },
-      {
-        "statement": "When each symbol is drawn independently from the same three-symbol distribution. Which source model is that, the correct result is a binary symmetric channel.",
-        "answer": false,
-        "explanation": "Independent identical draws from a finite alphabet are a discrete memoryless source."
-      },
-      {
-        "statement": "When a program assigns short bit strings to common letters before any noise protection is added. The task is that, the correct result is source coding.",
+        "statement": "The entropy rate of a stationary Gaussian process equals the limit of h(Xn | Xn-1, ..., X1).",
         "answer": true,
-        "explanation": "Compressing the source into fewer bits is source coding."
+        "explanation": "As for discrete processes, the two definitions agree under stationarity."
       },
       {
-        "statement": "When a memoryless source has entropy 0.5 bit per symbol. The average lossless length is impossible, the correct result is 0.2 bit per symbol.",
-        "answer": true,
-        "explanation": "The source coding theorem forbids a lossless average below the entropy."
-      },
-      {
-        "statement": "When a coder repeatedly combines the two rarest remaining symbols until one tree remains. Which algorithm is that, the correct result is a non-prefix code.",
+        "statement": "Burg's theorem only compares processes that are already Gaussian and Markov.",
         "answer": false,
-        "explanation": "Merging least probable symbols is the Huffman construction."
+        "explanation": "It compares all processes meeting the autocorrelation constraints; Gauss-Markov form is the result."
       },
       {
-        "statement": "When codewords are 0, 10, and 11. Can the decoder tell when each word ends without lookahead, the correct result is no, because 0 prefixes 10.",
+        "statement": "A die whose only constraint is that its probabilities sum to 1 has maximum entropy when uniform.",
+        "answer": true,
+        "explanation": "With no other information, each face gets probability 1/6."
+      },
+      {
+        "statement": "A maximum entropy distribution exists for every set of moment constraints that some density can satisfy.",
         "answer": false,
-        "explanation": "No codeword prefixes another, so the set is instantaneously decodable."
+        "explanation": "Sometimes the supremum is not attained, as can happen with three moment constraints."
       },
       {
-        "statement": "When proposed binary lengths are 1, 2, 2, and 2. Can they belong to a prefix code, the correct result is no.",
+        "statement": "The maximum entropy density is unique when a density of exponential form satisfies the constraints.",
         "answer": true,
-        "explanation": "One half plus three quarters is greater than one, so Kraft's inequality fails."
+        "explanation": "Any other feasible density has strictly smaller entropy unless it equals it almost everywhere."
       },
       {
-        "statement": "When a four-symbol source has entropy 1 bit, while equal-length coding would use 2 bits. How much source redundancy is that, the correct result is 1 bit.",
+        "statement": "Fixing the marginals of two variables, their joint entropy is largest when they are independent.",
         "answer": true,
-        "explanation": "Redundancy is log of the alphabet size minus entropy, here 2 minus 1."
+        "explanation": "H(X,Y) ≤ H(X) + H(Y), with equality under independence."
       },
       {
-        "statement": "When a compressed file must expand to the exact original essay, with no missing characters. Which compression class is required, the correct result is lossy compression.",
+        "statement": "The proof that the exponential-form density maximizes entropy relies on the Cramér-Rao inequality.",
         "answer": false,
-        "explanation": "Exact reconstruction requires lossless compression."
+        "explanation": "It relies on the nonnegativity of relative entropy D(g||f) ≥ 0."
       },
       {
-        "statement": "When an image coder throws away detail the eye rarely notices and cannot restore the exact pixels. The class is that, the correct result is lossy compression.",
+        "statement": "Maximum entropy spectral estimation sets all autocorrelations beyond lag p to zero.",
+        "answer": false,
+        "explanation": "It extends them according to the autoregressive model, so they are generally nonzero."
+      },
+      {
+        "statement": "Maximum entropy spectral estimation assumes as little as possible beyond the constraints that are given.",
         "answer": true,
-        "explanation": "Intentional irreversible loss of detail is lossy compression."
+        "explanation": "It picks the most random process consistent with the known correlations."
+      },
+      {
+        "statement": "The maximum entropy spectrum under finitely many autocorrelation constraints has the form σ² / |1 + Σ ak e^(-ikλ)|².",
+        "answer": true,
+        "explanation": "This is the spectrum of an autoregressive Gaussian process."
+      },
+      {
+        "statement": "Under autocorrelation constraints, a non-Gaussian process can have a higher entropy rate than the best Gaussian one.",
+        "answer": false,
+        "explanation": "For a given covariance, the Gaussian maximizes entropy."
       }
     ],
     "13": [
       {
-        "statement": "When designers want the minimum bits per sample for a Gaussian source at a stated mean squared error. Which theory sets that limit, the correct result is the Kraft inequality.",
-        "answer": false,
-        "explanation": "The rate-distortion function is the minimum rate for a given distortion."
-      },
-      {
-        "statement": "When a compressor discovers repeated phrases in the file and never receives a symbol probability table. Which family is that, the correct result is huffman coding.",
-        "answer": false,
-        "explanation": "Dictionary parsing without prior probabilities is Lempel-Ziv coding."
-      },
-      {
-        "statement": "When for a biased coin, the all-heads string is most probable but lies outside the set of sequences we usually see. The set do the usual sequences form, the correct result is the typical set.",
+        "statement": "A two-pass compression method first learns the statistics from the data and then encodes it using them.",
         "answer": true,
-        "explanation": "Sequences with probability near two to the minus nH form the typical set."
+        "explanation": "One-pass methods instead learn the distribution while encoding."
       },
       {
-        "statement": "When as n grows, a memoryless source's probability concentrates on about 2^(nH) similarly likely sequences. The property says that, the correct result is asymptotic equipartition property.",
-        "answer": true,
-        "explanation": "Concentration on about 2^(nH) typical sequences is the asymptotic equipartition property."
-      },
-      {
-        "statement": "When each output depends only on the current input, with the same flip probability every use. Which channel model is that, the correct result is a channel with inter-symbol memory.",
+        "statement": "Arithmetic coding must wait until the whole sequence has arrived before emitting any bit.",
         "answer": false,
-        "explanation": "Independent uses with fixed transitions form a discrete memoryless channel."
+        "explanation": "It can output leading bits as soon as they are fixed by the current interval."
       },
       {
-        "statement": "When a noiseless channel takes one binary input and delivers it unchanged. What is its Shannon capacity per use, the correct result is 0.5 bit.",
+        "statement": "The number of phrases in a distinct parsing of a binary string of length n grows roughly in proportion to n.",
         "answer": false,
-        "explanation": "A perfect binary use conveys one bit, which is the capacity."
+        "explanation": "It is at most about n / log n, since there are not enough distinct short phrases."
       },
       {
-        "statement": "When a channel has capacity 0.5 bit per use. The rate can long codes make arbitrarily reliable, the correct result is 0.4 bit per use.",
-        "answer": true,
-        "explanation": "Only rates below capacity are guaranteed to be reliable by the noisy-channel coding theorem."
-      },
-      {
-        "statement": "When each bit is flipped independently with probability one half and never erased. In this case the channel capacity per use, the correct result is 0 bits.",
-        "answer": true,
-        "explanation": "A binary symmetric channel that flips half the bits conveys no information."
-      },
-      {
-        "statement": "When a binary erasure channel erases 20 percent of bits and delivers the rest perfectly. What is its capacity per use, the correct result is 1 bit.",
+        "statement": "Sliding-window Lempel-Ziv can find a match anywhere in the whole past, however small its window is.",
         "answer": false,
-        "explanation": "Binary erasure capacity is one minus the erasure probability, here 0.8 bit."
+        "explanation": "Matches must start inside the window; older data is no longer available."
       },
       {
-        "statement": "When each received sample is the sent value plus an independent normal variable of constant variance. The noise model is that, the correct result is additive white Gaussian noise.",
+        "statement": "Huffman coding of single symbols needs a known distribution to be optimal.",
         "answer": true,
-        "explanation": "Independent added Gaussian samples are additive white Gaussian noise."
+        "explanation": "With an unknown or changing source, universal methods are used instead."
+      },
+      {
+        "statement": "In LZ78, the decoder can rebuild the phrase dictionary from the compressed stream itself.",
+        "answer": true,
+        "explanation": "Each pair refers only to earlier phrases, so no dictionary needs to be sent."
+      },
+      {
+        "statement": "For a parametric i.i.d. family with finitely many parameters, the redundancy per symbol can be driven to zero.",
+        "answer": true,
+        "explanation": "Total redundancy grows like log n, which divided by n vanishes."
+      },
+      {
+        "statement": "LZ78 optimality holds almost surely, not only on average, for stationary ergodic sources.",
+        "answer": true,
+        "explanation": "The lim sup of compressed bits per symbol is at most H with probability 1."
+      },
+      {
+        "statement": "The minimax redundancy is smaller than the average-case capacity of the parameter-to-data channel.",
+        "answer": false,
+        "explanation": "By the minimax theorem the two are equal."
+      },
+      {
+        "statement": "The ideal code length for a sequence under model p is log(1/p(sequence)) bits.",
+        "answer": true,
+        "explanation": "Arithmetic coding comes within about 2 bits of it for the whole sequence."
+      },
+      {
+        "statement": "In arithmetic coding, a more probable sequence gets a wider interval and needs fewer bits.",
+        "answer": true,
+        "explanation": "About log(1/width) bits are enough to pick out a point in the interval."
+      },
+      {
+        "statement": "The redundancy of a code for a known distribution must grow without bound as the block length grows.",
+        "answer": false,
+        "explanation": "With the distribution known, Shannon-type coding loses at most about 1 or 2 bits for the whole block."
+      },
+      {
+        "statement": "Lempel-Ziv algorithms need the source probabilities as an input before compression starts.",
+        "answer": false,
+        "explanation": "They work on the symbols alone and adapt to the data."
+      },
+      {
+        "statement": "A universal code can be judged by regret: the extra bits compared with the best code in a reference class.",
+        "answer": true,
+        "explanation": "Minimax regret minimizes the worst-case value of this excess."
+      },
+      {
+        "statement": "Asymptotic optimality means that Lempel-Ziv beats Huffman coding on every short file.",
+        "answer": false,
+        "explanation": "The guarantee is about long sequences; short files can even expand."
       }
     ],
     "14": [
       {
-        "statement": "When a designer may widen a Gaussian channel's bandwidth or raise its signal-to-noise ratio. Which theorem says both can raise capacity, the correct result is source coding theorem.",
+        "statement": "Ω can be computed to any accuracy by a finite algorithm.",
         "answer": false,
-        "explanation": "Bandwidth and signal-to-noise ratio set Gaussian capacity through the Shannon-Hartley theorem."
+        "explanation": "That would solve the halting problem, so Ω is noncomputable."
       },
       {
-        "statement": "When before modulation, a transmitter adds parity so the receiver can repair bit flips. Which task is that, the correct result is modulation.",
+        "statement": "There exists, for each length n, at least one binary string that cannot be compressed below n bits.",
+        "answer": true,
+        "explanation": "There are 2^n strings but fewer than 2^n shorter programs."
+      },
+      {
+        "statement": "A monkey typing random bits into a computer is as unlikely to produce a simple string as to produce a random one of equal length.",
         "answer": false,
-        "explanation": "Adding redundancy against channel errors is channel coding."
+        "explanation": "Simple strings have short programs, so they are far more likely to be printed."
       },
       {
-        "statement": "When a block code sends 7 bits for every 4 information bits. In this case its code rate, the correct result is 4/7.",
-        "answer": true,
-        "explanation": "Code rate is information symbols over transmitted symbols, so 4/7."
-      },
-      {
-        "statement": "When compare 10110 with 10011. In this case the Hamming distance, the correct result is 2.",
-        "answer": true,
-        "explanation": "The strings differ in the third and fifth positions, so the distance is 2."
-      },
-      {
-        "statement": "When a code's closest distinct codewords differ in three positions. How many errors can it correct, the correct result is 3.",
+        "statement": "Occam's razor in algorithmic terms gives the highest universal probability to the longest explanations.",
         "answer": false,
-        "explanation": "A minimum distance of 3 corrects one error, because floor of (3-1)/2 is 1."
+        "explanation": "Short programs have far greater weight 2^-length."
       },
       {
-        "statement": "When even parity is applied to data bits 1011. What parity bit should be appended, the correct result is 2.",
+        "statement": "An integer n can be described with about log n bits plus lower-order terms.",
+        "answer": true,
+        "explanation": "Its binary form has about log n bits, plus a little to mark where it ends."
+      },
+      {
+        "statement": "A description of a string that uses a simulator for another machine costs only a fixed number of extra bits.",
+        "answer": true,
+        "explanation": "This is exactly why different universal computers give nearly the same complexity."
+      },
+      {
+        "statement": "In an incompressible infinite binary sequence, the proportion of ones tends to 1/2.",
+        "answer": true,
+        "explanation": "A biased proportion would allow a shorter description, contradicting incompressibility."
+      },
+      {
+        "statement": "For any computable distribution p, K(x) is at most log(1/p(x)) plus a constant depending on p.",
+        "answer": true,
+        "explanation": "A program can contain the description of p and the Shannon-Fano codeword of x."
+      },
+      {
+        "statement": "A long string that looks complicated, such as the first million bits of π, must have high Kolmogorov complexity.",
         "answer": false,
-        "explanation": "Three ones are odd, so the even-parity bit must be 1."
+        "explanation": "A short program computes π, so its complexity given the length is small."
       },
       {
-        "statement": "When each bit is sent three times and decoded by majority vote. How many bit errors in a triple can this correct, the correct result is 1.",
-        "answer": true,
-        "explanation": "A length-3 repetition code corrects one error and fails if two copies are wrong."
-      },
-      {
-        "statement": "When four data bits are encoded as seven bits that can correct any single flip. The code family is that, the correct result is hamming code.",
-        "answer": true,
-        "explanation": "The binary (7,4) single-error-correcting code is a Hamming code."
-      },
-      {
-        "statement": "When a checksum fails and the receiver asks for a retransmission instead of guessing the data. Which capability was used, the correct result is power control.",
+        "statement": "The additive constant in the invariance theorem grows with the length of the string being described.",
         "answer": false,
-        "explanation": "Noticing corruption without repairing it is error detection."
+        "explanation": "It depends only on the two computers, the cost of simulating one on the other."
       },
       {
-        "statement": "When a decoder uses a syndrome to flip one wrong bit and delivers the original data. The capability is that, the correct result is error correction.",
+        "statement": "Most binary strings of length n can be compressed to less than half their length.",
+        "answer": false,
+        "explanation": "Only a vanishing fraction can; almost all strings are nearly incompressible."
+      },
+      {
+        "statement": "Kolmogorov complexity can be computed exactly by running all programs up to length |x| + c one after another.",
+        "answer": false,
+        "explanation": "Some never halt, and we cannot know which, so this search cannot be completed with certainty."
+      },
+      {
+        "statement": "The Kolmogorov complexity of an object does not require a probability distribution over objects.",
         "answer": true,
-        "explanation": "Restoring the transmitted codeword is error correction."
+        "explanation": "It is defined from the object itself and a universal computer."
+      },
+      {
+        "statement": "Kolmogorov complexity is mainly a theoretical tool, since shortest programs cannot be found in general.",
+        "answer": true,
+        "explanation": "In practice people use short, but not provably shortest, descriptions."
+      },
+      {
+        "statement": "Knowing the first n bits of Ω would allow deciding whether any program shorter than n bits halts.",
+        "answer": true,
+        "explanation": "Run programs in parallel until the halting weight reaches the known n-bit value."
       }
     ],
     "15": [
       {
-        "statement": "When the parity checks on a received word all pass, producing an all-zero check result. What does that result say, the correct result is the source entropy is zero.",
-        "answer": false,
-        "explanation": "A zero syndrome means the received word satisfies every parity check."
-      },
-      {
-        "statement": "When a receiver quantises the channel output before decoding. Can that quantised value carry more information about the input than the raw output, the correct result is only on a noiseless channel.",
-        "answer": false,
-        "explanation": "The data processing inequality says post-processing cannot create new information about the input."
-      },
-      {
-        "statement": "When a decoder is wrong on half of the blocks. Can the remaining uncertainty about the input be nearly zero, the correct result is no.",
+        "statement": "In the two-user Gaussian interference channel with very strong interference, the interference need not reduce capacity.",
         "answer": true,
-        "explanation": "Fano's inequality links a large error probability to leftover uncertainty."
+        "explanation": "Each receiver can first decode the strong interferer and subtract it."
       },
       {
-        "statement": "When a continuous noise variable has a very small variance and its differential entropy is negative. Is that possible, the correct result is yes.",
+        "statement": "In a degraded broadcast channel, the better receiver can also decode the message meant for the worse receiver.",
         "answer": true,
-        "explanation": "Differential entropy is not discrete entropy and may be negative."
+        "explanation": "It gets a less noisy signal, so it can decode that message and subtract it."
       },
       {
-        "statement": "When an analogue sample is replaced by the nearest of 256 levels before it is coded. Which operation made it discrete, the correct result is linear filtering.",
+        "statement": "The capacity region of a broadcast channel without feedback depends only on the conditional marginals p(y1|x) and p(y2|x).",
+        "answer": true,
+        "explanation": "Each receiver's error probability depends only on its own marginal channel."
+      },
+      {
+        "statement": "With feedback, the capacity region of a multiple-access channel can be larger than without it.",
+        "answer": true,
+        "explanation": "Feedback lets the senders cooperate, unlike in the single-user memoryless case."
+      },
+      {
+        "statement": "The capacity of the general relay channel is known in closed form.",
         "answer": false,
-        "explanation": "Replacing a continuous amplitude by a finite level is quantisation."
+        "explanation": "It is known for special cases such as degraded relays; in general only bounds exist."
       },
       {
-        "statement": "When a codeword begins with the original data bits and appends parity. Which structural property is that, the correct result is a nonsystematic mix.",
+        "statement": "Source-channel separation is optimal for sending any correlated sources over any multiple-access channel.",
         "answer": false,
-        "explanation": "Unchanged information bits plus parity means the code is systematic."
+        "explanation": "Correlated sources can help the users cooperate on the channel, so separation can be strictly suboptimal."
       },
       {
-        "statement": "When each group of k bits is encoded alone into n bits, with no dependence on earlier groups. The code class is that, the correct result is block code.",
-        "answer": true,
-        "explanation": "Independent mapping of fixed blocks is a block code."
-      },
-      {
-        "statement": "When each output depends on the new bit and several previous bits held in a shift register. The code class is that, the correct result is convolutional code.",
-        "answer": true,
-        "explanation": "Parity from a sliding encoder memory is a convolutional code."
-      },
-      {
-        "statement": "When a fade corrupts 20 consecutive symbols, but after reordering they fall into separate correctable positions. Which technique did that, the correct result is huffman sorting.",
+        "statement": "The capacity region of the general broadcast channel is completely known.",
         "answer": false,
-        "explanation": "Spreading a burst into isolated errors is interleaving."
+        "explanation": "It is known only in special cases, such as degraded channels."
       },
       {
-        "statement": "When a receiver records a random voltage from electron motion even while the transmitter is silent. The disturbance is that, the correct result is noise.",
+        "statement": "A general theory giving the capacity of every multiuser network is still not available.",
         "answer": true,
-        "explanation": "An unwanted random disturbance at the receiver is noise."
+        "explanation": "Only special cases such as the multiple-access channel are fully solved."
+      },
+      {
+        "statement": "In a multiple-access channel, a rate pair is achievable whenever each rate is below that user's single-user bound.",
+        "answer": false,
+        "explanation": "The sum rate must also be below I(X1, X2; Y)."
+      },
+      {
+        "statement": "Slepian-Wolf coding requires the two encoders to talk to each other to exploit the correlation.",
+        "answer": false,
+        "explanation": "The encoders work separately; only the decoder uses the joint statistics."
+      },
+      {
+        "statement": "The capacity region of a multiple-access channel is the closed convex hull of the pentagons from independent input distributions.",
+        "answer": true,
+        "explanation": "The users cannot coordinate their symbols, so p(x1, x2) = p(x1)p(x2)."
+      },
+      {
+        "statement": "In a Gaussian multiple-access channel with many equal-power users, the total capacity stays bounded as users are added.",
+        "answer": false,
+        "explanation": "The sum rate 0.5·log(1 + mP/N) grows without bound with m."
+      },
+      {
+        "statement": "The cut-set bound may be loose, so meeting it is not guaranteed by any coding scheme.",
+        "answer": true,
+        "explanation": "It is only an outer bound on achievable rates."
+      },
+      {
+        "statement": "Time-division between two users is optimal for every Gaussian broadcast channel.",
+        "answer": false,
+        "explanation": "With different noise levels, superposition coding does strictly better than time sharing."
+      },
+      {
+        "statement": "In the Gaussian multiple-access channel, successive decoding can reach the maximum sum rate.",
+        "answer": true,
+        "explanation": "It reaches a corner point of the region, where R1 + R2 = C((P1 + P2)/N)."
+      }
+    ],
+    "16": [
+      {
+        "statement": "A log-optimal portfolio is guaranteed to give the most wealth after a single day.",
+        "answer": false,
+        "explanation": "Its optimality is in expected log or long-run growth; on one day others may do better."
+      },
+      {
+        "statement": "The general AEP for ergodic processes requires the variables to be independent.",
+        "answer": false,
+        "explanation": "It holds for stationary ergodic processes with dependence."
+      },
+      {
+        "statement": "The set of log-optimal portfolios is convex.",
+        "answer": true,
+        "explanation": "W(b) is concave on the simplex, so its maximizers form a convex set."
+      },
+      {
+        "statement": "In a stationary market with memory, the best growth rate is obtained with one fixed portfolio chosen in advance.",
+        "answer": false,
+        "explanation": "The optimal strategy depends on the past, using the conditional distribution of the next day."
+      },
+      {
+        "statement": "Competitive optimality shows the log-optimal portfolio also does well in one-period comparisons after a fair randomization.",
+        "answer": true,
+        "explanation": "With independent uniform randomization, no rival exceeds it with probability above 1/2."
+      },
+      {
+        "statement": "Maximizing expected wealth and maximizing expected log wealth can lead to very different portfolios.",
+        "answer": true,
+        "explanation": "Expected wealth favours putting all into one stock, which can give a poor or ruinous growth rate."
+      },
+      {
+        "statement": "Following the log-optimal portfolio, the expected fraction of wealth in each stock changes from start to end of a day.",
+        "answer": false,
+        "explanation": "It stays at b*i for held stocks, much like proportional gambling."
+      },
+      {
+        "statement": "In a market of one volatile stock and cash, rebalancing can grow wealth although neither asset alone grows.",
+        "answer": true,
+        "explanation": "With doubling or halving and cash, a half-half mix has positive growth."
+      },
+      {
+        "statement": "For any other portfolio, the expected wealth ratio E[S/S*] relative to the log-optimal one is at most 1.",
+        "answer": true,
+        "explanation": "This follows from the Kuhn-Tucker conditions."
+      },
+      {
+        "statement": "For a stationary market, the conditional optimal growth rate given more past does not decrease.",
+        "answer": true,
+        "explanation": "More information can only help, so it increases to a limit."
+      },
+      {
+        "statement": "The universal portfolio needs to know the probability distribution of price relatives.",
+        "answer": false,
+        "explanation": "It works for arbitrary sequences and uses only past prices."
+      },
+      {
+        "statement": "A universal portfolio can be viewed as splitting initial money among many constant rebalanced funds.",
+        "answer": true,
+        "explanation": "Its total wealth is the average of the funds' wealth."
+      },
+      {
+        "statement": "In the long run, a causal investor can beat the log-optimal investor's growth exponent with positive probability in an i.i.d. market.",
+        "answer": false,
+        "explanation": "lim sup (1/n) log(Sn/S*n) ≤ 0 with probability 1."
+      },
+      {
+        "statement": "Side information that is independent of the market cannot increase the optimal growth rate.",
+        "answer": true,
+        "explanation": "The increase is at most I(X;Y), which is zero."
+      },
+      {
+        "statement": "The log-optimal portfolio is found by putting all money in the stock with the highest expected price relative.",
+        "answer": false,
+        "explanation": "It maximizes E log(b·X), which usually means spreading wealth across stocks."
+      }
+    ],
+    "17": [
+      {
+        "statement": "The bound h(X1,...,Xn) ≤ Σ h(Xi) is an equality when the variables are strongly correlated.",
+        "answer": false,
+        "explanation": "Equality holds when they are independent. Strong correlation makes the joint entropy much smaller."
+      },
+      {
+        "statement": "For a Gaussian scalar variable, Fisher information (location) times entropy power equals 1.",
+        "answer": true,
+        "explanation": "J = 1/σ² and the entropy power is σ²."
+      },
+      {
+        "statement": "For independent X and Y with given differential entropies, h(X+Y) is smallest when both are Gaussian with proportional covariances.",
+        "answer": true,
+        "explanation": "This is the equality case of the entropy power inequality."
+      },
+      {
+        "statement": "Relative entropy D(p||q) is concave in the pair (p, q).",
+        "answer": false,
+        "explanation": "It is convex in the pair, a consequence of the log sum inequality."
+      },
+      {
+        "statement": "Data processing implies that in a Markov chain X → Y → Z, H(X|Y) is at most H(X|Z).",
+        "answer": true,
+        "explanation": "Since I(X;Y) ≥ I(X;Z), less uncertainty about X remains given Y."
+      },
+      {
+        "statement": "The entropy power of a Gaussian scalar variable equals its standard deviation.",
+        "answer": false,
+        "explanation": "With the usual normalization 2^(2h)/(2πe), it equals the variance."
+      },
+      {
+        "statement": "Han's inequality says every single larger subset has a lower entropy per element than every smaller one.",
+        "answer": false,
+        "explanation": "The monotonicity holds for averages over all subsets of a size, not for each individual subset."
+      },
+      {
+        "statement": "The Rényi entropy of order 0 of a density equals its Fisher information.",
+        "answer": false,
+        "explanation": "It equals the log of the measure (volume) of the support set."
+      },
+      {
+        "statement": "Entropy power is at most the variance for any scalar random variable with a density.",
+        "answer": true,
+        "explanation": "The Gaussian has the largest entropy for a given variance."
+      },
+      {
+        "statement": "The nonnegativity of relative entropy can be derived from the log sum inequality.",
+        "answer": true,
+        "explanation": "Apply it with ai = p(i) and bi = q(i), so that a = b = 1."
+      },
+      {
+        "statement": "Fisher information of a sum of independent variables is at least the sum of their Fisher informations.",
+        "answer": false,
+        "explanation": "The inequality runs the other way: 1/J(X+Y) ≥ 1/J(X) + 1/J(Y)."
+      },
+      {
+        "statement": "For positive definite K1 and K2 of the same size, |K1 + K2| ≥ |K1|.",
+        "answer": true,
+        "explanation": "Adding independent Gaussian noise cannot reduce entropy, so the determinant cannot shrink."
+      },
+      {
+        "statement": "The determinant inequality |K1 + K2| ≤ |K1| + |K2| holds for all positive definite matrices.",
+        "answer": false,
+        "explanation": "Minkowski's inequality goes the other way: |K1+K2|^(1/n) ≥ |K1|^(1/n) + |K2|^(1/n)."
+      },
+      {
+        "statement": "Several matrix determinant inequalities can be proved by applying entropy inequalities to Gaussian vectors.",
+        "answer": true,
+        "explanation": "The Gaussian entropy is (1/2) log((2πe)^n |K|)."
+      },
+      {
+        "statement": "For a finite alphabet, log|X| - H(X) equals the relative entropy from p to the uniform distribution.",
+        "answer": true,
+        "explanation": "Writing out D(p||u) with u = 1/|X| gives exactly this, which shows H(X) ≤ log|X|."
       }
     ]
   }

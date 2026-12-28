@@ -1,1684 +1,1845 @@
 {
   "subjectId": "networking-fundamentals",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "question": "Which OSI layer is responsible for routing?",
+        "question": "What is the minimum needed for something to count as a network?",
         "options": [
-          "Data link",
-          "Network",
-          "Transport",
-          "Session"
+          "One computer that holds an IP address and a network card",
+          "A server and at least one client computer joined by a switch",
+          "Two or more endpoint devices communicating over a shared medium",
+          "Several computers that are all connected to the Internet"
         ],
-        "correctAnswer": "Network",
-        "explanation": "The network layer (layer 3) routes packets between networks."
+        "correctAnswer": "Two or more endpoint devices communicating over a shared medium",
+        "explanation": "A network only needs two or more endpoints that can communicate through some medium. No server, switch or Internet connection is required."
       },
       {
-        "question": "Which protocol guarantees reliable, ordered delivery?",
+        "question": "A company publishes a staff portal that only its own employees can reach on the internal network. What is this?",
         "options": [
-          "UDP",
-          "TCP",
-          "IP",
-          "ICMP"
+          "An intranet",
+          "An extranet",
+          "An internet",
+          "A perimeter network"
         ],
-        "correctAnswer": "TCP",
-        "explanation": "TCP uses acknowledgements, retransmission and sequence numbers."
+        "correctAnswer": "An intranet",
+        "explanation": "An intranet is a private network service for the members of one organization."
       },
       {
-        "question": "What is the default port for HTTPS?",
+        "question": "A manufacturer lets two trusted suppliers log in to check stock levels on one internal system. What has the manufacturer created?",
         "options": [
-          "21",
-          "80",
-          "443",
-          "8080"
+          "A local intranet security zone",
+          "An intranet",
+          "An extranet",
+          "A demilitarized zone open to the public"
         ],
-        "correctAnswer": "443",
-        "explanation": "HTTPS uses port 443; HTTP uses port 80."
+        "correctAnswer": "An extranet",
+        "explanation": "An extranet extends limited parts of an internal network to authorized outside organizations."
       },
       {
-        "question": "How many bits are in an IPv4 address?",
+        "question": "What is the difference between \"an internet\" and \"the Internet\"?",
         "options": [
-          "16",
-          "32",
-          "64",
-          "128"
+          "An internet is any set of joined networks; the Internet is the global public one",
+          "An internet uses only cables; the Internet also includes wireless links",
+          "An internet is another name for the web; the Internet is the hardware under it",
+          "An internet is private to one company; the Internet is shared by business partners"
         ],
-        "correctAnswer": "32",
-        "explanation": "IPv4 addresses are 32 bits, written as four octets."
+        "correctAnswer": "An internet is any set of joined networks; the Internet is the global public one",
+        "explanation": "Connecting separate networks forms an internetwork (an internet). The Internet, with a capital I, is the worldwide public internetwork."
       },
       {
-        "question": "Which device forwards frames using MAC addresses?",
+        "question": "Which identifier is normally built into a network interface by its manufacturer?",
         "options": [
-          "Router",
-          "Switch",
-          "Repeater",
-          "Modem"
+          "MAC address",
+          "Hostname",
+          "IP address",
+          "Port number"
         ],
-        "correctAnswer": "Switch",
-        "explanation": "Switches work at layer 2 and use MAC addresses."
+        "correctAnswer": "MAC address",
+        "explanation": "The MAC address is assigned to the interface by its maker, although software can override it. IP addresses and hostnames are configured."
       },
       {
-        "question": "DNS translates:",
+        "question": "A network has only a firewall at its edge. One internal PC is infected and attacks another PC on the same subnet. Why is the attack not blocked?",
         "options": [
-          "IP addresses to MAC addresses",
-          "Domain names to IP addresses",
-          "Analog signals to digital",
-          "Ports to services"
+          "The firewall trusts any packet that has a private source address and drops it later",
+          "The traffic between the two PCs never passes through the edge firewall",
+          "Edge firewalls only inspect traffic that uses encrypted protocols",
+          "Edge firewalls filter by MAC address and both PCs have valid ones"
         ],
-        "correctAnswer": "Domain names to IP addresses",
-        "explanation": "DNS resolves human-readable names to IP addresses."
+        "correctAnswer": "The traffic between the two PCs never passes through the edge firewall",
+        "explanation": "A network firewall can only filter traffic that crosses it. A host-based firewall on the target PC could block this attack."
       },
       {
-        "question": "Which protocol assigns IP addresses automatically?",
+        "question": "What is the main job of a firewall?",
         "options": [
-          "FTP",
-          "DHCP",
-          "SMTP",
-          "ARP"
+          "To translate domain names into IP addresses for clients",
+          "To give each device on the network a unique address",
+          "To forward frames between ports using a MAC address table",
+          "To allow or deny traffic according to a set of rules"
         ],
-        "correctAnswer": "DHCP",
-        "explanation": "DHCP leases addresses and network settings to hosts."
+        "correctAnswer": "To allow or deny traffic according to a set of rules",
+        "explanation": "A firewall compares traffic with its rules and permits or blocks it. The other tasks belong to DNS, DHCP and switches."
       },
       {
-        "question": "A /24 subnet mask is:",
+        "question": "A company wants anyone on the Internet to reach its web server, while keeping the internal LAN protected. Where should the server go?",
         "options": [
-          "255.0.0.0",
-          "255.255.0.0",
-          "255.255.255.0",
-          "255.255.255.255"
+          "In a DMZ (perimeter network)",
+          "In the internal LAN beside the file servers",
+          "In the local intranet security zone of each browser",
+          "In an extranet that requires a partner account"
         ],
-        "correctAnswer": "255.255.255.0",
-        "explanation": "24 network bits = 255.255.255.0."
+        "correctAnswer": "In a DMZ (perimeter network)",
+        "explanation": "A DMZ holds public-facing services in a separate segment, so a compromised server does not give direct access to the internal network."
       },
       {
-        "question": "Which transmission medium is least affected by electromagnetic interference?",
+        "question": "A remote worker must reach the office network safely through hotel Wi-Fi. Which technology fits best?",
         "options": [
-          "Twisted pair",
-          "Coaxial cable",
-          "Optical fibre",
-          "Radio"
+          "A hosts file entry",
+          "A virtual private network (VPN)",
+          "A demilitarized zone (DMZ)",
+          "A virtual LAN (VLAN)"
         ],
-        "correctAnswer": "Optical fibre",
-        "explanation": "Fibre carries light, so it is immune to EMI."
+        "correctAnswer": "A virtual private network (VPN)",
+        "explanation": "A VPN builds an authenticated, encrypted tunnel to a private network across an untrusted network."
       },
       {
-        "question": "ARP is used to find:",
+        "question": "Why does SSTP often work through firewalls where other VPN protocols are blocked?",
         "options": [
-          "A domain name",
-          "The MAC address for an IP address",
-          "The default gateway",
-          "The DNS server"
+          "It runs over UDP port 53, so firewalls treat it as ordinary DNS traffic",
+          "It sends its data without encryption, so firewalls do not inspect it",
+          "It changes its port number for every packet that the client sends out",
+          "It runs over TLS on TCP port 443, which is usually open for HTTPS"
         ],
-        "correctAnswer": "The MAC address for an IP address",
-        "explanation": "ARP maps a known IP address to a hardware (MAC) address on the local network."
+        "correctAnswer": "It runs over TLS on TCP port 443, which is usually open for HTTPS",
+        "explanation": "SSTP carries PPP traffic inside TLS on TCP 443, the same port as secure web browsing."
+      },
+      {
+        "question": "Which VPN protocol is old and now considered too weak for protecting sensitive data?",
+        "options": [
+          "IKEv2",
+          "SSTP",
+          "L2TP with IPsec",
+          "PPTP"
+        ],
+        "correctAnswer": "PPTP",
+        "explanation": "PPTP relies on MPPE and MS-CHAP authentication, which have serious known weaknesses. Newer options should be used."
+      },
+      {
+        "question": "In Windows Internet Options, which security zone should hold a website that you believe may be malicious?",
+        "options": [
+          "Trusted sites",
+          "Local intranet",
+          "Restricted sites",
+          "Internet"
+        ],
+        "correctAnswer": "Restricted sites",
+        "explanation": "Restricted sites applies the strictest settings, limiting what such a site can do in the browser."
+      },
+      {
+        "question": "Which Windows security zone applies to a website that has not been assigned to any other zone?",
+        "options": [
+          "Local intranet",
+          "Internet",
+          "Trusted sites",
+          "Restricted sites"
+        ],
+        "correctAnswer": "Internet",
+        "explanation": "The Internet zone is the default for external sites that match no other zone."
+      },
+      {
+        "question": "An administrator adds *.mydomain.local to the Local intranet zone. What is the effect?",
+        "options": [
+          "Every website whose page mentions mydomain.local joins the zone",
+          "All hosts under mydomain.local are blocked by the browser",
+          "Only the single server named mydomain.local is treated as trusted",
+          "Any host name under mydomain.local is treated as an intranet site"
+        ],
+        "correctAnswer": "Any host name under mydomain.local is treated as an intranet site",
+        "explanation": "The asterisk is a wildcard for any host in the domain, such as server1.mydomain.local."
       }
     ],
     "2": [
       {
-        "question": "What is PDU?",
+        "question": "Which description best fits a LAN?",
         "options": [
-          "The block of data defined at a given layer, such as a segment, packet, frame, or bit.",
-          "The maximum bit rate of a transmission link.",
-          "The largest payload a particular link is allowed to carry.",
-          "An endpoint identified by an IP address and a port."
+          "A network that links offices in different countries through a provider",
+          "A network covering a small area such as a home, office or building",
+          "A network formed by devices worn or carried by a single person",
+          "A network covering a whole city and owned by one or more providers"
         ],
-        "correctAnswer": "The block of data defined at a given layer, such as a segment, packet, frame, or bit.",
-        "explanation": "Each layer has its own protocol data unit: bits, frames, packets, and segments are layer-specific names."
+        "correctAnswer": "A network covering a small area such as a home, office or building",
+        "explanation": "A LAN covers a limited area and is normally owned and managed by the household or organization using it."
       },
       {
-        "question": "What is Ethernet?",
+        "question": "A network connects sites across one city. What is it usually called?",
         "options": [
-          "The IEEE 802.3 family of LAN standards that sends frames addressed by 48-bit MAC addresses.",
-          "A cell-switching technology that uses 53-byte cells.",
-          "A wide-area virtual-circuit technology that uses DLCI numbers.",
-          "A ring LAN that passes a token before a station may transmit."
+          "WAN",
+          "PAN",
+          "MAN",
+          "CAN"
         ],
-        "correctAnswer": "The IEEE 802.3 family of LAN standards that sends frames addressed by 48-bit MAC addresses.",
-        "explanation": "Ethernet defines the frame format and the rules for carrying those frames on copper, fiber, or a switched LAN."
+        "correctAnswer": "MAN",
+        "explanation": "A metropolitan area network (MAN) covers a city-sized area."
       },
       {
-        "question": "What is MAC Address?",
+        "question": "A university links the LANs of several buildings on its own grounds. Which term fits best?",
         "options": [
-          "A number that identifies an autonomous system to BGP.",
-          "A 16-bit number that identifies an application process.",
-          "A 48-bit layer-2 address that identifies a network interface on a local link.",
-          "A 32-bit logical address written as four decimal octets."
+          "Campus area network",
+          "Personal area network",
+          "Metropolitan area network",
+          "Wide area network"
         ],
-        "correctAnswer": "A 48-bit layer-2 address that identifies a network interface on a local link.",
-        "explanation": "The MAC address is burned into or assigned to the interface and is used in Ethernet frame headers."
+        "correctAnswer": "Campus area network",
+        "explanation": "A campus area network (CAN) joins LANs within one campus or similar site."
       },
       {
-        "question": "What is Frame?",
+        "question": "Which address belongs to a private IPv4 range?",
         "options": [
-          "The application message before any headers are added.",
-          "A single binary digit on the wire.",
-          "The transport unit created by TCP, identified by port numbers.",
-          "The data-link unit that wraps a packet with a header and a trailer for delivery across one link."
+          "172.20.5.9",
+          "11.0.0.25",
+          "172.32.5.9",
+          "192.169.1.10"
         ],
-        "correctAnswer": "The data-link unit that wraps a packet with a header and a trailer for delivery across one link.",
-        "explanation": "On Ethernet, the frame adds MAC addresses, a type or length, and a frame check sequence around the packet."
+        "correctAnswer": "172.20.5.9",
+        "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 172.20.5.9 lies in 172.16.0.0 to 172.31.255.255."
       },
       {
-        "question": "What is Switch?",
+        "question": "What is true about using the address 192.168.1.10 in two separate companies' LANs?",
         "options": [
-          "A device that resolves domain names to IP addresses.",
-          "A device that repeats every incoming bit out all other ports.",
-          "A device that forwards frames between ports using a table of MAC addresses.",
-          "A device that forwards packets between IP networks using a routing table."
+          "It is fine, as private addresses only need to be unique within each private network",
+          "It fails, because every IPv4 address must be unique across the whole world",
+          "It works only if the two companies buy the address from the same provider",
+          "It works only if one of the two companies uses a different MAC address format"
         ],
-        "correctAnswer": "A device that forwards frames between ports using a table of MAC addresses.",
-        "explanation": "The switch learns which MAC address is reached through which port and forwards unicast frames only there."
+        "correctAnswer": "It is fine, as private addresses only need to be unique within each private network",
+        "explanation": "Private addresses are not routed on the public Internet, so different networks can reuse them."
       },
       {
-        "question": "What is Hub?",
+        "question": "A MAC address is 6C:88:14:02:B4:90. What does the part 6C:88:14 identify?",
         "options": [
-          "A device that forwards frames using a learned MAC address table.",
-          "A device that routes packets by IP prefix.",
-          "A physical-layer device that repeats an incoming signal out every other port.",
-          "A device that filters packets with permit and deny rules."
+          "The organization that was assigned the block (the OUI)",
+          "The subnet on which the device is currently located",
+          "The individual interface's serial number within a model",
+          "The type of cable connected to the network interface"
         ],
-        "correctAnswer": "A physical-layer device that repeats an incoming signal out every other port.",
-        "explanation": "A hub has no MAC table, so every attached interface shares one collision domain."
+        "correctAnswer": "The organization that was assigned the block (the OUI)",
+        "explanation": "The first 24 bits of a globally assigned MAC address are the Organizationally Unique Identifier of the vendor."
       },
       {
-        "question": "What is Collision Domain?",
+        "question": "PC A knows PC B's IPv4 address on the same LAN but not its MAC address, and its ARP cache is empty. What does PC A do?",
         "options": [
-          "The set of interfaces that receive a layer-2 broadcast, even on a full-duplex switch.",
-          "A group of IP networks summarized by one prefix.",
-          "The set of processes sharing one TCP port.",
-          "A set of interfaces on which simultaneous transmissions can collide and corrupt one another."
+          "Sends the frame to the DNS server to be given a MAC address",
+          "Sends a unicast ARP request to the MAC address of PC B",
+          "Asks the DHCP server to forward the packet on its behalf",
+          "Broadcasts an ARP request asking who has that IP address"
         ],
-        "correctAnswer": "A set of interfaces on which simultaneous transmissions can collide and corrupt one another.",
-        "explanation": "Collisions occur only where a shared medium allows overlapping transmissions, such as a hub segment."
+        "correctAnswer": "Broadcasts an ARP request asking who has that IP address",
+        "explanation": "ARP requests are broadcast to the local segment. The owner of the IP address replies, normally by unicast, with its MAC address."
       },
       {
-        "question": "What is CSMA/CD?",
+        "question": "Why does a host keep an ARP cache?",
         "options": [
-          "A method that polls each station in turn from a central controller.",
-          "A wireless method that listens and then waits a random backoff without detecting collisions while sending.",
-          "A half-duplex Ethernet method that listens before sending and, on a collision, jams and retries.",
-          "A method in which a station may transmit only when it holds a token."
+          "To keep a permanent record of every IP address used on the Internet",
+          "To avoid sending a new ARP request for every frame to a known neighbor",
+          "To store the web pages that were downloaded from nearby computers",
+          "To translate private addresses into public ones before sending"
         ],
-        "correctAnswer": "A half-duplex Ethernet method that listens before sending and, on a collision, jams and retries.",
-        "explanation": "Carrier sense avoids a busy medium, and collision detection lets the sender stop quickly and schedule a retry."
+        "correctAnswer": "To avoid sending a new ARP request for every frame to a known neighbor",
+        "explanation": "The cache holds recent IP-to-MAC mappings for a limited time, which reduces broadcast traffic."
       },
       {
-        "question": "What is IPv4 Address?",
+        "question": "Which feature describes a peer-to-peer (workgroup) network?",
         "options": [
-          "A 32-bit logical address, usually written as four decimal octets, that identifies a network interface.",
-          "A 48-bit address burned into a network interface card.",
-          "A 128-bit address written as hexadecimal groups separated by colons.",
-          "A 16-bit transport number such as 80 or 443."
+          "Clients cannot share files or printers with one another directly",
+          "A central server authenticates every user of the network",
+          "Each computer manages its own user accounts and shared resources",
+          "Administrators apply one set of policies to all machines from one place"
         ],
-        "correctAnswer": "A 32-bit logical address, usually written as four decimal octets, that identifies a network interface.",
-        "explanation": "IPv4 addresses are 32 bits long and are written in dotted decimal for the network layer."
+        "correctAnswer": "Each computer manages its own user accounts and shared resources",
+        "explanation": "In a workgroup there is no central authority. This is simple for small sites but hard to manage as the number of machines grows."
       },
       {
-        "question": "What is Subnet Mask?",
+        "question": "An office of 200 users needs central login and central management of permissions. Which model suits it?",
         "options": [
-          "A 32-bit mask whose 1 bits mark the network portion of an IPv4 address and whose 0 bits mark the host portion.",
-          "A 48-bit value that names a LAN interface.",
-          "A mask in which a 0 bit means the address bit must match and a 1 bit is ignored.",
-          "The next-hop address used when no specific route matches."
+          "Peer-to-peer",
+          "Personal area network",
+          "Client-server",
+          "Ad hoc"
         ],
-        "correctAnswer": "A 32-bit mask whose 1 bits mark the network portion of an IPv4 address and whose 0 bits mark the host portion.",
-        "explanation": "The mask tells the host which bits identify the subnet and which bits identify the host inside it."
+        "correctAnswer": "Client-server",
+        "explanation": "Central servers hold accounts and policies, which scales far better than managing 200 separate computers."
+      },
+      {
+        "question": "What does a hub do with a signal that arrives on one port?",
+        "options": [
+          "Stores it until the destination asks for the data",
+          "Repeats it out of all the other ports",
+          "Sends it only to the port of the destination MAC address",
+          "Routes it according to the destination IP address"
+        ],
+        "correctAnswer": "Repeats it out of all the other ports",
+        "explanation": "A hub is a multiport repeater. It learns no addresses, so all its ports share one collision domain."
+      },
+      {
+        "question": "How does a bridge improve a busy hub-based network?",
+        "options": [
+          "It encrypts the frames so that other computers cannot read them",
+          "It gives each computer a new IP address on every connection",
+          "It raises the cable speed of every computer connected to the hubs",
+          "It learns MAC addresses and forwards frames across only when needed"
+        ],
+        "correctAnswer": "It learns MAC addresses and forwards frames across only when needed",
+        "explanation": "A bridge splits the network into separate collision domains and filters frames that need not cross."
+      },
+      {
+        "question": "Which type of transmission lets both ends send at the same time?",
+        "options": [
+          "Broadcast",
+          "Simplex",
+          "Half-duplex",
+          "Full-duplex"
+        ],
+        "correctAnswer": "Full-duplex",
+        "explanation": "Full-duplex carries traffic in both directions simultaneously. Half-duplex takes turns and simplex is one-way."
+      },
+      {
+        "question": "A switch has VLAN 10 and VLAN 20. A PC in VLAN 10 sends a broadcast. Which devices receive it?",
+        "options": [
+          "Only the devices that are in VLAN 20",
+          "Only devices that are in VLAN 10",
+          "Only the default gateway and no other device",
+          "All devices connected to any port of the switch"
+        ],
+        "correctAnswer": "Only devices that are in VLAN 10",
+        "explanation": "Each VLAN is its own broadcast domain, so the broadcast stays in VLAN 10."
+      },
+      {
+        "question": "PC A (192.168.1.20/24) sends data to 192.168.2.30/24. What must happen?",
+        "options": [
+          "A hub must be added so that both addresses hear each other",
+          "The data must be sent as a broadcast to reach the other subnet",
+          "PC A must ARP directly for the MAC address of 192.168.2.30",
+          "The traffic must go through a router or other Layer 3 device"
+        ],
+        "correctAnswer": "The traffic must go through a router or other Layer 3 device",
+        "explanation": "With /24 masks the hosts are in different networks. PC A sends the packet to its default gateway."
       }
     ],
     "3": [
       {
-        "question": "What is CIDR?",
+        "question": "What mainly distinguishes a WAN from a LAN?",
         "options": [
-          "A rule that every network must use a class A, B, or C mask and no other length.",
-          "A protocol that maps IPv4 addresses to MAC addresses.",
-          "A protocol that leases IP addresses automatically.",
-          "A classless notation that writes a network as an address plus a prefix length, such as /24."
+          "A WAN uses MAC addresses, while a LAN uses IP addresses",
+          "A WAN has no routers, while a LAN relies on them",
+          "A WAN covers a large geographic area and often links LANs",
+          "A WAN uses only wireless media, while a LAN uses only cables"
         ],
-        "correctAnswer": "A classless notation that writes a network as an address plus a prefix length, such as /24.",
-        "explanation": "Classless Inter-Domain Routing allows any prefix length, so address blocks need not follow the old class boundaries."
+        "correctAnswer": "A WAN covers a large geographic area and often links LANs",
+        "explanation": "WANs connect sites and LANs over long distances, usually using a provider's infrastructure."
       },
       {
-        "question": "What is Subnetting?",
+        "question": "What is a key property of circuit switching?",
         "options": [
-          "Dividing one IPv4 network into smaller subnetworks by borrowing bits from the host portion.",
-          "Assigning MAC addresses to interfaces.",
-          "Combining many specific prefixes into a single advertised summary.",
-          "Translating private addresses to one public address."
+          "Data is cut into fixed cells that share links with other users",
+          "Bandwidth is released to others whenever the caller is silent",
+          "Each packet chooses its own route with no setup beforehand",
+          "A dedicated path is set up and held for the whole session"
         ],
-        "correctAnswer": "Dividing one IPv4 network into smaller subnetworks by borrowing bits from the host portion.",
-        "explanation": "Borrowed host bits become extra network bits, creating several smaller prefixes from one larger prefix."
+        "correctAnswer": "A dedicated path is set up and held for the whole session",
+        "explanation": "Circuit switching reserves a path and its capacity from start to end, even during silence."
       },
       {
-        "question": "What is Default Gateway?",
+        "question": "Why does packet switching usually use link capacity better than circuit switching?",
         "options": [
-          "The server that leases an IP address to the host.",
-          "The switch port that blocks a loop.",
-          "The router address a host uses to reach destinations that are not on its own subnet.",
-          "The server that translates domain names into IP addresses."
+          "Every user is given a private physical line for the whole session",
+          "Links are shared, and capacity is used only when there are packets to send",
+          "Packets need no headers, so all of the bandwidth carries user data",
+          "All packets are delivered in order along one reserved path"
         ],
-        "correctAnswer": "The router address a host uses to reach destinations that are not on its own subnet.",
-        "explanation": "If the destination is outside the host's subnet, the host forwards the packet to its default gateway."
+        "correctAnswer": "Links are shared, and capacity is used only when there are packets to send",
+        "explanation": "Many users share the links by interleaving packets, so idle reservations do not waste capacity."
       },
       {
-        "question": "What is Private IPv4 Address?",
+        "question": "In an X.25 network, what is the job of a PAD?",
         "options": [
-          "A globally routable address such as 8.8.8.8.",
-          "A 48-bit address assigned by a NIC vendor.",
-          "An address from 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 that is not routed on the public Internet.",
-          "Any address whose first octet is 172, including 172.32.0.0 and above."
+          "To convert optical signals into electrical signals on the ring",
+          "To split data into packets and reassemble them at the other end",
+          "To assign IP addresses to devices that connect to the network",
+          "To amplify the analog signal between two telephone exchanges"
         ],
-        "correctAnswer": "An address from 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 that is not routed on the public Internet.",
-        "explanation": "RFC 1918 reserves those three ranges for internal use, and Internet routers do not forward them publicly."
+        "correctAnswer": "To split data into packets and reassemble them at the other end",
+        "explanation": "A Packet Assembler/Disassembler builds packets from user data and rebuilds the data on arrival."
       },
       {
-        "question": "What is ARP?",
+        "question": "Why can Frame Relay move data with less overhead than X.25?",
         "options": [
-          "The protocol that carries web pages on port 80.",
-          "The system that maps domain names to IP addresses.",
-          "The protocol that leases an IP address, mask, and gateway to a host.",
-          "The protocol that resolves an IPv4 address to a MAC address on the local link."
+          "It leaves error recovery to the devices at the ends of the connection",
+          "It reserves a dedicated physical circuit for each customer",
+          "It converts all data to analog form before putting it on the line",
+          "It sends every frame twice so that lost frames need no recovery"
         ],
-        "correctAnswer": "The protocol that resolves an IPv4 address to a MAC address on the local link.",
-        "explanation": "A host broadcasts an ARP request containing the target IPv4 address and learns the matching MAC address."
+        "correctAnswer": "It leaves error recovery to the devices at the ends of the connection",
+        "explanation": "X.25 does error correction inside the network. Frame Relay only detects and drops bad frames, relying on reliable links and upper layers."
       },
       {
-        "question": "What is DNS?",
+        "question": "Which feature best describes a leased line?",
         "options": [
-          "The protocol that maps an IPv4 address to a MAC address.",
-          "The directory system that maps domain names to IP addresses and other resource records.",
-          "The protocol that reports unreachable destinations with error messages.",
-          "The protocol that automatically leases IP configuration to a host."
+          "A shared dial-up connection that is billed for each minute of use",
+          "A connection that must be dialled before any data can be sent",
+          "A permanent dedicated connection that is charged whether used or not",
+          "A wireless link that the customer sets up only when needed"
         ],
-        "correctAnswer": "The directory system that maps domain names to IP addresses and other resource records.",
-        "explanation": "Resolvers query the DNS hierarchy to turn a name such as a website into an address the network can use."
+        "correctAnswer": "A permanent dedicated connection that is charged whether used or not",
+        "explanation": "A leased line is always on and reserved for one customer, which makes it reliable but relatively expensive."
       },
       {
-        "question": "What is DHCP?",
+        "question": "What does a traditional dial-up modem do when sending data over a telephone line?",
         "options": [
-          "The protocol that resolves an IP address to a MAC address.",
-          "The protocol that automatically leases an IP address, subnet mask, gateway, and DNS server to a host.",
-          "The protocol that resolves a domain name to an IP address.",
-          "The protocol that transfers files with GET and PUT."
+          "Converts analog voice into optical pulses for a fiber ring",
+          "Breaks data into fixed-size cells of 53 bytes each",
+          "Assigns a public IP address to every computer in the home",
+          "Converts the computer's digital signals into analog signals"
         ],
-        "correctAnswer": "The protocol that automatically leases an IP address, subnet mask, gateway, and DNS server to a host.",
-        "explanation": "DHCP removes manual address entry by leasing configuration for a limited time through its discover-offer exchange."
+        "correctAnswer": "Converts the computer's digital signals into analog signals",
+        "explanation": "Modem means modulator-demodulator. It modulates digital data onto an analog carrier and reverses this on receipt."
       },
       {
-        "question": "What is TCP?",
+        "question": "How many channels does an ISDN Basic Rate Interface (BRI) provide?",
         "options": [
-          "A connection-oriented transport protocol that delivers a reliable, ordered byte stream between processes.",
-          "A connectionless transport protocol with no retransmission or ordering.",
-          "A link-layer method that detects collisions on half-duplex Ethernet.",
-          "A network-layer protocol that forwards datagrams by IP address."
+          "One B channel and two D channels",
+          "Twenty-three B channels and one D channel",
+          "Two B channels and one D channel",
+          "Thirty B channels and one D channel"
         ],
-        "correctAnswer": "A connection-oriented transport protocol that delivers a reliable, ordered byte stream between processes.",
-        "explanation": "TCP sets up a connection and uses sequence numbers, acknowledgements, and retransmission to deliver bytes in order."
+        "correctAnswer": "Two B channels and one D channel",
+        "explanation": "BRI is 2B+D: two 64 kbps bearer channels for data or voice and a 16 kbps D channel for signalling."
       },
       {
-        "question": "What is UDP?",
+        "question": "A home user needs fast downloads but sends little data. Which DSL type is designed for this?",
         "options": [
-          "A transport protocol that guarantees ordered delivery with acknowledgements.",
-          "An application protocol that fetches web pages on port 80.",
-          "A protocol that maps names to IP addresses.",
-          "A connectionless transport protocol that sends datagrams without setup, retransmission, or ordering."
+          "SDSL, which gives equal speed in both of the directions",
+          "BRI, which dials two 64 kbps channels when needed",
+          "E1, which is a leased carrier for large organizations",
+          "ADSL, which gives more downstream than upstream speed"
         ],
-        "correctAnswer": "A connectionless transport protocol that sends datagrams without setup, retransmission, or ordering.",
-        "explanation": "UDP adds port numbers and a checksum but does not establish a session or recover lost datagrams."
+        "correctAnswer": "ADSL, which gives more downstream than upstream speed",
+        "explanation": "The A in ADSL means asymmetric: download capacity is larger than upload capacity."
       },
       {
-        "question": "What is Three-way Handshake?",
+        "question": "What is the line rate of a North American T1 connection?",
         "options": [
-          "A DNS query followed by a single DNS response.",
-          "The closing exchange that uses FIN from each side.",
-          "The TCP connection setup in which the client sends SYN, the server replies SYN-ACK, and the client sends ACK.",
-          "A two-step exchange in which the client sends data immediately and the server only acknowledges."
+          "1.544 Mbps",
+          "34.368 Mbps",
+          "2.048 Mbps",
+          "44.736 Mbps"
         ],
-        "correctAnswer": "The TCP connection setup in which the client sends SYN, the server replies SYN-ACK, and the client sends ACK.",
-        "explanation": "Both sides confirm the initial sequence numbers by exchanging SYN, SYN-ACK, and ACK before data."
+        "correctAnswer": "1.544 Mbps",
+        "explanation": "T1 carries 24 channels of 64 kbps plus framing, giving 1.544 Mbps. E1 is 2.048 Mbps."
+      },
+      {
+        "question": "OC-1 in SONET runs at 51.84 Mbps. What is the rate of OC-12?",
+        "options": [
+          "2,488.32 Mbps",
+          "622.08 Mbps",
+          "155.52 Mbps",
+          "612.00 Mbps"
+        ],
+        "correctAnswer": "622.08 Mbps",
+        "explanation": "An OC-n rate is n times 51.84 Mbps, so 12 x 51.84 = 622.08 Mbps."
+      },
+      {
+        "question": "What medium is SONET designed to run over?",
+        "options": [
+          "Coaxial cable",
+          "Radio waves",
+          "Optical fiber",
+          "Unshielded twisted pair"
+        ],
+        "correctAnswer": "Optical fiber",
+        "explanation": "SONET means Synchronous Optical Network. Its OC levels are optical carrier rates."
+      },
+      {
+        "question": "What does fiber to the home (FTTH) mean?",
+        "options": [
+          "Fiber stops at a street cabinet and copper runs to the house",
+          "Fiber connects only the provider's exchanges to each other",
+          "The home uses fiber for all cabling between its devices",
+          "Optical fiber reaches the customer's own premises"
+        ],
+        "correctAnswer": "Optical fiber reaches the customer's own premises",
+        "explanation": "In FTTH the access fiber terminates at the home. Internal wiring after the terminal equipment is often not fiber."
+      },
+      {
+        "question": "What does the Windows tracert command show?",
+        "options": [
+          "The routers along the path to a destination and the time to each",
+          "The DNS records that are stored on the authoritative server",
+          "The list of TCP connections that are open on this computer",
+          "The MAC address of every computer on the local subnet"
+        ],
+        "correctAnswer": "The routers along the path to a destination and the time to each",
+        "explanation": "tracert sends probes with increasing TTL values, so each hop on the route identifies itself."
+      },
+      {
+        "question": "What is a main drawback of a geostationary satellite Internet link?",
+        "options": [
+          "High delay, because signals travel a very long distance",
+          "It needs a physical fiber connection to each customer",
+          "It cannot be installed where there is no telephone cabling",
+          "It can only carry voice and cannot carry any data traffic"
+        ],
+        "correctAnswer": "High delay, because signals travel a very long distance",
+        "explanation": "The satellite is about 36,000 km up, so round trips take several hundred milliseconds. Weather can also affect the signal."
       }
     ],
     "4": [
       {
-        "question": "What is Port Number?",
+        "question": "Why do wireless standards such as IEEE 802.11 matter to users?",
         "options": [
-          "A prefix length such as /24 written after an IP address.",
-          "A 32-bit logical address that identifies an IP interface.",
-          "A 48-bit address that identifies a network interface on a LAN.",
-          "A 16-bit number that identifies an application process at the transport layer."
+          "Devices can use any radio frequency that their owner happens to choose",
+          "Radio signals gain the same range and speed in every building",
+          "Devices from different manufacturers can communicate with each other",
+          "Every wireless network becomes encrypted without any configuration"
         ],
-        "correctAnswer": "A 16-bit number that identifies an application process at the transport layer.",
-        "explanation": "TCP and UDP use the port number so multiple applications can share one IP address."
+        "correctAnswer": "Devices from different manufacturers can communicate with each other",
+        "explanation": "A common standard defines how devices use the radio link, giving interoperability between vendors."
       },
       {
-        "question": "What is Socket?",
+        "question": "Which access method does Wi-Fi use to share the radio channel?",
         "options": [
-          "A data-link frame carrying MAC addresses.",
-          "A set of interfaces that share one collision domain.",
-          "A subnet identified only by a prefix length.",
-          "An endpoint of communication identified by an IP address together with a transport port number."
+          "CSMA/CD, which detects collisions while a frame is being sent",
+          "CSMA/CA, which tries to avoid collisions before they occur",
+          "Token passing, which lets only the holder of a token transmit",
+          "Circuit switching, which reserves the channel for one user"
         ],
-        "correctAnswer": "An endpoint of communication identified by an IP address together with a transport port number.",
-        "explanation": "A TCP connection is identified by the pair of sockets, one at each end."
+        "correctAnswer": "CSMA/CA, which tries to avoid collisions before they occur",
+        "explanation": "A radio cannot reliably detect collisions while it transmits, so 802.11 waits, backs off and expects acknowledgments."
       },
       {
-        "question": "What is Router?",
+        "question": "Two laptops cannot hear each other but both reach the same access point. Which exchange helps stop their frames colliding there?",
         "options": [
-          "A device that repeats bits to every port.",
-          "A device that forwards frames using a MAC address table.",
-          "A device that forwards packets between networks by consulting a routing table of IP prefixes.",
-          "A device that connects LAN segments using only MAC addresses."
+          "DHCP discover and offer from the access point",
+          "ARP request and ARP reply for the access point",
+          "SYN, SYN-ACK and ACK between the laptops",
+          "Request to Send and Clear to Send (RTS/CTS)"
         ],
-        "correctAnswer": "A device that forwards packets between networks by consulting a routing table of IP prefixes.",
-        "explanation": "Routers operate at the network layer and separate broadcast domains by forwarding on IP prefixes."
+        "correctAnswer": "Request to Send and Clear to Send (RTS/CTS)",
+        "explanation": "The access point's CTS is heard by both stations, telling the other one to wait. This addresses the hidden node problem."
       },
       {
-        "question": "What is Routing Table?",
+        "question": "An 802.11a network is moved from an open hall into offices with many walls. Compared with 2.4 GHz, what should you expect from 5 GHz?",
         "options": [
-          "The cache that maps recent IP addresses to MAC addresses.",
-          "The table a switch uses to map MAC addresses to ports.",
-          "The list of known prefixes, next hops, and interfaces a router uses to forward packets.",
-          "The cache that maps recent domain names to IP addresses."
+          "Longer range, because higher frequencies pass through walls",
+          "Shorter effective range, because walls weaken it more",
+          "More interference from the microwave ovens in the offices",
+          "The same range, because frequency has no effect on coverage"
         ],
-        "correctAnswer": "The list of known prefixes, next hops, and interfaces a router uses to forward packets.",
-        "explanation": "The longest matching prefix in the routing table selects the next hop and the outgoing interface."
+        "correctAnswer": "Shorter effective range, because walls weaken it more",
+        "explanation": "Higher-frequency signals are attenuated more by obstacles, so 5 GHz usually covers a smaller area."
       },
       {
-        "question": "What is Static Route?",
+        "question": "An 802.11g network runs much slower after an old laptop that supports only 802.11b joins. What is the best explanation?",
         "options": [
-          "A route to 0.0.0.0/0 used only when no other prefix matches.",
-          "A route learned from a routing protocol and withdrawn when the advertisement stops.",
-          "A route entered by an administrator that remains until someone changes or removes it.",
-          "A MAC address learned by inspecting incoming frames."
+          "The access point must use slower protection and rates to include the 802.11b device",
+          "The two standards cannot share a network, so all the 802.11g devices disconnect",
+          "The laptop uses up half of the IP addresses that the DHCP server has",
+          "The 802.11b laptop moves the whole network from 2.4 GHz to the 5 GHz band"
         ],
-        "correctAnswer": "A route entered by an administrator that remains until someone changes or removes it.",
-        "explanation": "A static route does not depend on routing updates; an administrator configures the prefix and next hop."
+        "correctAnswer": "The access point must use slower protection and rates to include the 802.11b device",
+        "explanation": "In mixed mode, protection overhead and the slow device's long airtime reduce throughput for everyone, though others need not drop to exactly 11 Mbps."
       },
       {
-        "question": "What is Default Route?",
+        "question": "In the 2.4 GHz band in North America, which set of channels do not overlap?",
         "options": [
-          "A MAC table entry for the local gateway.",
-          "A connected route created because an interface has an address.",
-          "A host route that matches exactly one address with prefix /32.",
-          "A route, usually 0.0.0.0/0, used when no more specific prefix matches the destination."
+          "1, 6 and 11",
+          "1, 2 and 3",
+          "2, 4 and 8",
+          "9, 10 and 11"
         ],
-        "correctAnswer": "A route, usually 0.0.0.0/0, used when no more specific prefix matches the destination.",
-        "explanation": "The default prefix matches every destination, but a longer prefix is preferred when one exists."
+        "correctAnswer": "1, 6 and 11",
+        "explanation": "Channel centres are 5 MHz apart while each channel is about 20 to 22 MHz wide, so 1, 6 and 11 are the usual non-overlapping choice."
       },
       {
-        "question": "What is ICMP?",
+        "question": "Why carry out a site survey before installing access points?",
         "options": [
-          "A transport protocol that sends datagrams without retransmission.",
-          "A transport protocol that delivers a reliable byte stream.",
-          "An application protocol that transfers web pages.",
-          "An IP companion protocol that carries error reports and diagnostic queries such as echo request and reply."
+          "To give every client device a permanent MAC address in advance",
+          "To find coverage problems and which channels are already busy",
+          "To choose the operating system that the laptops must run",
+          "To register each access point with the Internet service provider"
         ],
-        "correctAnswer": "An IP companion protocol that carries error reports and diagnostic queries such as echo request and reply.",
-        "explanation": "Routers and hosts use ICMP for messages such as destination unreachable, time exceeded, and echo used by ping."
+        "correctAnswer": "To find coverage problems and which channels are already busy",
+        "explanation": "A survey reveals obstacles, interference and neighbouring networks, which guides placement and channel choice."
       },
       {
-        "question": "What is HTTP?",
+        "question": "Which improvement did 802.11n introduce to raise throughput?",
         "options": [
-          "A remote login protocol that provides an encrypted shell on port 22.",
-          "An application protocol that requests and transfers web resources, typically over TCP port 80.",
-          "The same web protocol protected by TLS, typically on port 443.",
-          "A protocol used to transfer files with a separate control connection on port 21."
+          "Using only the 5 GHz band with 160 MHz wide channels",
+          "Collision detection while transmitting on the radio channel",
+          "Replacing radio with infrared light inside the building",
+          "Multiple antennas sending several spatial streams (MIMO)"
         ],
-        "correctAnswer": "An application protocol that requests and transfers web resources, typically over TCP port 80.",
-        "explanation": "HTTP is a request-response protocol; a common request method is GET, and plain HTTP uses port 80."
+        "correctAnswer": "Multiple antennas sending several spatial streams (MIMO)",
+        "explanation": "802.11n added MIMO and 40 MHz channel bonding, and it works in both 2.4 GHz and 5 GHz."
       },
       {
-        "question": "What is HTTPS?",
+        "question": "What is ad hoc mode?",
         "options": [
-          "A mail-transfer protocol typically using port 25.",
-          "HTTP protected by TLS, typically using TCP port 443, so the exchange is authenticated and encrypted.",
-          "A name-resolution protocol typically using port 53.",
-          "Unencrypted HTTP typically using TCP port 80."
+          "An access point acts only as a bridge between two buildings",
+          "All wireless traffic passes through a central access point",
+          "Wireless devices communicate directly without an access point",
+          "Several access points share one network name for roaming"
         ],
-        "correctAnswer": "HTTP protected by TLS, typically using TCP port 443, so the exchange is authenticated and encrypted.",
-        "explanation": "TLS provides encryption and server authentication around HTTP, and the usual port is 443."
+        "correctAnswer": "Wireless devices communicate directly without an access point",
+        "explanation": "In ad hoc mode (an independent BSS) the stations form a peer-to-peer link themselves."
       },
       {
-        "question": "What is URL?",
+        "question": "A building has three access points with the same SSID, joined by a wired network, so users can roam. What is this called?",
         "options": [
-          "A transport port number standing alone.",
-          "A 32-bit mask that separates network and host bits.",
-          "A 48-bit address of a network interface.",
-          "An identifier that names a resource and how to reach it, including the scheme, host, and path."
+          "Personal Area Network",
+          "Independent Basic Service Set",
+          "Extended Service Set",
+          "Basic Service Set"
         ],
-        "correctAnswer": "An identifier that names a resource and how to reach it, including the scheme, host, and path.",
-        "explanation": "A URL such as a web address combines the access method, the host name, and the resource path."
+        "correctAnswer": "Extended Service Set",
+        "explanation": "Several BSSs sharing one SSID and a distribution system form an ESS."
+      },
+      {
+        "question": "In infrastructure mode, what normally identifies a single BSS at the MAC level?",
+        "options": [
+          "The SSID, which is the readable name that users select",
+          "The IP address of the default gateway on the wired side",
+          "The BSSID, taken from the access point's radio MAC address",
+          "The pre-shared key that all of the clients type in"
+        ],
+        "correctAnswer": "The BSSID, taken from the access point's radio MAC address",
+        "explanation": "The BSSID is a 48-bit identifier, normally the MAC address of the access point radio."
+      },
+      {
+        "question": "Why is WEP considered insecure?",
+        "options": [
+          "Its short IV is sent in clear and repeats, letting attackers recover the key",
+          "It can only be used with a RADIUS server, which attackers can easily copy",
+          "It does not encrypt data frames at all, only the name of the wireless network",
+          "It sends the pre-shared key itself in clear text inside every frame it sends"
+        ],
+        "correctAnswer": "Its short IV is sent in clear and repeats, letting attackers recover the key",
+        "explanation": "WEP's 24-bit initialization vector and weak use of RC4 let attackers break the key in minutes."
+      },
+      {
+        "question": "A company wants each employee to sign in to Wi-Fi with their own username and password. What should it use?",
+        "options": [
+          "MAC filtering with an open network that uses no encryption",
+          "WEP with a different SSID for each department of the firm",
+          "WPA2-Personal with one pre-shared key for all of the staff",
+          "WPA2-Enterprise with 802.1X and an authentication server"
+        ],
+        "correctAnswer": "WPA2-Enterprise with 802.1X and an authentication server",
+        "explanation": "Enterprise mode authenticates users individually using 802.1X/EAP, usually against a RADIUS server."
+      },
+      {
+        "question": "What does WPA3-Personal use in place of the WPA2 pre-shared key handshake?",
+        "options": [
+          "Simultaneous Authentication of Equals (SAE)",
+          "Wired Equivalent Privacy with a longer IV",
+          "Temporal Key Integrity Protocol (TKIP)",
+          "Challenge Handshake Authentication Protocol"
+        ],
+        "correctAnswer": "Simultaneous Authentication of Equals (SAE)",
+        "explanation": "SAE protects better against offline password guessing and provides forward secrecy."
+      },
+      {
+        "question": "An administrator hides the SSID as the only protection. Why is this weak?",
+        "options": [
+          "A hidden SSID makes the access point accept any password that a client offers",
+          "The network name still appears in other wireless frames that tools can capture",
+          "Clients can never connect to it, so the owner must enable broadcasting again",
+          "Hidden networks are forced by the standard to turn off all encryption methods"
+        ],
+        "correctAnswer": "The network name still appears in other wireless frames that tools can capture",
+        "explanation": "Probe and association frames reveal the SSID to anyone listening with suitable software."
       }
     ],
     "5": [
       {
-        "question": "What is Packet?",
+        "question": "What does a logical topology describe?",
         "options": [
-          "The data-link unit that includes MAC addresses and a frame check sequence.",
-          "The network-layer unit formed by an IP header plus the payload it carries.",
-          "The transport unit created by TCP before IP adds a header.",
-          "A single bit on the physical medium."
+          "Which brand of hardware each site uses",
+          "How much power each network device draws",
+          "How data travels between devices",
+          "Where each cable is physically run"
         ],
-        "correctAnswer": "The network-layer unit formed by an IP header plus the payload it carries.",
-        "explanation": "At the network layer the protocol data unit is the packet, which IP forwards toward the destination address."
+        "correctAnswer": "How data travels between devices",
+        "explanation": "The logical topology is about the path and method of data flow; the physical topology is the layout of devices and cables."
       },
       {
-        "question": "What is Broadcast?",
+        "question": "What is the purpose of a terminator at each end of a bus network's cable?",
         "options": [
-          "A transmission addressed so that every host in the local broadcast domain receives it.",
-          "A transmission addressed to a subscribed group, not necessarily every host.",
-          "A transmission addressed to one specific host.",
-          "A transmission delivered to the nearest of several servers that share one address."
+          "To absorb the signal so that it does not bounce back",
+          "To pass a token from one station to the next one",
+          "To give each attached computer a unique address",
+          "To amplify the signal before it travels back again"
         ],
-        "correctAnswer": "A transmission addressed so that every host in the local broadcast domain receives it.",
-        "explanation": "A broadcast address, such as the limited broadcast, is accepted by every host on that local domain."
+        "correctAnswer": "To absorb the signal so that it does not bounce back",
+        "explanation": "Without termination, signals reflect from the cable ends and interfere with new transmissions."
       },
       {
-        "question": "What is Unicast?",
+        "question": "The single backbone cable of a bus network is cut in the middle. What is the usual result?",
         "options": [
-          "A transmission addressed to a group of subscribers.",
-          "A transmission sent to the nearest node among several that share an address.",
-          "A transmission addressed to every host in the local broadcast domain.",
-          "A transmission addressed to one specific destination."
+          "Only the computer nearest to the break loses its connection",
+          "The network fails, as the signal path is broken and unterminated",
+          "Traffic automatically travels the other way around the network",
+          "The two halves keep working normally at double the speed"
         ],
-        "correctAnswer": "A transmission addressed to one specific destination.",
-        "explanation": "The destination address names a single interface, so other hosts do not accept the packet as theirs."
+        "correctAnswer": "The network fails, as the signal path is broken and unterminated",
+        "explanation": "The backbone is a single point of failure. The new open ends also cause signal reflections."
       },
       {
-        "question": "What is TTL?",
+        "question": "In a token ring, when may a station send data?",
         "options": [
-          "A field that stores the maximum frame size of the next link.",
-          "A field that counts how many bits are wrong in the packet.",
-          "The IPv4 header field that routers decrement, discarding the packet when the value reaches zero.",
-          "A timer that sets how long a DHCP lease remains valid."
+          "At any moment it has data ready",
+          "Only when the server polls it",
+          "Whenever the cable is quiet",
+          "When it holds the token"
         ],
-        "correctAnswer": "The IPv4 header field that routers decrement, discarding the packet when the value reaches zero.",
-        "explanation": "Decrementing TTL and dropping a packet at zero stops packets from circulating forever in a routing loop."
+        "correctAnswer": "When it holds the token",
+        "explanation": "Possession of the token gives the right to transmit, which prevents collisions."
       },
       {
-        "question": "What is MTU?",
+        "question": "A token ring is wired with every station running to a central MAU. How should it be described?",
         "options": [
-          "The largest packet size a link can carry; classic Ethernet's MTU is 1500 bytes.",
-          "The maximum bit rate of the link in bits per second.",
-          "The number of switch ports in a broadcast domain.",
-          "The propagation delay of the link in microseconds."
+          "Physical mesh and logical bus",
+          "Physical ring and logical star",
+          "Physical star and logical ring",
+          "Physical bus and logical mesh"
         ],
-        "correctAnswer": "The largest packet size a link can carry; classic Ethernet's MTU is 1500 bytes.",
-        "explanation": "A packet larger than the MTU must be fragmented, if allowed, or dropped if fragmentation is forbidden."
+        "correctAnswer": "Physical star and logical ring",
+        "explanation": "The cables form a star around the MAU, but the token still passes from station to station in a ring."
       },
       {
-        "question": "What is Bandwidth?",
+        "question": "In a star network built around a switch, one PC's cable is damaged. What happens?",
         "options": [
-          "The delay from sending a bit until it arrives.",
-          "The rate actually achieved by a transfer, which may be lower than the link's maximum.",
-          "The maximum rate at which data can be sent over a link, usually in bits per second.",
-          "The variation in delay between successive packets."
+          "All PCs after it in the ring fail",
+          "Only that PC loses connectivity",
+          "The switch changes into a hub",
+          "The whole network stops working"
         ],
-        "correctAnswer": "The maximum rate at which data can be sent over a link, usually in bits per second.",
-        "explanation": "Bandwidth is the link's capacity, while throughput is how much of that capacity a transfer uses."
+        "correctAnswer": "Only that PC loses connectivity",
+        "explanation": "Each device has its own link to the centre. A failure of the central device, however, affects everyone."
       },
       {
-        "question": "What is Latency?",
+        "question": "Which formula gives the number of links in a full mesh of n devices?",
         "options": [
-          "The maximum bit rate of the path.",
-          "The largest packet the path can carry.",
-          "The fraction of packets that are lost.",
-          "The delay a packet experiences from the source to the destination."
+          "n - 1",
+          "n(n - 1) / 2",
+          "n² / 2",
+          "n(n - 1)"
         ],
-        "correctAnswer": "The delay a packet experiences from the source to the destination.",
-        "explanation": "Latency includes contributions such as transmission, propagation, processing, and queuing delay."
+        "correctAnswer": "n(n - 1) / 2",
+        "explanation": "Each of n devices connects to n - 1 others, and each link is shared by two devices."
       },
       {
-        "question": "What is Network Interface?",
+        "question": "A full mesh connects 6 routers. How many links and how many interfaces in total are needed?",
         "options": [
-          "A collision between two transmissions.",
-          "A routing protocol that fills the routing table.",
-          "The hardware or logical endpoint that connects a host to a network and has a link-layer address.",
-          "A human-readable name stored in DNS."
+          "6 links and 12 interfaces",
+          "15 links and 15 interfaces",
+          "30 links and 60 interfaces",
+          "15 links and 30 interfaces"
         ],
-        "correctAnswer": "The hardware or logical endpoint that connects a host to a network and has a link-layer address.",
-        "explanation": "The interface is the host's attachment point, such as an Ethernet NIC with a MAC address and usually an IP address."
+        "correctAnswer": "15 links and 30 interfaces",
+        "explanation": "Links = 6 x 5 / 2 = 15. Each router needs 5 interfaces, so there are 6 x 5 = 30."
       },
       {
-        "question": "What is Full Duplex?",
+        "question": "Why might an organization choose a partial mesh instead of a full mesh?",
         "options": [
-          "A link mode in which both ends may transmit at the same time without colliding.",
-          "A mode in which data flows in only one direction.",
-          "A mode in which both ends share one channel and must take turns to avoid collisions.",
-          "A half-duplex method that jams and retries after a collision."
+          "It gives redundancy on important paths at a lower cost",
+          "It uses a single cable that all of the devices can share",
+          "It needs no configuration once the cables are plugged in",
+          "It removes every possible failure from the whole network"
         ],
-        "correctAnswer": "A link mode in which both ends may transmit at the same time without colliding.",
-        "explanation": "A switched point-to-point Ethernet link gives each direction its own path, so simultaneous transmission does not collide."
+        "correctAnswer": "It gives redundancy on important paths at a lower cost",
+        "explanation": "A partial mesh links only the critical devices redundantly, saving cables and interfaces."
       },
       {
-        "question": "What is Well-Known Port?",
+        "question": "Several star networks in an office are connected to one another by a single backbone. What type of topology is the result?",
         "options": [
-          "An IP protocol number such as 6 for TCP.",
-          "A 48-bit address assigned to a server NIC.",
-          "A transport port from 0 through 1023 reserved for a standard service, such as 443 for HTTPS.",
-          "A port from 49152 through 65535 chosen temporarily by a client."
+          "Point-to-point",
+          "Full mesh",
+          "Hybrid",
+          "Token ring"
         ],
-        "correctAnswer": "A transport port from 0 through 1023 reserved for a standard service, such as 443 for HTTPS.",
-        "explanation": "The well-known range is assigned to standard servers so clients know which port to contact."
+        "correctAnswer": "Hybrid",
+        "explanation": "A hybrid topology combines two or more basic topologies, here star and bus."
       }
     ],
     "6": [
       {
-        "question": "Which situation illustrates OSI Model?",
+        "question": "A 24-port switch has 24 PCs attached, one per port, with no VLANs configured. How many collision and broadcast domains are there?",
         "options": [
-          "A class maps cables, frames, IP, TCP, and HTTP onto seven ordered layers.",
-          "A switch chooses an output port from the destination MAC address in an Ethernet frame.",
-          "A technician replaces a damaged fiber and measures the light level, with no MAC address involved.",
-          "A router chooses the next hop for a packet by looking up the destination IP prefix."
+          "24 collision domains and 1 broadcast domain",
+          "1 collision domain and 1 broadcast domain",
+          "1 collision domain and 24 broadcast domains",
+          "24 collision domains and 24 broadcast domains"
         ],
-        "correctAnswer": "A class maps cables, frames, IP, TCP, and HTTP onto seven ordered layers.",
-        "explanation": "The model orders physical, data link, network, transport, session, presentation, and application responsibilities."
+        "correctAnswer": "24 collision domains and 1 broadcast domain",
+        "explanation": "Each switch port is its own collision domain, but a broadcast is flooded to all ports in the same VLAN."
       },
       {
-        "question": "Which situation illustrates Physical Layer?",
+        "question": "Which part of a received frame does a switch use to add an entry to its MAC address table?",
         "options": [
-          "A switch chooses an output port from the destination MAC address in an Ethernet frame.",
-          "A router chooses the next hop for a packet by looking up the destination IP prefix.",
-          "The stack delivers bytes to the process on port 443 rather than the process on port 22.",
-          "A technician replaces a damaged fiber and measures the light level, with no MAC address involved."
+          "Source MAC address",
+          "Source IP address",
+          "Destination MAC address",
+          "Destination port number"
         ],
-        "correctAnswer": "A technician replaces a damaged fiber and measures the light level, with no MAC address involved.",
-        "explanation": "This layer is concerned with bits on the wire or fiber, not with frames, IP addresses, or ports."
+        "correctAnswer": "Source MAC address",
+        "explanation": "The switch learns where a sender is by linking the source MAC address to the incoming port."
       },
       {
-        "question": "Which situation illustrates Data Link Layer?",
+        "question": "A switch receives a unicast frame on port 1, and the destination MAC is not in its table. What does it do?",
         "options": [
-          "An application opens a dialog, sets a checkpoint, and later resumes that dialog after a pause.",
-          "The stack delivers bytes to the process on port 443 rather than the process on port 22.",
-          "A router chooses the next hop for a packet by looking up the destination IP prefix.",
-          "A switch chooses an output port from the destination MAC address in an Ethernet frame."
+          "Drops the frame and sends an error back to the sender",
+          "Sends it back out of port 1 so the sender can retry",
+          "Sends it out of all ports in that VLAN except port 1",
+          "Holds it until the destination sends a frame first"
         ],
-        "correctAnswer": "A switch chooses an output port from the destination MAC address in an Ethernet frame.",
-        "explanation": "Node-to-node delivery on a single link, using frames and MAC addresses, is the data link job."
+        "correctAnswer": "Sends it out of all ports in that VLAN except port 1",
+        "explanation": "Unknown unicast frames are flooded. When the destination replies, the switch learns its port."
       },
       {
-        "question": "Which situation illustrates Network Layer?",
+        "question": "A switch's table shows PC1 on Fa0/1 and PC2 on Fa0/2. A PC also sits on Fa0/3. PC1 sends a unicast frame to PC2. Where is it forwarded?",
         "options": [
-          "The stack delivers bytes to the process on port 443 rather than the process on port 22.",
-          "An application opens a dialog, sets a checkpoint, and later resumes that dialog after a pause.",
-          "Two systems translate character encoding and decompress a payload before the application reads it.",
-          "A router chooses the next hop for a packet by looking up the destination IP prefix."
+          "Out of Fa0/2 and Fa0/3",
+          "Out of Fa0/1, Fa0/2 and Fa0/3",
+          "Out of Fa0/3 only",
+          "Out of Fa0/2 only"
         ],
-        "correctAnswer": "A router chooses the next hop for a packet by looking up the destination IP prefix.",
-        "explanation": "Logical addressing and routing from one network to another are network-layer functions."
+        "correctAnswer": "Out of Fa0/2 only",
+        "explanation": "The destination is known, so the switch forwards the frame only to its port."
       },
       {
-        "question": "Which situation illustrates Transport Layer?",
+        "question": "Which forwarding method receives the whole frame and checks it for errors before sending it on?",
         "options": [
-          "Two systems translate character encoding and decompress a payload before the application reads it.",
-          "An application opens a dialog, sets a checkpoint, and later resumes that dialog after a pause.",
-          "A mail client speaks SMTP to submit a message to a mail server.",
-          "The stack delivers bytes to the process on port 443 rather than the process on port 22."
+          "Store-and-forward",
+          "Cut-through",
+          "Flooding",
+          "Port mirroring"
         ],
-        "correctAnswer": "The stack delivers bytes to the process on port 443 rather than the process on port 22.",
-        "explanation": "Port numbers let the transport layer distinguish processes even when they share one IP address."
+        "correctAnswer": "Store-and-forward",
+        "explanation": "Store-and-forward buffers the complete frame and verifies the frame check sequence, discarding damaged frames."
       },
       {
-        "question": "Which situation illustrates Session Layer?",
+        "question": "What is the main advantage of cut-through switching?",
         "options": [
-          "A textbook places HTTP, TCP, IP, and Ethernet into four layers rather than seven.",
-          "An application opens a dialog, sets a checkpoint, and later resumes that dialog after a pause.",
-          "A mail client speaks SMTP to submit a message to a mail server.",
-          "Two systems translate character encoding and decompress a payload before the application reads it."
+          "Fewer broadcasts, because each VLAN is split into smaller parts",
+          "Fewer bad frames, because every frame is checked before it leaves",
+          "Stronger security, because frames are encrypted as they pass through",
+          "Lower delay, because forwarding starts once the destination is read"
         ],
-        "correctAnswer": "An application opens a dialog, sets a checkpoint, and later resumes that dialog after a pause.",
-        "explanation": "Dialog control, including checkpoints that let a conversation resume, is the session layer's role in the OSI model."
+        "correctAnswer": "Lower delay, because forwarding starts once the destination is read",
+        "explanation": "Cut-through does not wait for the whole frame, so it is faster but can pass on damaged frames."
       },
       {
-        "question": "Which situation illustrates Presentation Layer?",
+        "question": "Two switches are joined by two cables and no loop prevention runs. A host sends one broadcast. What is the likely result?",
         "options": [
-          "A TCP segment receives an IP header on the way down and then an Ethernet header and FCS.",
-          "A mail client speaks SMTP to submit a message to a mail server.",
-          "A textbook places HTTP, TCP, IP, and Ethernet into four layers rather than seven.",
-          "Two systems translate character encoding and decompress a payload before the application reads it."
+          "The second cable is ignored and the broadcast is sent once",
+          "Copies circulate endlessly and can overwhelm the network",
+          "The broadcast is dropped because it arrives on two ports",
+          "The two cables combine into one link with double the speed"
         ],
-        "correctAnswer": "Two systems translate character encoding and decompress a payload before the application reads it.",
-        "explanation": "The OSI presentation layer makes data understandable across systems by handling syntax, encryption, and compression."
+        "correctAnswer": "Copies circulate endlessly and can overwhelm the network",
+        "explanation": "Ethernet frames have no TTL, so a Layer 2 loop causes a broadcast storm. STP prevents it."
       },
       {
-        "question": "Which situation illustrates Application Layer?",
+        "question": "What does Spanning Tree Protocol do with a redundant path between switches?",
         "options": [
-          "A TCP segment receives an IP header on the way down and then an Ethernet header and FCS.",
-          "A textbook places HTTP, TCP, IP, and Ethernet into four layers rather than seven.",
-          "A mail client speaks SMTP to submit a message to a mail server.",
-          "An instructor asks students to treat segment, packet, and frame as examples of one general term."
+          "Uses it for broadcasts while the other carries unicasts",
+          "Sends each frame over both paths to ensure delivery",
+          "Blocks it and can enable it if the active path fails",
+          "Removes it permanently from each switch's configuration"
         ],
-        "correctAnswer": "A mail client speaks SMTP to submit a message to a mail server.",
-        "explanation": "Protocols such as HTTP, SMTP, and FTP are application-layer services used by programs."
+        "correctAnswer": "Blocks it and can enable it if the active path fails",
+        "explanation": "STP keeps a loop-free active topology and holds other links in reserve."
       },
       {
-        "question": "Which situation illustrates TCP/IP Model?",
+        "question": "Which switch port type carries traffic for several VLANs between two switches?",
         "options": [
-          "An instructor asks students to treat segment, packet, and frame as examples of one general term.",
-          "A TCP segment receives an IP header on the way down and then an Ethernet header and FCS.",
-          "A textbook places HTTP, TCP, IP, and Ethernet into four layers rather than seven.",
-          "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses on copper and fiber."
+          "Console port",
+          "Mirrored port",
+          "Access port",
+          "Trunk port"
         ],
-        "correctAnswer": "A textbook places HTTP, TCP, IP, and Ethernet into four layers rather than seven.",
-        "explanation": "The Internet stack groups OSI's top three layers into one application layer and uses IP at the internet layer."
+        "correctAnswer": "Trunk port",
+        "explanation": "A trunk carries multiple VLANs, normally marking frames with IEEE 802.1Q tags."
       },
       {
-        "question": "Which situation illustrates Encapsulation?",
+        "question": "Which device is needed to move traffic between two different VLANs?",
         "options": [
-          "A vendor assigns the 48-bit address 3C-22-FB-00-11-22 to a network interface card.",
-          "A TCP segment receives an IP header on the way down and then an Ethernet header and FCS.",
-          "An instructor asks students to treat segment, packet, and frame as examples of one general term.",
-          "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses on copper and fiber."
+          "A second unmanaged Layer 2 switch",
+          "A Layer 3 switch or a router",
+          "A hub joined to both VLANs",
+          "A patch panel with extra ports"
         ],
-        "correctAnswer": "A TCP segment receives an IP header on the way down and then an Ethernet header and FCS.",
-        "explanation": "Each lower layer wraps the upper layer's unit with the control information that layer needs."
+        "correctAnswer": "A Layer 3 switch or a router",
+        "explanation": "VLANs are separate networks at Layer 2, so traffic between them must be routed."
+      },
+      {
+        "question": "A switch is flooded with thousands of fake source MAC addresses. What is the attacker trying to achieve?",
+        "options": [
+          "Change the IP address of the default gateway on every computer",
+          "Fill the MAC table so that frames get flooded and can be sniffed",
+          "Erase the saved configuration so the switch returns to factory state",
+          "Force the switch to route traffic between all of its VLANs at once"
+        ],
+        "correctAnswer": "Fill the MAC table so that frames get flooded and can be sniffed",
+        "explanation": "In MAC flooding, a full table leaves legitimate addresses unlearned, so their frames are flooded. Port security helps prevent it."
       }
     ],
     "7": [
       {
-        "question": "Which situation illustrates PDU?",
+        "question": "What is the basic job of a router?",
         "options": [
-          "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses on copper and fiber.",
-          "An instructor asks students to treat segment, packet, and frame as examples of one general term.",
-          "A vendor assigns the 48-bit address 3C-22-FB-00-11-22 to a network interface card.",
-          "A NIC wraps an IP packet with destination and source MAC addresses, a type field, and an FCS."
+          "To forward frames inside one VLAN by MAC address",
+          "To repeat signals to every device on one cable",
+          "To forward packets between different networks",
+          "To turn domain names into IP addresses for hosts"
         ],
-        "correctAnswer": "An instructor asks students to treat segment, packet, and frame as examples of one general term.",
-        "explanation": "Each layer has its own protocol data unit: bits, frames, packets, and segments are layer-specific names."
+        "correctAnswer": "To forward packets between different networks",
+        "explanation": "A router reads the destination IP address and sends the packet toward the destination network."
       },
       {
-        "question": "Which situation illustrates Ethernet?",
+        "question": "A router has routes to 10.0.0.0/8 (via R1), 10.1.0.0/16 (via R2), 10.1.2.0/24 (via R3) and a default (via R4). Where does a packet for 10.1.2.77 go?",
         "options": [
-          "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses on copper and fiber.",
-          "A NIC wraps an IP packet with destination and source MAC addresses, a type field, and an FCS.",
-          "A vendor assigns the 48-bit address 3C-22-FB-00-11-22 to a network interface card.",
-          "A frame arrives and the switch sends it only out the port where that destination MAC was learned."
+          "R1",
+          "R2",
+          "R3",
+          "R4"
         ],
-        "correctAnswer": "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses on copper and fiber.",
-        "explanation": "Ethernet defines the frame format and the rules for carrying those frames on copper, fiber, or a switched LAN."
+        "correctAnswer": "R3",
+        "explanation": "All three 10.x routes match, and the router chooses the longest prefix, /24."
       },
       {
-        "question": "Which situation illustrates MAC Address?",
+        "question": "With routes 10.0.0.0/8 (via R1), 10.1.0.0/16 (via R2), 10.1.2.0/24 (via R3) and a default (via R4), where does a packet for 10.1.3.5 go?",
         "options": [
-          "A vendor assigns the 48-bit address 3C-22-FB-00-11-22 to a network interface card.",
-          "Whenever any PC transmits into a four-port hub, the bits appear on the other three ports.",
-          "A NIC wraps an IP packet with destination and source MAC addresses, a type field, and an FCS.",
-          "A frame arrives and the switch sends it only out the port where that destination MAC was learned."
+          "R2",
+          "R4",
+          "R1",
+          "R3"
         ],
-        "correctAnswer": "A vendor assigns the 48-bit address 3C-22-FB-00-11-22 to a network interface card.",
-        "explanation": "The MAC address is burned into or assigned to the interface and is used in Ethernet frame headers."
+        "correctAnswer": "R2",
+        "explanation": "10.1.3.5 is outside 10.1.2.0/24. The longest matching route is 10.1.0.0/16."
       },
       {
-        "question": "Which situation illustrates Frame?",
+        "question": "Which entry in a routing table represents the default route?",
         "options": [
-          "Four PCs plugged into one hub form a single collision domain.",
-          "A NIC wraps an IP packet with destination and source MAC addresses, a type field, and an FCS.",
-          "Whenever any PC transmits into a four-port hub, the bits appear on the other three ports.",
-          "A frame arrives and the switch sends it only out the port where that destination MAC was learned."
+          "0.0.0.0 with mask 0.0.0.0",
+          "255.255.255.255 with mask 255.255.255.255",
+          "127.0.0.0 with mask 255.0.0.0",
+          "224.0.0.0 with mask 240.0.0.0"
         ],
-        "correctAnswer": "A NIC wraps an IP packet with destination and source MAC addresses, a type field, and an FCS.",
-        "explanation": "On Ethernet, the frame adds MAC addresses, a type or length, and a frame check sequence around the packet."
+        "correctAnswer": "0.0.0.0 with mask 0.0.0.0",
+        "explanation": "0.0.0.0/0 matches every address, and is used only when no more specific route matches."
       },
       {
-        "question": "Which situation illustrates Switch?",
+        "question": "A router has no matching route and no default route for a packet. What happens?",
         "options": [
-          "On a hub segment two stations transmit together, detect the overlap, send a jam, and back off.",
-          "Four PCs plugged into one hub form a single collision domain.",
-          "A frame arrives and the switch sends it only out the port where that destination MAC was learned.",
-          "Whenever any PC transmits into a four-port hub, the bits appear on the other three ports."
+          "The packet is broadcast on every interface until some device accepts it",
+          "The packet is stored until a routing protocol learns a suitable route",
+          "The packet is sent back to the source so that it can choose another path",
+          "The packet is dropped and an ICMP unreachable message is usually returned"
         ],
-        "correctAnswer": "A frame arrives and the switch sends it only out the port where that destination MAC was learned.",
-        "explanation": "The switch learns which MAC address is reached through which port and forwards unicast frames only there."
+        "correctAnswer": "The packet is dropped and an ICMP unreachable message is usually returned",
+        "explanation": "Without any matching entry, a router cannot forward the packet, so it discards it."
       },
       {
-        "question": "Which situation illustrates Hub?",
+        "question": "What is the purpose of the TTL field in an IPv4 packet?",
         "options": [
-          "On a hub segment two stations transmit together, detect the overlap, send a jam, and back off.",
-          "Four PCs plugged into one hub form a single collision domain.",
-          "Whenever any PC transmits into a four-port hub, the bits appear on the other three ports.",
-          "The address 172.16.5.9 contains 32 bits and identifies one host interface on an IP network."
+          "To record the exact time at which the packet was created",
+          "To decide which application receives the data at the end",
+          "To set the maximum size of the data that the packet holds",
+          "To stop a packet circulating forever by limiting its hops"
         ],
-        "correctAnswer": "Whenever any PC transmits into a four-port hub, the bits appear on the other three ports.",
-        "explanation": "A hub has no MAC table, so every attached interface shares one collision domain."
+        "correctAnswer": "To stop a packet circulating forever by limiting its hops",
+        "explanation": "Each router reduces TTL by one and discards the packet when it reaches zero."
       },
       {
-        "question": "Which situation illustrates Collision Domain?",
+        "question": "What is the main weakness of a static route when a link on its path fails?",
         "options": [
-          "On a hub segment two stations transmit together, detect the overlap, send a jam, and back off.",
-          "Four PCs plugged into one hub form a single collision domain.",
-          "The address 172.16.5.9 contains 32 bits and identifies one host interface on an IP network.",
-          "The mask 255.255.255.0 means the first 24 bits are the network and the last 8 bits are the host."
+          "It does not adapt by itself to use another path",
+          "It floods the network with routing update messages",
+          "It is deleted from all other routers in the world",
+          "It changes into a dynamic route with a higher metric"
         ],
-        "correctAnswer": "Four PCs plugged into one hub form a single collision domain.",
-        "explanation": "Collisions occur only where a shared medium allows overlapping transmissions, such as a hub segment."
+        "correctAnswer": "It does not adapt by itself to use another path",
+        "explanation": "A static route is configured by hand. Unlike a dynamic protocol, it does not find a new path around remote failures."
       },
       {
-        "question": "Which situation illustrates CSMA/CD?",
+        "question": "Which metric does RIP use to compare paths?",
         "options": [
-          "The mask 255.255.255.0 means the first 24 bits are the network and the last 8 bits are the host.",
-          "An ISP assigns 203.0.113.0/25, a block of 128 addresses, instead of a whole class C.",
-          "On a hub segment two stations transmit together, detect the overlap, send a jam, and back off.",
-          "The address 172.16.5.9 contains 32 bits and identifies one host interface on an IP network."
+          "Current link load",
+          "Hop count",
+          "Link bandwidth",
+          "Round-trip delay"
         ],
-        "correctAnswer": "On a hub segment two stations transmit together, detect the overlap, send a jam, and back off.",
-        "explanation": "Carrier sense avoids a busy medium, and collision detection lets the sender stop quickly and schedule a retry."
+        "correctAnswer": "Hop count",
+        "explanation": "RIP counts routers along the path. A count of 16 means the destination is unreachable."
       },
       {
-        "question": "Which situation illustrates IPv4 Address?",
+        "question": "Path 1 has 2 hops over very slow links. Path 2 has 3 hops over very fast links. Which path does RIP prefer?",
         "options": [
-          "The mask 255.255.255.0 means the first 24 bits are the network and the last 8 bits are the host.",
-          "The network 192.168.1.0/24 is split into four /26 subnets for four departments.",
-          "An ISP assigns 203.0.113.0/25, a block of 128 addresses, instead of a whole class C.",
-          "The address 172.16.5.9 contains 32 bits and identifies one host interface on an IP network."
+          "Both equally, sharing the traffic",
+          "Path 2, because it has more bandwidth",
+          "Neither, until an administrator chooses",
+          "Path 1, because it has fewer hops"
         ],
-        "correctAnswer": "The address 172.16.5.9 contains 32 bits and identifies one host interface on an IP network.",
-        "explanation": "IPv4 addresses are 32 bits long and are written in dotted decimal for the network layer."
+        "correctAnswer": "Path 1, because it has fewer hops",
+        "explanation": "RIP ignores speed and looks only at hop count."
       },
       {
-        "question": "Which situation illustrates Subnet Mask?",
+        "question": "Which of these is a link-state routing protocol?",
         "options": [
-          "The network 192.168.1.0/24 is split into four /26 subnets for four departments.",
-          "An ISP assigns 203.0.113.0/25, a block of 128 addresses, instead of a whole class C.",
-          "Host 10.0.0.8/24 sends packets for 10.1.0.5 to its gateway 10.0.0.1.",
-          "The mask 255.255.255.0 means the first 24 bits are the network and the last 8 bits are the host."
+          "BGP",
+          "OSPF",
+          "RIPv2",
+          "RIPng"
         ],
-        "correctAnswer": "The mask 255.255.255.0 means the first 24 bits are the network and the last 8 bits are the host.",
-        "explanation": "The mask tells the host which bits identify the subnet and which bits identify the host inside it."
+        "correctAnswer": "OSPF",
+        "explanation": "OSPF routers share link-state information, build a map of the area and compute shortest paths using cost."
+      },
+      {
+        "question": "Which protocol is used to exchange routes between autonomous systems on the Internet?",
+        "options": [
+          "BGP",
+          "RIP",
+          "OSPF",
+          "IS-IS"
+        ],
+        "correctAnswer": "BGP",
+        "explanation": "BGP is the path-vector exterior gateway protocol. The others are normally used inside one autonomous system."
+      },
+      {
+        "question": "Many home devices with private addresses reach the Internet at once through one public IP address. Which technique does this?",
+        "options": [
+          "Static one-to-one NAT",
+          "Port Address Translation (PAT)",
+          "Quality of Service (QoS)",
+          "Default static routing"
+        ],
+        "correctAnswer": "Port Address Translation (PAT)",
+        "explanation": "PAT, or NAT overload, uses port numbers to tell the many internal connections apart."
+      },
+      {
+        "question": "An internal server must always be reachable from outside through the same fixed public address. Which form of NAT fits best?",
+        "options": [
+          "No translation of its private address",
+          "Static NAT",
+          "Dynamic NAT from a pool",
+          "PAT with temporary ports"
+        ],
+        "correctAnswer": "Static NAT",
+        "explanation": "Static NAT keeps a permanent mapping between one private and one public address."
+      },
+      {
+        "question": "Voice calls break up when large file downloads run on the same link. Which feature helps most?",
+        "options": [
+          "A second default route with the same metric",
+          "NAT rules that hide the voice devices",
+          "QoS rules that give voice traffic priority",
+          "A longer subnet mask on the phone network"
+        ],
+        "correctAnswer": "QoS rules that give voice traffic priority",
+        "explanation": "QoS manages queues and bandwidth so delay-sensitive traffic such as voice is sent first."
+      },
+      {
+        "question": "What does the -p switch do in the Windows command route -p add?",
+        "options": [
+          "Gives the new route priority over all other routes",
+          "Shows the routing table in a more detailed format",
+          "Makes the route remain after the computer restarts",
+          "Sends a test packet along the new route at once"
+        ],
+        "correctAnswer": "Makes the route remain after the computer restarts",
+        "explanation": "-p creates a persistent route. Without it the route is lost on reboot."
       }
     ],
     "8": [
       {
-        "question": "Which situation illustrates CIDR?",
+        "question": "What is the role of the braided metal shield in a coaxial cable?",
         "options": [
-          "An ISP assigns 203.0.113.0/25, a block of 128 addresses, instead of a whole class C.",
-          "The network 192.168.1.0/24 is split into four /26 subnets for four departments.",
-          "An office printer uses 192.168.10.4, which stays inside the organization.",
-          "Host 10.0.0.8/24 sends packets for 10.1.0.5 to its gateway 10.0.0.1."
+          "It supplies a second data channel that runs at a higher speed",
+          "It reduces electromagnetic interference reaching the center conductor",
+          "It carries the light pulses that represent the bits of the data",
+          "It holds the four twisted pairs apart from each other inside the jacket"
         ],
-        "correctAnswer": "An ISP assigns 203.0.113.0/25, a block of 128 addresses, instead of a whole class C.",
-        "explanation": "Classless Inter-Domain Routing allows any prefix length, so address blocks need not follow the old class boundaries."
+        "correctAnswer": "It reduces electromagnetic interference reaching the center conductor",
+        "explanation": "The grounded shield surrounds the insulated core and blocks much outside noise."
       },
       {
-        "question": "Which situation illustrates Subnetting?",
+        "question": "What is the maximum segment length of 10Base2 (thinnet) coaxial Ethernet?",
         "options": [
-          "An office printer uses 192.168.10.4, which stays inside the organization.",
-          "Host 10.0.0.8/24 sends packets for 10.1.0.5 to its gateway 10.0.0.1.",
-          "Before sending to its gateway, a PC broadcasts a request asking which MAC owns 10.0.0.1.",
-          "The network 192.168.1.0/24 is split into four /26 subnets for four departments."
+          "500 m",
+          "100 m",
+          "2,000 m",
+          "185 m"
         ],
-        "correctAnswer": "The network 192.168.1.0/24 is split into four /26 subnets for four departments.",
-        "explanation": "Borrowed host bits become extra network bits, creating several smaller prefixes from one larger prefix."
+        "correctAnswer": "185 m",
+        "explanation": "10Base2 allows 185 m per segment. 500 m is the limit of 10Base5 thicknet."
       },
       {
-        "question": "Which situation illustrates Default Gateway?",
+        "question": "Why are the wires in each pair of a UTP cable twisted together?",
         "options": [
-          "An office printer uses 192.168.10.4, which stays inside the organization.",
-          "Before sending to its gateway, a PC broadcasts a request asking which MAC owns 10.0.0.1.",
-          "A browser asks DNS for www.example.edu and receives the server's IPv4 address before connecting.",
-          "Host 10.0.0.8/24 sends packets for 10.1.0.5 to its gateway 10.0.0.1."
+          "To let the cable run for several kilometres",
+          "To make the cable carry light instead of electricity",
+          "To reduce interference and crosstalk between signals",
+          "To increase the voltage that the sender can apply"
         ],
-        "correctAnswer": "Host 10.0.0.8/24 sends packets for 10.1.0.5 to its gateway 10.0.0.1.",
-        "explanation": "If the destination is outside the host's subnet, the host forwards the packet to its default gateway."
+        "correctAnswer": "To reduce interference and crosstalk between signals",
+        "explanation": "With twisted pairs carrying opposite signals, noise tends to cancel out."
       },
       {
-        "question": "Which situation illustrates Private IPv4 Address?",
+        "question": "A switch connects to a PC over UTP. What is the usual maximum length of one Ethernet link like this?",
         "options": [
-          "A laptop joins the wireless LAN and receives 10.5.0.40, a mask, a gateway, and a DNS server automatically.",
-          "Before sending to its gateway, a PC broadcasts a request asking which MAC owns 10.0.0.1.",
-          "A browser asks DNS for www.example.edu and receives the server's IPv4 address before connecting.",
-          "An office printer uses 192.168.10.4, which stays inside the organization."
+          "500 m",
+          "185 m",
+          "100 m",
+          "1,000 m"
         ],
-        "correctAnswer": "An office printer uses 192.168.10.4, which stays inside the organization.",
-        "explanation": "RFC 1918 reserves those three ranges for internal use, and Internet routers do not forward them publicly."
+        "correctAnswer": "100 m",
+        "explanation": "Twisted-pair Ethernet channels are normally limited to 100 m."
       },
       {
-        "question": "Which situation illustrates ARP?",
+        "question": "Which cable category is the usual minimum for running 10 Gbps Ethernet over the full 100 m?",
         "options": [
-          "A browser asks DNS for www.example.edu and receives the server's IPv4 address before connecting.",
-          "A laptop joins the wireless LAN and receives 10.5.0.40, a mask, a gateway, and a DNS server automatically.",
-          "A file transfer uses TCP so every byte arrives in order and lost segments are retransmitted.",
-          "Before sending to its gateway, a PC broadcasts a request asking which MAC owns 10.0.0.1."
+          "Cat 5e",
+          "Cat 6a",
+          "Cat 6",
+          "Cat 5"
         ],
-        "correctAnswer": "Before sending to its gateway, a PC broadcasts a request asking which MAC owns 10.0.0.1.",
-        "explanation": "A host broadcasts an ARP request containing the target IPv4 address and learns the matching MAC address."
+        "correctAnswer": "Cat 6a",
+        "explanation": "Cat 6a supports 10GBASE-T to 100 m. Cat 6 manages it only over shorter runs, about 55 m or less."
       },
       {
-        "question": "Which situation illustrates DNS?",
+        "question": "An installer must run cable through the air-handling space above a ceiling. What should be used?",
         "options": [
-          "A laptop joins the wireless LAN and receives 10.5.0.40, a mask, a gateway, and a DNS server automatically.",
-          "A live voice call sends UDP datagrams and plays through a lost packet instead of waiting for a retry.",
-          "A browser asks DNS for www.example.edu and receives the server's IPv4 address before connecting.",
-          "A file transfer uses TCP so every byte arrives in order and lost segments are retransmitted."
+          "A crossover cable, because it resists heat better than others",
+          "A rollover cable, because it is flat and fits tight spaces",
+          "Ordinary PVC-jacketed cable with the shortest possible length",
+          "Plenum-rated cable with a fire-retardant, low-smoke jacket"
         ],
-        "correctAnswer": "A browser asks DNS for www.example.edu and receives the server's IPv4 address before connecting.",
-        "explanation": "Resolvers query the DNS hierarchy to turn a name such as a website into an address the network can use."
+        "correctAnswer": "Plenum-rated cable with a fire-retardant, low-smoke jacket",
+        "explanation": "Fire and fumes can spread through air ducts and plenum spaces, so building codes require plenum-rated cable there."
       },
       {
-        "question": "Which situation illustrates DHCP?",
+        "question": "You need to configure a new Cisco switch through its console port. Which cable is normally used?",
         "options": [
-          "A live voice call sends UDP datagrams and plays through a lost packet instead of waiting for a retry.",
-          "A laptop joins the wireless LAN and receives 10.5.0.40, a mask, a gateway, and a DNS server automatically.",
-          "A browser sends SYN to port 443, the server returns SYN-ACK, and the browser completes the setup with ACK.",
-          "A file transfer uses TCP so every byte arrives in order and lost segments are retransmitted."
+          "Rollover cable",
+          "Straight-through cable",
+          "Coaxial cable with BNC ends",
+          "Crossover cable"
         ],
-        "correctAnswer": "A laptop joins the wireless LAN and receives 10.5.0.40, a mask, a gateway, and a DNS server automatically.",
-        "explanation": "DHCP removes manual address entry by leasing configuration for a limited time through its discover-offer exchange."
+        "correctAnswer": "Rollover cable",
+        "explanation": "A rollover (console) cable reverses the pin order and connects a computer's serial interface to the console port."
       },
       {
-        "question": "Which situation illustrates TCP?",
+        "question": "A crossover cable connects two old PCs directly. Which pins are swapped between its two ends for 10/100 Mbps Ethernet?",
         "options": [
-          "A live voice call sends UDP datagrams and plays through a lost packet instead of waiting for a retry.",
-          "Two web servers on one host are distinguished because one listens on port 80 and the other on port 8080.",
-          "A browser sends SYN to port 443, the server returns SYN-ACK, and the browser completes the setup with ACK.",
-          "A file transfer uses TCP so every byte arrives in order and lost segments are retransmitted."
+          "Pin 1 with pin 2, and pin 3 with pin 4",
+          "Pin 4 with pin 6, and pin 5 with pin 7",
+          "Pin 1 with pin 8, and pin 2 with pin 7",
+          "Pin 1 with pin 3, and pin 2 with pin 6"
         ],
-        "correctAnswer": "A file transfer uses TCP so every byte arrives in order and lost segments are retransmitted.",
-        "explanation": "TCP sets up a connection and uses sequence numbers, acknowledgements, and retransmission to deliver bytes in order."
+        "correctAnswer": "Pin 1 with pin 3, and pin 2 with pin 6",
+        "explanation": "Crossing 1-3 and 2-6 connects each side's transmit pair to the other side's receive pair."
       },
       {
-        "question": "Which situation illustrates UDP?",
+        "question": "A 5 km link is needed between two sites that have heavy electrical noise. Which medium fits best?",
         "options": [
-          "A live voice call sends UDP datagrams and plays through a lost packet instead of waiting for a retry.",
-          "Two web servers on one host are distinguished because one listens on port 80 and the other on port 8080.",
-          "A browser sends SYN to port 443, the server returns SYN-ACK, and the browser completes the setup with ACK.",
-          "A connection runs from 198.51.100.4 port 51515 to 198.51.100.10 port 443."
+          "Single-mode fiber",
+          "Thinnet coaxial cable",
+          "Unshielded twisted pair",
+          "Shielded twisted pair"
         ],
-        "correctAnswer": "A live voice call sends UDP datagrams and plays through a lost packet instead of waiting for a retry.",
-        "explanation": "UDP adds port numbers and a checksum but does not establish a session or recover lost datagrams."
-      },
-      {
-        "question": "Which situation illustrates Three-way Handshake?",
-        "options": [
-          "A packet for another subnet is sent to the next hop listed for its prefix, out a chosen interface.",
-          "A connection runs from 198.51.100.4 port 51515 to 198.51.100.10 port 443.",
-          "A browser sends SYN to port 443, the server returns SYN-ACK, and the browser completes the setup with ACK.",
-          "Two web servers on one host are distinguished because one listens on port 80 and the other on port 8080."
-        ],
-        "correctAnswer": "A browser sends SYN to port 443, the server returns SYN-ACK, and the browser completes the setup with ACK.",
-        "explanation": "Both sides confirm the initial sequence numbers by exchanging SYN, SYN-ACK, and ACK before data."
+        "correctAnswer": "Single-mode fiber",
+        "explanation": "Fiber uses light, so it is immune to EMI, and single-mode fiber covers many kilometres."
       }
     ],
     "9": [
       {
-        "question": "Which situation illustrates Port Number?",
+        "question": "What was a main reason for creating layered network models such as OSI?",
         "options": [
-          "A connection runs from 198.51.100.4 port 51515 to 198.51.100.10 port 443.",
-          "A packet for another subnet is sent to the next hop listed for its prefix, out a chosen interface.",
-          "A router finds 203.0.113.0/24, notes the next hop, and sends the packet out GigabitEthernet0/1.",
-          "Two web servers on one host are distinguished because one listens on port 80 and the other on port 8080."
+          "To remove the need for protocols between computers",
+          "To make each network usable by one maker's devices only",
+          "To require every vendor to sell identical hardware",
+          "To let products from different vendors work together"
         ],
-        "correctAnswer": "Two web servers on one host are distinguished because one listens on port 80 and the other on port 8080.",
-        "explanation": "TCP and UDP use the port number so multiple applications can share one IP address."
+        "correctAnswer": "To let products from different vendors work together",
+        "explanation": "Early systems used proprietary methods. A common model gives vendors a shared framework for compatibility."
       },
       {
-        "question": "Which situation illustrates Socket?",
+        "question": "Which list gives OSI layers 1 to 4 in order, from the bottom?",
         "options": [
-          "A router finds 203.0.113.0/24, notes the next hop, and sends the packet out GigabitEthernet0/1.",
-          "A connection runs from 198.51.100.4 port 51515 to 198.51.100.10 port 443.",
-          "A packet for another subnet is sent to the next hop listed for its prefix, out a chosen interface.",
-          "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no protocol advertises that route."
+          "Physical, Network, Data link, Transport",
+          "Data link, Physical, Transport, Network",
+          "Physical, Data link, Network, Transport",
+          "Physical, Data link, Transport, Session"
         ],
-        "correctAnswer": "A connection runs from 198.51.100.4 port 51515 to 198.51.100.10 port 443.",
-        "explanation": "A TCP connection is identified by the pair of sockets, one at each end."
+        "correctAnswer": "Physical, Data link, Network, Transport",
+        "explanation": "Layers 1 to 4 are Physical, Data link, Network and Transport, followed by Session, Presentation and Application."
       },
       {
-        "question": "Which situation illustrates Router?",
+        "question": "A program converts text encoding and encrypts data before it is sent. Which OSI layer does this work belong to?",
         "options": [
-          "A packet for another subnet is sent to the next hop listed for its prefix, out a chosen interface.",
-          "A router finds 203.0.113.0/24, notes the next hop, and sends the packet out GigabitEthernet0/1.",
-          "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no protocol advertises that route.",
-          "A small router sends every unknown Internet destination to 0.0.0.0/0 via its ISP next hop."
+          "Network",
+          "Data link",
+          "Presentation",
+          "Session"
         ],
-        "correctAnswer": "A packet for another subnet is sent to the next hop listed for its prefix, out a chosen interface.",
-        "explanation": "Routers operate at the network layer and separate broadcast domains by forwarding on IP prefixes."
+        "correctAnswer": "Presentation",
+        "explanation": "The presentation layer deals with data format, translation, encryption and compression."
       },
       {
-        "question": "Which situation illustrates Routing Table?",
+        "question": "Which OSI layer sets up, manages and ends dialogues between two applications?",
         "options": [
-          "A router finds 203.0.113.0/24, notes the next hop, and sends the packet out GigabitEthernet0/1.",
-          "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no protocol advertises that route.",
-          "A router that cannot forward a packet returns an ICMP destination-unreachable message to the sender.",
-          "A small router sends every unknown Internet destination to 0.0.0.0/0 via its ISP next hop."
+          "Physical",
+          "Session",
+          "Transport",
+          "Presentation"
         ],
-        "correctAnswer": "A router finds 203.0.113.0/24, notes the next hop, and sends the packet out GigabitEthernet0/1.",
-        "explanation": "The longest matching prefix in the routing table selects the next hop and the outgoing interface."
+        "correctAnswer": "Session",
+        "explanation": "The session layer controls the conversation between communicating applications."
       },
       {
-        "question": "Which situation illustrates Static Route?",
+        "question": "As data moves down the layers of the sending computer, what are the usual unit names at layers 4, 3 and 2?",
         "options": [
-          "A small router sends every unknown Internet destination to 0.0.0.0/0 via its ISP next hop.",
-          "A browser sends GET for a page and receives HTML, with no TLS, on port 80.",
-          "A router that cannot forward a packet returns an ICMP destination-unreachable message to the sender.",
-          "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no protocol advertises that route."
+          "Frame, packet, segment",
+          "Segment, packet, frame",
+          "Packet, segment, frame",
+          "Segment, frame, packet"
         ],
-        "correctAnswer": "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no protocol advertises that route.",
-        "explanation": "A static route does not depend on routing updates; an administrator configures the prefix and next hop."
+        "correctAnswer": "Segment, packet, frame",
+        "explanation": "TCP data at layer 4 is a segment (UDP uses datagram), layer 3 makes packets and layer 2 makes frames."
       },
       {
-        "question": "Which situation illustrates Default Route?",
+        "question": "What is encapsulation?",
         "options": [
-          "A small router sends every unknown Internet destination to 0.0.0.0/0 via its ISP next hop.",
-          "A browser sends GET for a page and receives HTML, with no TLS, on port 80.",
-          "A browser shows a lock while loading a page over TLS on port 443.",
-          "A router that cannot forward a packet returns an ICMP destination-unreachable message to the sender."
+          "Each layer adds its own header to the data passed from above",
+          "The data is compressed so that it fits on a slower physical link",
+          "The data is split among several cables to raise the total speed",
+          "Each layer removes the header that the layer below it added"
         ],
-        "correctAnswer": "A small router sends every unknown Internet destination to 0.0.0.0/0 via its ISP next hop.",
-        "explanation": "The default prefix matches every destination, but a longer prefix is preferred when one exists."
+        "correctAnswer": "Each layer adds its own header to the data passed from above",
+        "explanation": "Each layer wraps the higher layer's data with its own control information. The receiver reverses the process."
       },
       {
-        "question": "Which situation illustrates ICMP?",
+        "question": "Which is the correct order of the TCP three-way handshake?",
         "options": [
-          "A browser sends GET for a page and receives HTML, with no TLS, on port 80.",
-          "A browser shows a lock while loading a page over TLS on port 443.",
-          "A router that cannot forward a packet returns an ICMP destination-unreachable message to the sender.",
-          "The string https://lab.edu/grades names the scheme, the host, and the path of a page."
+          "SYN, SYN-ACK, ACK",
+          "ACK, SYN, SYN-ACK",
+          "SYN-ACK, SYN, ACK",
+          "SYN, ACK, FIN"
         ],
-        "correctAnswer": "A router that cannot forward a packet returns an ICMP destination-unreachable message to the sender.",
-        "explanation": "Routers and hosts use ICMP for messages such as destination unreachable, time exceeded, and echo used by ping."
+        "correctAnswer": "SYN, SYN-ACK, ACK",
+        "explanation": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK."
       },
       {
-        "question": "Which situation illustrates HTTP?",
+        "question": "A live voice call can lose a few packets, but delay must be low. Which transport protocol is usually chosen, and why?",
         "options": [
-          "IP adds a header with source and destination addresses around a TCP segment, forming a packet.",
-          "The string https://lab.edu/grades names the scheme, the host, and the path of a page.",
-          "A browser sends GET for a page and receives HTML, with no TLS, on port 80.",
-          "A browser shows a lock while loading a page over TLS on port 443."
+          "TCP, because its header is smaller than the UDP header",
+          "UDP, because it guarantees that packets arrive in order",
+          "UDP, because it does not wait to set up or retransmit",
+          "TCP, because it resends every lost packet before playing on"
         ],
-        "correctAnswer": "A browser sends GET for a page and receives HTML, with no TLS, on port 80.",
-        "explanation": "HTTP is a request-response protocol; a common request method is GET, and plain HTTP uses port 80."
+        "correctAnswer": "UDP, because it does not wait to set up or retransmit",
+        "explanation": "UDP is connectionless with an 8-byte header. Late retransmitted audio would be useless anyway."
       },
       {
-        "question": "Which situation illustrates HTTPS?",
+        "question": "Which sublayer of the data-link layer identifies the network layer protocol being carried?",
         "options": [
-          "IP adds a header with source and destination addresses around a TCP segment, forming a packet.",
-          "The string https://lab.edu/grades names the scheme, the host, and the path of a page.",
-          "A DHCP discover is sent to 255.255.255.255 so every host on the local subnet can hear it.",
-          "A browser shows a lock while loading a page over TLS on port 443."
+          "Media Access Control (MAC)",
+          "Physical Medium Dependent",
+          "Address Resolution Protocol",
+          "Logical Link Control (LLC)"
         ],
-        "correctAnswer": "A browser shows a lock while loading a page over TLS on port 443.",
-        "explanation": "TLS provides encryption and server authentication around HTTP, and the usual port is 443."
+        "correctAnswer": "Logical Link Control (LLC)",
+        "explanation": "In the IEEE model LLC is the interface to the network layer, and MAC controls addressing and media access. Ethernet II uses the EtherType field."
       },
       {
-        "question": "Which situation illustrates URL?",
+        "question": "In Windows netstat output, what does the Foreign Address column show?",
         "options": [
-          "The string https://lab.edu/grades names the scheme, the host, and the path of a page.",
-          "A server sends a web response only to 198.51.100.20 and not to the other hosts on the LAN.",
-          "IP adds a header with source and destination addresses around a TCP segment, forming a packet.",
-          "A DHCP discover is sent to 255.255.255.255 so every host on the local subnet can hear it."
+          "The DNS server that resolved the local name",
+          "The remote host and port of each connection",
+          "The route that packets take to the destination",
+          "The MAC address of the local network card"
         ],
-        "correctAnswer": "The string https://lab.edu/grades names the scheme, the host, and the path of a page.",
-        "explanation": "A URL such as a web address combines the access method, the host name, and the resource path."
+        "correctAnswer": "The remote host and port of each connection",
+        "explanation": "Local Address shows this computer's IP and port; Foreign Address shows the other end."
       }
     ],
     "10": [
       {
-        "question": "Which situation illustrates Packet?",
+        "question": "In the four-layer TCP/IP model, which three OSI layers correspond to the Application layer?",
         "options": [
-          "A server sends a web response only to 198.51.100.20 and not to the other hosts on the LAN.",
-          "A DHCP discover is sent to 255.255.255.255 so every host on the local subnet can hear it.",
-          "IP adds a header with source and destination addresses around a TCP segment, forming a packet.",
-          "A packet arrives with TTL 1 at a router that would need to forward it, so the router discards it."
+          "Application, Transport and Network",
+          "Presentation, Data link and Physical",
+          "Application, Presentation and Session",
+          "Session, Transport and Network"
         ],
-        "correctAnswer": "IP adds a header with source and destination addresses around a TCP segment, forming a packet.",
-        "explanation": "At the network layer the protocol data unit is the packet, which IP forwards toward the destination address."
+        "correctAnswer": "Application, Presentation and Session",
+        "explanation": "TCP/IP combines the functions of OSI layers 5, 6 and 7 into one application layer."
       },
       {
-        "question": "Which situation illustrates Broadcast?",
+        "question": "Which of these protocols works at the internet layer of the TCP/IP model?",
         "options": [
-          "An IPv4 packet of 2000 bytes cannot fit in one classic Ethernet frame whose MTU is 1500 bytes.",
-          "A packet arrives with TTL 1 at a router that would need to forward it, so the router discards it.",
-          "A DHCP discover is sent to 255.255.255.255 so every host on the local subnet can hear it.",
-          "A server sends a web response only to 198.51.100.20 and not to the other hosts on the LAN."
+          "PPP",
+          "SMTP",
+          "ICMP",
+          "UDP"
         ],
-        "correctAnswer": "A DHCP discover is sent to 255.255.255.255 so every host on the local subnet can hear it.",
-        "explanation": "A broadcast address, such as the limited broadcast, is accepted by every host on that local domain."
+        "correctAnswer": "ICMP",
+        "explanation": "ICMP carries control and error messages for IP. SMTP is an application protocol, UDP a transport protocol and PPP a link protocol."
       },
       {
-        "question": "Which situation illustrates Unicast?",
+        "question": "Why is SSH preferred over Telnet for managing a remote router?",
         "options": [
-          "A server sends a web response only to 198.51.100.20 and not to the other hosts on the LAN.",
-          "An IPv4 packet of 2000 bytes cannot fit in one classic Ethernet frame whose MTU is 1500 bytes.",
-          "A packet arrives with TTL 1 at a router that would need to forward it, so the router discards it.",
-          "A link can carry at most 1 Gbit/s, while a transfer currently achieves only 200 Mbit/s."
+          "SSH uses port 23, which firewalls allow through more often than others",
+          "SSH encrypts the session, while Telnet sends passwords in clear text",
+          "SSH needs no server on the router, unlike the Telnet remote service",
+          "SSH runs over UDP, so it needs no connection before commands are sent"
         ],
-        "correctAnswer": "A server sends a web response only to 198.51.100.20 and not to the other hosts on the LAN.",
-        "explanation": "The destination address names a single interface, so other hosts do not accept the packet as theirs."
+        "correctAnswer": "SSH encrypts the session, while Telnet sends passwords in clear text",
+        "explanation": "Anyone capturing Telnet traffic can read the login and commands. SSH, on TCP port 22, encrypts them."
       },
       {
-        "question": "Which situation illustrates TTL?",
+        "question": "Which protocol transfers files over UDP and is often used to load images or configurations on a local network?",
         "options": [
-          "A packet arrives with TTL 1 at a router that would need to forward it, so the router discards it.",
-          "An IPv4 packet of 2000 bytes cannot fit in one classic Ethernet frame whose MTU is 1500 bytes.",
-          "A packet leaves a camera and arrives at a monitor 40 ms later because of distance and queuing.",
-          "A link can carry at most 1 Gbit/s, while a transfer currently achieves only 200 Mbit/s."
+          "TFTP",
+          "SNMP",
+          "SMTP",
+          "FTP"
         ],
-        "correctAnswer": "A packet arrives with TTL 1 at a router that would need to forward it, so the router discards it.",
-        "explanation": "Decrementing TTL and dropping a packet at zero stops packets from circulating forever in a routing loop."
+        "correctAnswer": "TFTP",
+        "explanation": "Trivial File Transfer Protocol is a simple UDP-based protocol on port 69 with no user authentication."
       },
       {
-        "question": "Which situation illustrates MTU?",
+        "question": "Which protocol is mainly used to send email between mail servers?",
         "options": [
-          "An IPv4 packet of 2000 bytes cannot fit in one classic Ethernet frame whose MTU is 1500 bytes.",
-          "A PC's Ethernet port has MAC 00-1A-2B-3C-4D-5E and an IP address on the lab LAN.",
-          "A link can carry at most 1 Gbit/s, while a transfer currently achieves only 200 Mbit/s.",
-          "A packet leaves a camera and arrives at a monitor 40 ms later because of distance and queuing."
+          "POP3",
+          "SNMP",
+          "IMAP",
+          "SMTP"
         ],
-        "correctAnswer": "An IPv4 packet of 2000 bytes cannot fit in one classic Ethernet frame whose MTU is 1500 bytes.",
-        "explanation": "A packet larger than the MTU must be fragmented, if allowed, or dropped if fragmentation is forbidden."
+        "correctAnswer": "SMTP",
+        "explanation": "SMTP sends and relays mail. POP3 and IMAP are used by clients to retrieve it."
       },
       {
-        "question": "Which situation illustrates Bandwidth?",
+        "question": "A management server needs to collect status and performance data from switches and routers. Which protocol is designed for this?",
         "options": [
-          "A link can carry at most 1 Gbit/s, while a transfer currently achieves only 200 Mbit/s.",
-          "A PC and its switch port send frames toward each other at the same instant with no collision.",
-          "A PC's Ethernet port has MAC 00-1A-2B-3C-4D-5E and an IP address on the lab LAN.",
-          "A packet leaves a camera and arrives at a monitor 40 ms later because of distance and queuing."
+          "SMTP",
+          "IGMP",
+          "TFTP",
+          "SNMP"
         ],
-        "correctAnswer": "A link can carry at most 1 Gbit/s, while a transfer currently achieves only 200 Mbit/s.",
-        "explanation": "Bandwidth is the link's capacity, while throughput is how much of that capacity a transfer uses."
+        "correctAnswer": "SNMP",
+        "explanation": "With SNMP, agents on devices report values to a management station and can send alerts (traps)."
       },
       {
-        "question": "Which situation illustrates Latency?",
+        "question": "A router must send a 4,000-byte IPv4 packet onto a link with an MTU of 1,500 bytes, and fragmentation is allowed. What happens?",
         "options": [
-          "A PC and its switch port send frames toward each other at the same instant with no collision.",
-          "A PC's Ethernet port has MAC 00-1A-2B-3C-4D-5E and an IP address on the lab LAN.",
-          "HTTPS servers listen on port 443, which is inside the well-known range.",
-          "A packet leaves a camera and arrives at a monitor 40 ms later because of distance and queuing."
+          "The first 1,500 bytes are sent and the rest is discarded in silence",
+          "The packet is split into fragments that the destination reassembles",
+          "The packet is compressed by the router until it is 1,500 bytes long",
+          "The router returns the packet to TCP on the same router for resending"
         ],
-        "correctAnswer": "A packet leaves a camera and arrives at a monitor 40 ms later because of distance and queuing.",
-        "explanation": "Latency includes contributions such as transmission, propagation, processing, and queuing delay."
+        "correctAnswer": "The packet is split into fragments that the destination reassembles",
+        "explanation": "IPv4 divides the data into fragments no larger than the MTU. Reassembly happens at the final destination."
       },
       {
-        "question": "Which situation illustrates Network Interface?",
+        "question": "Which protocol lets hosts join multicast groups on an IPv4 network?",
         "options": [
-          "A PC's Ethernet port has MAC 00-1A-2B-3C-4D-5E and an IP address on the lab LAN.",
-          "A class maps cables, frames, IP, TCP, and HTTP onto seven ordered layers.",
-          "HTTPS servers listen on port 443, which is inside the well-known range.",
-          "A PC and its switch port send frames toward each other at the same instant with no collision."
+          "IGMP",
+          "ARP",
+          "SNMP",
+          "ICMP"
         ],
-        "correctAnswer": "A PC's Ethernet port has MAC 00-1A-2B-3C-4D-5E and an IP address on the lab LAN.",
-        "explanation": "The interface is the host's attachment point, such as an Ethernet NIC with a MAC address and usually an IP address."
-      },
-      {
-        "question": "Which situation illustrates Full Duplex?",
-        "options": [
-          "A PC and its switch port send frames toward each other at the same instant with no collision.",
-          "A class maps cables, frames, IP, TCP, and HTTP onto seven ordered layers.",
-          "HTTPS servers listen on port 443, which is inside the well-known range.",
-          "A technician replaces a damaged fiber and measures the light level, with no MAC address involved."
-        ],
-        "correctAnswer": "A PC and its switch port send frames toward each other at the same instant with no collision.",
-        "explanation": "A switched point-to-point Ethernet link gives each direction its own path, so simultaneous transmission does not collide."
-      },
-      {
-        "question": "Which situation illustrates Well-Known Port?",
-        "options": [
-          "A class maps cables, frames, IP, TCP, and HTTP onto seven ordered layers.",
-          "A technician replaces a damaged fiber and measures the light level, with no MAC address involved.",
-          "HTTPS servers listen on port 443, which is inside the well-known range.",
-          "A switch chooses an output port from the destination MAC address in an Ethernet frame."
-        ],
-        "correctAnswer": "HTTPS servers listen on port 443, which is inside the well-known range.",
-        "explanation": "The well-known range is assigned to standard servers so clients know which port to contact."
+        "correctAnswer": "IGMP",
+        "explanation": "Hosts use IGMP to tell local routers which multicast groups they want to receive."
       }
     ],
     "11": [
       {
-        "question": "Students map cables, frames, IP, TCP, and HTTP onto seven ordered layers. Which reference model are they using?",
+        "question": "What is the dotted decimal form of 11000000.10101000.00001010.00000001?",
         "options": [
-          "The Shannon model",
-          "The waterfall model",
-          "The OSI model",
-          "The TCP/IP model"
+          "192.172.10.1",
+          "192.168.12.1",
+          "192.168.10.1",
+          "224.168.10.1"
         ],
-        "correctAnswer": "The OSI model",
-        "explanation": "Seven ordered layers from the medium up to the application are the OSI model."
+        "correctAnswer": "192.168.10.1",
+        "explanation": "11000000 = 192, 10101000 = 168, 00001010 = 10 and 00000001 = 1."
       },
       {
-        "question": "A technician replaces a damaged fiber and checks the optical level, and no addresses are involved. Which OSI layer is being serviced?",
+        "question": "Under classful addressing, which class is the address 150.10.1.1 and what is its default mask?",
         "options": [
-          "Transport layer",
-          "Network layer",
-          "Application layer",
-          "Physical layer"
+          "Class C, 255.255.255.0",
+          "Class B, 255.255.255.0",
+          "Class B, 255.255.0.0",
+          "Class A, 255.0.0.0"
         ],
-        "correctAnswer": "Physical layer",
-        "explanation": "Signals and the medium, without addresses, belong to the physical layer."
+        "correctAnswer": "Class B, 255.255.0.0",
+        "explanation": "Class B covers first octets 128 to 191 and has a default /16 mask."
       },
       {
-        "question": "A switch uses the destination MAC address to choose an output port. Which OSI layer makes that decision?",
+        "question": "What is the network address of the host 192.168.10.77/26?",
         "options": [
-          "Session layer",
-          "Data link layer",
-          "Physical layer",
-          "Network layer"
+          "192.168.10.72",
+          "192.168.10.128",
+          "192.168.10.64",
+          "192.168.10.0"
         ],
-        "correctAnswer": "Data link layer",
-        "explanation": "Forwarding by MAC address on one link is a data link function."
+        "correctAnswer": "192.168.10.64",
+        "explanation": "/26 gives blocks of 64 addresses: 0, 64, 128 and 192. Host 77 is in the block starting at 64."
       },
       {
-        "question": "A router chooses the next hop from the destination IP address. Which OSI layer is that choice?",
+        "question": "What is the broadcast address of the subnet containing 10.1.1.100/27?",
         "options": [
-          "Data link layer",
-          "Presentation layer",
-          "Transport layer",
-          "Network layer"
+          "10.1.1.255",
+          "10.1.1.111",
+          "10.1.1.127",
+          "10.1.1.96"
         ],
-        "correctAnswer": "Network layer",
-        "explanation": "Choosing a next hop from a logical address is the network layer."
+        "correctAnswer": "10.1.1.127",
+        "explanation": "/27 blocks have 32 addresses. 100 is in 96 to 127, so the broadcast address is 10.1.1.127."
       },
       {
-        "question": "Bytes must reach the process on port 443 rather than the process on port 22 on the same host. Which OSI layer uses that distinction?",
+        "question": "A host is configured as 172.16.45.14/20. Which network is it in?",
         "options": [
-          "Data link layer",
-          "Transport layer",
-          "Network layer",
-          "Physical layer"
+          "172.16.0.0",
+          "172.16.45.0",
+          "172.16.40.0",
+          "172.16.32.0"
         ],
-        "correctAnswer": "Transport layer",
-        "explanation": "Selecting a process by port number is a transport-layer function."
+        "correctAnswer": "172.16.32.0",
+        "explanation": "A /20 mask is 255.255.240.0, so the third octet steps by 16. The value 45 falls in the block starting at 32."
       },
       {
-        "question": "An application opens a dialog, places a checkpoint, and later resumes after a pause. Which OSI layer describes that control?",
+        "question": "How many usable host addresses does a /28 subnet provide?",
         "options": [
-          "Session layer",
-          "Network layer",
-          "Data link layer",
-          "Physical layer"
+          "14",
+          "30",
+          "16",
+          "28"
         ],
-        "correctAnswer": "Session layer",
-        "explanation": "Opening, checkpointing, and resuming a dialog is session-layer control."
+        "correctAnswer": "14",
+        "explanation": "There are 4 host bits: 2⁴ = 16 addresses, minus the network and broadcast addresses."
       },
       {
-        "question": "Two systems translate character encoding and decompress the payload before the application reads it. Which OSI layer is that job?",
+        "question": "A subnet must support 66 hosts. Which is the smallest subnet that is large enough?",
         "options": [
-          "Network layer",
-          "Presentation layer",
-          "Physical layer",
-          "Session layer"
+          "/25",
+          "/27",
+          "/24",
+          "/26"
         ],
-        "correctAnswer": "Presentation layer",
-        "explanation": "Format translation and compression for the application are presentation-layer jobs in OSI."
+        "correctAnswer": "/25",
+        "explanation": "/26 gives only 62 usable hosts. /25 gives 126."
       },
       {
-        "question": "A mail client speaks SMTP to submit a message. Which OSI layer contains SMTP?",
+        "question": "Which subnet mask matches the prefix /22?",
         "options": [
-          "Network layer",
-          "Application layer",
-          "Data link layer",
-          "Transport layer"
+          "255.255.248.0",
+          "255.255.252.0",
+          "255.255.255.252",
+          "255.255.254.0"
         ],
-        "correctAnswer": "Application layer",
-        "explanation": "SMTP is an application service, so it sits in the application layer."
+        "correctAnswer": "255.255.252.0",
+        "explanation": "22 ones are 8 + 8 + 6, and six leading ones in an octet make 252."
       },
       {
-        "question": "HTTP is placed in the same layer that also absorbs OSI session and presentation duties. Which model is being used?",
+        "question": "The network 192.168.1.0/24 is divided into four equal subnets. What prefix and usable hosts does each have?",
         "options": [
-          "The waterfall model",
-          "The ATM model",
-          "The OSI model",
-          "The TCP/IP model"
+          "/27 with 30 hosts",
+          "/26 with 64 hosts",
+          "/28 with 14 hosts",
+          "/26 with 62 hosts"
         ],
-        "correctAnswer": "The TCP/IP model",
-        "explanation": "Folding application, presentation, and session work into one layer matches the TCP/IP model."
+        "correctAnswer": "/26 with 62 hosts",
+        "explanation": "Four subnets need 2 borrowed bits, giving /26. Each has 64 addresses, of which 62 are usable."
       },
       {
-        "question": "As a message moves down the stack, TCP adds a header and then IP adds another header. Which process is adding those headers?",
+        "question": "A host has the address 192.168.5.130/25. Which address is in the same subnet?",
         "options": [
-          "Fragmentation",
-          "Modulation",
-          "Encapsulation",
-          "Decapsulation"
+          "192.168.4.200",
+          "192.168.5.200",
+          "192.168.5.100",
+          "192.168.5.127"
         ],
-        "correctAnswer": "Encapsulation",
-        "explanation": "Wrapping data with the headers of lower layers is encapsulation."
+        "correctAnswer": "192.168.5.200",
+        "explanation": "Its /25 subnet runs from 192.168.5.128 to 192.168.5.255."
+      },
+      {
+        "question": "Which address can be assigned to a host in the subnet 192.168.20.32/28?",
+        "options": [
+          "192.168.20.46",
+          "192.168.20.48",
+          "192.168.20.47",
+          "192.168.20.32"
+        ],
+        "correctAnswer": "192.168.20.46",
+        "explanation": "The subnet runs from .32 (network) to .47 (broadcast), so usable hosts are .33 to .46."
+      },
+      {
+        "question": "A Windows PC set to obtain an address automatically shows 169.254.33.7. What does this usually mean?",
+        "options": [
+          "It was given a public address by the provider",
+          "It has joined a multicast group on the LAN",
+          "It is testing only its own network software",
+          "It could not get a lease from a DHCP server"
+        ],
+        "correctAnswer": "It could not get a lease from a DHCP server",
+        "explanation": "169.254.0.0/16 is used for automatic link-local addressing (APIPA) when DHCP gives no answer."
+      },
+      {
+        "question": "When does a host send a packet to its default gateway?",
+        "options": [
+          "When it wants to reach its own loopback address",
+          "When the destination is outside its own subnet",
+          "When it needs to broadcast to all local devices",
+          "When the destination is on the same subnet as itself"
+        ],
+        "correctAnswer": "When the destination is outside its own subnet",
+        "explanation": "The host applies its subnet mask to the destination. A different network means the packet goes to the gateway."
+      },
+      {
+        "question": "Which of these is a multicast (class D) address?",
+        "options": [
+          "192.0.2.5",
+          "172.16.0.5",
+          "127.0.0.5",
+          "224.0.0.5"
+        ],
+        "correctAnswer": "224.0.0.5",
+        "explanation": "Class D covers 224.0.0.0 to 239.255.255.255."
+      },
+      {
+        "question": "Which is a public IPv4 address?",
+        "options": [
+          "126.56.23.9",
+          "10.200.1.9",
+          "172.31.0.9",
+          "192.168.200.9"
+        ],
+        "correctAnswer": "126.56.23.9",
+        "explanation": "The other three are inside the private ranges 10/8, 172.16/12 and 192.168/16."
       }
     ],
     "12": [
       {
-        "question": "Students must name the general term for a layer's unit, of which segment, packet, and frame are examples. Which term covers all of them?",
+        "question": "What is the main reason IPv6 was developed?",
         "options": [
-          "Bandwidth",
-          "Socket",
-          "Maximum transmission unit",
-          "Protocol data unit"
+          "IPv4 can only connect computers that run the same system",
+          "IPv4 packets cannot be carried across optical fiber links",
+          "The pool of IPv4 addresses is too small for the number of devices",
+          "IPv4 does not allow computers to use domain names"
         ],
-        "correctAnswer": "Protocol data unit",
-        "explanation": "Segment, packet, and frame are each a protocol data unit at a different layer."
+        "correctAnswer": "The pool of IPv4 addresses is too small for the number of devices",
+        "explanation": "IPv4 has about 4.3 billion addresses. IPv6 uses 128 bits, giving a vastly larger space."
       },
       {
-        "question": "The lab LAN uses IEEE 802.3 frames and 48-bit interface addresses. Which LAN family is this?",
+        "question": "How long is an IPv6 address, and how is it usually written?",
         "options": [
-          "Ethernet",
-          "Frame Relay",
-          "ATM",
-          "Token Ring"
+          "64 bits, as eight decimal numbers that are separated by dots",
+          "128 bits, as sixteen decimal numbers that are separated by dots",
+          "48 bits, as six groups of hexadecimal digits separated by colons",
+          "128 bits, as eight groups of hexadecimal digits separated by colons"
         ],
-        "correctAnswer": "Ethernet",
-        "explanation": "IEEE 802.3 frames with 48-bit MAC addresses are Ethernet."
+        "correctAnswer": "128 bits, as eight groups of hexadecimal digits separated by colons",
+        "explanation": "Each of the eight groups holds 16 bits, written as up to four hex digits."
       },
       {
-        "question": "A vendor burns the 48-bit value 3C-22-FB-00-11-22 into a NIC. Which kind of address is it?",
+        "question": "What is the shortest correct form of 2001:0DB8:0000:0000:0008:0800:200C:417A?",
         "options": [
-          "An autonomous system number",
-          "A port number",
-          "An IPv4 address",
-          "A MAC address"
+          "21:DB8::8:800:200C:417A",
+          "2001:DB8::8:800:200C:417A",
+          "2001:DB8::8:8:200C:417A",
+          "2001:DB8:0:0:8:8::417A"
         ],
-        "correctAnswer": "A MAC address",
-        "explanation": "A 48-bit interface address used on the local link is a MAC address."
+        "correctAnswer": "2001:DB8::8:800:200C:417A",
+        "explanation": "Leading zeros in each group are dropped and the run of zero groups becomes ::. Trailing zeros must stay."
       },
       {
-        "question": "The NIC wraps an IP packet with MAC addresses, a type, and a frame check sequence. Which unit did it build?",
+        "question": "Why may the :: symbol appear only once in an IPv6 address?",
         "options": [
-          "A bit",
-          "A frame",
-          "A session",
-          "A segment"
+          "With two, the address would become longer than the 128-bit maximum",
+          "The second :: is reserved to separate the address from its port number",
+          "Routers treat a second :: as the start of a multicast group name",
+          "With two, it would be unclear how many zero groups each one stands for"
         ],
-        "correctAnswer": "A frame",
-        "explanation": "A packet wrapped with link-layer header and trailer is a frame."
+        "correctAnswer": "With two, it would be unclear how many zero groups each one stands for",
+        "explanation": "The full address is rebuilt by filling :: with enough zeros to make eight groups, which works only for one gap."
       },
       {
-        "question": "A device forwards a frame only out the port where the destination MAC was learned. Which device is this?",
+        "question": "Which type of address is FE80::1C2A:5FFF:FE10:9B3D?",
         "options": [
-          "A hub",
-          "A switch",
-          "A repeater",
-          "A media converter"
+          "Link-local unicast",
+          "Unique local",
+          "Multicast",
+          "Global unicast"
         ],
-        "correctAnswer": "A switch",
-        "explanation": "Selective forwarding from a MAC address table is what a switch does."
+        "correctAnswer": "Link-local unicast",
+        "explanation": "Addresses in FE80::/10 are link-local and are valid only on the local link."
       },
       {
-        "question": "Every port hears the bits whenever any port transmits, and there is one collision domain. Which device is this?",
+        "question": "Which IPv6 address type plays a role similar to IPv4 private addresses?",
         "options": [
-          "A switch",
-          "A hub",
-          "A firewall",
-          "A router"
+          "Unique local (FC00::/7)",
+          "Multicast (FF00::/8)",
+          "Global unicast (2000::/3)",
+          "Link-local (FE80::/10)"
         ],
-        "correctAnswer": "A hub",
-        "explanation": "Repeating every signal to every other port is the behavior of a hub."
+        "correctAnswer": "Unique local (FC00::/7)",
+        "explanation": "Unique local addresses can be routed inside an organization but not on the public Internet."
       },
       {
-        "question": "Four PCs are connected only through one hub. How many collision domains are there?",
+        "question": "A packet is sent to an anycast address shared by several servers. Which of them receives it?",
         "options": [
-          "1",
-          "2",
-          "4",
-          "0"
+          "Normally the one that is nearest in routing terms",
+          "The one that has the lowest MAC address",
+          "Every one of them receives its own copy",
+          "One that the sender picks by its host name"
         ],
-        "correctAnswer": "1",
-        "explanation": "A hub repeats every transmission to every port, so all four PCs share one collision domain."
+        "correctAnswer": "Normally the one that is nearest in routing terms",
+        "explanation": "Routing delivers an anycast packet to the closest member of the group."
       },
       {
-        "question": "On a half-duplex Ethernet segment two stations transmit together, jam, and back off. Which method is this?",
+        "question": "IPv6 has no broadcast. Which address reaches all nodes on the local link?",
         "options": [
-          "CSMA/CA",
-          "CSMA/CD",
-          "Token passing",
-          "Polling"
+          "FF02::1:2",
+          "::1",
+          "FF02::1",
+          "FE80::1"
         ],
-        "correctAnswer": "CSMA/CD",
-        "explanation": "Listening, detecting a collision, jamming, and backing off is CSMA/CD."
+        "correctAnswer": "FF02::1",
+        "explanation": "FF02::1 is the link-local all-nodes multicast group. FF02::1:2 is for DHCPv6 servers and relays."
       },
       {
-        "question": "An address is written 172.16.5.9 and is 32 bits long. Which address family is it?",
+        "question": "What is the IPv6 loopback address?",
         "options": [
-          "A URL",
-          "IPv6",
-          "A MAC address",
-          "IPv4"
+          "FF00::1",
+          "::1",
+          "::",
+          "FE80::"
         ],
-        "correctAnswer": "IPv4",
-        "explanation": "A 32-bit dotted-decimal address is an IPv4 address."
+        "correctAnswer": "::1",
+        "explanation": "::1 refers to the host itself. :: is the unspecified address."
       },
       {
-        "question": "Which dotted mask is equivalent to the prefix length /24?",
+        "question": "Using EUI-64, which interface ID comes from the MAC address 00:1A:2B:3C:4D:5E?",
         "options": [
-          "255.255.255.255",
-          "255.255.255.0",
-          "255.255.0.0",
-          "255.0.0.0"
+          "021A:2B3C:4D5E:FFFE",
+          "021A:2BFF:FE3C:4D5E",
+          "FFFE:001A:2B3C:4D5E",
+          "001A:2BFF:FE3C:4D5E"
         ],
-        "correctAnswer": "255.255.255.0",
-        "explanation": "Twenty-four leading 1 bits form the mask 255.255.255.0."
+        "correctAnswer": "021A:2BFF:FE3C:4D5E",
+        "explanation": "FFFE is inserted in the middle of the MAC and the seventh bit of the first byte is flipped, so 00 becomes 02."
+      },
+      {
+        "question": "An organization receives the prefix 2001:DB8:ABCD::/48 and uses /64 subnets. How many subnets can it make?",
+        "options": [
+          "256",
+          "64",
+          "16,384",
+          "65,536"
+        ],
+        "correctAnswer": "65,536",
+        "explanation": "There are 64 - 48 = 16 subnet bits, and 2¹⁶ = 65,536."
+      },
+      {
+        "question": "With SLAAC, where does a host learn the network prefix for its address?",
+        "options": [
+          "From a lease table that is stored on a DHCPv6 server",
+          "From an ARP reply sent by another host on the same switch",
+          "From a Router Advertisement sent by a router on the link",
+          "From the DNS record that matches the host's computer name"
+        ],
+        "correctAnswer": "From a Router Advertisement sent by a router on the link",
+        "explanation": "The router advertises the prefix, and the host builds the rest of the address itself."
+      },
+      {
+        "question": "What does dual stack mean?",
+        "options": [
+          "IPv6 packets are carried inside IPv4 packets over a network",
+          "A device runs both IPv4 and IPv6 at the same time",
+          "A device has two network cards with one IPv4 address",
+          "A router translates each IPv6 address into an IPv4 one"
+        ],
+        "correctAnswer": "A device runs both IPv4 and IPv6 at the same time",
+        "explanation": "A dual-stack host or router can use either protocol. Carrying one inside the other is tunneling."
       }
     ],
     "13": [
       {
-        "question": "A provider assigns 203.0.113.0/25 rather than a whole former class C network. Which addressing practice is this?",
+        "question": "What is the main purpose of name resolution?",
         "options": [
-          "CIDR",
-          "Classful addressing",
-          "DHCP",
-          "ARP"
+          "To find the address that belongs to a name",
+          "To choose the fastest cable between devices",
+          "To give a new MAC address to each interface",
+          "To encrypt the data sent between two hosts"
         ],
-        "correctAnswer": "CIDR",
-        "explanation": "A prefix length that is not tied to class A, B, or C sizes is CIDR."
+        "correctAnswer": "To find the address that belongs to a name",
+        "explanation": "People remember names more easily, while IP delivery needs addresses. Name resolution links the two."
       },
       {
-        "question": "A /24 must be split into four equal subnets. Which new prefix length results?",
+        "question": "In the name mail.example.com, which part is the top-level domain?",
         "options": [
-          "/26",
-          "/28",
-          "/27",
-          "/25"
+          "example",
+          "com",
+          "example.com",
+          "mail"
         ],
-        "correctAnswer": "/26",
-        "explanation": "Four equal subnets require two borrowed bits, which changes /24 into /26."
+        "correctAnswer": "com",
+        "explanation": "Reading from the right: root, then the TLD com, then the domain example, then the host mail."
       },
       {
-        "question": "Host 10.0.0.8/24 must reach 10.1.0.5, which is off its subnet, via 10.0.0.1. Which role does 10.0.0.1 play?",
+        "question": "Which DNS record maps a name to an IPv6 address?",
         "options": [
-          "DHCP server",
-          "DNS server",
-          "Default gateway",
-          "NTP server"
+          "A",
+          "PTR",
+          "CNAME",
+          "AAAA"
         ],
-        "correctAnswer": "Default gateway",
-        "explanation": "The router address used for off-subnet destinations is the default gateway."
+        "correctAnswer": "AAAA",
+        "explanation": "An A record holds an IPv4 address and an AAAA record holds an IPv6 address."
       },
       {
-        "question": "Which address is reserved for internal use and is not routed on the public Internet?",
+        "question": "An administrator wants www.example.com to be an alias for server1.example.com. Which record is needed?",
         "options": [
-          "192.168.10.4",
-          "192.167.0.1",
-          "172.32.5.5",
-          "8.8.8.8"
+          "MX",
+          "NS",
+          "PTR",
+          "CNAME"
         ],
-        "correctAnswer": "192.168.10.4",
-        "explanation": "192.168.10.4 lies in 192.168.0.0/16, which is an RFC 1918 private range."
+        "correctAnswer": "CNAME",
+        "explanation": "A CNAME record points one name to another name, which is then resolved to an address."
       },
       {
-        "question": "A host knows the gateway's IPv4 address but not its MAC address. Which protocol should it use on the LAN?",
+        "question": "Which record tells other mail servers where to deliver email for a domain?",
         "options": [
-          "DHCP",
-          "DNS",
-          "ARP",
-          "HTTP"
+          "MX",
+          "TXT",
+          "SRV",
+          "SOA"
         ],
-        "correctAnswer": "ARP",
-        "explanation": "Resolving a known IPv4 address to a MAC address on the link is ARP."
+        "correctAnswer": "MX",
+        "explanation": "Mail Exchanger records name the domain's mail servers, each with a preference value."
       },
       {
-        "question": "The browser has www.example.edu but not the server's IP address. Which system resolves the name?",
+        "question": "A domain has two MX records, mail1 with preference 10 and mail2 with preference 20. Which is tried first?",
         "options": [
-          "ICMP",
-          "ARP",
-          "DHCP",
-          "DNS"
+          "Whichever name was added to the zone most recently",
+          "mail2, because a higher value means higher preference",
+          "mail1, because a lower value means higher preference",
+          "Both at once, and each receives a copy of every message"
         ],
-        "correctAnswer": "DNS",
-        "explanation": "Mapping a domain name to an IP address is the job of DNS."
+        "correctAnswer": "mail1, because a lower value means higher preference",
+        "explanation": "Senders try the lowest preference number first and use others if it cannot be reached."
       },
       {
-        "question": "A laptop joins the wireless LAN with no manual address configured. Which protocol leases it an address?",
+        "question": "Which lookup finds the name that belongs to a given IP address?",
         "options": [
-          "DHCP",
-          "ARP",
-          "FTP",
-          "DNS"
+          "A reverse lookup using a CNAME record",
+          "A reverse lookup using a PTR record",
+          "A forward lookup using an A record",
+          "A forward lookup using an MX record"
         ],
-        "correctAnswer": "DHCP",
-        "explanation": "Automatic leasing of an IP configuration is DHCP."
+        "correctAnswer": "A reverse lookup using a PTR record",
+        "explanation": "PTR records in a reverse lookup zone map addresses back to names."
       },
       {
-        "question": "A file transfer must arrive complete and in order, and lost data must be retransmitted. Which transport protocol fits?",
+        "question": "A PC asks its DNS server for a complete answer, and that server then queries root, TLD and authoritative servers. Which is true?",
         "options": [
-          "UDP",
-          "ICMP",
-          "TCP",
-          "ARP"
+          "The PC's query is iterative and the server's follow-up queries are recursive",
+          "Both the PC and the root server perform recursive work for each other",
+          "The PC's query is recursive and the server's follow-up queries are iterative",
+          "The PC must contact the root server itself after the first reply arrives"
         ],
-        "correctAnswer": "TCP",
-        "explanation": "Reliable ordered delivery with retransmission is what TCP provides."
+        "correctAnswer": "The PC's query is recursive and the server's follow-up queries are iterative",
+        "explanation": "A recursive query asks for a final answer. In iterative queries, each server replies with an answer or a referral."
       },
       {
-        "question": "A live voice call prefers low delay and can tolerate a lost packet. Which transport protocol fits?",
+        "question": "What does a root DNS server normally return when asked about www.example.com?",
         "options": [
-          "HTTP",
-          "UDP",
-          "SMTP",
-          "TCP"
+          "The IP address of www.example.com",
+          "A referral straight to the web server",
+          "A referral to the name servers for com",
+          "The mail server records of example.com"
         ],
-        "correctAnswer": "UDP",
-        "explanation": "Low-overhead datagrams without retransmission fit a loss-tolerant voice call, which is UDP."
+        "correctAnswer": "A referral to the name servers for com",
+        "explanation": "The root knows which servers are responsible for each top-level domain, and refers the resolver there."
       },
       {
-        "question": "The client has sent SYN and the server replies to open a TCP connection. Which flags should that reply carry?",
+        "question": "What does the TTL value of a cached DNS record control?",
         "options": [
-          "SYN and ACK",
-          "RST only",
-          "ACK only",
-          "FIN and ACK"
+          "How many routers the DNS reply may pass before it is dropped",
+          "How many clients may use the record at one moment in time",
+          "How long the DNS server waits before it restarts its service",
+          "How long the record may be kept before it is looked up again"
         ],
-        "correctAnswer": "SYN and ACK",
-        "explanation": "The server's step in the three-way handshake is a segment with SYN and ACK."
-      }
-    ],
-    "14": [
-      {
-        "question": "Two web servers run on one host and must be distinguished by the transport layer. Which identifier separates them?",
-        "options": [
-          "A port number",
-          "A subnet mask",
-          "A fiber strand color",
-          "A MAC address"
-        ],
-        "correctAnswer": "A port number",
-        "explanation": "Transport-layer port numbers distinguish processes on the same host."
+        "correctAnswer": "How long the record may be kept before it is looked up again",
+        "explanation": "When the time expires, the cached entry is discarded and a fresh query is needed."
       },
       {
-        "question": "One end of a connection is 198.51.100.4 port 51515 and the other is 198.51.100.10 port 443. What is each IP-plus-port pair?",
+        "question": "A website's IP address has changed, but one Windows PC still connects to the old one. Which command clears its DNS cache?",
         "options": [
-          "A socket",
-          "A frame",
-          "A subnet",
-          "A collision domain"
+          "ipconfig /displaydns",
+          "ipconfig /release",
+          "ipconfig /registerdns",
+          "ipconfig /flushdns"
         ],
-        "correctAnswer": "A socket",
-        "explanation": "An IP address combined with a port number identifies a socket."
+        "correctAnswer": "ipconfig /flushdns",
+        "explanation": "/flushdns empties the resolver cache. /displaydns only shows it."
       },
       {
-        "question": "A packet for another subnet is forwarded using the destination IP prefix, not a MAC table. Which device does that?",
+        "question": "Where is the hosts file located on a typical Windows computer?",
         "options": [
-          "A hub",
-          "A switch",
-          "A router",
-          "A bridge"
+          "C:\\Windows\\System32\\config",
+          "C:\\Users\\Public\\Documents",
+          "C:\\Windows\\System32\\drivers\\etc",
+          "C:\\Program Files\\DNS\\zones"
         ],
-        "correctAnswer": "A router",
-        "explanation": "Forwarding between networks by IP prefix is the job of a router."
+        "correctAnswer": "C:\\Windows\\System32\\drivers\\etc",
+        "explanation": "The hosts file is in %SystemRoot%\\System32\\drivers\\etc, and editing it needs administrator rights."
       },
       {
-        "question": "A device looks up 203.0.113.0/24, finds a next hop, and sends the packet out a chosen interface. Which structure did it consult?",
+        "question": "A developer wants only their own PC to resolve test.example.com to a test server. What is the simplest way?",
         "options": [
-          "The DNS cache",
-          "The MAC address table",
-          "The routing table",
-          "The ARP cache"
+          "Add an entry to that PC's hosts file",
+          "Change the public A record for the name",
+          "Set up a new WINS server for the office",
+          "Add a PTR record on the root servers"
         ],
-        "correctAnswer": "The routing table",
-        "explanation": "Prefixes and next hops used to forward packets are stored in the routing table."
+        "correctAnswer": "Add an entry to that PC's hosts file",
+        "explanation": "A hosts file entry affects only the machine that holds it, so other users are not changed."
       },
       {
-        "question": "An administrator configures 198.51.100.0/24 via 192.0.2.1 and no routing protocol advertises it. Which route is this?",
+        "question": "Which kind of name is WINS designed to resolve?",
         "options": [
-          "An OSPF route",
-          "A static route",
-          "A BGP route",
-          "A RIP route"
+          "Fully qualified domain names",
+          "NetBIOS names",
+          "Email addresses of users",
+          "MAC addresses of switches"
         ],
-        "correctAnswer": "A static route",
-        "explanation": "A route configured by hand and not learned from a protocol is a static route."
+        "correctAnswer": "NetBIOS names",
+        "explanation": "WINS is a legacy Microsoft service that maps flat, single-label NetBIOS names to IP addresses."
       },
       {
-        "question": "The table has no entry for 198.51.100.8 except 0.0.0.0/0 via 192.0.2.1. Which route forwards the packet?",
+        "question": "Which command-line tool is meant for sending DNS queries to check what a server answers?",
         "options": [
-          "A connected /32",
-          "A host route that is absent",
-          "An ARP entry",
-          "The default route"
+          "arp",
+          "nslookup",
+          "route",
+          "netstat"
         ],
-        "correctAnswer": "The default route",
-        "explanation": "When 0.0.0.0/0 is the only match, the default route forwards the packet."
-      },
-      {
-        "question": "A router cannot deliver a packet and returns a destination-unreachable message. Which protocol carries that message?",
-        "options": [
-          "ICMP",
-          "TCP",
-          "UDP",
-          "HTTP"
-        ],
-        "correctAnswer": "ICMP",
-        "explanation": "Destination-unreachable reports are ICMP messages."
-      },
-      {
-        "question": "A browser requests a page with GET and receives HTML, with no TLS, on port 80. Which protocol is this?",
-        "options": [
-          "SSH",
-          "HTTP",
-          "HTTPS",
-          "FTP"
-        ],
-        "correctAnswer": "HTTP",
-        "explanation": "Unencrypted web transfer on port 80 is HTTP."
-      },
-      {
-        "question": "The browser shows a lock and the session uses TLS on port 443 to fetch a page. Which protocol is this?",
-        "options": [
-          "HTTP",
-          "HTTPS",
-          "Telnet",
-          "DNS"
-        ],
-        "correctAnswer": "HTTPS",
-        "explanation": "HTTP inside TLS on port 443 is HTTPS."
-      },
-      {
-        "question": "The string https://lab.edu/grades names the scheme, the host, and the path of a page. What is that string?",
-        "options": [
-          "A port number",
-          "A subnet mask",
-          "A URL",
-          "A MAC address"
-        ],
-        "correctAnswer": "A URL",
-        "explanation": "Scheme, host, and path together form a URL."
-      }
-    ],
-    "15": [
-      {
-        "question": "IP adds a header with source and destination addresses around a TCP segment. Which network-layer unit results?",
-        "options": [
-          "A session",
-          "A packet",
-          "A bit",
-          "A frame"
-        ],
-        "correctAnswer": "A packet",
-        "explanation": "An IP header plus its payload is a packet."
-      },
-      {
-        "question": "A DHCP discover is sent so every host on the local subnet receives it. Which addressing mode is that?",
-        "options": [
-          "Multicast",
-          "Unicast",
-          "Anycast",
-          "Broadcast"
-        ],
-        "correctAnswer": "Broadcast",
-        "explanation": "Delivery to every host in the local domain is a broadcast."
-      },
-      {
-        "question": "A server sends a web response only to 198.51.100.20. Which addressing mode is this?",
-        "options": [
-          "Unicast",
-          "Multicast",
-          "Anycast",
-          "Broadcast"
-        ],
-        "correctAnswer": "Unicast",
-        "explanation": "Delivery to one specific destination is unicast."
-      },
-      {
-        "question": "A packet arrives at a router with TTL 1 and the router is not the destination. What should the router do?",
-        "options": [
-          "Drop it and send ICMP Time Exceeded",
-          "Turn it into a broadcast",
-          "Reset TTL to 255 and forward it",
-          "Forward it with TTL still 1"
-        ],
-        "correctAnswer": "Drop it and send ICMP Time Exceeded",
-        "explanation": "Forwarding would reduce TTL to zero, so the router drops the packet and reports time exceeded."
-      },
-      {
-        "question": "An IPv4 packet of 2000 bytes must cross classic Ethernet, and the Don't Fragment bit is clear. What can the router do?",
-        "options": [
-          "Ignore the size and send one 2000-byte frame",
-          "Convert the packet to UDP",
-          "Fragment the packet",
-          "Expand the Ethernet MTU by itself"
-        ],
-        "correctAnswer": "Fragment the packet",
-        "explanation": "With Don't Fragment clear, an IPv4 router may fragment a packet that exceeds the 1500-byte Ethernet MTU."
-      },
-      {
-        "question": "A link can carry at most 1 Gbit/s, but a transfer currently achieves 200 Mbit/s. Which figure is the 1 Gbit/s?",
-        "options": [
-          "Jitter",
-          "Bandwidth",
-          "Throughput",
-          "Latency"
-        ],
-        "correctAnswer": "Bandwidth",
-        "explanation": "The maximum rate of the link is its bandwidth; 200 Mbit/s is the achieved throughput."
-      },
-      {
-        "question": "A packet leaves a camera and arrives 40 ms later, mostly from distance and queuing. Which measure is the 40 ms?",
-        "options": [
-          "Latency",
-          "MTU",
-          "Bandwidth",
-          "Throughput"
-        ],
-        "correctAnswer": "Latency",
-        "explanation": "End-to-end delay is latency."
-      },
-      {
-        "question": "A PC Ethernet port has a MAC address and an IP address on the lab LAN. What is that port called?",
-        "options": [
-          "A collision",
-          "A network interface",
-          "A routing protocol",
-          "A domain name"
-        ],
-        "correctAnswer": "A network interface",
-        "explanation": "The host's attachment point with a link-layer address is a network interface."
-      },
-      {
-        "question": "A switched PC link lets the PC and the switch transmit at the same time with no collisions. Which mode is the link using?",
-        "options": [
-          "Full duplex",
-          "Simplex",
-          "CSMA/CD",
-          "Half duplex"
-        ],
-        "correctAnswer": "Full duplex",
-        "explanation": "Simultaneous transmission in both directions without collisions is full duplex."
-      },
-      {
-        "question": "Which port number is reserved for HTTPS?",
-        "options": [
-          "443",
-          "25",
-          "80",
-          "53"
-        ],
-        "correctAnswer": "443",
-        "explanation": "HTTPS is assigned the well-known port 443; port 80 is HTTP."
+        "correctAnswer": "nslookup",
+        "explanation": "nslookup can query a chosen server for specific record types, in command or interactive mode."
       }
     ]
   }

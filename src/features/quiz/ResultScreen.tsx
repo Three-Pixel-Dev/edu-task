@@ -21,6 +21,7 @@ import {
 } from '@/components';
 import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName, unitOf } from '@/data/chapters';
 import { useAsync, useProfile, useQuizHistory, useUid } from '@/hooks';
 import { getQuizResult } from '@/services/quizResults';
 import { colors, radius, spacing } from '@/theme';
@@ -62,20 +63,25 @@ export function ResultScreen() {
 function ResultView({ result, timeUp, onBack }: { result: QuizResult; timeUp: boolean; onBack: () => void }) {
   const { displayName } = useProfile();
   const [showReview, setShowReview] = useState(false);
-  const message = scoreMessage(result.percentage, firstNameOf(displayName || 'there'));
+  const message = scoreMessage(result.percentage, firstNameOf(displayName || 'there'), result.unit);
+  /** The subject's unit now — an old level result may belong to a subject that has chapters today. */
+  const unit = unitOf(result.subjectId);
+  const canRetry = result.unit === unit;
 
   return (
     <Screen
       footer={
         <View style={styles.footer}>
-          <Button
-            title="Try again"
-            variant="secondary"
-            leftIcon="rotate-ccw"
-            fullWidth={false}
-            style={styles.flex}
-            onPress={() => router.replace(routes.quizQuestions(result.subjectId, result.level, true, result.quizType))}
-          />
+          {canRetry ? (
+            <Button
+              title="Try again"
+              variant="secondary"
+              leftIcon="rotate-ccw"
+              fullWidth={false}
+              style={styles.flex}
+              onPress={() => router.replace(routes.quizQuestions(result.subjectId, result.level, true, result.quizType))}
+            />
+          ) : null}
           <Button title="Done" accessibilityLabel={`Back to ${QUIZ_TYPES[result.quizType].label}`} fullWidth={false} style={styles.flex} onPress={onBack} />
         </View>
       }
@@ -111,7 +117,7 @@ function ResultView({ result, timeUp, onBack }: { result: QuizResult; timeUp: bo
           </View>
           <View style={styles.badges}>
             <QuizTypeBadge type={result.quizType} withIcon={false} />
-            <Badge label={`Level ${result.level}`} tone="primary" />
+            <Badge label={unitName(result.unit, result.level)} tone="primary" />
           </View>
         </View>
         <View style={styles.detailsRow}>
@@ -159,7 +165,7 @@ function ResultView({ result, timeUp, onBack }: { result: QuizResult; timeUp: bo
 
       <Pressable accessibilityRole="button" onPress={() => router.dismissTo(routes.quizLevels(result.subjectId, result.quizType))} style={styles.levelsLink}>
         <AppText variant="label" color="primaryDark">
-          Choose another level
+          {canRetry ? `Choose another ${unit}` : `Choose a ${unit}`}
         </AppText>
       </Pressable>
     </Screen>

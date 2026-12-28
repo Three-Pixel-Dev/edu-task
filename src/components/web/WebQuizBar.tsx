@@ -5,12 +5,13 @@ import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { HIDE_TRUE_FALSE } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName, unitOf } from '@/data/chapters';
 import { colors, spacing } from '@/theme';
 
 /** Compact standalone header used by quiz play and result boards. */
 export function WebQuizBar() {
   const pathname = usePathname();
-  const params = useLocalSearchParams<{ level?: string; type?: string }>();
+  const params = useLocalSearchParams<{ subjectId?: string; level?: string; type?: string }>();
   const result = pathname.includes('/quiz/result');
   const isQuiz = !HIDE_TRUE_FALSE && params.type === 'trueFalse';
 
@@ -21,7 +22,7 @@ export function WebQuizBar() {
         <AppText variant="bodyStrong">EduTask</AppText>
         <View style={styles.divider} />
         <AppText variant="label" color="textSecondary">
-          {result ? 'Result' : `${isQuiz ? 'Quiz' : 'Multiple choice'} · Level ${params.level ?? ''}`}
+          {result ? 'Result' : `${isQuiz ? 'Quiz' : 'Multiple choice'} · ${unitName(unitOf(params.subjectId ?? ''), Number(params.level ?? 1))}`}
         </AppText>
       </View>
       <Pressable

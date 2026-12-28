@@ -6,6 +6,11 @@
 
 export const QUESTIONS_PER_QUIZ = 10;
 export const LEVEL_COUNT = 15;
+/** A chapter attempt uses the whole chapter. Keep in step with firestore.rules and the app's QUIZ constants. */
+export const CHAPTER_QUESTIONS = { min: 5, max: 15 };
+
+/** { unit: 'chapter' | 'level', number } of a question document. */
+export const unitOf = (q) => (q.chapter !== undefined ? { unit: 'chapter', number: q.chapter } : { unit: 'level', number: q.level });
 export const REQUIRED_FIELD_NAMES = [
   'Electronic & Hardware',
   'Software',
@@ -19,7 +24,7 @@ export const REQUIRED_FIELD_NAMES = [
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
 const isText = (v, max = 1000) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 
-export function validateSeed({ subjectFields, subjects, questions, trueFalseQuestions = [] }, knownIcons) {
+export function validateSeed({ subjectFields, subjects, chapters = {}, questions, trueFalseQuestions = [] }, knownIcons) {
   const problems = [];
   const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 
@@ -60,12 +65,37 @@ export function validateSeed({ subjectFields, subjects, questions, trueFalseQues
     if (typeof s.isActive !== 'boolean') fail(where, 'isActive must be true or false');
   });
 
+  // ── Chapters ──
+  for (const [subjectId, list] of Object.entries(chapters)) {
+    if (!subjectIds.has(subjectId)) fail('chapters.json', `unknown subjectId "${subjectId}"`);
+    list.forEach((c, i) => {
+      const where = `chapters.json ${subjectId}[${i}]`;
+      if (!Number.isInteger(c.number) || c.number < 1 || c.number > 60) fail(where, 'number must be 1–60');
+      if (i > 0 && c.number <= list[i - 1].number) fail(where, 'numbers must go up');
+      if (!isText(c.title, 120)) fail(where, 'title is required');
+      if (!Number.isInteger(c.questions) || c.questions < CHAPTER_QUESTIONS.min || c.questions > CHAPTER_QUESTIONS.max) {
+        fail(where, `questions must be ${CHAPTER_QUESTIONS.min}–${CHAPTER_QUESTIONS.max}`);
+      }
+      for (const [name, items] of [['multiple choice', questions], ['true/false', trueFalseQuestions]]) {
+        const count = items.filter(({ data: q }) => q.isActive && q.subjectId === subjectId && q.chapter === c.number).length;
+        if (count !== c.questions) fail(where, `chapter ${c.number} lists ${c.questions} questions but has ${count} active ${name}`);
+      }
+    });
+  }
+  const checkUnit = (where, q) => {
+    const { unit, number } = unitOf(q);
+    const list = chapters[q.subjectId];
+    if (unit === 'level' && list) fail(where, 'this subject uses chapters — put the question under "chapters"');
+    else if (unit === 'chapter' && !list?.some((c) => c.number === number)) fail(where, `chapter ${number} is not in chapters.json`);
+    else if (unit === 'level' && (!Number.isInteger(number) || number < 1 || number > LEVEL_COUNT)) fail(where, `level must be 1–${LEVEL_COUNT}`);
+  };
+
   // ── Questions ──
   const seenText = new Map();
   questions.forEach(({ id, source, data: q }) => {
     const where = `${source} (${id})`;
     if (!subjectIds.has(q.subjectId)) fail(where, `unknown subjectId "${q.subjectId}"`);
-    if (!Number.isInteger(q.level) || q.level < 1 || q.level > LEVEL_COUNT) fail(where, `level must be 1–${LEVEL_COUNT}`);
+    checkUnit(where, q);
     if (!isText(q.question, 1000)) fail(where, 'question text is required');
     if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 6) fail(where, 'needs 2–6 options');
     else {
@@ -73,8 +103,8 @@ export function validateSeed({ subjectFields, subjects, questions, trueFalseQues
       if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== q.options.length) fail(where, 'duplicate options');
       if (!q.options.includes(q.correctAnswer)) fail(where, `correctAnswer "${q.correctAnswer}" is not exactly one of the options`);
     }
-    const key = `${q.subjectId}|${q.level}|${String(q.question).trim().toLowerCase()}`;
-    if (seenText.has(key)) fail(where, `same question text as ${seenText.get(key)} in this level`);
+    const key = `${q.subjectId}|${unitOf(q).unit}|${unitOf(q).number}|${String(q.question).trim().toLowerCase()}`;
+    if (seenText.has(key)) fail(where, `same question text as ${seenText.get(key)} in this chapter or level`);
     seenText.set(key, where);
   });
 
@@ -84,7 +114,7 @@ export function validateSeed({ subjectFields, subjects, questions, trueFalseQues
   trueFalseQuestions.forEach(({ id, source, answer, data: q }) => {
     const where = `${source} (${id})`;
     if (!subjectIds.has(q.subjectId)) fail(where, `unknown subjectId "${q.subjectId}"`);
-    if (!Number.isInteger(q.level) || q.level < 1 || q.level > LEVEL_COUNT) fail(where, `level must be 1–${LEVEL_COUNT}`);
+    checkUnit(where, q);
     if (!isText(q.question, 400)) fail(where, 'statement is required (max 400 characters)');
     else if (/\?\s*$/.test(q.question)) fail(where, 'write a statement, not a question (it ends with "?")');
     if (typeof answer !== 'boolean') fail(where, 'answer must be true or false (JSON boolean, no quotes)');
@@ -93,7 +123,7 @@ export function validateSeed({ subjectFields, subjects, questions, trueFalseQues
     if (seenStatement.has(key)) fail(where, `same statement as ${seenStatement.get(key)}`);
     seenStatement.set(key, where);
     if (q.isActive && typeof answer === 'boolean') {
-      const levelKey = `${q.subjectId}|${q.level}`;
+      const levelKey = `${q.subjectId} ${unitOf(q).unit} ${unitOf(q).number}`;
       const b = balance.get(levelKey) ?? { t: 0, f: 0 };
       b[answer ? 't' : 'f'] += 1;
       balance.set(levelKey, b);
@@ -102,25 +132,27 @@ export function validateSeed({ subjectFields, subjects, questions, trueFalseQues
   for (const [key, { t, f }] of balance) {
     const total = t + f;
     // A level that is mostly "True" (or "False") can be passed by always tapping the same button.
-    if (total >= QUESTIONS_PER_QUIZ && (t < total * 0.3 || f < total * 0.3)) {
-      fail(`true-false ${key.replace('|', ' L')}`, `answers are unbalanced (${t} true / ${f} false) — keep each side at least 30%`);
+    if (total >= CHAPTER_QUESTIONS.min && (t < total * 0.3 || f < total * 0.3)) {
+      fail(`true-false ${key}`, `answers are unbalanced (${t} true / ${f} false) — keep each side at least 30%`);
     }
   }
 
   return problems;
 }
 
-/** Per subject + level counts of active questions, for the summary. */
-export function coverage({ subjects, questions }) {
+/** Active questions per chapter (or level) of each subject, for the summary. */
+export function coverage({ subjects, chapters = {}, questions }) {
   const counts = new Map();
   for (const { data: q } of questions) {
     if (!q.isActive) continue;
-    const key = `${q.subjectId}|${q.level}`;
+    const key = `${q.subjectId}|${unitOf(q).number}`;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   return subjects.map((s) => {
-    const levels = [];
-    for (let level = 1; level <= LEVEL_COUNT; level += 1) levels.push({ level, count: counts.get(`${s.id}|${level}`) ?? 0 });
-    return { subject: s, levels, playable: levels.filter((l) => l.count >= QUESTIONS_PER_QUIZ).length };
+    const list = chapters[s.id];
+    const numbers = list ? list.map((c) => c.number) : Array.from({ length: LEVEL_COUNT }, (_, i) => i + 1);
+    const required = list ? CHAPTER_QUESTIONS.min : QUESTIONS_PER_QUIZ;
+    const levels = numbers.map((level) => ({ level, count: counts.get(`${s.id}|${level}`) ?? 0 }));
+    return { subject: s, unit: list ? 'chapter' : 'level', required, levels, playable: levels.filter((l) => l.count >= required).length };
   });
 }

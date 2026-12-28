@@ -1,784 +1,570 @@
 {
   "subjectId": "c-programming",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A char type is an integer type used to hold a character code, whose size is defined to be one byte.",
+        "statement": "The expression c != EOF can be used to detect that there is no more input.",
         "answer": true,
-        "explanation": "The language defines the size of char as 1, and that byte is the unit in which every other object's size is measured."
+        "explanation": "getchar returns the special value EOF at end of input."
       },
       {
-        "statement": "An int type is an unsigned type that cannot represent a negative value.",
-        "answer": false,
-        "explanation": "int is the natural integer for arithmetic, and the standard requires it to cover at least the range of a 16-bit signed value."
-      },
-      {
-        "statement": "A float type is a single-precision floating type, commonly 32 bits wide, that stores an approximate real number.",
+        "statement": "The body of a while loop may be a single statement without braces.",
         "answer": true,
-        "explanation": "float offers a fractional range in a smaller format than double, with roughly seven decimal digits of precision."
+        "explanation": "Braces are needed only to group several statements into one."
       },
       {
-        "statement": "A double type is float.",
-        "answer": false,
-        "explanation": "An unsuffixed floating constant has type double, and the usual math-library functions take double arguments."
-      },
-      {
-        "statement": "A sizeof is an operator that yields how many bytes a type or an object occupies.",
+        "statement": "In C, keywords and names are case sensitive, so count and Count are different variables.",
         "answer": true,
-        "explanation": "Object size is counted in units of char, and this operator reports that count for its operand."
+        "explanation": "Upper case and lower case letters are distinct."
       },
       {
-        "statement": "An unsigned integer is a required trap.",
-        "answer": false,
-        "explanation": "Unsigned arithmetic is defined to wrap modulo 2 to the width, unlike signed overflow, which is undefined."
-      },
-      {
-        "statement": "An Integer promotion is the widening of a small integer to int, or to unsigned int, before an arithmetic operator is applied.",
+        "statement": "A character constant such as 'A' is really a small integer value.",
         "answer": true,
-        "explanation": "Arithmetic operators do not calculate in char or short width; the operands are widened first."
+        "explanation": "Its value is the character's code in the machine's character set, 65 in ASCII."
       },
       {
-        "statement": "A Modulus operator is an operator that computes a floating remainder without a library function.",
+        "statement": "The for statement can only count upwards by exactly 1.",
         "answer": false,
-        "explanation": "For nonnegative integers, the result is what remains after the largest whole number of divisors is removed."
+        "explanation": "Its three parts are general expressions, so any step or condition can be used."
       },
       {
-        "statement": "A Logical AND is an operator that is true only when both operands are nonzero and that skips the right operand when the left is zero.",
+        "statement": "A local variable in main can be used directly by name inside any other function.",
+        "answer": false,
+        "explanation": "Local variables are private to their function; values are shared through arguments or external variables."
+      },
+      {
+        "statement": "The \\n in a string constant is stored as two characters, a backslash and the letter n.",
+        "answer": false,
+        "explanation": "An escape sequence stands for one character, here the newline."
+      },
+      {
+        "statement": "A lone semicolon cannot be used as the body of a loop.",
+        "answer": false,
+        "explanation": "It is a null statement, useful when all the work is done in the loop's test or step."
+      },
+      {
+        "statement": "An external variable keeps its value even after the function that set it has returned.",
         "answer": true,
-        "explanation": "It tests truth values rather than bits, and skipping the right side lets that side depend safely on the left."
+        "explanation": "External variables exist for the whole run of the program."
       },
       {
-        "statement": "A Bitwise AND is logical AND.",
+        "statement": "A function prototype tells the compiler the return type and parameter types before the function is used.",
+        "answer": true,
+        "explanation": "It lets the compiler check calls against the definition."
+      },
+      {
+        "statement": "When an array is passed to a function, the function can change the original elements.",
+        "answer": true,
+        "explanation": "The function receives the location of the array, not a copy of its elements."
+      },
+      {
+        "statement": "The expressions 'x' and \"x\" mean exactly the same thing in C.",
         "answer": false,
-        "explanation": "Each bit position is combined independently, which is how a mask clears or tests selected bits."
+        "explanation": "'x' is a single integer value; \"x\" is an array holding 'x' and '\\0'."
+      },
+      {
+        "statement": "A function must always return an int value to its caller.",
+        "answer": false,
+        "explanation": "A function may return other types, or be declared void and return nothing."
+      },
+      {
+        "statement": "In C, && evaluates both of its operands even when the left one is false.",
+        "answer": false,
+        "explanation": "Evaluation is left to right and stops as soon as the result is known."
+      },
+      {
+        "statement": "Giving names to numbers with #define makes a program easier to read and change.",
+        "answer": true,
+        "explanation": "The meaning is clear and the value is changed in only one place."
       }
     ],
     "2": [
       {
-        "statement": "A Left shift is an operator that moves the bits of an integer toward the high end and fills the vacated low bits with zeros.",
-        "answer": true,
-        "explanation": "On an unsigned value, a shift by n that stays within the width multiplies the value by 2 to the n."
-      },
-      {
-        "statement": "An Operator precedence is 9.",
+        "statement": "In an expression mixing int and double operands, the double is converted to int first.",
         "answer": false,
-        "explanation": "Different operators bind more tightly than others, so an expression has one defined grouping."
+        "explanation": "The narrower int operand is converted to double, and the result is double."
       },
       {
-        "statement": "A Short-circuit evaluation is the rule that logical AND and logical OR do not evaluate the right operand when the left operand already decides the result.",
-        "answer": true,
-        "explanation": "If the left side of AND is false, or the left side of OR is true, the combined result is already known."
-      },
-      {
-        "statement": "An if statement is a multi-way branch that matches an integer against labeled cases.",
+        "statement": "The order in which the two operands of + are evaluated is always left to right.",
         "answer": false,
-        "explanation": "The condition is tested once, and control enters exactly one of the two branches."
+        "explanation": "C does not specify it; only a few operators such as && and || fix the order."
       },
       {
-        "statement": "A switch statement is a multi-way branch on an integer expression, where execution can continue into the next case if break is omitted.",
+        "statement": "When a floating-point value is assigned to an int, the fractional part is discarded.",
         "answer": true,
-        "explanation": "Case labels do not end a branch by themselves, so control falls into the following case unless something transfers it away."
+        "explanation": "The conversion truncates, for example 3.9 becomes 3."
       },
       {
-        "statement": "A for loop is do-while.",
+        "statement": "In C, a true relational expression such as 5 > 2 has the value -1.",
         "answer": false,
-        "explanation": "The condition is checked before the body, so the body can run zero times."
+        "explanation": "Relational and logical expressions yield 1 when true and 0 when false."
       },
       {
-        "statement": "A while loop is a loop that tests its condition before the body and repeats only while that condition is nonzero.",
+        "statement": "Left shifting an unsigned value by 3 multiplies it by 8 if no bits are lost.",
         "answer": true,
-        "explanation": "The test occurs first, so a condition that starts false means the body never runs."
+        "explanation": "Each shift position doubles the value."
       },
       {
-        "statement": "A break statement is the whole program.",
+        "statement": "A variable declared const may be changed later by a simple assignment.",
         "answer": false,
-        "explanation": "Control moves to the statement after the closest loop or switch, rather than to the next iteration."
+        "explanation": "const says the value will not be changed, so assigning to it is an error."
       },
       {
-        "statement": "A continue statement is a statement that skips the rest of the current loop iteration and goes on to the next iteration.",
+        "statement": "Adjacent string constants such as \"hello, \" \"world\" are joined at compile time.",
         "answer": true,
-        "explanation": "The loop remains active, but statements after continue in the current iteration are not executed."
+        "explanation": "This helps to split long strings across source lines."
       },
       {
-        "statement": "A Function prototype is a macro that textually replaces the function name with a result.",
+        "statement": "The % operator cannot be applied to float or double operands.",
+        "answer": true,
+        "explanation": "It gives the remainder of integer division only."
+      },
+      {
+        "statement": "A cast such as (double) n produces a converted value without changing n itself.",
+        "answer": true,
+        "explanation": "The cast applies to the value of the expression, not to the stored variable."
+      },
+      {
+        "statement": "The char type is large enough to hold one character of the local character set.",
+        "answer": true,
+        "explanation": "A char is a single byte that can hold one character."
+      },
+      {
+        "statement": "Whether a plain char is signed or unsigned is fixed by the C standard.",
         "answer": false,
-        "explanation": "The compiler uses the declared parameter types to check the call and convert the arguments."
+        "explanation": "It depends on the machine; only printing characters are guaranteed to be positive."
+      },
+      {
+        "statement": "The expression !x has the value 1 when x is any non-zero number.",
+        "answer": false,
+        "explanation": "! turns non-zero into 0 and zero into 1."
+      },
+      {
+        "statement": "The expressions ++n and n++ both add 1 to n but yield different values.",
+        "answer": true,
+        "explanation": "Prefix gives the new value and postfix gives the old value."
+      },
+      {
+        "statement": "Right shifting a negative signed number fills the vacated bits with zeros on every machine.",
+        "answer": false,
+        "explanation": "For signed values it is machine dependent; some machines copy the sign bit."
       }
     ],
     "3": [
       {
-        "statement": "A Pass by value is the rule that a function receives its own copies of argument values rather than aliases of the caller's objects.",
-        "answer": true,
-        "explanation": "Assigning to a parameter changes only the function's copy, unless the argument is a pointer used to reach the caller's object."
-      },
-      {
-        "statement": "A Recursion is a loop with no extra call.",
+        "statement": "A right brace that closes a block must be followed by a semicolon.",
         "answer": false,
-        "explanation": "Each invocation has its own parameters and locals, so the function can solve a smaller version of the same problem."
+        "explanation": "No semicolon is needed after the closing brace of a compound statement."
       },
       {
-        "statement": "An Array is a contiguous sequence of elements of one type, with the first element at index zero.",
+        "statement": "In an if statement, any non-zero value of the expression counts as true.",
         "answer": true,
-        "explanation": "Equal-sized elements occupy adjacent slots, so the element at index i lies i slots after the first."
+        "explanation": "Only zero is treated as false."
       },
       {
-        "statement": "An Array decay is its first element was removed.",
-        "answer": false,
-        "explanation": "A parameter declared with array syntax is adjusted to a pointer, so the call passes the address of the first element."
-      },
-      {
-        "statement": "A Pointer is an object that stores the address of another object of a stated type, or a null address.",
+        "statement": "An expression followed by a semicolon forms a statement in C.",
         "answer": true,
-        "explanation": "The stored value is an address, and the pointer type says how to interpret the object at that address."
+        "explanation": "In C the semicolon terminates the statement."
       },
       {
-        "statement": "An Address-of operator is the operator that yields the byte size of a type.",
+        "statement": "In C, the continue statement ends the loop completely.",
         "answer": false,
-        "explanation": "Applying it to an object produces a pointer value that refers to that object."
+        "explanation": "continue only starts the next iteration; break ends the loop."
       },
       {
-        "statement": "A Dereference operator is the unary operator that designates the object whose address is stored in a pointer.",
+        "statement": "A switch must contain a default label in order to compile.",
+        "answer": false,
+        "explanation": "default is optional; if nothing matches and it is absent, no action is taken."
+      },
+      {
+        "statement": "Several case labels can be attached to the same group of statements.",
         "answer": true,
-        "explanation": "If a pointer holds the address of x, applying this operator reads or writes x."
+        "explanation": "This uses fall-through, for example to treat all digits alike."
       },
       {
-        "statement": "A Pointer arithmetic is the next byte inside element 0.",
-        "answer": false,
-        "explanation": "The compiler scales the integer by the size of the pointed-to type so the result addresses another element."
-      },
-      {
-        "statement": "A NULL pointer is a pointer value that does not address an object and that must not be dereferenced.",
+        "statement": "A while loop may execute its body zero times.",
         "answer": true,
-        "explanation": "A null pointer constant compares unequal to every pointer to an object, and using it to access an object is undefined."
+        "explanation": "The condition is tested before the first pass."
       },
       {
-        "statement": "A void pointer is a plain char object.",
+        "statement": "A switch statement can use a case label such as case x > 10 with a variable x.",
         "answer": false,
-        "explanation": "Allocation returns this generic pointer so one function can provide storage for any object type."
+        "explanation": "Case labels must be integer constant expressions."
+      },
+      {
+        "statement": "In an else-if chain, the conditions are tested in order until one of them is true.",
+        "answer": true,
+        "explanation": "Its statement runs and the rest of the chain is skipped."
       }
     ],
     "4": [
       {
-        "statement": "A C string is a sequence of characters stored in an array and ended by a null character.",
+        "statement": "#if can be used to include or exclude parts of a program during compilation.",
         "answer": true,
-        "explanation": "String functions find the end by scanning for the terminating null character."
+        "explanation": "This is useful for differences between systems and for debugging code."
       },
       {
-        "statement": "A Null terminator is a pointer with a null value used in place of the character array.",
-        "answer": false,
-        "explanation": "The terminator is a character whose value is zero, and the reported string length does not include it."
-      },
-      {
-        "statement": "A strcmp is a library function that compares two strings and returns zero when the strings are equal.",
+        "statement": "Recursion gives each call its own set of automatic variables.",
         "answer": true,
-        "explanation": "The result is negative, zero, or positive according to the lexicographic order of the unsigned character values."
+        "explanation": "So an inner call does not overwrite the values of the caller."
       },
       {
-        "statement": "A struct is a union.",
-        "answer": false,
-        "explanation": "The members are placed in declaration order, with padding inserted so each member meets its alignment."
-      },
-      {
-        "statement": "An Arrow operator is the operator that selects a struct or union member through a pointer to that struct or union.",
+        "statement": "Arguments are converted to the parameter types when a prototype is in scope.",
         "answer": true,
-        "explanation": "Using it on a pointer is defined as dereferencing that pointer and then selecting the member."
+        "explanation": "For example, an int argument is converted to double if the prototype requires it."
       },
       {
-        "statement": "A typedef is the static keyword.",
+        "statement": "A variable declared inside a block remains accessible after the closing brace of that block.",
         "answer": false,
-        "explanation": "The alias and the original name are compatible, so they name the same type."
+        "explanation": "Its scope ends with the block."
       },
       {
-        "statement": "A malloc is a function that allocates an uninitialized heap block of a requested byte size, or returns null on failure.",
+        "statement": "An array initialized with fewer values than its size is rejected by the compiler.",
+        "answer": false,
+        "explanation": "The remaining elements are set to zero."
+      },
+      {
+        "statement": "A function can return control to its caller from several different return statements.",
         "answer": true,
-        "explanation": "The caller chooses the size in bytes and must write the block before reading it, because the bytes are indeterminate."
+        "explanation": "Each return ends that call, optionally with a value."
       },
       {
-        "statement": "A free is a function that also sets the caller's pointer variable to null.",
+        "statement": "A macro argument with side effects, such as i++, is always evaluated exactly once.",
         "answer": false,
-        "explanation": "The block returns to the heap, but the pointer variable in the caller is left holding its old address."
+        "explanation": "If the argument appears twice in the replacement text, it can be evaluated twice."
       },
       {
-        "statement": "A calloc is a function that allocates an array of objects on the heap and sets every byte of that storage to zero.",
+        "statement": "Each source file that uses an external variable should define it again.",
+        "answer": false,
+        "explanation": "There must be exactly one definition; other files only declare it with extern."
+      },
+      {
+        "statement": "Automatic variables without explicit initializers start with undefined values.",
         "answer": true,
-        "explanation": "The zero fill gives integer objects the value zero before the caller stores anything else."
+        "explanation": "Only external and static variables are zero by default."
       },
       {
-        "statement": "A realloc is it has already been released.",
+        "statement": "Recursion normally uses much less storage than an equivalent loop.",
         "answer": false,
-        "explanation": "A null return reports failure, and only a non-null return means the caller should start using the possibly new address."
+        "explanation": "Each pending call needs stack space; recursive code is often shorter, not smaller in memory use."
+      },
+      {
+        "statement": "An external variable defined later in a file needs an extern declaration to be used earlier in it.",
+        "answer": true,
+        "explanation": "Its scope starts at the point of declaration."
+      },
+      {
+        "statement": "A C function can be defined inside the body of another function.",
+        "answer": false,
+        "explanation": "C does not allow function definitions to be nested."
+      },
+      {
+        "statement": "The names in a function's parameter list are visible throughout the whole source file.",
+        "answer": false,
+        "explanation": "Parameters are local to their function."
+      },
+      {
+        "statement": "A function declared void does not return a value to its caller.",
+        "answer": true,
+        "explanation": "It can still use a plain return to leave early."
+      },
+      {
+        "statement": "Macro substitution happens before the compiler translates the program.",
+        "answer": true,
+        "explanation": "The preprocessor performs text replacement as a first step."
       }
     ],
     "5": [
       {
-        "statement": "A Memory leak is heap storage that remains allocated but is no longer reachable, so the program cannot release it.",
+        "statement": "Returning the address of a function's local automatic variable is an error to avoid.",
         "answer": true,
-        "explanation": "Without a remaining pointer to the block, there is no address the program can pass to the release function."
+        "explanation": "The variable no longer exists after the function returns."
       },
       {
-        "statement": "A Dangling pointer is a function pointer.",
+        "statement": "Every row in an array of string pointers must have the same length.",
         "answer": false,
-        "explanation": "The address no longer refers to an object the program owns, so using the pointer is undefined."
+        "explanation": "Each pointer can refer to a string of a different length."
       },
       {
-        "statement": "A fopen is a function that opens a file in a chosen mode and returns a stream pointer, or null if the open fails.",
+        "statement": "The unary operator & gives the address of a variable or array element.",
         "answer": true,
-        "explanation": "The mode selects reading, writing, or appending, and failure is reported by a null return."
+        "explanation": "It applies to objects in memory, not to constants or general expressions."
       },
       {
-        "statement": "A fclose is a function that releases a heap block.",
+        "statement": "Adding two pointers is a legal and common operation in C.",
         "answer": false,
-        "explanation": "Closing pushes buffered output to the file and then releases the stream's resources."
+        "explanation": "Pointers can be subtracted or offset by integers, but not added to each other."
       },
       {
-        "statement": "A fprintf is a function that writes formatted output to a chosen stream using a format string and further arguments.",
+        "statement": "A pointer of type void * can hold the address of any kind of object.",
         "answer": true,
-        "explanation": "The stream argument selects the destination, so the same formatting can target a file rather than the screen."
+        "explanation": "It is the generic pointer type and is converted back before dereferencing."
       },
       {
-        "statement": "A Preprocessor is the optimizer.",
-        "answer": false,
-        "explanation": "Directives are processed as tokens early in translation, so they are not ordinary statements that run later."
-      },
-      {
-        "statement": "An Object-like macro is a define that replaces a name with fixed tokens and does not take arguments.",
+        "statement": "In most expressions, an array name stands for the address of its first element.",
         "answer": true,
-        "explanation": "After the directive, each use of the name is replaced by the given tokens, and there is no parameter list."
+        "explanation": "So after pa = a, pa points to a[0]."
       },
       {
-        "statement": "An Include guard is turning off preprocessing.",
+        "statement": "In the declaration int* p, q; both p and q are pointers to int.",
         "answer": false,
-        "explanation": "The first inclusion defines the guard macro, and a later inclusion skips the body because that macro is already defined."
+        "explanation": "Only p is a pointer; the * belongs to the declarator, so q is a plain int."
       },
       {
-        "statement": "An Undefined behaviour is a program construct for which the C standard places no requirements on the implementation.",
+        "statement": "sizeof applied to an array in the function that declares it gives the whole array size in bytes.",
         "answer": true,
-        "explanation": "After such a construct occurs, later execution has no portable meaning that a program may rely on."
+        "explanation": "There the array has not been turned into a pointer."
       },
       {
-        "statement": "A static local variable is a file-scope variable that other translation units can name with extern.",
+        "statement": "A function name can be passed to another function so that it is called through a pointer.",
+        "answer": true,
+        "explanation": "This lets one sorting routine use different comparison functions."
+      },
+      {
+        "statement": "The expression (*ip)++ moves the pointer ip to the next element.",
         "answer": false,
-        "explanation": "The object lives for the whole program, while its name is visible only inside the block where it is declared."
+        "explanation": "It increments the value that ip points to; *ip++ advances the pointer."
+      },
+      {
+        "statement": "A function that receives an array parameter can find its length using sizeof on the parameter.",
+        "answer": false,
+        "explanation": "The parameter is a pointer, so sizeof gives the pointer's size; pass the length separately."
+      },
+      {
+        "statement": "An array of character pointers can sort text lines by exchanging pointers instead of moving the text.",
+        "answer": true,
+        "explanation": "Swapping two pointers is cheap, whatever the line lengths."
+      },
+      {
+        "statement": "A pointer may be used safely before it is assigned a valid address.",
+        "answer": false,
+        "explanation": "An uninitialized pointer points nowhere reliable, so using it is undefined."
+      },
+      {
+        "statement": "The expressions a[i] and *(a + i) may give different elements.",
+        "answer": false,
+        "explanation": "C defines a[i] to mean *(a + i)."
+      },
+      {
+        "statement": "The constant zero can be assigned to a pointer to mean that it points to nothing.",
+        "answer": true,
+        "explanation": "It is usually written with the symbolic name NULL."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a pointer type that always addresses a string is called char type.",
+        "statement": "Adding 1 to a pointer to a structure advances it by exactly one byte.",
         "answer": false,
-        "explanation": "The language defines the size of char as 1, and that byte is the unit in which every other object's size is measured."
+        "explanation": "It advances to the next structure, by the size of the whole structure."
       },
       {
-        "statement": "A loop counter declared as int can hold a negative value such as minus 1.",
-        "answer": true,
-        "explanation": "int is the natural integer for arithmetic, and the standard requires it to cover at least the range of a 16-bit signed value."
-      },
-      {
-        "statement": "In standard textbooks, double is called float type.",
+        "statement": "Two structures can be compared for equality directly with the == operator.",
         "answer": false,
-        "explanation": "float offers a fractional range in a smaller format than double, with roughly seven decimal digits of precision."
+        "explanation": "C does not allow this; the members must be compared one by one."
       },
       {
-        "statement": "A literal such as two and a half has type double, and assigning it to a float may narrow it.",
+        "statement": "Passing a pointer to a large structure is usually cheaper than passing the whole structure.",
         "answer": true,
-        "explanation": "An unsuffixed floating constant has type double, and the usual math-library functions take double arguments."
+        "explanation": "Only the address is copied instead of every member."
       },
       {
-        "statement": "In standard textbooks, the array name alone is called sizeof.",
+        "statement": "A union is large enough to hold all of its members at the same moment.",
         "answer": false,
-        "explanation": "Object size is counted in units of char, and this operator reports that count for its operand."
+        "explanation": "It is only as large as needed for the largest member, plus any padding."
       },
       {
-        "statement": "An 8-bit unsigned value of 255 becomes 0 when 1 is added.",
-        "answer": true,
-        "explanation": "Unsigned arithmetic is defined to wrap modulo 2 to the width, unlike signed overflow, which is undefined."
-      },
-      {
-        "statement": "In standard textbooks, the truncation of every sum back to char after the operation is called Integer promotion.",
+        "statement": "Memory obtained from malloc is released automatically when the function that asked for it returns.",
         "answer": false,
-        "explanation": "Arithmetic operators do not calculate in char or short width; the operands are widened first."
+        "explanation": "It stays allocated until free is called or the program ends."
       },
       {
-        "statement": "The remainder of 17 divided by 5 is 2.",
-        "answer": true,
-        "explanation": "For nonnegative integers, the result is what remains after the largest whole number of divisors is removed."
-      },
-      {
-        "statement": "In standard textbooks, bitwise AND is called Logical AND.",
+        "statement": "The expression *p.x means the member x of the structure that p points to.",
         "answer": false,
-        "explanation": "It tests truth values rather than bits, and skipping the right side lets that side depend safely on the left."
+        "explanation": "It parses as *(p.x); use (*p).x or p->x."
       },
       {
-        "statement": "Combining the bit patterns of 0xF0 and 0x3C with this operator keeps only 0x30.",
+        "statement": "A structure may contain another structure as a member.",
         "answer": true,
-        "explanation": "Each bit position is combined independently, which is how a mask clears or tests selected bits."
+        "explanation": "For example, a rectangle can hold two points."
+      },
+      {
+        "statement": "The result of malloc should be checked for NULL before it is used.",
+        "answer": true,
+        "explanation": "NULL means that the requested storage is not available."
+      },
+      {
+        "statement": "Looking up a name in a hash table can avoid searching all stored names.",
+        "answer": true,
+        "explanation": "Only the list selected by the hash value is examined."
+      },
+      {
+        "statement": "The address operator & cannot be applied to a bit-field.",
+        "answer": true,
+        "explanation": "Bit-fields are not addressable objects like ordinary members."
+      },
+      {
+        "statement": "A structure member is accessed from a structure variable with the dot operator.",
+        "answer": true,
+        "explanation": "For example, pt.x selects the member x of pt."
+      },
+      {
+        "statement": "A function cannot return a structure as its value.",
+        "answer": false,
+        "explanation": "ANSI C allows structures to be returned and passed by value."
+      },
+      {
+        "statement": "The layout of bit-fields within a word is identical on all machines.",
+        "answer": false,
+        "explanation": "Many details, including the order of fields, depend on the implementation."
+      },
+      {
+        "statement": "A typedef can give a short name to a complicated type such as a pointer to a function.",
+        "answer": true,
+        "explanation": "This improves readability and helps portability."
+      },
+      {
+        "statement": "An array of structures can be initialized with a list of brace-enclosed values.",
+        "answer": true,
+        "explanation": "The compiler can also count the elements from the initializers."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, 32 is called Left shift.",
+        "statement": "printf checks at run time that each argument matches its conversion and fixes mismatches.",
         "answer": false,
-        "explanation": "On an unsigned value, a shift by n that stays within the width multiplies the value by 2 to the n."
+        "explanation": "The format tells printf what to expect; a wrong match gives wrong or undefined results."
       },
       {
-        "statement": "In a plus b times c, the multiplication is performed before the addition.",
-        "answer": true,
-        "explanation": "Different operators bind more tightly than others, so an expression has one defined grouping."
-      },
-      {
-        "statement": "In standard textbooks, the rule that the right operand of the comma operator is skipped is called Short-circuit evaluation.",
+        "statement": "Closing a file with fclose has no effect on buffered output data.",
         "answer": false,
-        "explanation": "If the left side of AND is false, or the left side of OR is true, the combined result is already known."
+        "explanation": "fclose flushes buffered output before closing the stream."
       },
       {
-        "statement": "If a temperature code is above a limit, firmware turns a fan on; otherwise it turns the fan off.",
-        "answer": true,
-        "explanation": "The condition is tested once, and control enters exactly one of the two branches."
-      },
-      {
-        "statement": "In standard textbooks, an else clause is called switch statement.",
+        "statement": "Input and output are built into the C language itself as statements.",
         "answer": false,
-        "explanation": "Case labels do not end a branch by themselves, so control falls into the following case unless something transfers it away."
+        "explanation": "They are provided by library functions such as those in <stdio.h>."
       },
       {
-        "statement": "A loop starts i at 0, continues while i is less than 3, and adds 1 to i, so the body sees 0, 1, and 2.",
+        "statement": "To print a percent sign with printf, the format string uses %%.",
         "answer": true,
-        "explanation": "The condition is checked before the body, so the body can run zero times."
+        "explanation": "The pair %% stands for a single % and takes no argument."
       },
       {
-        "statement": "In standard textbooks, an unconditional jump is called while loop.",
+        "statement": "In scanf, a literal character in the format string must match the input.",
+        "answer": true,
+        "explanation": "This lets formats such as %d/%d/%d read dates."
+      },
+      {
+        "statement": "Calling printf(s) with a string that may contain % characters is unsafe.",
+        "answer": true,
+        "explanation": "The % sequences would be treated as conversions; use printf(\"%s\", s)."
+      },
+      {
+        "statement": "Calling exit ends the program even from a function other than main.",
+        "answer": true,
+        "explanation": "Its argument is the status returned to the environment."
+      },
+      {
+        "statement": "getchar returns EOF when there is no more input.",
+        "answer": true,
+        "explanation": "EOF is a special value defined in <stdio.h>."
+      },
+      {
+        "statement": "stdin, stdout and stderr are file pointers that are already open when a program starts.",
+        "answer": true,
+        "explanation": "The system opens them before main runs."
+      },
+      {
+        "statement": "After free(p), the program may safely keep reading the data through p.",
         "answer": false,
-        "explanation": "The test occurs first, so a condition that starts false means the body never runs."
+        "explanation": "The storage has been released, so using it is an error."
       },
       {
-        "statement": "A search loop leaves as soon as the matching index is found, instead of examining the remaining elements.",
-        "answer": true,
-        "explanation": "Control moves to the statement after the closest loop or switch, rather than to the next iteration."
-      },
-      {
-        "statement": "In standard textbooks, a statement that exits a switch but has no effect on a loop is called continue statement.",
+        "statement": "Functions in <ctype.h> such as toupper change the variable passed to them.",
         "answer": false,
-        "explanation": "The loop remains active, but statements after continue in the current iteration are not executed."
+        "explanation": "They return a value; the variable changes only if the result is assigned to it."
       },
       {
-        "statement": "A header declares a function that takes an int, and a call that passes a double converts that argument.",
+        "statement": "The function system can run a command given as a string.",
         "answer": true,
-        "explanation": "The compiler uses the declared parameter types to check the call and convert the arguments."
+        "explanation": "For example, it can ask the operating system to run a date command."
+      },
+      {
+        "statement": "With the %s conversion, scanf reads a whole line including its spaces.",
+        "answer": false,
+        "explanation": "%s stops at white space, so it reads one word."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, the parameter aliases the caller is called Pass by value.",
+        "statement": "The fseek function takes a file descriptor as its first argument.",
         "answer": false,
-        "explanation": "Assigning to a parameter changes only the function's copy, unless the argument is a pointer used to reach the caller's object."
+        "explanation": "fseek takes a FILE pointer; lseek takes a descriptor."
       },
       {
-        "statement": "A factorial function returns 1 when its argument is 0 and otherwise multiplies the argument by a call on the argument minus 1.",
+        "statement": "The open call returns -1 if it fails.",
         "answer": true,
-        "explanation": "Each invocation has its own parameters and locals, so the function can solve a smaller version of the same problem."
+        "explanation": "The program should check the result before using the descriptor."
       },
       {
-        "statement": "In standard textbooks, one pointer that stores all five values is called Array.",
+        "statement": "An allocator may ask the operating system for large pieces of memory and then hand out small parts.",
+        "answer": true,
+        "explanation": "This reduces the number of expensive system calls."
+      },
+      {
+        "statement": "The free list in such an allocator holds the blocks that the program is currently using.",
         "answer": false,
-        "explanation": "Equal-sized elements occupy adjacent slots, so the element at index i lies i slots after the first."
+        "explanation": "It holds the blocks that are available for new requests."
       },
       {
-        "statement": "A parameter written as an int array of unknown bound actually receives a pointer to the first int.",
+        "statement": "The shell can redirect standard output to a file without changing the program.",
         "answer": true,
-        "explanation": "A parameter declared with array syntax is adjusted to a pointer, so the call passes the address of the first element."
+        "explanation": "The program still writes to descriptor 1, which now refers to the file."
       },
       {
-        "statement": "In standard textbooks, an integer that is required to hold the target's value rather than its address is called Pointer.",
+        "statement": "In UNIX, devices such as the keyboard and screen can be treated as files.",
+        "answer": true,
+        "explanation": "A single interface of reading and writing covers files and devices."
+      },
+      {
+        "statement": "The standard library's file functions can be used only on UNIX systems.",
         "answer": false,
-        "explanation": "The stored value is an address, and the pointer type says how to interpret the object at that address."
+        "explanation": "They are part of ANSI C and are provided on many systems, each using its own system calls."
       },
       {
-        "statement": "Taking the address of an int x produces a value that can be stored in an int pointer.",
-        "answer": true,
-        "explanation": "Applying it to an object produces a pointer value that refers to that object."
-      },
-      {
-        "statement": "In standard textbooks, p becomes 4 and x is unchanged is called Dereference operator.",
+        "statement": "The read call always fills the whole buffer unless there is an error.",
         "answer": false,
-        "explanation": "If a pointer holds the address of x, applying this operator reads or writes x."
+        "explanation": "It may return fewer bytes, for example near the end of a file or from a terminal."
       },
       {
-        "statement": "Adding 1 to an int pointer moves the address forward by the size of one int.",
+        "statement": "A process has a limit on how many files it can have open at once.",
         "answer": true,
-        "explanation": "The compiler scales the integer by the size of the pointed-to type so the result addresses another element."
+        "explanation": "So a program using many files should close those it no longer needs."
       },
       {
-        "statement": "In standard textbooks, free that address twice is called NULL pointer.",
+        "statement": "A program must call open for standard input before it can read from it.",
         "answer": false,
-        "explanation": "A null pointer constant compares unequal to every pointer to an object, and using it to access an object is undefined."
+        "explanation": "Descriptors 0, 1 and 2 are already open when the program starts."
       },
       {
-        "statement": "A void pointer receives the address of an int and is converted to an int pointer before the int is read.",
+        "statement": "Writing past the end of an allocated block can damage the allocator's own information.",
         "answer": true,
-        "explanation": "Allocation returns this generic pointer so one function can provide storage for any object type."
-      }
-    ],
-    "9": [
+        "explanation": "Size and link fields are stored next to the blocks."
+      },
       {
-        "statement": "In standard textbooks, a type that is distinct from an array of char is called C string.",
+        "statement": "close removes the file's name and contents from the disk.",
         "answer": false,
-        "explanation": "String functions find the end by scanning for the terminating null character."
+        "explanation": "close only ends the connection to an open file; unlink removes the name."
       },
       {
-        "statement": "The length function returns 3 for a three-letter word even though the array also stores a fourth zero byte.",
+        "statement": "lseek allows data at an arbitrary position in a file to be read without reading what precedes it.",
         "answer": true,
-        "explanation": "The terminator is a character whose value is zero, and the reported string length does not include it."
+        "explanation": "It changes the current position for the next read or write."
       },
       {
-        "statement": "In standard textbooks, 1 is called strcmp.",
+        "statement": "System calls are ordinary library functions that never enter the operating system.",
         "answer": false,
-        "explanation": "The result is negative, zero, or positive according to the lexicographic order of the unsigned character values."
-      },
-      {
-        "statement": "A point type contains both a float x and a float y in every point object.",
-        "answer": true,
-        "explanation": "The members are placed in declaration order, with padding inserted so each member meets its alignment."
-      },
-      {
-        "statement": "In standard textbooks, sizeof is called Arrow operator.",
-        "answer": false,
-        "explanation": "Using it on a pointer is defined as dereferencing that pointer and then selecting the member."
-      },
-      {
-        "statement": "An alias named byte for unsigned char still is unsigned char when values of the two names are mixed.",
-        "answer": true,
-        "explanation": "The alias and the original name are compatible, so they name the same type."
-      },
-      {
-        "statement": "In standard textbooks, a function that releases a block previously obtained from the heap is called malloc.",
-        "answer": false,
-        "explanation": "The caller chooses the size in bytes and must write the block before reading it, because the bytes are indeterminate."
-      },
-      {
-        "statement": "After releasing p, the program assigns null to p so a later mistake is easier to notice.",
-        "answer": true,
-        "explanation": "The block returns to the heap, but the pointer variable in the caller is left holding its old address."
-      },
-      {
-        "statement": "In standard textbooks, malloc is called calloc.",
-        "answer": false,
-        "explanation": "The zero fill gives integer objects the value zero before the caller stores anything else."
-      },
-      {
-        "statement": "Resizing a block to 80 bytes returns a new address, which the program stores back into its pointer.",
-        "answer": true,
-        "explanation": "A null return reports failure, and only a non-null return means the caller should start using the possibly new address."
-      }
-    ],
-    "10": [
-      {
-        "statement": "In standard textbooks, a stack overflow is called Memory leak.",
-        "answer": false,
-        "explanation": "Without a remaining pointer to the block, there is no address the program can pass to the release function."
-      },
-      {
-        "statement": "After a heap block is released, the pointer still holds the old address, and reading through it is invalid.",
-        "answer": true,
-        "explanation": "The address no longer refers to an object the program owns, so using the pointer is undefined."
-      },
-      {
-        "statement": "In standard textbooks, a function that writes formatted text to a stream that is already open is called fopen.",
-        "answer": false,
-        "explanation": "The mode selects reading, writing, or appending, and failure is reported by a null return."
-      },
-      {
-        "statement": "After several formatted writes, closing the log stream flushes the last buffered text and returns zero.",
-        "answer": true,
-        "explanation": "Closing pushes buffered output to the file and then releases the stream's resources."
-      },
-      {
-        "statement": "In standard textbooks, printf is called fprintf.",
-        "answer": false,
-        "explanation": "The stream argument selects the destination, so the same formatting can target a file rather than the screen."
-      },
-      {
-        "statement": "A definition of a buffer size replaces later uses of that name before the compiler type-checks the source.",
-        "answer": true,
-        "explanation": "Directives are processed as tokens early in translation, so they are not ordinary statements that run later."
-      },
-      {
-        "statement": "In standard textbooks, an inline function is called Object-like macro.",
-        "answer": false,
-        "explanation": "After the directive, each use of the name is replaced by the given tokens, and there is no parameter list."
-      },
-      {
-        "statement": "A header tests whether its guard macro is defined, defines it, and skips the struct on a second inclusion.",
-        "answer": true,
-        "explanation": "The first inclusion defines the guard macro, and a later inclusion skips the body because that macro is already defined."
-      },
-      {
-        "statement": "In standard textbooks, a diagnostic that every compiler is required to print at compile time is called Undefined behaviour.",
-        "answer": false,
-        "explanation": "After such a construct occurs, later execution has no portable meaning that a program may rely on."
-      },
-      {
-        "statement": "A function's static counter starts at 0 and rises by 1 on each call instead of restarting.",
-        "answer": true,
-        "explanation": "The object lives for the whole program, while its name is visible only inside the block where it is declared."
-      }
-    ],
-    "11": [
-      {
-        "statement": "When a program needs an integer object whose size is exactly one byte so it can hold one character code. Which type guarantees that size, the correct result is float.",
-        "answer": false,
-        "explanation": "char is the integer type whose size is defined to be one byte."
-      },
-      {
-        "statement": "When portable code needs a signed whole-number type that is at least 16 bits wide. Which basic type guarantees that, the correct result is void.",
-        "answer": false,
-        "explanation": "int is the signed integer type with a minimum width of 16 bits."
-      },
-      {
-        "statement": "When a value is stored as a 32-bit IEEE floating number rather than a 64-bit one. The C type is the usual match, the correct result is float.",
-        "answer": true,
-        "explanation": "Single-precision floating point is the float type."
-      },
-      {
-        "statement": "When an unsuffixed floating literal is passed to a math function that expects the wider real type. The type does the literal have, the correct result is double.",
-        "answer": true,
-        "explanation": "C gives unsuffixed floating constants the type double."
-      },
-      {
-        "statement": "When a heap request must cover ten ints. Which operator provides the byte size of one int, the correct result is a hardcoded 2.",
-        "answer": false,
-        "explanation": "sizeof reports the storage width of the type so the allocation size can be computed."
-      },
-      {
-        "statement": "When an 8-bit unsigned variable holding 255 becomes 0 after 1 is added. Which rule produced that result, the correct result is a required trap.",
-        "answer": false,
-        "explanation": "Unsigned arithmetic wraps modulo 2 to the n, so 255 plus 1 is 0 in eight bits."
-      },
-      {
-        "statement": "When two unsigned char values, 200 and 100, are added and the sum is 300 rather than an 8-bit wrapped result. Why, the correct result is they were promoted before the addition.",
-        "answer": true,
-        "explanation": "Each unsigned char was promoted to int, and 300 fits in that int."
-      },
-      {
-        "statement": "When a ring buffer uses the remainder when an index is divided by 8. In this case the remainder of 11 divided by 8, the correct result is 3.",
-        "answer": true,
-        "explanation": "11 is one multiple of 8 plus a remainder of 3."
-      },
-      {
-        "statement": "When a condition checks that p is non-null before it reads a member through p. Which operator makes that order safe, the correct result is the comma operator.",
-        "answer": false,
-        "explanation": "Logical AND does not evaluate the member access when the pointer test is false."
-      },
-      {
-        "statement": "When a status byte must keep only its low four bits by combining it with the mask 0x0F. The operator applies the mask, the correct result is bitwise AND.",
-        "answer": true,
-        "explanation": "AND with 0x0F clears every bit above the low four and leaves those four bits unchanged."
-      }
-    ],
-    "12": [
-      {
-        "statement": "When an unsigned value 3 is shifted left by 2, and the shift count is within range. What value results, the correct result is 1.",
-        "answer": false,
-        "explanation": "A left shift by 2 multiplies the unsigned value by 4, and 3 times 4 is 12."
-      },
-      {
-        "statement": "When the expression 2 plus 3 times 4 is evaluated with ordinary C precedence. What value does it produce, the correct result is 9.",
-        "answer": false,
-        "explanation": "Multiplication binds more tightly than addition, so the value is 2 plus 12."
-      },
-      {
-        "statement": "When the test is that n is not zero and then that 10 divided by n is positive. When n is zero, the division does not run. The rule prevented it, the correct result is short-circuit evaluation.",
-        "answer": true,
-        "explanation": "Logical AND skips the division once the comparison on the left is false."
-      },
-      {
-        "statement": "When one block must run when a flag is nonzero and a different block must run otherwise, with the flag tested once. The statement fits, the correct result is if-else.",
-        "answer": true,
-        "explanation": "A single two-way test is an if statement with an else branch."
-      },
-      {
-        "statement": "When case 1 contains no break, the switched value is 1, and the statements under case 2 also run. What caused case 2 to run, the correct result is integer promotion.",
-        "answer": false,
-        "explanation": "Without a break, execution continues from case 1 into the next case."
-      },
-      {
-        "statement": "When a loop must set i to 0, test i before the body, and add 1 to i after the body. Which loop form matches, the correct result is do-while.",
-        "answer": false,
-        "explanation": "An initializer, a pretest, and a post-body update are the three parts of a for loop."
-      },
-      {
-        "statement": "When a byte count starts at 0, and the body that would consume a byte must not run. The loop test skips the body, the correct result is a while pretest.",
-        "answer": true,
-        "explanation": "A while loop tests the condition before the body, so a zero count prevents entry."
-      },
-      {
-        "statement": "When a break executes inside the inner of two nested loops. The loop does it leave, the correct result is only the inner loop.",
-        "answer": true,
-        "explanation": "break applies to the innermost enclosing loop or switch."
-      },
-      {
-        "statement": "When continue runs in the middle of a for-loop body. What happens next, the correct result is the loop exits at once.",
-        "answer": false,
-        "explanation": "In a for loop, continue jumps to the update expression and then tests the condition again."
-      },
-      {
-        "statement": "When a call passes a double to a function declared to take an int, and the argument is converted. What declaration made that conversion known, the correct result is a prototype.",
-        "answer": true,
-        "explanation": "A prototype provides the parameter type used to convert and check the argument."
-      }
-    ],
-    "13": [
-      {
-        "statement": "When a function assigns 0 to its int parameter, yet the caller still observes 5. Why did the caller's variable stay unchanged, the correct result is integers cannot be parameters.",
-        "answer": false,
-        "explanation": "C copied the argument into the parameter, so the assignment changed only that copy."
-      },
-      {
-        "statement": "When computing factorial of 3 calls factorial of 2 before multiplying. What is that self-call, the correct result is a loop with no extra call.",
-        "answer": false,
-        "explanation": "The function invokes itself on a smaller argument, which is recursion."
-      },
-      {
-        "statement": "When five ints lie in adjacent slots and the first valid index is 0. What kind of object holds them, the correct result is an array.",
-        "answer": true,
-        "explanation": "Contiguous elements of one type, indexed from zero, form an array."
-      },
-      {
-        "statement": "When a parameter is declared as an int array of unknown bound, and its size equals the size of a pointer. What happened to the caller's array, the correct result is it decayed to a pointer.",
-        "answer": true,
-        "explanation": "Array parameters are adjusted to pointers, so the array length is not part of the argument."
-      },
-      {
-        "statement": "When a variable stores the address of an int rather than storing the int itself. What is that variable, the correct result is a copy of the int.",
-        "answer": false,
-        "explanation": "An object whose value is the address of another object is a pointer."
-      },
-      {
-        "statement": "When a callee must be able to modify the caller's int x, so the call must pass a pointer to x. Which operator creates that pointer, the correct result is sizeof.",
-        "answer": false,
-        "explanation": "The address of x is a pointer to x, which the callee can use to write x."
-      },
-      {
-        "statement": "When pointer p holds the address of x, and the program assigns 4 through the unary operator on p. What happens to x, the correct result is x becomes 4.",
-        "answer": true,
-        "explanation": "The operator designates the object p addresses, so the assignment writes x."
-      },
-      {
-        "statement": "When an int pointer addresses element 0 of an int array, and an int is 4 bytes. In this case adding 1 to the pointer address, the correct result is element 1.",
-        "answer": true,
-        "explanation": "The addition steps by elements, so plus 1 reaches the next int."
-      },
-      {
-        "statement": "When a heap allocation fails and returns a null pointer. What is the defined way to handle that return value, the correct result is write through it to force allocation.",
-        "answer": false,
-        "explanation": "A null return means no object exists, so dereferencing it is undefined."
-      },
-      {
-        "statement": "When one parameter must accept the address of either an int or a struct. The pointer type can hold both object addresses, the correct result is a void pointer.",
-        "answer": true,
-        "explanation": "A void pointer is the generic object pointer and is converted back before it is used."
-      }
-    ],
-    "14": [
-      {
-        "statement": "When a char array holds the codes for c, a, and t, followed by a zero byte. What does that array contain, the correct result is a length-prefixed string.",
-        "answer": false,
-        "explanation": "A character sequence terminated by a null character is a C string."
-      },
-      {
-        "statement": "When a length call returns 3 for a char array that occupies 4 bytes and ends in a zero byte. What is that extra byte, the correct result is a newline.",
-        "answer": false,
-        "explanation": "The extra zero character ends the string and is excluded from the length."
-      },
-      {
-        "statement": "When a program calls the standard string compare on two inputs to see whether the text matches. The return value means they are equal, the correct result is 0.",
-        "answer": true,
-        "explanation": "The compare function returns zero when the characters match through the terminating null."
-      },
-      {
-        "statement": "When one object must hold an int identifier and a float score at the same time. The kind of type groups them, the correct result is a struct.",
-        "answer": true,
-        "explanation": "A struct can contain members of different types simultaneously."
-      },
-      {
-        "statement": "When pointer p addresses a struct, and the code must read member id through p. Which operator writes that access directly, the correct result is the subscript operator.",
-        "answer": false,
-        "explanation": "The arrow operator selects a member of the aggregate that a pointer addresses."
-      },
-      {
-        "statement": "When a header makes byte_t another name for unsigned char, and the two names are the same type. Which feature did that, the correct result is the static keyword.",
-        "answer": false,
-        "explanation": "typedef introduces an alias, so the new name and the original type are identical."
-      },
-      {
-        "statement": "When a program needs 40 uninitialized bytes from the heap and must accept a null result on failure. The function requests that block, the correct result is malloc.",
-        "answer": true,
-        "explanation": "malloc allocates a raw block and does not initialize its contents."
-      },
-      {
-        "statement": "When a heap block is no longer needed, and passing a null address to the release function must be safe. The function is that, the correct result is free.",
-        "answer": true,
-        "explanation": "free deallocates a heap block, and free of a null pointer is defined to do nothing."
-      },
-      {
-        "statement": "When a program needs four heap ints that are already zero, without assigning zero itself. Which function allocates them, the correct result is realloc.",
-        "answer": false,
-        "explanation": "calloc allocates the requested objects and zero-fills their storage."
-      },
-      {
-        "statement": "When a resize of the block addressed by p returns null. In this case true of the original block, the correct result is it is still allocated and p still addresses it.",
-        "answer": true,
-        "explanation": "A null return means the resize failed and the previous block was not freed."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When the only pointer to a heap block is overwritten with null, and the block is never released. What problem was created, the correct result is a double release.",
-        "answer": false,
-        "explanation": "The block stays allocated, but the program no longer has an address it can release."
-      },
-      {
-        "statement": "When a block has been released, the pointer was not cleared, and the code reads through that pointer. What kind of pointer is it, the correct result is a function pointer.",
-        "answer": false,
-        "explanation": "The pointer still holds an address of storage that has already been released."
-      },
-      {
-        "statement": "When a program must open data.txt for reading and receive either a stream or null. The function does that, the correct result is fopen.",
-        "answer": true,
-        "explanation": "fopen creates a stream for a file and returns null when the file cannot be opened."
-      },
-      {
-        "statement": "When writing to a log is finished, and the buffer must be flushed while the stream is released. The function does both, the correct result is fclose.",
-        "answer": true,
-        "explanation": "fclose flushes buffered data and then closes the stream."
-      },
-      {
-        "statement": "When formatted text must be written to an already open file stream rather than necessarily to the screen. Which function does that, the correct result is fopen.",
-        "answer": false,
-        "explanation": "fprintf takes a stream and writes formatted output to it."
-      },
-      {
-        "statement": "When a header is inserted and a macro name is replaced before the compiler checks types. Which phase did that work, the correct result is the optimizer.",
-        "answer": false,
-        "explanation": "Include and define are handled before the source is parsed and type-checked."
-      },
-      {
-        "statement": "When a define gives LIMIT the replacement 10, and LIMIT has no parameter list. What was defined, the correct result is an object-like macro.",
-        "answer": true,
-        "explanation": "A define with no parameters is an object-like macro expanded by token replacement."
-      },
-      {
-        "statement": "When a header included twice does not redefine its struct, because a macro was defined on the first inclusion. What pattern skipped the second body, the correct result is an include guard.",
-        "answer": true,
-        "explanation": "The guard macro makes the second inclusion skip the contents of the header."
-      },
-      {
-        "statement": "When a program adds 1 to the maximum value of a signed int. How does the C standard classify that overflow, the correct result is defined wraparound.",
-        "answer": false,
-        "explanation": "Signed overflow is undefined, whereas unsigned overflow is defined to wrap."
-      },
-      {
-        "statement": "When a function has a static int count initialized to 0, and each call adds 1. What value does the third call see before adding 1, the correct result is 2.",
-        "answer": true,
-        "explanation": "The variable is initialized once, so the third entry sees the two increments performed by the earlier calls."
+        "explanation": "A system call asks the kernel to perform a service."
       }
     ]
   }

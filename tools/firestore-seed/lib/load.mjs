@@ -5,21 +5,34 @@ import { parseCsv } from './csv.mjs';
 /**
  * Loads seed content from data/:
  *   subjectFields.json, subjects.json
+ *   chapters.json     — { "<subjectId>": [ {number, title, questions} ] } for subjects split into chapters
  *   questions/*.json  — { subjectId, levels: { "1": [ {question, options, correctAnswer, explanation, isActive?} ] } }
+ *                       (subjects in chapters.json use "chapters" instead of "levels")
  *   questions/*.csv   — subjectId,level,question,option1..option6,correctAnswer,explanation[,isActive]
  *
  *   true-false/*.json — Quiz (True / False) statements → `trueFalseQuestions` collection:
  *                       { subjectId, levels: { "1": [ {statement, answer: true|false, explanation, isActive?} ] } }
  *
- * Question document ids are deterministic: `${subjectId}__l${level}__q${nn}`
+ * Question document ids are deterministic: `${subjectId}__l${level}__q${nn}`,
+ * or `${subjectId}__c${chapter}__q${nn}`
  * (Quiz: `${subjectId}__tf__l${level}__q${nn}`; nn = position within that
  * subject + level), so re-running the seed updates questions in place
  * instead of duplicating them.
  */
 
-export const questionId = (subjectId, level, order) => `${subjectId}__l${level}__q${String(order).padStart(2, '0')}`;
-export const trueFalseQuestionId = (subjectId, level, order) => `${subjectId}__tf__l${level}__q${String(order).padStart(2, '0')}`;
+export const questionId = (subjectId, level, order, unit = 'level') => `${subjectId}__${unit[0]}${level}__q${String(order).padStart(2, '0')}`;
+export const trueFalseQuestionId = (subjectId, level, order, unit = 'level') => `${subjectId}__tf__${unit[0]}${level}__q${String(order).padStart(2, '0')}`;
 export const TRUE_FALSE_OPTIONS = ['True', 'False'];
+
+/** [unit, number, list] for everything in a content file's "chapters" and "levels". */
+function unitLists(doc, file) {
+  return [['chapter', doc.chapters], ['level', doc.levels]].flatMap(([unit, lists]) =>
+    Object.entries(lists ?? {}).map(([key, list]) => {
+      if (!Array.isArray(list)) throw new Error(`${file}: ${unit} ${key} must be an array`);
+      return [unit, Number(key), list];
+    }),
+  );
+}
 
 async function readJson(file) {
   try {
@@ -33,24 +46,25 @@ export async function loadSeedData(dataDir) {
   const subjectFields = await readJson(path.join(dataDir, 'subjectFields.json'));
   const subjects = await readJson(path.join(dataDir, 'subjects.json'));
 
+  const chapters = await readJson(path.join(dataDir, 'chapters.json'));
+
   const questionsDir = path.join(dataDir, 'questions');
   const files = (await readdir(questionsDir)).filter((f) => f.endsWith('.json') || f.endsWith('.csv')).sort();
 
-  /** Raw rows grouped by "subjectId|level", keeping file order. */
+  /** Raw rows grouped by "subjectId|unit|number", keeping file order. */
   const groups = new Map();
-  const add = (source, subjectId, level, q) => {
-    const key = `${subjectId}|${level}`;
+  const add = (source, subjectId, level, q, unit = 'level') => {
+    const key = `${subjectId}|${unit}|${level}`;
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ ...q, subjectId, level, source });
+    groups.get(key).push({ ...q, subjectId, unit, level, source });
   };
 
   for (const file of files) {
     const full = path.join(questionsDir, file);
     if (file.endsWith('.json')) {
       const doc = await readJson(full);
-      for (const [levelKey, list] of Object.entries(doc.levels ?? {})) {
-        if (!Array.isArray(list)) throw new Error(`${file}: level ${levelKey} must be an array`);
-        list.forEach((q, i) => add(`${file} L${levelKey} #${i + 1}`, doc.subjectId, Number(levelKey), q));
+      for (const [unit, number, list] of unitLists(doc, file)) {
+        list.forEach((q, i) => add(`${file} ${unit} ${number} #${i + 1}`, doc.subjectId, number, q, unit));
       }
     } else {
       const rows = parseCsv(await readFile(full, 'utf8'));
@@ -79,11 +93,12 @@ export async function loadSeedData(dataDir) {
     list.forEach((q, i) => {
       const order = i + 1;
       questions.push({
-        id: questionId(q.subjectId, q.level, order),
+        id: questionId(q.subjectId, q.level, order, q.unit),
         source: q.source,
         data: {
           subjectId: q.subjectId,
-          level: q.level,
+          // `chapter` or `level`, never both, so app versions that query levels don't pick up chapters.
+          [q.unit]: q.level,
           question: typeof q.question === 'string' ? q.question.trim() : q.question,
           options: q.options,
           correctAnswer: typeof q.correctAnswer === 'string' ? q.correctAnswer.trim() : q.correctAnswer,
@@ -96,7 +111,7 @@ export async function loadSeedData(dataDir) {
   }
 
   const trueFalseQuestions = await loadTrueFalse(path.join(dataDir, 'true-false'));
-  return { subjectFields, subjects, questions, trueFalseQuestions };
+  return { subjectFields, subjects, chapters, questions, trueFalseQuestions };
 }
 
 /** Quiz (True / False) statements. The folder is optional while the bank is being written. */
@@ -111,11 +126,10 @@ async function loadTrueFalse(dir) {
   const groups = new Map();
   for (const file of files) {
     const doc = await readJson(path.join(dir, file));
-    for (const [levelKey, list] of Object.entries(doc.levels ?? {})) {
-      if (!Array.isArray(list)) throw new Error(`true-false/${file}: level ${levelKey} must be an array`);
-      const key = `${doc.subjectId}|${levelKey}`;
+    for (const [unit, number, list] of unitLists(doc, `true-false/${file}`)) {
+      const key = `${doc.subjectId}|${unit}|${number}`;
       if (!groups.has(key)) groups.set(key, []);
-      list.forEach((q, i) => groups.get(key).push({ ...q, subjectId: doc.subjectId, level: Number(levelKey), source: `true-false/${file} L${levelKey} #${i + 1}` }));
+      list.forEach((q, i) => groups.get(key).push({ ...q, subjectId: doc.subjectId, unit, level: number, source: `true-false/${file} ${unit} ${number} #${i + 1}` }));
     }
   }
   const out = [];
@@ -123,12 +137,13 @@ async function loadTrueFalse(dir) {
     list.forEach((q, i) => {
       const order = i + 1;
       out.push({
-        id: trueFalseQuestionId(q.subjectId, q.level, order),
+        id: trueFalseQuestionId(q.subjectId, q.level, order, q.unit),
         source: q.source,
         answer: q.answer,
         data: {
           subjectId: q.subjectId,
-          level: q.level,
+          // `chapter` or `level`, never both, so app versions that query levels don't pick up chapters.
+          [q.unit]: q.level,
           question: typeof q.statement === 'string' ? q.statement.trim() : q.statement,
           options: [...TRUE_FALSE_OPTIONS],
           correctAnswer: q.answer === true ? 'True' : q.answer === false ? 'False' : '',

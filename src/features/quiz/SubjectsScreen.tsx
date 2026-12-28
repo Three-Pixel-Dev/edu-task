@@ -2,8 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText, EmptyState, ErrorState, Icon, IconButton, LoadingState, Screen, ScreenHeader, SubjectCard, toIconName } from '@/components';
-import { QUIZ } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName, unitOf } from '@/data/chapters';
 import { useQuizHistory, useQuizType, useSubjects } from '@/hooks';
 import { colors, fonts, radius, spacing, touch } from '@/theme';
 import type { Subject } from '@/types';
@@ -23,15 +23,16 @@ export function SubjectsScreen() {
   }, [data.data, query]);
 
   const statusFor = (subject: Subject) => {
+    const unit = unitOf(subject.id);
     const levels = levelProgressFor(subject.id, results, sessions, type);
     const current = levels.find((l) => l.status === 'current');
     const completed = levels.filter((l) => l.status === 'completed').length;
     const label = current
-      ? `Level ${current.level} in progress`
+      ? `${unitName(unit, current.level)} in progress`
       : completed
-        ? `${completed} of ${QUIZ.levelCount} levels done`
+        ? `${completed} of ${levels.length} ${unit}s done`
         : 'Not started';
-    return { label, progress: completed / QUIZ.levelCount };
+    return { label, progress: completed / levels.length };
   };
 
   const field = data.data?.field;

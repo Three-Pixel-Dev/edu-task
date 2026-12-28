@@ -5,9 +5,9 @@ import { AppText, Card, CodeChip, Icon, ProgressBar } from '../ui';
 
 interface SubjectCardProps {
   subject: Subject;
-  /** e.g. "Level 4 of 15" or "Not started" */
+  /** e.g. "Chapter 4 in progress" or "Not started" */
   status: string;
-  /** 0–1, levels completed */
+  /** 0–1, chapters (or levels) completed */
   progress?: number;
   onPress: () => void;
 }
@@ -18,7 +18,7 @@ export function SubjectCard({ subject, status, progress, onPress }: SubjectCardP
     <Card
       onPress={onPress}
       accessibilityLabel={`${subject.name}, ${subject.code}, ${status}`}
-      accessibilityHint="Choose a question level"
+      accessibilityHint="Choose a chapter"
       style={styles.card}
     >
       <View style={styles.text}>

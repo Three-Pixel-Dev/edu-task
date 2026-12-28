@@ -1,784 +1,462 @@
 {
   "subjectId": "blockchain-cryptocurrency",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Block is a container of a header and a set of transactions that extends a blockchain.",
-        "answer": true,
-        "explanation": "Nodes append accepted transactions by packaging them in a block linked to earlier blocks."
-      },
-      {
-        "statement": "A Blockchain is a list of passwords kept in a browser.",
+        "statement": "A private blockchain lets any member of the public submit and validate transactions.",
         "answer": false,
-        "explanation": "The hash link means a change in an earlier block changes the hash every later block must match."
+        "explanation": "Access to a private chain is restricted to specific members, usually inside one organisation."
       },
       {
-        "statement": "A Block hash is the cryptographic hash of a block header, which commits to that header's contents and parent link.",
-        "answer": true,
-        "explanation": "Hashing the header covers the parent hash, Merkle root, and other header fields in one digest."
-      },
-      {
-        "statement": "A Consensus mechanism is a private accounting meeting.",
+        "statement": "A blockchain is normally faster and cheaper to run than a traditional centralised database.",
         "answer": false,
-        "explanation": "Without a shared rule for choosing the ledger, nodes could keep incompatible histories."
+        "explanation": "Replication and consensus make blockchains slower and more costly than a central database."
       },
       {
-        "statement": "A Proof of work is a consensus method that requires computational effort to produce a block hash meeting a difficulty target.",
+        "statement": "Cryptography and a consensus mechanism are both basic components of a blockchain.",
         "answer": true,
-        "explanation": "The producer must find a header hash below the target, which takes many hash attempts."
+        "explanation": "Together with a peer-to-peer network, ledger and validity rules, they make up the system."
       },
       {
-        "statement": "A Proof of stake is emailing private keys.",
+        "statement": "Recording data on a blockchain guarantees that it was correct before it was entered.",
         "answer": false,
-        "explanation": "Validators lock stake and can be rewarded or penalized according to the protocol rules."
+        "explanation": "The chain protects recorded data from change, but cannot check how true the original input was."
       },
       {
-        "statement": "A Cryptocurrency wallet is software or hardware that stores keys and can build, sign, and broadcast transactions.",
+        "statement": "Nodes in a blockchain network can spread new data to each other using a gossip protocol.",
         "answer": true,
-        "explanation": "The wallet manages keys and transaction signing; the ledger of balances lives on the blockchain."
-      },
-      {
-        "statement": "A Public key is a block hash that identifies a header.",
-        "answer": false,
-        "explanation": "Signatures made with the private key can be checked with the matching public key."
-      },
-      {
-        "statement": "A Private key is a secret key that authorizes transactions for its funds and must remain known only to the owner.",
-        "answer": true,
-        "explanation": "Anyone who knows the private key can create valid signatures that spend the associated funds."
-      },
-      {
-        "statement": "A Smart contract is a paper form in a cabinet.",
-        "answer": false,
-        "explanation": "Every honest node runs the same contract code, so the resulting state is part of the ledger."
+        "explanation": "Each node passes information to its peers until it reaches the whole network."
       }
     ],
     "2": [
       {
-        "statement": "A Double spending is trying to use the same coins in two conflicting transactions that one ledger cannot both accept.",
-        "answer": true,
-        "explanation": "Consensus must accept only one history, so the same output cannot be spent twice in the final ledger."
-      },
-      {
-        "statement": "A Fork is a hardware signer.",
+        "statement": "In proof of burn, participants gain mining power by buying faster hardware.",
         "answer": false,
-        "explanation": "Divergence happens when different blocks claim the same parent and nodes have not yet settled on one branch."
+        "explanation": "They destroy tokens, and burning more raises their chance of producing a block."
       },
       {
-        "statement": "A Genesis block is the first block of a chain, which has no parent block.",
-        "answer": true,
-        "explanation": "Every later block links back through parent hashes to this first block."
-      },
-      {
-        "statement": "A Merkle tree is a hardware tree of mining machines in a warehouse.",
+        "statement": "Proof of stake relies on the same intensive puzzle solving as proof of work.",
         "answer": false,
-        "explanation": "Hashing pairs of child hashes up the tree produces one root that commits to every listed transaction."
+        "explanation": "Validators are chosen using their staked coins, which needs far less energy."
       },
       {
-        "statement": "A Merkle root is the single top hash of a block's Merkle tree, stored in the block header.",
+        "statement": "Byzantine fault tolerance allows agreement even when some participants act maliciously.",
         "answer": true,
-        "explanation": "Changing any included transaction changes the hashes above it and therefore changes the root."
+        "explanation": "A consensus can still be reached if the faulty share stays within the protocol's limit."
       },
       {
-        "statement": "A Transaction is an unsigned chat message.",
-        "answer": false,
-        "explanation": "Nodes accept a transaction only if its signatures and rules check out, then a block may include it."
-      },
-      {
-        "statement": "An Unspent transaction output is an output from an earlier transaction that has not yet been used as an input of a later one.",
+        "statement": "Consensus in blockchains helps to prevent the double spending of digital coins.",
         "answer": true,
-        "explanation": "In the UTXO model, spendable coins are exactly the outputs that no later input has consumed."
+        "explanation": "Nodes agree on one transaction history, so the same coins cannot be spent twice."
       },
       {
-        "statement": "A Mining is only viewing a block explorer.",
-        "answer": false,
-        "explanation": "Miners perform the proof-of-work search and, if successful, publish a block other nodes can check."
-      },
-      {
-        "statement": "A Difficulty is a measure of how hard it is to find a block hash that the proof-of-work rules will accept.",
+        "statement": "In proof of elapsed time, the node whose random waiting time ends first creates the block.",
         "answer": true,
-        "explanation": "The protocol adjusts difficulty so that blocks arrive near the intended average interval."
+        "explanation": "It works like a fair lottery and is used mainly in permissioned networks."
       },
       {
-        "statement": "A Block reward is a seed phrase given to the block producer.",
-        "answer": false,
-        "explanation": "The reward compensates the producer and, on many public chains, is how new coins enter circulation."
+        "statement": "Checking a proof of work solution is much easier than finding it.",
+        "answer": true,
+        "explanation": "A verifier computes the hash once, while the miner may try enormous numbers of values."
       }
     ],
     "3": [
       {
-        "statement": "A Transaction fee is an amount offered to the block producer for including a transaction in a block.",
-        "answer": true,
-        "explanation": "Producers have limited block space, so the offered fee influences which valid transactions they include."
-      },
-      {
-        "statement": "A Mempool is in the genesis block.",
+        "statement": "Asset tokenization means converting a physical object into a software program that replaces it.",
         "answer": false,
-        "explanation": "Transactions reach nodes before a block includes them, and the mempool holds those pending transactions."
+        "explanation": "It represents ownership or rights in an asset as digital tokens. The asset itself remains."
       },
       {
-        "statement": "A Confirmation is inclusion of a transaction in a block, with another confirmation added by each later block built on that chain.",
+        "statement": "Energy trading, metering and billing are among the proposed uses of blockchain.",
         "answer": true,
-        "explanation": "Each added block makes it harder for an alternative branch to remove that transaction."
+        "explanation": "Transactions and certificates, such as for renewable energy, can be recorded on a ledger."
       },
       {
-        "statement": "A Soft fork is a simultaneous two-miner tie only.",
-        "answer": false,
-        "explanation": "Old nodes still accept the stricter blocks, so the chain can upgrade without an immediate permanent split."
-      },
-      {
-        "statement": "A Hard fork is a rule change that makes some blocks valid under the new rules invalid under the old rules.",
+        "statement": "Time-stamped records on a blockchain can make backdating of consent documents harder.",
         "answer": true,
-        "explanation": "Nodes that do not upgrade will reject the new blocks, so the network can split if both sets continue."
+        "explanation": "The recorded time and order cannot easily be altered later."
       },
       {
-        "statement": "A Full node is a block explorer run as a picture with no verification.",
-        "answer": false,
-        "explanation": "A full node keeps its own verified copy rather than trusting another server's claim about the ledger."
-      },
-      {
-        "statement": "An Address is a public identifier, often derived from a public key, that others use to send funds to a recipient.",
+        "statement": "A shared ledger can reduce disputes because supply chain partners see the same version of records.",
         "answer": true,
-        "explanation": "An address is meant to be shared so payers know where to send coins, without revealing the private key."
+        "explanation": "All authorised parties work from one agreed history."
       },
       {
-        "statement": "A Seed phrase is the public address alone.",
+        "statement": "Blockchain can help in insurance only by replacing paper money with cryptocurrency.",
         "answer": false,
-        "explanation": "Deterministic wallets derive the same keys from the same seed, so the word list is a backup of those keys."
+        "explanation": "Smart contracts and shared claim records can also manage claims and catch duplicates."
       },
       {
-        "statement": "A Hot wallet is a wallet whose private keys are present on a machine that is connected to a network.",
-        "answer": true,
-        "explanation": "Network exposure makes the keys easier to use and also more exposed to malware on that machine."
-      },
-      {
-        "statement": "A Cold wallet is an online full node with no separate key storage.",
+        "statement": "Government records such as property transfers are unsuitable for a blockchain because they change rarely.",
         "answer": false,
-        "explanation": "Keeping keys offline reduces the chance that networked malware can copy them."
+        "explanation": "Long-term record keeping of such data is one of the main proposed uses."
       }
     ],
     "4": [
       {
-        "statement": "A Gas is a unit that meters how much computation and storage a transaction may use on a smart-contract platform.",
-        "answer": true,
-        "explanation": "Metering computation stops a transaction from running without limit and prices the work nodes must do."
-      },
-      {
-        "statement": "A Validator is a block explorer that only displays data.",
+        "statement": "With sharding, communication between different shards is as simple as within one shard.",
         "answer": false,
-        "explanation": "Validators take turns proposing or voting on blocks, and their stake can be rewarded or penalized."
+        "explanation": "Cross-shard transactions need extra protocols and are a main difficulty."
       },
       {
-        "statement": "A Staking is locking coins so a participant can act as a validator under a proof-of-stake protocol.",
+        "statement": "Bitcoin Cash was created in 2017 as a fork of Bitcoin with a larger block size limit.",
         "answer": true,
-        "explanation": "The locked stake is the economic bond that lets the protocol reward or penalize the validator."
+        "explanation": "The community disagreed about how to scale, and one group forked the chain."
       },
       {
-        "statement": "A Longest-chain rule is prefer the branch with the fewest blocks.",
+        "statement": "A smart contract can only move cryptocurrency and cannot store data.",
         "answer": false,
-        "explanation": "Nodes adopt the chain that represents the greatest accumulated proof of work and switch if another chain overtakes it."
+        "explanation": "Contracts can keep state and run general logic, for example on Ethereum."
       },
       {
-        "statement": "A Block header is the compact block fields, including the parent hash, Merkle root, time, and consensus data, without the full transaction bodies.",
+        "statement": "Nick Szabo proposed the idea of smart contracts before Bitcoin existed.",
         "answer": true,
-        "explanation": "The header is what gets hashed for the block hash and what links the block to its parent and transactions."
+        "explanation": "Szabo described the concept in the 1990s."
       },
       {
-        "statement": "A Coinbase transaction is a stake-withdrawal request.",
+        "statement": "After a hard fork, nodes that do not upgrade can still validate all new blocks on the upgraded chain.",
         "answer": false,
-        "explanation": "This transaction has no previous output; it is how the protocol introduces the reward into the block."
+        "explanation": "The new rules are incompatible, so old nodes are separated from the upgraded network."
       },
       {
-        "statement": "A Multisignature is a spending condition that requires valid signatures from more than one key before funds can move.",
+        "statement": "A soft fork can usually be adopted when only a majority of mining power upgrades.",
         "answer": true,
-        "explanation": "The locking condition checks that the required number of distinct authorized signatures is present."
-      },
-      {
-        "statement": "A Distributed ledger is a paper notebook locked in one office.",
-        "answer": false,
-        "explanation": "Each participating node keeps a copy and applies the same rules to accept updates."
-      },
-      {
-        "statement": "An Immutability is the resistance of confirmed history to silent edits, because changing a block changes its hash and later links.",
-        "answer": true,
-        "explanation": "The hash chain makes an in-place edit evident, since later blocks would no longer link to the edited block."
-      },
-      {
-        "statement": "A Peer-to-peer network is a single company server that alone stores the ledger.",
-        "answer": false,
-        "explanation": "Each node can relay to other nodes, so the ledger is not stored solely by a central operator."
+        "explanation": "Because it is backward compatible, not every participant has to upgrade at once."
       }
     ],
     "5": [
       {
-        "statement": "A Chain reorganization is a switch from one branch to another when the fork-choice rule decides the other branch is preferred.",
+        "statement": "A smart contract usually forms only the backend part of a DApp.",
         "answer": true,
-        "explanation": "Nodes replace the previous tip when a competing branch becomes the preferred chain under the fork-choice rule."
+        "explanation": "A full DApp also needs a front end that users interact with."
       },
       {
-        "statement": "A Merkle proof is the producer's seed phrase.",
+        "statement": "DApps depend on a single central server so that they can stay available.",
         "answer": false,
-        "explanation": "Given the transaction, the sibling hashes, and the root, a light client can check inclusion without the whole block body."
+        "explanation": "They run on a peer-to-peer network, which avoids a central point of failure."
       },
       {
-        "statement": "A Permissionless blockchain is a blockchain design that allows anyone who follows the protocol to run a node or attempt to produce blocks.",
+        "statement": "A DApp's user interface must itself be written as a smart contract.",
+        "answer": false,
+        "explanation": "The front end can be written with ordinary web or app technologies."
+      },
+      {
+        "statement": "Peer-to-peer applications run across many computers instead of one.",
         "answer": true,
-        "explanation": "Open participation is part of the design: identity approval is not required to join the network."
+        "explanation": "No single machine hosts or controls the whole program."
       },
       {
-        "statement": "A Permissioned blockchain is a public proof-of-work chain with anonymous miners.",
-        "answer": false,
-        "explanation": "Membership is restricted, so the validators' identities are known to the governing organizations."
-      },
-      {
-        "statement": "A Nakamoto consensus is the family of protocols that combine hash-linked blocks with a probabilistic fork-choice rule such as proof of work.",
+        "statement": "Ethereum includes a Turing-complete programming language for writing contracts.",
         "answer": true,
-        "explanation": "Nakamoto consensus uses the chain structure and accumulated work so nodes can agree without a fixed voting committee."
-      },
-      {
-        "statement": "A Slashing is the validator must receive a larger block reward.",
-        "answer": false,
-        "explanation": "The penalty makes specified misbehavior, such as signing two conflicting blocks, costly for the validator."
-      },
-      {
-        "statement": "A Hardware wallet is a dedicated device that holds private keys and signs transactions without exposing those keys to the attached computer.",
-        "answer": true,
-        "explanation": "The keys stay on the device, and the computer receives a signature rather than the key itself."
-      },
-      {
-        "statement": "A Deterministic execution is no result, because contract code is ignored.",
-        "answer": false,
-        "explanation": "Consensus about contract state is possible only if every honest node reaches the same result."
-      },
-      {
-        "statement": "A Hash rate is the number of proof-of-work hash attempts a miner or a whole network can perform per second.",
-        "answer": true,
-        "explanation": "A higher hash rate means more attempts per second to find a header hash that meets the target."
-      },
-      {
-        "statement": "A Finality is the display of an unconfirmed payment sitting only in a mempool.",
-        "answer": false,
-        "explanation": "Finality describes when the protocol's rules say a block should no longer be replaced by a competing branch."
+        "explanation": "This lets developers define their own rules and state transitions."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a fee paid to move a transaction ahead of others is called Block.",
+        "statement": "A distributed blockchain needs one master computer to hold the only complete chain.",
         "answer": false,
-        "explanation": "Nodes append accepted transactions by packaging them in a block linked to earlier blocks."
+        "explanation": "Participating nodes keep copies, and no single master is required."
       },
       {
-        "statement": "Each campus-demo block stores the hash of the block before it, so students can walk the links back to the start.",
+        "statement": "In a blockchain, records of transactions are grouped into blocks and kept in order.",
         "answer": true,
-        "explanation": "The hash link means a change in an earlier block changes the hash every later block must match."
+        "explanation": "Each block carries a timestamp and the hash of the previous one."
       },
       {
-        "statement": "In standard textbooks, the miner's display name is called Block hash.",
+        "statement": "IoT devices are often special-purpose devices, unlike general-purpose computers.",
+        "answer": true,
+        "explanation": "They are designed for specific tasks, so security must be tailored to them."
+      },
+      {
+        "statement": "Existing security technologies are on their own fully sufficient to remove IoT risks.",
         "answer": false,
-        "explanation": "Hashing the header covers the parent hash, Merkle root, and other header fields in one digest."
+        "explanation": "They help to reduce risk, but the new scale and variety of IoT need additional measures."
       },
       {
-        "statement": "Bitcoin nodes apply proof-of-work rules to decide which competing block becomes part of the ledger.",
+        "statement": "A decentralized peer-to-peer model can reduce dependence on large central data centres.",
         "answer": true,
-        "explanation": "Without a shared rule for choosing the ledger, nodes could keep incompatible histories."
+        "explanation": "Computation and storage can be spread over the participating nodes."
       },
       {
-        "statement": "In standard textbooks, a seed-phrase backup is called Proof of work.",
+        "statement": "Peer-to-peer IoT communication removes the need to think about security.",
         "answer": false,
-        "explanation": "The producer must find a header hash below the target, which takes many hash attempts."
-      },
-      {
-        "statement": "On a proof-of-stake network, a validator with locked coins is chosen to propose the next block.",
-        "answer": true,
-        "explanation": "Validators lock stake and can be rewarded or penalized according to the protocol rules."
-      },
-      {
-        "statement": "In standard textbooks, a block explorer website that only displays public data is called Cryptocurrency wallet.",
-        "answer": false,
-        "explanation": "The wallet manages keys and transaction signing; the ledger of balances lives on the blockchain."
-      },
-      {
-        "statement": "A wallet derives an address from a public key and shows that address to classmates who will send test coins.",
-        "answer": true,
-        "explanation": "Signatures made with the private key can be checked with the matching public key."
-      },
-      {
-        "statement": "In standard textbooks, the receiving address is called Private key.",
-        "answer": false,
-        "explanation": "Anyone who knows the private key can create valid signatures that spend the associated funds."
-      },
-      {
-        "statement": "A class deploys a small contract that records a vote when students send a transaction to its address.",
-        "answer": true,
-        "explanation": "Every honest node runs the same contract code, so the resulting state is part of the ledger."
+        "explanation": "It raises its own issues, such as spoofing, theft and privacy."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, turn both payments into extra gas is called Double spending.",
+        "statement": "Using a blockchain removes legal and compliance concerns for IoT providers.",
         "answer": false,
-        "explanation": "Consensus must accept only one history, so the same output cannot be spent twice in the final ledger."
+        "explanation": "Law and precedent in this area are still developing, which is a real risk."
       },
       {
-        "statement": "Two valid blocks are found at the same height, so some nodes briefly follow one branch and some follow the other.",
+        "statement": "Weak security at its access points can put a blockchain-based system at risk.",
         "answer": true,
-        "explanation": "Divergence happens when different blocks claim the same parent and nodes have not yet settled on one branch."
+        "explanation": "Strong ledger cryptography does not help if keys or end devices are compromised."
       },
       {
-        "statement": "In standard textbooks, a block that was orphaned and left off the main chain is called Genesis block.",
+        "statement": "A growing ledger can push a network towards centralisation.",
+        "answer": true,
+        "explanation": "If only well-resourced machines can store it, fewer parties hold full copies."
+      },
+      {
+        "statement": "Blockchain users can transact using addresses without showing their real names.",
+        "answer": true,
+        "explanation": "Addresses identify accounts, and users may choose whether to prove their identity."
+      },
+      {
+        "statement": "In blockchain peer-to-peer transmission, all messages must pass through a central node.",
         "answer": false,
-        "explanation": "Every later block links back through parent hashes to this first block."
+        "explanation": "Peers communicate directly and forward information to other nodes."
       },
       {
-        "statement": "A Bitcoin block builds a Merkle tree over its transactions so the header can store a single root.",
-        "answer": true,
-        "explanation": "Hashing pairs of child hashes up the tree produces one root that commits to every listed transaction."
-      },
-      {
-        "statement": "In standard textbooks, the miner's private key is called Merkle root.",
+        "statement": "Security for IoT is best added only after all the devices have been deployed.",
         "answer": false,
-        "explanation": "Changing any included transaction changes the hashes above it and therefore changes the root."
-      },
-      {
-        "statement": "A signed payment names inputs and outputs, and a node relays it after the signature checks succeed.",
-        "answer": true,
-        "explanation": "Nodes accept a transaction only if its signatures and rules check out, then a block may include it."
-      },
-      {
-        "statement": "In standard textbooks, staking deposits on a proof-of-stake chain is called Unspent transaction output.",
-        "answer": false,
-        "explanation": "In the UTXO model, spendable coins are exactly the outputs that no later input has consumed."
-      },
-      {
-        "statement": "A teaching miner changes the nonce repeatedly until a test-network header hash meets the easy target.",
-        "answer": true,
-        "explanation": "Miners perform the proof-of-work search and, if successful, publish a block other nodes can check."
-      },
-      {
-        "statement": "In standard textbooks, the size of a wallet's address book is called Difficulty.",
-        "answer": false,
-        "explanation": "The protocol adjusts difficulty so that blocks arrive near the intended average interval."
-      },
-      {
-        "statement": "A Bitcoin block's first transaction pays the miner the current subsidy plus the fees of included transactions.",
-        "answer": true,
-        "explanation": "The reward compensates the producer and, on many public chains, is how new coins enter circulation."
+        "explanation": "Security should be built into the foundation, including authentication and data verification."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, the genesis block is called Transaction fee.",
-        "answer": false,
-        "explanation": "Producers have limited block space, so the offered fee influences which valid transactions they include."
-      },
-      {
-        "statement": "After a student broadcasts a payment, a node shows it in the mempool until a block includes it.",
+        "statement": "IoT objects have identifiers and can transfer data.",
         "answer": true,
-        "explanation": "Transactions reach nodes before a block includes them, and the mempool holds those pending transactions."
+        "explanation": "Identification and communication are what connect them into a network."
       },
       {
-        "statement": "In standard textbooks, five is called Confirmation.",
-        "answer": false,
-        "explanation": "Each added block makes it harder for an alternative branch to remove that transaction."
-      },
-      {
-        "statement": "A soft-fork upgrade rejects a class of transactions that older rules would have allowed, while old nodes still accept the new blocks.",
+        "statement": "Blockchain can let many parties transact securely with less manual intervention.",
         "answer": true,
-        "explanation": "Old nodes still accept the stricter blocks, so the chain can upgrade without an immediate permanent split."
+        "explanation": "Shared records and smart contracts automate steps between organisations."
       },
       {
-        "statement": "In standard textbooks, a display change in a wallet that does not affect consensus is called Hard fork.",
+        "statement": "In an IoT and blockchain system, the sensors' main job is to store the whole ledger.",
         "answer": false,
-        "explanation": "Nodes that do not upgrade will reject the new blocks, so the network can split if both sets continue."
+        "explanation": "Sensors gather data about their environment and often have very little storage."
       },
       {
-        "statement": "A lab computer runs a full node that rejects a test block whose transaction signatures do not verify.",
-        "answer": true,
-        "explanation": "A full node keeps its own verified copy rather than trusting another server's claim about the ledger."
-      },
-      {
-        "statement": "In standard textbooks, the seed phrase is called Address.",
+        "statement": "Digital transformation is a one-time project with a fixed and final end point.",
         "answer": false,
-        "explanation": "An address is meant to be shared so payers know where to send coins, without revealing the private key."
+        "explanation": "Goals keep moving as technology and business change, so it is ongoing."
       },
       {
-        "statement": "After a phone is replaced, a wallet app regenerates the same test keys from the student's written seed phrase.",
+        "statement": "Training and certifying teams is a useful part of adopting new digital technologies.",
         "answer": true,
-        "explanation": "Deterministic wallets derive the same keys from the same seed, so the word list is a backup of those keys."
-      },
-      {
-        "statement": "In standard textbooks, a watch-only view with no keys is called Hot wallet.",
-        "answer": false,
-        "explanation": "Network exposure makes the keys easier to use and also more exposed to malware on that machine."
-      },
-      {
-        "statement": "A club generates a savings-wallet seed on an offline computer and stores the written seed in a locked drawer.",
-        "answer": true,
-        "explanation": "Keeping keys offline reduces the chance that networked malware can copy them."
+        "explanation": "People and skills are building blocks of transformation alongside process and tools."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, the number of confirmations a merchant waits for is called Gas.",
+        "statement": "Only large corporations are able to use public blockchains.",
         "answer": false,
-        "explanation": "Metering computation stops a transaction from running without limit and prices the work nodes must do."
+        "explanation": "Public blockchains are open to anyone with an internet connection and suitable software."
       },
       {
-        "statement": "A staked node is selected to propose the next block and broadcasts that block to the network.",
+        "statement": "For some applications an ordinary ledger or database is more efficient than a blockchain.",
         "answer": true,
-        "explanation": "Validators take turns proposing or voting on blocks, and their stake can be rewarded or penalized."
+        "explanation": "Replication and consensus add cost that is not worthwhile for every case."
       },
       {
-        "statement": "In standard textbooks, mining with hash power is called Staking.",
+        "statement": "Using a blockchain eliminates all online fraud.",
         "answer": false,
-        "explanation": "The locked stake is the economic bond that lets the protocol reward or penalize the validator."
+        "explanation": "It can stop ledger tampering and double spending, but scams and stolen keys still happen."
       },
       {
-        "statement": "When two Bitcoin branches compete, nodes follow the branch whose total proof of work becomes greater.",
+        "statement": "There are many different blockchain platforms, both public and private.",
         "answer": true,
-        "explanation": "Nodes adopt the chain that represents the greatest accumulated proof of work and switch if another chain overtakes it."
+        "explanation": "Examples include Bitcoin, Ethereum, Hyperledger and Corda."
       },
       {
-        "statement": "In standard textbooks, a token's display name is called Block header.",
+        "statement": "The total number of bitcoins that will ever be issued is limited by the protocol.",
+        "answer": true,
+        "explanation": "The rules cap the supply at 21 million."
+      },
+      {
+        "statement": "A blockchain is a cloud database that is ideal for storing large files.",
         "answer": false,
-        "explanation": "The header is what gets hashed for the block hash and what links the block to its parent and transactions."
-      },
-      {
-        "statement": "The first transaction in a Bitcoin block pays the miner the subsidy and fees and spends no earlier output.",
-        "answer": true,
-        "explanation": "This transaction has no previous output; it is how the protocol introduces the reward into the block."
-      },
-      {
-        "statement": "In standard textbooks, a hash of the block with no keys involved is called Multisignature.",
-        "answer": false,
-        "explanation": "The locking condition checks that the required number of distinct authorized signatures is present."
-      },
-      {
-        "statement": "Several lab computers each store the class blockchain and accept a new block only when its proof checks.",
-        "answer": true,
-        "explanation": "Each participating node keeps a copy and applies the same rules to accept updates."
-      },
-      {
-        "statement": "In standard textbooks, nothing, because old blocks can be edited in place is called Immutability.",
-        "answer": false,
-        "explanation": "The hash chain makes an in-place edit evident, since later blocks would no longer link to the edited block."
-      },
-      {
-        "statement": "A new lab node downloads blocks from several classmate nodes rather than from one official server.",
-        "answer": true,
-        "explanation": "Each node can relay to other nodes, so the ledger is not stored solely by a central operator."
+        "explanation": "It is an append-only ledger copied by nodes, so large files are usually kept elsewhere."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, raising a fee before broadcast is called Chain reorganization.",
+        "statement": "Adopting a blockchain security solution never requires changes to a firm's existing systems.",
         "answer": false,
-        "explanation": "Nodes replace the previous tip when a competing branch becomes the preferred chain under the fork-choice rule."
+        "explanation": "Integration can be difficult and may require existing systems to be adapted or replaced."
       },
       {
-        "statement": "A light client receives a payment's sibling hashes and checks that they lead to the Merkle root in a header it already stores.",
+        "statement": "Time-stamped and signed transactions make activity on a blockchain easier to trace.",
         "answer": true,
-        "explanation": "Given the transaction, the sibling hashes, and the root, a light client can check inclusion without the whole block body."
+        "explanation": "The history can be audited back through the chain."
       },
       {
-        "statement": "In standard textbooks, a private database with a single administrator account is called Permissionless blockchain.",
+        "statement": "A shortage of developers with blockchain and cryptography skills is a barrier to adoption.",
+        "answer": true,
+        "explanation": "Building secure systems requires knowledge that is still limited."
+      },
+      {
+        "statement": "A cryptographic hash is a form of encryption that is normally decrypted with a key.",
         "answer": false,
-        "explanation": "Open participation is part of the design: identity approval is not required to join the network."
+        "explanation": "Hashing is one way. It is used to check integrity, not to recover data."
       },
       {
-        "statement": "A consortium of universities runs a ledger where only the member registrars' nodes may validate new blocks.",
+        "statement": "Keeping many copies of a ledger can improve availability during a denial of service attack.",
         "answer": true,
-        "explanation": "Membership is restricted, so the validators' identities are known to the governing organizations."
+        "explanation": "If some nodes are unreachable, others can still serve the network."
       },
       {
-        "statement": "In standard textbooks, a fixed committee vote with no hash chain is called Nakamoto consensus.",
+        "statement": "Blockchain is a complete solution to every kind of cyber threat.",
         "answer": false,
-        "explanation": "Nakamoto consensus uses the chain structure and accumulated work so nodes can agree without a fixed voting committee."
-      },
-      {
-        "statement": "A proof-of-stake protocol destroys part of a validator's locked coins after evidence shows the validator signed two conflicting blocks.",
-        "answer": true,
-        "explanation": "The penalty makes specified misbehavior, such as signing two conflicting blocks, costly for the validator."
-      },
-      {
-        "statement": "In standard textbooks, a full node with no user keys is called Hardware wallet.",
-        "answer": false,
-        "explanation": "The keys stay on the device, and the computer receives a signature rather than the key itself."
-      },
-      {
-        "statement": "Two Ethereum-style nodes process the same vote transaction and both store the same new vote total.",
-        "answer": true,
-        "explanation": "Consensus about contract state is possible only if every honest node reaches the same result."
-      },
-      {
-        "statement": "In standard textbooks, the number of addresses in a contact list is called Hash rate.",
-        "answer": false,
-        "explanation": "A higher hash rate means more attempts per second to find a header hash that meets the target."
-      },
-      {
-        "statement": "After a proof-of-stake checkpoint is finalized, nodes treat that block as irreversible under the protocol's assumptions.",
-        "answer": true,
-        "explanation": "Finality describes when the protocol's rules say a block should no longer be replaced by a competing branch."
+        "explanation": "It reduces some risks, but endpoints, keys and software bugs can still be attacked."
       }
     ],
     "11": [
       {
-        "statement": "When a miner has a header and a group of valid transactions ready to append to a chain. What container are they building, the correct result is a seed phrase.",
+        "statement": "Recording training data on a blockchain guarantees that an AI model is free from bias.",
         "answer": false,
-        "explanation": "A block packages a header and transactions so they can extend the chain."
+        "explanation": "The record shows what was used, but biased data stays biased."
       },
       {
-        "statement": "When students can follow a hash in each header back to the first block. What structure are they tracing, the correct result is a browser password list.",
+        "statement": "A blockchain can let approved parties access sensitive data under agreed permissions.",
+        "answer": true,
+        "explanation": "Permission rules, especially on permissioned chains, can control who reads or uses data."
+      },
+      {
+        "statement": "AI algorithms generally need data in order to learn and improve.",
+        "answer": true,
+        "explanation": "Data is the raw material from which models are trained."
+      },
+      {
+        "statement": "Smaller companies can gain nothing from data marketplaces.",
         "answer": false,
-        "explanation": "A blockchain is the hash-linked sequence of blocks they are following."
+        "explanation": "Such marketplaces could give them access to data they cannot generate themselves."
       },
       {
-        "statement": "When a node must identify a header by a digest of its parent link, Merkle root, and other header fields. In this case it compute, the correct result is the block hash.",
+        "statement": "Mining a proof of work block involves trying many candidate values by brute force.",
         "answer": true,
-        "explanation": "The block hash is the digest of the header and therefore of the fields inside it."
-      },
-      {
-        "statement": "When many independent nodes must follow the same rule for The new block is accepted. In this case that family of rules called, the correct result is a consensus mechanism.",
-        "answer": true,
-        "explanation": "A consensus mechanism is the shared rule set for agreeing on the ledger's contents."
-      },
-      {
-        "statement": "When a network accepts a block only after someone expends computation to hit a hash target. Which consensus method is that, the correct result is a closed committee with no public cost.",
-        "answer": false,
-        "explanation": "Proof of work ties block production to the computational effort of meeting a hash target."
-      },
-      {
-        "statement": "When a network chooses block proposers from participants who lock coins, not from hash puzzles. Which method is that, the correct result is emailing private keys.",
-        "answer": false,
-        "explanation": "Proof of stake uses locked coins to select validators instead of a mining puzzle."
-      },
-      {
-        "statement": "When a student needs an app that keeps keys and signs a payment, not the global ledger itself. In this case they use, the correct result is a cryptocurrency wallet.",
-        "answer": true,
-        "explanation": "A wallet stores the keys and creates signed transactions; it is not the shared ledger."
-      },
-      {
-        "statement": "When classmates need a value they can use to verify a signature, and seeing it must not expose the spending key. The key is shared, the correct result is the public key.",
-        "answer": true,
-        "explanation": "The public key verifies signatures and is safe to share, unlike the private key."
-      },
-      {
-        "statement": "When a token transfer should be signable only by the owner. Which secret must the owner protect, the correct result is the public difficulty target.",
-        "answer": false,
-        "explanation": "The private key is the secret that creates the signature authorizing the transfer."
-      },
-      {
-        "statement": "When students need on-chain code that every node will run when a transaction calls it. In this case they deploy, the correct result is a smart contract.",
-        "answer": true,
-        "explanation": "A smart contract is ledger code that nodes execute as part of processing the calling transaction."
+        "explanation": "Miners test one candidate after another until the hash meets the target."
       }
     ],
     "12": [
       {
-        "statement": "When a shop sees two conflicting payments that spend the same output. What can one consistent ledger finally do, the correct result is erase the genesis block to allow both.",
-        "answer": false,
-        "explanation": "A single ledger cannot treat two conflicting spends of the same coins as both final."
-      },
-      {
-        "statement": "When two valid blocks claim the same parent, and different nodes temporarily follow different branches. What is that split called, the correct result is a hardware signer.",
-        "answer": false,
-        "explanation": "A fork is the divergence of competing chains that share history up to a common parent."
-      },
-      {
-        "statement": "When students follow parent hashes backward until they reach a block with no parent. The block is that, the correct result is the genesis block.",
+        "statement": "In 2019 Google reported that its quantum processor did a specific task far faster than classical supercomputers could.",
         "answer": true,
-        "explanation": "The genesis block is the start of the chain and therefore has no parent."
+        "explanation": "This was called quantum supremacy. It was a narrow task, and estimates of the classical time were disputed."
       },
       {
-        "statement": "When a block must commit to every included transaction through paired hashes that end in one root. The structure does that, the correct result is a Merkle tree.",
-        "answer": true,
-        "explanation": "A Merkle tree hashes transactions upward until one root represents the whole set."
-      },
-      {
-        "statement": "When a header must store one hash that commits to all transactions in the block. Which field is that, the correct result is the wallet's network port.",
+        "statement": "In public key cryptography, the private key is meant to be easy to calculate from the public key.",
         "answer": false,
-        "explanation": "The Merkle root is the one header hash that summarizes the block's transactions."
+        "explanation": "Only the public key is derived from the private key. The reverse must be infeasible."
       },
       {
-        "statement": "When a wallet produces a signed payment that nodes can check and miners may include. What object is that, the correct result is an unsigned chat message.",
+        "statement": "Bitcoin uses elliptic curve digital signatures and the SHA-256 hash function.",
+        "answer": true,
+        "explanation": "Signatures prove ownership, and SHA-256 is used in mining and linking blocks."
+      },
+      {
+        "statement": "Google's 2019 quantum experiment broke the encryption that protects Bitcoin.",
         "answer": false,
-        "explanation": "A transaction is the signed operation that moves value or invokes a contract."
+        "explanation": "It solved a specialised sampling task and was far too small to break the cryptography."
       },
       {
-        "statement": "When a Bitcoin wallet shows coins that can still be spent because no later input has consumed them. In this case those coins, the correct result is unspent transaction outputs.",
+        "statement": "Error correction is a major difficulty in building practical quantum computers.",
         "answer": true,
-        "explanation": "An unspent transaction output is an output that has not been used as a later input."
-      },
-      {
-        "statement": "When participants search for a header hash that meets a work target so they can publish the next block. In this case that activity, the correct result is mining.",
-        "answer": true,
-        "explanation": "Mining is the competition to find a valid proof-of-work block."
-      },
-      {
-        "statement": "When blocks are being found much faster than the protocol intends. Which proof-of-work setting should rise, the correct result is seed-phrase length.",
-        "answer": false,
-        "explanation": "Difficulty controls how hard it is to find an acceptable proof-of-work hash."
-      },
-      {
-        "statement": "When a protocol mints new coins for the node that publishes a valid block. In this case that payment called, the correct result is the block reward.",
-        "answer": true,
-        "explanation": "The block reward is the protocol payment to the producer of a valid block."
+        "explanation": "Qubits are fragile and errors can spoil a whole calculation."
       }
     ],
     "13": [
       {
-        "statement": "When block space is limited, and a user wants a producer to include one valid payment. What do they attach to the payment, the correct result is a paper sales tax.",
+        "statement": "Libra transactions were planned to hide all details using zero-knowledge proofs.",
         "answer": false,
-        "explanation": "A transaction fee is the amount offered for inclusion in a block."
+        "explanation": "They were to be traceable to support anti-money-laundering rules."
       },
       {
-        "statement": "When a valid payment has been broadcast but is not in a block yet. Where does a node typically hold it, the correct result is in the genesis block.",
+        "statement": "Libra, as proposed in 2019, was to have its value set only by speculation, like Bitcoin.",
         "answer": false,
-        "explanation": "The mempool is the waiting area for valid transactions that are not yet in a block."
+        "explanation": "It was to be backed by a reserve of low-risk assets to limit volatility."
       },
       {
-        "statement": "When a payment is in a block, and five more blocks have been built on that chain. How many confirmations does it have, the correct result is six.",
+        "statement": "Cryptocurrency transactions are usually final, unlike many card payments that can be disputed.",
         "answer": true,
-        "explanation": "The including block is the first confirmation, and each of the five blocks on top adds another."
+        "explanation": "There is often no chargeback or authority to reverse a mistaken transfer."
       },
       {
-        "statement": "When new rules reject some previously allowed transactions, but nodes that have not upgraded still accept the new blocks. The change is that, the correct result is a soft fork.",
-        "answer": true,
-        "explanation": "A soft fork tightens rules while keeping the new blocks acceptable to old nodes."
-      },
-      {
-        "statement": "When upgraded nodes accept a new block format that non-upgraded nodes reject. Which kind of change is that, the correct result is a soft fork.",
+        "statement": "A stablecoin backed by a basket of currencies has a fixed price in every local currency.",
         "answer": false,
-        "explanation": "A hard fork creates blocks that old rules consider invalid, so non-upgraded nodes will not follow them."
+        "explanation": "Its value against a particular currency can still move with exchange rates."
       },
       {
-        "statement": "When a computer should reject invalid blocks itself instead of trusting a website's balance. What should it run, the correct result is a screenshot of an explorer.",
+        "statement": "The 2019 proposal said Libra payment data would be kept separate from users' Facebook social data.",
+        "answer": true,
+        "explanation": "A separate wallet subsidiary was meant to provide this separation, though critics were doubtful."
+      },
+      {
+        "statement": "Under the 2019 design, anyone could become a Libra validator by buying mining hardware.",
         "answer": false,
-        "explanation": "A full node downloads and validates the chain against the consensus rules on its own."
+        "explanation": "Validators were to be approved members of the association, not miners."
       },
       {
-        "statement": "When a student wants classmates to send practice coins without receiving any secret key. In this case the student post, the correct result is an address.",
+        "statement": "Remittances sent by migrant workers can carry high fees through traditional services.",
         "answer": true,
-        "explanation": "An address is a public receiving identifier and does not reveal the private key."
+        "explanation": "Cheaper cross-border transfers were one of the reasons given for Libra."
       },
       {
-        "statement": "When a wallet app on a new phone must recreate the same keys after the old phone is lost. The backup does that, the correct result is the seed phrase.",
-        "answer": true,
-        "explanation": "The seed phrase is the word list a deterministic wallet uses to regenerate its private keys."
-      },
-      {
-        "statement": "When keys for small daily payments sit on an internet-connected phone. What kind of wallet is that, the correct result is a hardware wallet kept offline.",
+        "statement": "The Libra Blockchain was designed to be closed to developers outside Facebook.",
         "answer": false,
-        "explanation": "A hot wallet stores private keys on a networked device."
+        "explanation": "The code was to be open source and others could build applications on it."
       },
       {
-        "statement": "When a club wants long-term savings keys that never sit on an internet-connected computer. The wallet type fits, the correct result is a cold wallet.",
+        "statement": "Libra was renamed Diem, and the project was wound down in 2022.",
         "answer": true,
-        "explanation": "A cold wallet keeps the private keys offline."
+        "explanation": "After strong regulatory pressure the project never launched as planned."
+      },
+      {
+        "statement": "A fiat currency is money issued by a government, such as the US dollar.",
+        "answer": true,
+        "explanation": "Its status comes from government authority, not from a commodity backing it."
+      },
+      {
+        "statement": "A run on reserves is a risk if many holders of a backed coin try to redeem it at once.",
+        "answer": true,
+        "explanation": "The issuer might have to sell assets quickly, which can cause losses."
       }
     ],
     "14": [
       {
-        "statement": "When a smart-contract call must have a metered limit so it cannot run forever on every node. What unit sets that budget, the correct result is difficulty.",
+        "statement": "Every organisation that starts a blockchain project is certain to gain from it.",
         "answer": false,
-        "explanation": "Gas meters the computation and storage the call is allowed to consume."
+        "explanation": "Immature implementations and poorly chosen use cases can fail and waste money."
       },
       {
-        "statement": "When a proof-of-stake network must choose a participant to propose the next block. What is that participant called, the correct result is a block explorer.",
+        "statement": "A federated blockchain lets any anonymous user join the group of validators.",
         "answer": false,
-        "explanation": "A validator is the proof-of-stake participant selected to propose or attest to blocks."
+        "explanation": "Validators are pre-selected by the participating organisations."
       },
       {
-        "statement": "When a holder wants to become eligible to attest on a proof-of-stake network by locking coins. What action is that, the correct result is staking.",
-        "answer": true,
-        "explanation": "Staking locks coins so the holder can participate as a proof-of-stake validator."
-      },
-      {
-        "statement": "When two proof-of-work branches compete, and nodes must pick one. The rule tells them to follow the branch with the most accumulated work, the correct result is the longest-chain rule.",
-        "answer": true,
-        "explanation": "The longest-chain rule, in proof of work, selects the chain with the most accumulated work."
-      },
-      {
-        "statement": "When a light client stores parent hashes and Merkle roots but not every transaction body. Which part of each block is it keeping, the correct result is the user's seed phrase.",
+        "statement": "Blockchain data is automatically private, so user experience and access design do not matter.",
         "answer": false,
-        "explanation": "The block header holds the parent hash, Merkle root, and related fields without the full transaction bodies."
+        "explanation": "Data on public chains can be widely visible, and usability remains an important challenge."
       },
       {
-        "statement": "When the first transaction in a new block pays the miner and does not spend an earlier output. What is that transaction, the correct result is a stake-withdrawal request.",
+        "statement": "Wider use of blockchain is likely to remove all interest from regulators.",
         "answer": false,
-        "explanation": "The coinbase transaction is the block's first transaction and the one that creates the block reward."
+        "explanation": "Wider use tends to bring more attention from lawmakers and regulators."
       },
       {
-        "statement": "When a club wants funds to move only when two of three officers sign. The spending condition is that, the correct result is multisignature.",
+        "statement": "Lack of skilled people is one obstacle to wider blockchain adoption.",
         "answer": true,
-        "explanation": "Multisignature requires more than one authorized signature before the funds can be spent."
+        "explanation": "The technology is fairly new and experienced engineers are limited."
       },
       {
-        "statement": "When several nodes each keep a copy of the same transaction history and update it by shared rules. In this case that record, the correct result is a distributed ledger.",
+        "statement": "Government agencies could use a shared ledger to reduce repeated requests for the same citizen data.",
         "answer": true,
-        "explanation": "A distributed ledger is the shared transaction record maintained by many nodes."
+        "explanation": "Authorised agencies could read a common record instead of keeping isolated databases."
       },
       {
-        "statement": "When someone edits a confirmed transaction inside an old block but leaves later headers untouched. What will other nodes notice, the correct result is the seed phrase becomes public.",
-        "answer": false,
-        "explanation": "Immutability here means the edit changes the block hash, so the later links no longer match."
-      },
-      {
-        "statement": "When nodes pass blocks to one another, and no single server is the owner of the ledger. What kind of network is that, the correct result is a peer-to-peer network.",
+        "statement": "Banks have studied blockchain as a way to make transfers faster and cheaper.",
         "answer": true,
-        "explanation": "A peer-to-peer network lets nodes exchange ledger data directly without a central owner."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When nodes were on branch A, then branch B accumulates more work and they adopt B instead. What is that switch called, the correct result is renaming an address book entry.",
-        "answer": false,
-        "explanation": "A chain reorganization is the adoption of a different branch under the fork-choice rule."
+        "explanation": "Shared ledgers can reduce paperwork and reconciliation between institutions."
       },
       {
-        "statement": "When a light client knows a header's Merkle root and wants to check one payment was in that block without downloading every transaction. What does it need, the correct result is the producer's seed phrase.",
-        "answer": false,
-        "explanation": "A Merkle proof supplies the sibling hashes that connect one transaction to the known root."
-      },
-      {
-        "statement": "When anyone who follows the rules may run a node and try to produce blocks, with no membership approval. The design is that, the correct result is a permissionless blockchain.",
+        "statement": "Established businesses may need to change their processes and skills to benefit from blockchain.",
         "answer": true,
-        "explanation": "A permissionless blockchain lets anyone participate by following the protocol."
-      },
-      {
-        "statement": "When only approved university registrars may validate blocks on a shared ledger. The design is that, the correct result is a permissioned blockchain.",
-        "answer": true,
-        "explanation": "A permissioned blockchain limits validation to a known, approved set of participants."
-      },
-      {
-        "statement": "When nodes agree by extending hash-linked blocks and preferring the chain with the most proof of work, with no fixed committee. Which consensus family is that, the correct result is an address-derivation standard.",
-        "answer": false,
-        "explanation": "Nakamoto consensus is the hash-chain, probabilistic fork-choice design introduced with Bitcoin."
-      },
-      {
-        "statement": "When a validator signs two conflicting blocks for the same duty, and the protocol can prove it. What can happen to the locked stake, the correct result is the validator must receive a larger block reward.",
-        "answer": false,
-        "explanation": "Slashing is the protocol's penalty that removes part of the stake for provable rule breaking."
-      },
-      {
-        "statement": "When a computer may prepare a payment, but the private key should stay inside a separate signing device. The device is that, the correct result is a hardware wallet.",
-        "answer": true,
-        "explanation": "A hardware wallet signs inside the device so the attached computer does not receive the private key."
-      },
-      {
-        "statement": "When two honest nodes process the same contract call from the same state. In this case their results be, the correct result is the same result.",
-        "answer": true,
-        "explanation": "Deterministic execution means the same inputs produce the same contract result on every honest node."
-      },
-      {
-        "statement": "When a dashboard counts how many proof-of-work header hashes the lab miner tries each second. What quantity is that, the correct result is seed-word count.",
-        "answer": false,
-        "explanation": "Hash rate measures proof-of-work hash attempts per second."
-      },
-      {
-        "statement": "When a protocol checkpoint is finalized, and nodes will no longer replace that block under their rules. What condition has the block reached, the correct result is finality.",
-        "answer": true,
-        "explanation": "Finality is the protocol condition that treats the block as irreversible."
+        "explanation": "Adoption affects strategy and workforce, not only software."
       }
     ]
   }

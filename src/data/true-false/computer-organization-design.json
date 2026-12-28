@@ -1,784 +1,543 @@
 {
   "subjectId": "computer-organization-design",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "an instruction set architecture is the programmer-visible contract of instructions, registers, data types, and addressing, separate from the circuit that implements it.",
-        "answer": true,
-        "explanation": "Compilers and assembly programmers depend on the visible instructions and registers, not on the internal wiring."
-      },
-      {
-        "statement": "a datapath is the page table that translates virtual addresses.",
+        "statement": "As chips hold more transistors, the cost of building a given function in hardware tends to rise.",
         "answer": false,
-        "explanation": "Operands move through registers, muxes, and the ALU, which together form the path data follows."
+        "explanation": "Higher density lowers the cost per function, and shorter distances also raise speed."
       },
       {
-        "statement": "a control unit is the processor block that decodes an instruction and generates the signals that steer the datapath.",
+        "statement": "The memory hierarchy exists because the fastest memory devices are also the most expensive per bit.",
         "answer": true,
-        "explanation": "The opcode must be turned into select, write-enable, and ALU-operation signals."
+        "explanation": "Small fast levels and large cheap levels together give quick access to much data at fair cost."
       },
       {
-        "statement": "an arithmetic logic unit is the instruction-fetch memory.",
-        "answer": false,
-        "explanation": "Arithmetic and logic instructions are implemented by this combinational unit inside the datapath."
-      },
-      {
-        "statement": "a program counter is the register that holds the address of the next instruction to be fetched.",
+        "statement": "In the IAS design, the program counter holds the address of the next instruction to be fetched.",
         "answer": true,
-        "explanation": "Instruction fetch uses this address, and it is then updated to the following instruction or to a branch target."
+        "explanation": "The control unit uses PC to find instructions and updates it to follow program order or a branch."
       },
       {
-        "statement": "an instruction register is a cache-tag register.",
-        "answer": false,
-        "explanation": "The fetched bit pattern must be saved while the control unit examines the opcode and operand fields."
-      },
-      {
-        "statement": "a register file is a small, fast, multiported array of registers inside the processor that instructions read and write.",
+        "statement": "A network of computers works well for a task that splits into nearly independent parts with little communication.",
         "answer": true,
-        "explanation": "Most arithmetic instructions take operands from this array and write the result back into it in the same cycle structure."
+        "explanation": "Infrequent exchange of results hides the slowness of the network links."
       },
       {
-        "statement": "a general-purpose register is a register that holds only condition flags.",
+        "statement": "Making computers much faster will eventually allow them to solve unsolvable problems such as the halting problem.",
         "answer": false,
-        "explanation": "Unlike the program counter, these registers are named by arithmetic and load instructions as operand locations."
+        "explanation": "Unsolvable means no algorithm exists at all, so speed does not help."
       },
       {
-        "statement": "an instruction cycle is the repeated sequence of fetching an instruction, decoding it, executing it, and writing the result.",
+        "statement": "Babbage's Difference Engine could run any program that a user supplied on punched cards.",
+        "answer": false,
+        "explanation": "It was built to tabulate polynomial functions by repeated addition. The Analytical Engine was the programmable design."
+      },
+      {
+        "statement": "The ENIAC was programmed by placing instructions in the same memory that held its data.",
+        "answer": false,
+        "explanation": "The ENIAC was set up by hand with switches and cables. Storing programs in memory came with later designs."
+      },
+      {
+        "statement": "A branch instruction can change the order in which the CPU executes a program's instructions.",
         "answer": true,
-        "explanation": "Every instruction, however implemented, is still obtained, interpreted, performed, and retired."
+        "explanation": "Without a branch, instructions run in stored sequence. A branch loads a different address into the program counter."
       },
       {
-        "statement": "an opcode is an embedded constant.",
+        "statement": "A Turing machine is an abstract model, yet it can carry out any computation that a real computer can, given enough time and tape.",
+        "answer": true,
+        "explanation": "Its unlimited tape and simple rules make it a general model of what can be computed."
+      },
+      {
+        "statement": "A stack computer is generally faster than a register-based von Neumann machine at long vector operations.",
         "answer": false,
-        "explanation": "The control unit reads this field to decide which operation and which control signals to use."
+        "explanation": "Stack machines evaluate nested expressions neatly but are generally slower, especially on vector work."
+      },
+      {
+        "statement": "In a tightly coupled multiprocessor, the CPUs exchange data about as slowly as computers on a network.",
+        "answer": false,
+        "explanation": "Tightly coupled CPUs can reach one another's data quickly. A computer network is loosely coupled."
+      },
+      {
+        "statement": "In O(f(n)) notation, constant factors such as the speed of one particular machine are ignored.",
+        "answer": true,
+        "explanation": "The notation describes how running time grows with problem size, up to a constant multiplier."
+      },
+      {
+        "statement": "The abacus helps a person calculate, but the person still has to carry out the rules of each operation.",
+        "answer": true,
+        "explanation": "It stores digits as bead positions, while the human supplies the control."
+      },
+      {
+        "statement": "If an algorithm takes exponential time, a computer cannot finish it even for very small inputs.",
+        "answer": false,
+        "explanation": "Small instances of intractable problems can often be solved. The trouble is how fast the time grows with size."
+      },
+      {
+        "statement": "Putting a whole CPU on one integrated circuit is what created the microprocessor.",
+        "answer": true,
+        "explanation": "Rising chip density made it possible to place a complete processor on a single chip."
       }
     ],
     "2": [
       {
-        "statement": "an operand is a value, or the location of a value, that an instruction reads or writes.",
+        "statement": "An FPGA that keeps its configuration in on-chip RAM can be reprogrammed again and again.",
         "answer": true,
-        "explanation": "An instruction specifies both what to do and which data to do it to."
+        "explanation": "Changing the stored bits changes the cell functions and wiring. Fuse or antifuse types are one-time programmable."
       },
       {
-        "statement": "An immediate addressing is the address is the program counter plus an offset.",
-        "answer": false,
-        "explanation": "No extra memory read is required for the operand because the constant travels inside the instruction."
-      },
-      {
-        "statement": "A register addressing is an addressing mode in which the operand is already in a register named by the instruction.",
+        "statement": "Heuristic methods can give a good circuit design without guaranteeing that it is the best possible one.",
         "answer": true,
-        "explanation": "The register field selects an entry in the register file, and that entry is the operand."
+        "explanation": "Exact minimization becomes too costly for large problems, so practical CAD tools rely on heuristics."
       },
       {
-        "statement": "A direct addressing is a mode in which the operand value is a constant in the instruction.",
-        "answer": false,
-        "explanation": "The address field is used as the effective address with no further addition or pointer follow."
-      },
-      {
-        "statement": "An indirect addressing is an addressing mode in which the instruction gives a location whose contents are the address of the operand.",
+        "statement": "Communication between processor-level units such as a CPU and IO devices is often asynchronous.",
         "answer": true,
-        "explanation": "The processor must follow a pointer: the first location supplies the address used for the actual data access."
+        "explanation": "These units work at different speeds, so they coordinate through control signals instead of one common clock."
       },
       {
-        "statement": "An indexed addressing is a constant address only.",
-        "answer": false,
-        "explanation": "The register can walk through an array while the displacement selects the array's base or a field."
-      },
-      {
-        "statement": "A PC-relative addressing is an addressing mode in which the target address is the program counter plus a signed offset from the instruction.",
+        "statement": "Every Boolean function can be realized by a two-level circuit, such as a sum of products, if complemented inputs are available.",
         "answer": true,
-        "explanation": "Branches and position-independent code can refer to nearby instructions without an absolute address."
+        "explanation": "A sum-of-products or product-of-sums form needs one level of gates for terms and one to combine them."
       },
       {
-        "statement": "A RISC is one very long instruction word.",
-        "answer": false,
-        "explanation": "Simple fixed encodings and a load-store model make pipelining and compiler scheduling easier."
-      },
-      {
-        "statement": "A CISC is an instruction-set style of complex, often variable-length instructions that may operate directly on memory operands.",
+        "statement": "A serial adder can add long numbers with one full adder and a flip-flop that holds the carry.",
         "answer": true,
-        "explanation": "A single complex instruction can encode an operation that a load-store machine would split into several instructions."
+        "explanation": "It processes one pair of bits per clock cycle and saves the carry for the next cycle."
       },
       {
-        "statement": "a fixed-length instruction is a Huffman encoding of opcodes.",
+        "statement": "A decoder with an enable input can also serve as a demultiplexer.",
+        "answer": true,
+        "explanation": "Data fed into the enable input appears on the output chosen by the address lines."
+      },
+      {
+        "statement": "A combinational circuit's output depends on the present inputs and on the history of earlier inputs.",
         "answer": false,
-        "explanation": "The next instruction address is a constant stride away, which simplifies fetch and decode."
+        "explanation": "That describes a sequential circuit. A combinational circuit has no memory."
+      },
+      {
+        "statement": "MIPS alone gives a fair speed comparison between processors that have very different instruction sets.",
+        "answer": false,
+        "explanation": "The same task may need different numbers of instructions on each, so MIPS can mislead."
+      },
+      {
+        "statement": "A hardware description language such as VHDL can describe the behavior of a circuit but not its structure.",
+        "answer": false,
+        "explanation": "VHDL supports both behavioral and structural descriptions."
+      },
+      {
+        "statement": "A demultiplexer selects one of several data inputs and passes it to a single output.",
+        "answer": false,
+        "explanation": "That is a multiplexer. A demultiplexer routes one input to one of several outputs."
+      },
+      {
+        "statement": "In an M/M/1 queue, waiting time grows very large as the arrival rate approaches the service rate.",
+        "answer": true,
+        "explanation": "The time 1/(μ − λ) increases without limit as λ gets close to μ."
+      },
+      {
+        "statement": "A two-level realization of a large function is usually the cheapest design because it has the fewest levels.",
+        "answer": false,
+        "explanation": "Two-level circuits may need very large fan-in and many gates. Multilevel designs are often more practical."
+      },
+      {
+        "statement": "Register-level design relies on a theory as complete and systematic as Boolean algebra is for gates.",
+        "answer": false,
+        "explanation": "There is no comparable general theory, so it depends largely on heuristic and intuitive methods."
+      },
+      {
+        "statement": "A truth table describes the behavior of a combinational circuit but does not fix how its gates are connected.",
+        "answer": true,
+        "explanation": "Many different gate structures can realize the same truth table."
+      },
+      {
+        "statement": "A serial adder is faster than a parallel adder for the same word length because it uses less hardware.",
+        "answer": false,
+        "explanation": "It is cheaper but slower, since it needs one clock cycle per bit."
       }
     ],
     "3": [
       {
-        "statement": "an instruction pipeline is an organization that overlaps the stages of several instructions, such as fetch, decode, execute, memory, and write-back.",
+        "statement": "A machine with a large register file can keep frequently used operands without repeated memory accesses.",
         "answer": true,
-        "explanation": "Different instructions occupy different stages at the same time, increasing throughput."
+        "explanation": "Register access is much faster than memory access, and register names need few bits."
       },
       {
-        "statement": "a structural hazard is a result is not written yet.",
-        "answer": false,
-        "explanation": "If there is only one memory port, instruction fetch and a data access cannot both use it in the same cycle."
-      },
-      {
-        "statement": "a data hazard is a pipeline dependence in which an instruction needs a value that an earlier instruction has not yet written.",
+        "statement": "In a memory-mapped IO system, the CPU can reach IO registers with ordinary load and store instructions.",
         "answer": true,
-        "explanation": "The classic read-after-write dependence makes a later instruction read a register too early."
+        "explanation": "IO ports share the memory address space."
       },
       {
-        "statement": "a control hazard is a dirty line awaits write-back.",
+        "statement": "A single parity bit detects every two-bit error in a word.",
         "answer": false,
-        "explanation": "The fetch stage does not know which instruction follows until the branch decision and target are known."
+        "explanation": "Two flips keep the parity unchanged, so the error passes unnoticed."
       },
       {
-        "statement": "A forwarding is bypassing a result from a later pipeline stage directly to an earlier stage that needs it, without waiting for the register write.",
+        "statement": "In sign-magnitude code there are two representations of zero.",
         "answer": true,
-        "explanation": "The ALU result exists in a pipeline register before write-back, so a later instruction can use that copy."
+        "explanation": "+0 and −0 differ only in the sign bit. Twos complement has a single zero."
       },
       {
-        "statement": "a pipeline stall is a guess about a branch direction.",
+        "statement": "An assembler directive such as one that reserves storage is executed by the CPU when the program runs.",
         "answer": false,
-        "explanation": "When bypassing cannot supply the needed value in time, the pipeline must wait."
+        "explanation": "Directives guide the assembler during translation and do not become machine instructions."
       },
       {
-        "statement": "A branch prediction is a technique that guesses whether a branch will be taken, and often its target, so fetch can continue.",
+        "statement": "An assembler translates symbolic mnemonics and labels into binary machine instructions.",
         "answer": true,
-        "explanation": "A correct guess keeps the pipeline full, and a wrong guess requires fetched instructions to be discarded."
+        "explanation": "Assembly language is a readable form of machine language that the assembler converts."
       },
       {
-        "statement": "the memory hierarchy is five overlapped instruction stages.",
+        "statement": "In BCD code, each decimal digit is stored using eight different binary weights of a single byte.",
         "answer": false,
-        "explanation": "Faster technologies are too costly for large capacity, so recently used data is kept in the smaller faster levels."
+        "explanation": "BCD codes each decimal digit separately in 4 bits, keeping the decimal weights of the positions."
       },
       {
-        "statement": "A cache memory is a small, fast memory that holds copies of recently used blocks from a larger, slower memory.",
+        "statement": "A CISC instruction set is characterized by few, simple instructions that all have the same length.",
+        "answer": false,
+        "explanation": "That describes RISC. CISC sets are larger, with variable formats and some complex instructions."
+      },
+      {
+        "statement": "A macro is expanded in place each time it is used, unlike a subroutine, whose code is shared.",
         "answer": true,
-        "explanation": "Because of locality, many accesses hit this copy and avoid the full delay of main memory."
+        "explanation": "Macros save call overhead but repeat code. A subroutine exists once and is called."
       },
       {
-        "statement": "a cache hit is a line is marked dirty.",
+        "statement": "A biased exponent stores the true exponent plus a constant, so the stored field is never a negative number.",
+        "answer": true,
+        "explanation": "In IEEE single precision the bias is 127, which also makes exponent comparison easier."
+      },
+      {
+        "statement": "Making the exponent field larger in a fixed-size floating-point word also gives more precision.",
         "answer": false,
-        "explanation": "The tag comparison succeeds, so the requested word is already in a cache line."
+        "explanation": "It increases range but leaves fewer mantissa bits, so precision falls."
+      },
+      {
+        "statement": "An accumulator-based CPU names both source registers and the destination register in each ADD.",
+        "answer": false,
+        "explanation": "The accumulator is implicit, so the instruction usually names just one operand."
+      },
+      {
+        "statement": "For a fixed word size, floating-point format gives a much larger numerical range than fixed-point format.",
+        "answer": true,
+        "explanation": "The exponent scales the value widely, at the cost of precision and more complex hardware."
+      },
+      {
+        "statement": "Sign-magnitude code is preferred over twos complement because it makes addition and subtraction simpler.",
+        "answer": false,
+        "explanation": "Twos complement is simpler for addition and subtraction, which is why it is generally used for integers."
+      },
+      {
+        "statement": "A single parity bit detects a single inverted bit but cannot tell which bit is wrong.",
+        "answer": true,
+        "explanation": "The parity check fails, but it gives no position, so the error cannot be corrected."
       }
     ],
     "4": [
       {
-        "statement": "a cache miss is the outcome in which the addressed block is not in the cache and must be fetched from the next memory level.",
-        "answer": true,
-        "explanation": "The tag comparison fails, so the cache allocates a line and fills it from the lower level."
-      },
-      {
-        "statement": "A temporal locality is the requirement that writes become visible in program order.",
+        "statement": "A carry-lookahead adder is faster than a ripple-carry adder and also needs less hardware.",
         "answer": false,
-        "explanation": "Loops and reused variables make a recent item a good choice to keep in cache or in a register."
+        "explanation": "It gains speed by adding lookahead logic, so it costs more."
       },
       {
-        "statement": "A spatial locality is the tendency of a program to use items at addresses near one that it has just used.",
-        "answer": true,
-        "explanation": "Sequential code and array scans make nearby addresses likely, which is why caches move whole blocks."
-      },
-      {
-        "statement": "a direct-mapped cache is any line in a multi-line set.",
+        "statement": "A systolic array sends every intermediate result back to main memory before the next cell may use it.",
         "answer": false,
-        "explanation": "The index picks a single candidate line, and only that line's tag is compared."
+        "explanation": "Intermediate values pass directly from cell to cell. Only the array boundary talks to the outside."
       },
       {
-        "statement": "a set-associative cache is a cache in which each block maps to a set and may be placed in any way of that set.",
+        "statement": "Guard bits kept during floating-point operations help to reduce rounding error.",
         "answer": true,
-        "explanation": "The index selects a set, and the tags of the ways in that set are compared in parallel."
+        "explanation": "Extra low-order bits preserve information lost during alignment until the result is rounded."
       },
       {
-        "statement": "a write-through policy is discard stores.",
-        "answer": false,
-        "explanation": "The lower level stays up to date, at the cost of more write traffic, often buffered by a write buffer."
-      },
-      {
-        "statement": "a write-back policy is a cache write policy that updates only the cache on a store and writes the line to lower memory when it is evicted if dirty.",
+        "statement": "Large adders are often built by linking small carry-lookahead modules, because gate fan-in limits one large module.",
         "answer": true,
-        "explanation": "A dirty bit records that the line differs from lower memory, so only modified lines are written back on replacement."
+        "explanation": "The carry equations grow with word length, so lookahead is usually applied in groups of about four bits."
       },
       {
-        "statement": "A virtual memory is renaming of architectural registers to hide false dependences.",
+        "statement": "Booth's algorithm needs a separate correction step at the end whenever the multiplier is negative.",
         "answer": false,
-        "explanation": "Translation and paging let processes use large private address spaces and stay isolated from each other."
+        "explanation": "It treats positive and negative twos-complement multipliers in the same way."
       },
       {
-        "statement": "a page table is a structure that maps virtual page numbers to physical frame numbers and stores bits such as valid and dirty.",
+        "statement": "Pipelining a floating-point adder greatly reduces the time needed to finish one isolated addition.",
+        "answer": false,
+        "explanation": "One addition still passes through every stage. Pipelining raises throughput for a stream of operations."
+      },
+      {
+        "statement": "A combinational ALU needs several clock cycles of its own control to produce the result of an AND.",
+        "answer": false,
+        "explanation": "Its output follows the inputs after gate delays. Sequential ALUs are used for multi-step operations."
+      },
+      {
+        "statement": "With a biased exponent, adding two stored exponents requires subtracting the bias once from the sum.",
         "answer": true,
-        "explanation": "The operating system maintains this map, and a translation walks it when a recent translation is not cached."
+        "explanation": "Each stored value already includes the bias, so the plain sum contains it twice."
       },
       {
-        "statement": "a translation lookaside buffer is the full page table in memory.",
+        "statement": "An arithmetic coprocessor extends a CPU's instruction set with operations such as floating-point.",
+        "answer": true,
+        "explanation": "The CPU passes such instructions to the coprocessor, which executes them in its own hardware."
+      },
+      {
+        "statement": "In a ripple-carry adder, the worst-case delay grows in proportion to the number of bits.",
+        "answer": true,
+        "explanation": "A carry may have to travel through every stage in turn."
+      },
+      {
+        "statement": "Booth's algorithm reduces the number of add or subtract operations for every possible multiplier.",
         "answer": false,
-        "explanation": "Address translation is frequent, so recent page mappings are kept in a fast associative store."
+        "explanation": "A pattern of alternating bits such as 01010101 needs more operations than simple shift-and-add."
+      },
+      {
+        "statement": "The clock period of a pipeline is set by its slowest stage plus the delay of the buffer registers.",
+        "answer": true,
+        "explanation": "All stages advance together, so each period must cover the longest stage and the latching time."
+      },
+      {
+        "statement": "To multiply two floating-point numbers, their exponents must first be made equal.",
+        "answer": false,
+        "explanation": "Multiplication multiplies the mantissas and adds the exponents. Alignment is needed for addition and subtraction."
+      },
+      {
+        "statement": "A sequential ALU can reuse one adder over several cycles to perform multiplication and division.",
+        "answer": true,
+        "explanation": "Registers hold partial results while the adder and shifter are applied repeatedly."
+      },
+      {
+        "statement": "Binary division is harder to implement than addition because each quotient bit is found by a trial step.",
+        "answer": true,
+        "explanation": "The bit depends on whether the divisor fits into the current partial remainder."
       }
     ],
     "5": [
       {
-        "statement": "A hardwired control is a control implementation that produces signals with fixed logic and state machines rather than a control memory.",
+        "statement": "Microprogramming was proposed by Maurice Wilkes as a systematic way to design control units.",
         "answer": true,
-        "explanation": "The next-state and output logic is built from gates and flip-flops designed for that instruction set."
+        "explanation": "Wilkes introduced the idea in the early 1950s."
       },
       {
-        "statement": "A microprogrammed control is a device controller on the bus.",
-        "answer": false,
-        "explanation": "Each microinstruction is a control word, and changing the firmware can change complex instruction behavior."
-      },
-      {
-        "statement": "a single-cycle datapath is an implementation in which every instruction starts and finishes in one long clock cycle.",
+        "statement": "A microprogram may branch to different microinstructions depending on status signals from the datapath.",
         "answer": true,
-        "explanation": "The clock period must fit the slowest instruction, because every instruction is allowed the same one cycle."
+        "explanation": "Conditional fields choose the next control memory address."
       },
       {
-        "statement": "a multi-cycle datapath is an implementation that only overlaps five instructions in a pipeline.",
+        "statement": "Changing the behavior of a hardwired controller is as easy as editing a stored microprogram.",
         "answer": false,
-        "explanation": "Functional units can be reused across cycles, and a simple instruction need not last as long as a load."
+        "explanation": "Hardwired logic must be redesigned. Easy change is the advantage of microprogramming."
       },
       {
-        "statement": "an interrupt is an asynchronous signal from a device that makes the processor suspend the current program and run a handler.",
+        "statement": "Buffer registers between pipeline stages are unnecessary if every stage is purely combinational.",
+        "answer": false,
+        "explanation": "Without registers, one instruction's signals would overrun another's. The buffers hold each stage's results."
+      },
+      {
+        "statement": "A pipeline with k stages runs a real program exactly k times faster than a nonpipelined processor.",
+        "answer": false,
+        "explanation": "Hazards, branches and buffer delays keep the real speedup below k."
+      },
+      {
+        "statement": "A superscalar processor is the same thing as a computer with several separate CPUs.",
+        "answer": false,
+        "explanation": "A superscalar machine is one CPU that exploits parallelism hidden in a sequential program."
+      },
+      {
+        "statement": "Speculative execution of instructions after a predicted branch must be undone if the prediction is wrong.",
         "answer": true,
-        "explanation": "The device requests service when it is ready, so the processor need not poll continuously."
+        "explanation": "Results from the wrong path must not change the program's visible state."
       },
       {
-        "statement": "A direct memory access is the CPU loads or stores every word.",
-        "answer": false,
-        "explanation": "The processor gives the controller a start address and a count, and the controller then manages the bus transfers."
-      },
-      {
-        "statement": "An endianness is the convention that decides which end of a multi-byte value is stored at the lowest address.",
+        "statement": "A forwarding path can send a result to a dependent instruction before it is written to a register.",
         "answer": true,
-        "explanation": "Little-endian machines store the least significant byte at the lowest address, and big-endian machines store the most significant byte there."
+        "explanation": "Bypassing the register write and read reduces stalls caused by data hazards."
       },
       {
-        "statement": "a load-use hazard is a page-table walk.",
+        "statement": "With residual control, a control field stops having effect as soon as its microinstruction ends.",
         "answer": false,
-        "explanation": "In a classic five-stage pipeline, load data becomes available at the end of the memory stage, one cycle too late for the next instruction's ALU input."
+        "explanation": "The field is stored in a register and keeps control until a later microinstruction changes it."
       },
       {
-        "statement": "A Harvard architecture is an organization with separate memories and buses for instructions and for data, so both can be accessed at once.",
+        "statement": "A writable control memory allows microprograms to be changed after the computer is built.",
         "answer": true,
-        "explanation": "Separate instruction and data ports remove the structural conflict between fetch and a data access."
+        "explanation": "A RAM control store can be reloaded, for example to add or alter instructions."
       },
       {
-        "statement": "a system bus is a single interrupt wire with no address or data lines.",
+        "statement": "In a Moore machine, the outputs depend on both the present state and the present inputs.",
         "answer": false,
-        "explanation": "A transaction places an address on the address lines, transfers bits on the data lines, and uses control lines for read or write."
+        "explanation": "Moore outputs depend on the state alone. Mealy outputs depend on state and inputs."
+      },
+      {
+        "statement": "A compiler can sometimes reorder instructions to fill a load delay slot with useful work instead of a NOP.",
+        "answer": true,
+        "explanation": "Moving an independent instruction into the slot avoids wasting a cycle."
+      },
+      {
+        "statement": "A hardwired control unit is usually faster than a microprogrammed unit that does the same job.",
+        "answer": true,
+        "explanation": "A microprogrammed unit spends extra time fetching microinstructions from control memory."
+      },
+      {
+        "statement": "Encoding control fields makes microinstructions longer but removes the need for decoders.",
+        "answer": false,
+        "explanation": "Encoding shortens microinstructions and requires decoders to recover the control signals."
+      },
+      {
+        "statement": "A state table for a controller lists the next state and the outputs for each present state and input.",
+        "answer": true,
+        "explanation": "It describes the finite-state behavior that the control circuit must implement."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, the physical pinout of the processor package is called an instruction set architecture.",
-        "answer": false,
-        "explanation": "Compilers and assembly programmers depend on the visible instructions and registers, not on the internal wiring."
-      },
-      {
-        "statement": "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
+        "statement": "Locality of reference is the reason a small fast memory can serve most accesses of a program.",
         "answer": true,
-        "explanation": "Operands move through registers, muxes, and the ALU, which together form the path data follows."
+        "explanation": "Programs tend to reuse recent addresses and use nearby ones."
       },
       {
-        "statement": "In standard textbooks, the bit-adding block is called a control unit.",
-        "answer": false,
-        "explanation": "The opcode must be turned into select, write-enable, and ALU-operation signals."
-      },
-      {
-        "statement": "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag.",
+        "statement": "The optimal replacement policy needs knowledge of future references, so it serves mainly as a benchmark.",
         "answer": true,
-        "explanation": "Arithmetic and logic instructions are implemented by this combinational unit inside the datapath."
+        "explanation": "It replaces the block used farthest in the future, which real hardware cannot know."
       },
       {
-        "statement": "In standard textbooks, the memory data register is called a program counter.",
+        "statement": "With write-through, a written word reaches main memory when its modified line is evicted.",
         "answer": false,
-        "explanation": "Instruction fetch uses this address, and it is then updated to the following instruction or to a branch target."
+        "explanation": "Write-through updates main memory on each write. Updating at eviction is write-back."
       },
       {
-        "statement": "A load word arrives from instruction memory and is latched so its opcode and register fields can be read.",
+        "statement": "Some random replacement schemes are used because they need very little hardware yet work reasonably well.",
         "answer": true,
-        "explanation": "The fetched bit pattern must be saved while the control unit examines the opcode and operand fields."
+        "explanation": "Choosing a victim at random avoids keeping usage history."
       },
       {
-        "statement": "In standard textbooks, a cache of page-table translations is called a register file.",
+        "statement": "In a random-access memory, the access time is about the same for every location.",
+        "answer": true,
+        "explanation": "Serial-access memories differ, because their access time depends on where the data is."
+      },
+      {
+        "statement": "SRAM stores each bit as charge on a capacitor and therefore needs periodic refreshing.",
         "answer": false,
-        "explanation": "Most arithmetic instructions take operands from this array and write the result back into it in the same cycle structure."
+        "explanation": "That describes DRAM. SRAM cells are flip-flop-like and keep data while powered."
       },
       {
-        "statement": "A compiler keeps a loop index in one named register and a running total in another.",
+        "statement": "Fixed-size pages avoid external fragmentation but may waste part of the last page of a program.",
         "answer": true,
-        "explanation": "Unlike the program counter, these registers are named by arithmetic and load instructions as operand locations."
+        "explanation": "Any free frame fits any page. The unused space inside a page is internal fragmentation."
       },
       {
-        "statement": "In standard textbooks, a wait bubble is called an instruction cycle.",
+        "statement": "SRAM is preferred for large main memories because it costs less per bit than DRAM.",
         "answer": false,
-        "explanation": "Every instruction, however implemented, is still obtained, interpreted, performed, and retired."
+        "explanation": "SRAM is faster but costlier, so it is used for caches. DRAM forms main memory."
       },
       {
-        "statement": "In an instruction word, a group of bits selects addition rather than subtraction or a load.",
+        "statement": "Moving data from disk in large blocks spreads the seek time and rotational latency over many words.",
         "answer": true,
-        "explanation": "The control unit reads this field to decide which operation and which control signals to use."
+        "explanation": "The large delays are paid once per block, not once per word."
+      },
+      {
+        "statement": "FIFO replacement removes the page that has gone unused for the longest time.",
+        "answer": false,
+        "explanation": "That is LRU. FIFO removes the page that was loaded first."
+      },
+      {
+        "statement": "In a memory hierarchy, the level closest to the CPU has the largest capacity.",
+        "answer": false,
+        "explanation": "The closest level is the smallest and fastest. Capacity grows farther away."
+      },
+      {
+        "statement": "The benefit of interleaving is lost if successive requests all go to the same memory bank.",
+        "answer": true,
+        "explanation": "Accesses to one bank must wait for each other, so they cannot overlap."
+      },
+      {
+        "statement": "A direct-mapped cache needs a replacement algorithm such as LRU to choose a victim line.",
+        "answer": false,
+        "explanation": "Each block has only one possible line, so there is nothing to choose."
+      },
+      {
+        "statement": "Raising the associativity of a cache generally reduces conflicts but needs more tag comparisons.",
+        "answer": true,
+        "explanation": "More possible places means fewer collisions, at a cost in hardware and possibly speed."
+      },
+      {
+        "statement": "A page table describes the pages whose contents are currently held in the CPU registers.",
+        "answer": false,
+        "explanation": "The table describes a program's virtual pages and records which frame, if any, holds each one."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, a source comment is called an operand.",
-        "answer": false,
-        "explanation": "An instruction specifies both what to do and which data to do it to."
-      },
-      {
-        "statement": "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register.",
+        "statement": "Only one unit at a time can act as the master that drives a transfer on a simple shared bus.",
         "answer": true,
-        "explanation": "No extra memory read is required for the operand because the constant travels inside the instruction."
+        "explanation": "Arbitration decides which unit becomes master when several request it."
       },
       {
-        "statement": "In standard textbooks, a mode in which the instruction contains a memory address is called register addressing.",
+        "statement": "Adding processors to a multiprocessor gives a speedup equal to the processor count for any program.",
         "answer": false,
-        "explanation": "The register field selects an entry in the register file, and that entry is the operand."
+        "explanation": "Serial parts, communication and contention keep real speedup below that ideal."
       },
       {
-        "statement": "A load instruction includes the address 4096, and the operand is read from memory location 4096.",
+        "statement": "A DMA controller commonly interrupts the CPU when a block transfer has finished.",
         "answer": true,
-        "explanation": "The address field is used as the effective address with no further addition or pointer follow."
+        "explanation": "The CPU can then check the result and start new work."
       },
       {
-        "statement": "In standard textbooks, use the instruction field as the operand address is called indirect addressing.",
+        "statement": "In daisy chaining, software can easily change the priority order of the devices at any time.",
         "answer": false,
-        "explanation": "The processor must follow a pointer: the first location supplies the address used for the actual data access."
+        "explanation": "Priority is fixed by the wiring order. Polling allows programmable priority."
       },
       {
-        "statement": "A load adds the contents of an index register to a constant base to reach the next array element.",
+        "statement": "In packet switching, a long message is split into packets that are reassembled at the destination.",
         "answer": true,
-        "explanation": "The register can walk through an array while the displacement selects the array's base or a field."
+        "explanation": "Intermediate servers store and forward the packets, mixing them with packets from other messages."
       },
       {
-        "statement": "In standard textbooks, an immediate constant operand is called PC-relative addressing.",
+        "statement": "A crossbar switch lets just one pair of units communicate at any given moment.",
         "answer": false,
-        "explanation": "Branches and position-independent code can refer to nearby instructions without an absolute address."
+        "explanation": "It can connect several different pairs at once, at a high cost in switching elements."
       },
       {
-        "statement": "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-        "answer": true,
-        "explanation": "Simple fixed encodings and a load-store model make pipelining and compiler scheduling easier."
-      },
-      {
-        "statement": "In standard textbooks, a style whose only operations are single-cycle register adds is called CISC.",
+        "statement": "An IO processor differs from a DMA controller because it cannot execute a program of its own.",
         "answer": false,
-        "explanation": "A single complex instruction can encode an operation that a load-store machine would split into several instructions."
+        "explanation": "An IO processor does execute its own programs to manage IO, which makes it more independent."
       },
       {
-        "statement": "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004.",
+        "statement": "When processors have private caches, copies of one shared variable can become inconsistent.",
         "answer": true,
-        "explanation": "The next instruction address is a constant stride away, which simplifies fetch and decode."
-      }
-    ],
-    "8": [
+        "explanation": "If one processor changes its copy, the others may hold old values unless a coherence method is used."
+      },
       {
-        "statement": "In standard textbooks, one instruction finished before the next starts is called an instruction pipeline.",
+        "statement": "In synchronous bus communication, transfers are timed by a clock signal known to the communicating units.",
+        "answer": true,
+        "explanation": "Events happen at fixed points in the clock cycle."
+      },
+      {
+        "statement": "The layered OSI reference model separates communication functions into seven levels.",
+        "answer": true,
+        "explanation": "The layers range from the physical level to the application level."
+      },
+      {
+        "statement": "Before running an interrupt handler, enough processor state must be saved to resume the interrupted program.",
+        "answer": true,
+        "explanation": "At least the program counter and status are saved and later restored."
+      },
+      {
+        "statement": "During a DMA transfer, the CPU must execute one instruction for every word moved.",
         "answer": false,
-        "explanation": "Different instructions occupy different stages at the same time, increasing throughput."
+        "explanation": "The CPU sets up the transfer, and the DMA controller moves the words itself."
       },
       {
-        "statement": "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle.",
+        "statement": "With interrupt priorities, a more urgent request can interrupt the handler of a less urgent one.",
         "answer": true,
-        "explanation": "If there is only one memory port, instruction fetch and a data access cannot both use it in the same cycle."
+        "explanation": "While a handler runs, lower priority requests are held off, but higher priority ones may be accepted."
       },
       {
-        "statement": "In standard textbooks, a page translation failed is called a data hazard.",
+        "statement": "Asynchronous transfer forces fast and slow units to work at the speed of one fixed clock.",
         "answer": false,
-        "explanation": "The classic read-after-write dependence makes a later instruction read a register too early."
+        "explanation": "It uses control signals such as request and acknowledge, so each transfer takes as long as needed."
       },
       {
-        "statement": "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next.",
-        "answer": true,
-        "explanation": "The fetch stage does not know which instruction follows until the branch decision and target are known."
-      },
-      {
-        "statement": "In standard textbooks, guessing whether a branch will be taken is called forwarding.",
+        "statement": "Ethernet with CSMA/CD prevents every collision, because two stations cannot start transmitting together.",
         "answer": false,
-        "explanation": "The ALU result exists in a pipeline register before write-back, so a later instruction can use that copy."
-      },
-      {
-        "statement": "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted.",
-        "answer": true,
-        "explanation": "When bypassing cannot supply the needed value in time, the pipeline must wait."
-      },
-      {
-        "statement": "In standard textbooks, bypassing an ALU result is called branch prediction.",
-        "answer": false,
-        "explanation": "A correct guess keeps the pipeline full, and a wrong guess requires fetched instructions to be discarded."
-      },
-      {
-        "statement": "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-        "answer": true,
-        "explanation": "Faster technologies are too costly for large capacity, so recently used data is kept in the smaller faster levels."
-      },
-      {
-        "statement": "In standard textbooks, a microinstruction ROM is called cache memory.",
-        "answer": false,
-        "explanation": "Because of locality, many accesses hit this copy and avoid the full delay of main memory."
-      },
-      {
-        "statement": "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs.",
-        "answer": true,
-        "explanation": "The tag comparison succeeds, so the requested word is already in a cache line."
-      }
-    ],
-    "9": [
-      {
-        "statement": "In standard textbooks, a correct branch prediction is called a cache miss.",
-        "answer": false,
-        "explanation": "The tag comparison fails, so the cache allocates a line and fills it from the lower level."
-      },
-      {
-        "statement": "A loop counter is read and written on every iteration, so the same variable is needed again immediately.",
-        "answer": true,
-        "explanation": "Loops and reused variables make a recent item a good choice to keep in cache or in a register."
-      },
-      {
-        "statement": "In standard textbooks, reuse of the same item is called spatial locality.",
-        "answer": false,
-        "explanation": "Sequential code and array scans make nearby addresses likely, which is why caches move whole blocks."
-      },
-      {
-        "statement": "Two blocks that share the same index cannot both stay in the cache, because each index has only one line.",
-        "answer": true,
-        "explanation": "The index picks a single candidate line, and only that line's tag is compared."
-      },
-      {
-        "statement": "In standard textbooks, a cache without tags is called a set-associative cache.",
-        "answer": false,
-        "explanation": "The index selects a set, and the tags of the ways in that set are compared in parallel."
-      },
-      {
-        "statement": "Every store of a loop index updates the cache line and also sends the new word toward main memory.",
-        "answer": true,
-        "explanation": "The lower level stays up to date, at the cost of more write traffic, often buffered by a write buffer."
-      },
-      {
-        "statement": "In standard textbooks, a policy that never marks a line dirty is called a write-back policy.",
-        "answer": false,
-        "explanation": "A dirty bit records that the line differs from lower memory, so only modified lines are written back on replacement."
-      },
-      {
-        "statement": "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-        "answer": true,
-        "explanation": "Translation and paging let processes use large private address spaces and stay isolated from each other."
-      },
-      {
-        "statement": "In standard textbooks, a cache of recent translations is called a page table.",
-        "answer": false,
-        "explanation": "The operating system maintains this map, and a translation walks it when a recent translation is not cached."
-      },
-      {
-        "statement": "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache.",
-        "answer": true,
-        "explanation": "Address translation is frequent, so recent page mappings are kept in a fast associative store."
-      }
-    ],
-    "10": [
-      {
-        "statement": "In standard textbooks, an interrupt controller is called hardwired control.",
-        "answer": false,
-        "explanation": "The next-state and output logic is built from gates and flip-flops designed for that instruction set."
-      },
-      {
-        "statement": "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals.",
-        "answer": true,
-        "explanation": "Each microinstruction is a control word, and changing the firmware can change complex instruction behavior."
-      },
-      {
-        "statement": "In standard textbooks, an implementation that overlaps many instructions in a pipeline is called a single-cycle datapath.",
-        "answer": false,
-        "explanation": "The clock period must fit the slowest instruction, because every instruction is allowed the same one cycle."
-      },
-      {
-        "statement": "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles.",
-        "answer": true,
-        "explanation": "Functional units can be reused across cycles, and a simple instruction need not last as long as a load."
-      },
-      {
-        "statement": "In standard textbooks, a loop that polls a status bit is called an interrupt.",
-        "answer": false,
-        "explanation": "The device requests service when it is ready, so the processor need not poll continuously."
-      },
-      {
-        "statement": "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions.",
-        "answer": true,
-        "explanation": "The processor gives the controller a start address and a count, and the controller then manages the bus transfers."
-      },
-      {
-        "statement": "In standard textbooks, a parity byte is called endianness.",
-        "answer": false,
-        "explanation": "Little-endian machines store the least significant byte at the lowest address, and big-endian machines store the most significant byte there."
-      },
-      {
-        "statement": "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding.",
-        "answer": true,
-        "explanation": "In a classic five-stage pipeline, load data becomes available at the end of the memory stage, one cycle too late for the next instruction's ALU input."
-      },
-      {
-        "statement": "In standard textbooks, a cluster of many complete computers is called Harvard architecture.",
-        "answer": false,
-        "explanation": "Separate instruction and data ports remove the structural conflict between fetch and a data access."
-      },
-      {
-        "statement": "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-        "answer": true,
-        "explanation": "A transaction places an address on the address lines, transfers bits on the data lines, and uses control lines for read or write."
-      }
-    ],
-    "11": [
-      {
-        "statement": "When a compiler needs the registers, instruction formats, and addressing rules, but not the gate-level adder. Which description is that contract, the correct result is the gate-level adder design.",
-        "answer": false,
-        "explanation": "Registers, formats, and addressing visible to software form the instruction set architecture."
-      },
-      {
-        "statement": "When register values pass through multiplexers into the ALU, and the result is written back. Which CPU part moves and operates on those values, the correct result is a virtual-address table.",
-        "answer": false,
-        "explanation": "Hardware that carries operands through the ALU and registers is the datapath."
-      },
-      {
-        "statement": "When an instruction must open the correct multiplexers and tell the ALU The operation to perform. Which block creates those signals, the correct result is the instruction decoder and signal generator.",
-        "answer": true,
-        "explanation": "Generating the signals that steer the datapath is the job of the control unit."
-      },
-      {
-        "statement": "When an ADD must produce the sum of two register values. The unit performs that operation, the correct result is the arithmetic and logic unit.",
-        "answer": true,
-        "explanation": "Adding two operands is done by the arithmetic and logic unit."
-      },
-      {
-        "statement": "When after an instruction is fetched, which register normally supplies the address of the following instruction, the correct result is the condition-flag register.",
-        "answer": false,
-        "explanation": "The address of the next instruction is kept in the program counter."
-      },
-      {
-        "statement": "When the bit pattern just fetched from instruction memory is held while its opcode is examined. Which register holds that pattern, the correct result is a cache-tag register.",
-        "answer": false,
-        "explanation": "The instruction currently being decoded is held in the instruction register."
-      },
-      {
-        "statement": "An ADD reads two named registers and writes a third through separate ports in a small array inside the CPU. Name that array. The correct outcome is the processor's multiported register array.",
-        "answer": true,
-        "explanation": "A small multiported array of programmer-visible registers is the register file."
-      },
-      {
-        "statement": "When a compiler stores a loop index in a named register that ADD and LOAD may use freely. The class of register is that, the correct result is a programmer operand register.",
-        "answer": true,
-        "explanation": "A register the program uses for ordinary operands is a general-purpose register."
-      },
-      {
-        "statement": "When a simple CPU repeats fetch, decode, execute, and write-back for every instruction in a loop. Name that sequence, the correct result is a device acknowledge.",
-        "answer": false,
-        "explanation": "Repeating fetch, decode, execute, and write-back is the instruction cycle."
-      },
-      {
-        "statement": "One field in an instruction word selects addition rather than a load. Name that field. The correct outcome is the operation field.",
-        "answer": true,
-        "explanation": "The field that selects the operation is the opcode."
-      }
-    ],
-    "12": [
-      {
-        "statement": "When an ADD uses the contents of register 1 as a value to be added. What role does register 1 play, the correct result is the pipeline clock.",
-        "answer": false,
-        "explanation": "A value the instruction reads or writes is an operand."
-      },
-      {
-        "statement": "When the constant 12 is encoded inside an add instruction and is not fetched from a data address. Name that addressing mode, the correct result is the address is the program counter plus an offset.",
-        "answer": false,
-        "explanation": "A constant encoded in the instruction is immediate addressing."
-      },
-      {
-        "statement": "Both source values of an ADD already sit in named registers, and no data memory is read. Name that addressing mode. The correct outcome is the operand is in a named register.",
-        "answer": true,
-        "explanation": "Taking the operand from a register named by the instruction is register addressing."
-      },
-      {
-        "statement": "A load instruction contains the address 4096, and the operand is taken from that memory location itself. Name that mode. The correct outcome is the instruction holds the operand address.",
-        "answer": true,
-        "explanation": "When the instruction field is the operand's memory address, the mode is direct addressing."
-      },
-      {
-        "statement": "When an instruction names cell 1000, that cell contains 2500, and the operand is read from 2500. Name that mode, the correct result is add an offset to the program counter.",
-        "answer": false,
-        "explanation": "Using a memory word as a pointer to the operand is indirect addressing."
-      },
-      {
-        "statement": "When a load forms the address by adding an index register to a constant displacement. Name that mode, the correct result is a constant address only.",
-        "answer": false,
-        "explanation": "Adding a register to a displacement to form the address is indexed addressing."
-      },
-      {
-        "statement": "A branch adds a signed offset to the program counter to form its target. Name that addressing mode. The correct outcome is program counter plus offset.",
-        "answer": true,
-        "explanation": "Forming the target as the program counter plus a signed offset is PC-relative addressing."
-      },
-      {
-        "statement": "When a processor uses fixed-length instructions, and only loads and stores touch memory. The instruction-set style is that, the correct result is simple load-store instructions.",
-        "answer": true,
-        "explanation": "Simple fixed-length load-store instructions characterize RISC."
-      },
-      {
-        "statement": "When one variable-length instruction both reads a memory operand and performs arithmetic on it. Which instruction-set style is that, the correct result is simple load-store instructions.",
-        "answer": false,
-        "explanation": "Complex variable-length instructions that use memory operands characterize CISC."
-      },
-      {
-        "statement": "Every instruction is 32 bits wide, so a sequential fetch always advances the address by 4 bytes. Name that length choice. The correct outcome is every instruction has the same width.",
-        "answer": true,
-        "explanation": "A constant 32-bit size means the instruction length is fixed."
-      }
-    ],
-    "13": [
-      {
-        "statement": "When five instructions occupy fetch, decode, execute, memory, and write-back at the same time. Name that organization, the correct result is a device moving a disk block.",
-        "answer": false,
-        "explanation": "Overlapping the stages of several instructions is pipelining."
-      },
-      {
-        "statement": "When a data access and an instruction fetch both need the single memory port in the same cycle. Name that conflict, the correct result is a result is not written yet.",
-        "answer": false,
-        "explanation": "Needing the same hardware resource in one cycle is a structural hazard."
-      },
-      {
-        "statement": "The next instruction reads a register that an earlier ADD has not yet written back. Name that dependence. The correct outcome is a needed result is not ready.",
-        "answer": true,
-        "explanation": "Needing a value that an earlier instruction has not written is a data hazard."
-      },
-      {
-        "statement": "Fetch cannot choose the next instruction until a conditional branch decides taken or not taken. Name that delay. The correct outcome is the next address depends on a branch.",
-        "answer": true,
-        "explanation": "Uncertainty about the next instruction address after a branch is a control hazard."
-      },
-      {
-        "statement": "When an ALU result is sent straight to the next instruction's ALU input before the register file is written. Name that bypass, the correct result is freeze until the register write.",
-        "answer": false,
-        "explanation": "Sending a result to a dependent instruction before write-back is forwarding."
-      },
-      {
-        "statement": "When the pipeline inserts a bubble so a value can be produced before the next instruction uses it. Name that delay, the correct result is a guessed branch direction.",
-        "answer": false,
-        "explanation": "Inserting a bubble and freezing progress until the hazard clears is a stall."
-      },
-      {
-        "statement": "The processor guesses that a loop branch will be taken and keeps fetching the loop body. Name that technique. The correct outcome is guessing the branch outcome.",
-        "answer": true,
-        "explanation": "Guessing a branch outcome so fetch can continue is branch prediction."
-      },
-      {
-        "statement": "Registers, cache, main memory, and disk are ordered from fastest and smallest to slower and larger. Name that arrangement. The correct outcome is faster smaller stores above slower larger ones.",
-        "answer": true,
-        "explanation": "Ordering stores by speed and size is the memory hierarchy."
-      },
-      {
-        "statement": "When a 32 KB store beside the CPU keeps copies of recent main-memory blocks from a loop. Name that store, the correct result is the programmer-visible register array.",
-        "answer": false,
-        "explanation": "A small fast copy of recent main-memory blocks is a cache."
-      },
-      {
-        "statement": "The CPU finds the needed block already in the cache and does not access DRAM. Name that outcome. The correct outcome is the block is already present.",
-        "answer": true,
-        "explanation": "Finding the block already in the cache is a hit."
-      }
-    ],
-    "14": [
-      {
-        "statement": "When the needed block is absent from the cache, so a line is filled from DRAM. Name that outcome, the correct result is the block is already present.",
-        "answer": false,
-        "explanation": "Failing to find the block in the cache is a miss."
-      },
-      {
-        "statement": "When a loop counter is read again a few instructions after it was last used. Which locality is that, the correct result is writes visible in program order.",
-        "answer": false,
-        "explanation": "Using the same item again soon is temporal locality."
-      },
-      {
-        "statement": "When after reading address 1000, the program soon reads address 1004. The locality is that, the correct result is use of a nearby address.",
-        "answer": true,
-        "explanation": "Using an address near a recent access is spatial locality."
-      },
-      {
-        "statement": "Each memory block is allowed in only one cache line, chosen by the index bits. Name that mapping. The correct outcome is exactly one candidate line.",
-        "answer": true,
-        "explanation": "Mapping each block to exactly one line is direct mapping."
-      },
-      {
-        "statement": "When a block may occupy any of four lines that share one index. Name that mapping, the correct result is any line in the entire cache.",
-        "answer": false,
-        "explanation": "Allowing a block to occupy any way of one set is set-associative mapping."
-      },
-      {
-        "statement": "When every store updates the cache line and main memory at the same time. Name that write policy, the correct result is discard stores.",
-        "answer": false,
-        "explanation": "Writing both the cache and the next level on every store is write-through."
-      },
-      {
-        "statement": "A store updates only the cache line and marks it dirty, and memory is updated when the line is replaced. Name that policy. The correct outcome is update memory when a dirty line is evicted.",
-        "answer": true,
-        "explanation": "Delaying the memory update until a dirty line is evicted is write-back."
-      },
-      {
-        "statement": "Two processes both use address 0x4000, yet those addresses map to different physical frames. Name that memory system. The correct outcome is private addresses translated to physical memory.",
-        "answer": true,
-        "explanation": "Translating each process's addresses to physical frames is virtual memory."
-      },
-      {
-        "statement": "When virtual page 12 is recorded as residing in physical frame 90. Which structure stores that mapping, the correct result is the register file.",
-        "answer": false,
-        "explanation": "The structure that maps virtual pages to physical frames is the page table."
-      },
-      {
-        "statement": "A recent page mapping is found in a small on-chip cache, so no full page-table walk occurs. Name that cache. The correct outcome is a cache of recent translations.",
-        "answer": true,
-        "explanation": "A small cache of recent page translations is a translation lookaside buffer."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When control signals come from a fixed state machine of gates, not from a control ROM. Name that control style, the correct result is a result-bypass network.",
-        "answer": false,
-        "explanation": "Generating control signals with fixed logic is hardwired control."
-      },
-      {
-        "statement": "When a machine instruction starts a sequence of control words stored in a control ROM. Name that control style, the correct result is a device controller on the bus.",
-        "answer": false,
-        "explanation": "Stepping through microinstructions in a control memory is microprogrammed control."
-      },
-      {
-        "statement": "Every instruction, including a slow load, finishes in one clock cycle whose period fits that slowest instruction. Name that implementation. The correct outcome is one long cycle per instruction.",
-        "answer": true,
-        "explanation": "Completing every instruction in one clock cycle is a single-cycle datapath."
-      },
-      {
-        "statement": "A store uses four short clock cycles and a branch uses three, reusing one ALU in different cycles. Name that implementation. The correct outcome is several shorter cycles per instruction.",
-        "answer": true,
-        "explanation": "Splitting instructions into several shorter cycles is a multi-cycle datapath."
-      },
-      {
-        "statement": "When a disk controller asserts a line that makes the CPU save its place and run a handler. Name that event, the correct result is a trap from an illegal opcode.",
-        "answer": false,
-        "explanation": "An external device signal that invokes a handler is an interrupt."
-      },
-      {
-        "statement": "When a disk controller writes a 4 KB block into memory while the CPU runs other instructions. Name that transfer method, the correct result is the CPU loads or stores every word.",
-        "answer": false,
-        "explanation": "A controller transferring a block without the CPU moving each word is direct memory access."
-      },
-      {
-        "statement": "When on a little-endian machine, The byte of a multi-byte integer is stored at the lowest address, the correct result is the least significant byte.",
-        "answer": true,
-        "explanation": "Little-endian order places the least significant byte at the lowest address."
-      },
-      {
-        "statement": "When a load into a register is immediately followed by an add that reads that register. In a classic five-stage pipeline with forwarding, In this case still required, the correct result is one stall.",
-        "answer": true,
-        "explanation": "Forwarding cannot hide a load whose result is needed by the very next instruction, so one stall remains."
-      },
-      {
-        "statement": "When instruction fetch uses one memory bus while a data load uses a different memory bus in the same cycle. Name that organization, the correct result is one shared memory and bus.",
-        "answer": false,
-        "explanation": "Separate memories and buses for instructions and data form a Harvard organization."
-      },
-      {
-        "statement": "Address lines, data lines, and read/write controls link the CPU, memory, and devices. Name that shared pathway. The correct outcome is shared address, data, and control lines.",
-        "answer": true,
-        "explanation": "The shared address, data, and control pathway among CPU, memory, and devices is the system bus."
+        "explanation": "Stations listen first, but collisions can still occur. They are detected and the data is sent again later."
       }
     ]
   }

@@ -1,784 +1,1216 @@
 {
   "subjectId": "object-oriented-programming",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Class is a user-defined type that bundles data members and the functions that operate on them.",
+        "statement": "One weakness of the procedural approach is that it often models real-world things poorly, because data and actions are kept apart.",
         "answer": true,
-        "explanation": "The class describes layout and behaviour, while objects created from it hold the actual member values."
+        "explanation": "Real things have both attributes and behavior, which objects model together."
       },
       {
-        "statement": "An Object is a header file that only declares a class.",
+        "statement": "In a typical C++ class, the data is public so that any function can change it, and the functions are private.",
         "answer": false,
-        "explanation": "Creating an instance allocates its members and runs a constructor so there is a usable value."
+        "explanation": "Usually the data is private and the member functions are public, giving controlled access."
       },
       {
-        "statement": "An Encapsulation is bundling data with the operations on that data while restricting outside access to the representation.",
+        "statement": "Data hiding in C++ is mainly a security system that stops hostile users from reading a program's memory.",
+        "answer": false,
+        "explanation": "It protects against programming mistakes, such as a function changing data it should not touch."
+      },
+      {
+        "statement": "A derived class must copy and rewrite all the source code of its base class in order to use its features.",
+        "answer": false,
+        "explanation": "The derived class inherits the features automatically and only adds or changes what it needs."
+      },
+      {
+        "statement": "Defining a class immediately creates one object of that class in memory.",
+        "answer": false,
+        "explanation": "A class definition is only a description. Objects exist once they are defined or created."
+      },
+      {
+        "statement": "Object-oriented programming gives its greatest benefit in very small programs of a few lines.",
+        "answer": false,
+        "explanation": "Its organizational power matters most as programs become large and complex."
+      },
+      {
+        "statement": "The UML is a software development process that tells a team which phases to follow.",
+        "answer": false,
+        "explanation": "UML only provides notation for modeling. A process such as the Unified Process defines phases."
+      },
+      {
+        "statement": "Object-oriented programming mainly concerns how a program is organized, more than the details of individual statements.",
         "answer": true,
-        "explanation": "Callers use the public operations, so the private layout can change without changing those callers."
+        "explanation": "Statements such as if and loops still look procedural; the larger structure is built around objects."
       },
       {
-        "statement": "An Access specifier is public.",
-        "answer": false,
-        "explanation": "Members keep the accessibility of the latest specifier until another specifier appears."
-      },
-      {
-        "statement": "A Constructor is a special member function, with no return type, that initializes an object when the object is created.",
+        "statement": "Calling an object's member function is sometimes described as sending a message to the object.",
         "answer": true,
-        "explanation": "Creation must establish a valid initial state, and this function is the place that does so."
+        "explanation": "Member function calls are how objects are asked to do things, hence the term message."
       },
       {
-        "statement": "A Default constructor is the destructor.",
-        "answer": false,
-        "explanation": "A declaration that supplies no constructor arguments needs a constructor that can be invoked with none."
-      },
-      {
-        "statement": "A Parameterized constructor is a constructor that accepts arguments and uses them to initialize the new object.",
+        "statement": "Creating a new class can be seen as creating a new data type.",
         "answer": true,
-        "explanation": "The arguments provide the initial state at the moment the object is created."
+        "explanation": "Objects of a class are declared and used much like variables of built-in types."
       },
       {
-        "statement": "A Copy constructor is a constructor that takes no arguments.",
-        "answer": false,
-        "explanation": "Copy initialization creates a new object, including when an argument is passed by value."
-      },
-      {
-        "statement": "A Destructor is the member function that runs when an object's lifetime ends and releases resources the object owns.",
+        "statement": "An object is often called an instance of its class.",
         "answer": true,
-        "explanation": "Automatic objects are destroyed when their scope ends, and this function is the cleanup hook."
-      },
-      {
-        "statement": "A Member initializer list is in an assignment in the constructor body.",
-        "answer": false,
-        "explanation": "Members and bases are initialized before the constructor body executes, which is required for const members and references."
+        "explanation": "Each object created from a class is one instance of that description."
       }
     ],
     "2": [
       {
-        "statement": "A this pointer is the pointer inside a non-static member function that addresses the object on which the function was called.",
-        "answer": true,
-        "explanation": "The call is made on a particular object, and this names that object inside the function."
-      },
-      {
-        "statement": "A const member function is as a static function marked const.",
+        "statement": "The constant 'a' and the constant \"a\" have the same type in C++.",
         "answer": false,
-        "explanation": "The const qualifier after the parameter list makes this a pointer to const, so ordinary members cannot be assigned."
+        "explanation": "'a' is a single char, while \"a\" is a string of characters ending with a null."
       },
       {
-        "statement": "A static data member is a class member of which there is one copy shared by all objects, rather than one copy in each object.",
-        "answer": true,
-        "explanation": "The member belongs to the class, so a change made through one object is visible through every other object."
-      },
-      {
-        "statement": "An Inheritance is hiding data behind private access without any derived class.",
+        "statement": "The setw manipulator stays in effect for all later output until another width is set.",
         "answer": false,
-        "explanation": "A derived object contains a base subobject, so it can reuse the base members."
+        "explanation": "setw applies only to the next item that is output."
       },
       {
-        "statement": "A Base class is the class from which another class inherits members.",
+        "statement": "The operator % requires integer operands.",
         "answer": true,
-        "explanation": "The base declares the common members that each derived class receives as a subobject."
+        "explanation": "The remainder operator is not defined for float or double values."
       },
       {
-        "statement": "A Derived class is animal.",
-        "answer": false,
-        "explanation": "The derived class extends the base and contains the base as a subobject."
-      },
-      {
-        "statement": "A protected access is access that lets a class and classes derived from it use a member, while unrelated code cannot.",
+        "statement": "The extraction operator >> is used with cin to read input into a variable.",
         "answer": true,
-        "explanation": "It is broader than private, so descendants can use details that ordinary clients still cannot use."
+        "explanation": "cin >> x takes data from the input stream and stores it in x."
       },
       {
-        "statement": "A Function overriding is a non-virtual function with static binding.",
+        "statement": "The type int is guaranteed by the C++ standard to be exactly four bytes on every system.",
         "answer": false,
-        "explanation": "Because the base function is virtual, a call through a base pointer or reference uses the derived definition."
+        "explanation": "The size depends on the system and compiler; the standard only sets minimum ranges."
       },
       {
-        "statement": "A virtual function is a member function whose override is chosen at run time when the call uses a base pointer or reference.",
+        "statement": "A variable of type float normally stores more digits of precision than one of type double.",
+        "answer": false,
+        "explanation": "double normally gives about 15 digits, compared with about 7 for float."
+      },
+      {
+        "statement": "A comment written with // lasts until the end of that line.",
         "answer": true,
-        "explanation": "The call uses the dynamic type of the object, so the derived override runs."
+        "explanation": "The other form, /* */, can span several lines."
       },
       {
-        "statement": "A Pure virtual function is a non-virtual function whose result is assigned zero.",
+        "statement": "The constant 3.5 is of type double unless a suffix says otherwise.",
+        "answer": true,
+        "explanation": "The F suffix makes a float constant and L makes a long double."
+      },
+      {
+        "statement": "The endl manipulator moves the cursor to a new line and reads a value from the keyboard.",
         "answer": false,
-        "explanation": "The pure specifier means this class does not provide the final implementation that a concrete class needs."
+        "explanation": "endl ends the line and flushes the output; it does not read input."
+      },
+      {
+        "statement": "The compiler treats a line break inside an ordinary statement as the end of that statement.",
+        "answer": false,
+        "explanation": "Whitespace, including line breaks, is largely ignored; the semicolon ends a statement."
+      },
+      {
+        "statement": "The statement total += 5; sets total to 5, whatever its old value was.",
+        "answer": false,
+        "explanation": "It adds 5 to the old value, the same as total = total + 5."
+      },
+      {
+        "statement": "A semicolon marks the end of a C++ statement.",
+        "answer": true,
+        "explanation": "The statement ends at the semicolon, not at the end of the line."
+      },
+      {
+        "statement": "Storing a value outside the range of a signed integer type can give an unexpected result.",
+        "answer": true,
+        "explanation": "The value does not fit, so the program may silently hold a wrong number."
+      },
+      {
+        "statement": "A C++ variable can be declared at the point where it is first needed, not only at the top of a function.",
+        "answer": true,
+        "explanation": "A declaration may appear among other statements, as long as it comes before use."
+      },
+      {
+        "statement": "A bool variable can represent only the values true and false.",
+        "answer": true,
+        "explanation": "When printed by default, they appear as 1 and 0."
       }
     ],
     "3": [
       {
-        "statement": "An Abstract class is a class with at least one pure virtual function, which therefore cannot be instantiated.",
+        "statement": "A variable declared inside a loop body is visible only inside that body.",
         "answer": true,
-        "explanation": "The missing final implementation of a pure virtual function makes creating an object of that class ill-formed."
+        "explanation": "Its scope ends at the closing brace of the block."
       },
       {
-        "statement": "A Runtime polymorphism is overload resolution.",
-        "answer": false,
-        "explanation": "One call site can run different overrides when the pointer addresses different derived objects."
-      },
-      {
-        "statement": "A Virtual table is the per-class table of addresses of virtual functions used to dispatch a virtual call.",
+        "statement": "A for loop with an empty test expression, as in for(;;), repeats until something such as break leaves it.",
         "answer": true,
-        "explanation": "A polymorphic object typically contains a hidden pointer to the table for its dynamic type."
+        "explanation": "A missing test is treated as true."
       },
       {
-        "statement": "A Virtual destructor is omitted while Dog adds resources.",
+        "statement": "The goto statement is the recommended way to leave a loop in C++ programs.",
         "answer": false,
-        "explanation": "If the base destructor is not virtual, deleting a derived object through a base pointer has undefined behaviour."
+        "explanation": "goto makes programs hard to follow; use break, return or a suitable loop test."
       },
       {
-        "statement": "A Function template is a blueprint from which the compiler generates a function for each set of template arguments that is used.",
+        "statement": "The logical NOT operator ! takes only one operand.",
         "answer": true,
-        "explanation": "Template parameters stand for types or values, and each instantiation is a separate concrete function."
+        "explanation": "It turns true into false and false into true."
       },
       {
-        "statement": "A Class template is a blueprint that generates functions rather than types.",
+        "statement": "A semicolon placed directly after while(x > 0) causes a syntax error.",
         "answer": false,
-        "explanation": "Different template arguments produce different types, such as a box of int versus a box of string."
+        "explanation": "It is legal: the semicolon is an empty loop body, which can easily cause an endless loop."
       },
       {
-        "statement": "A RAII is the practice of binding a resource to an object that acquires it in the constructor and releases it in the destructor.",
+        "statement": "The expression 5 == 3 has the value 3.",
+        "answer": false,
+        "explanation": "A relational expression gives false or true, which appears as 0 or 1 when printed."
+      },
+      {
+        "statement": "In a for loop, the increment expression is carried out after the loop body in each iteration.",
         "answer": true,
-        "explanation": "If an exception unwinds the stack, automatic objects are still destroyed, so their destructors release the resources."
+        "explanation": "The order is: initialize once, test, body, increment, then test again."
       },
       {
-        "statement": "An unique_ptr is shared_ptr.",
+        "statement": "A switch statement can select its cases by testing the value of a float variable.",
         "answer": false,
-        "explanation": "Ownership is moved rather than copied, so exactly one owner deletes the object."
+        "explanation": "The switch value must be an integer, char or enumeration type (or convertible to one)."
       },
       {
-        "statement": "A shared_ptr is a smart pointer that shares ownership with a reference count and deletes the object when the last owner is destroyed.",
+        "statement": "The default branch of a switch is optional.",
         "answer": true,
-        "explanation": "Copying increases the count and destroying one owner decreases it, so the object lives while any shared owner remains."
+        "explanation": "Without it, a value that matches no case simply skips the whole switch."
       },
       {
-        "statement": "A std::vector is std::map.",
+        "statement": "The three expressions in a for statement are separated by commas.",
         "answer": false,
-        "explanation": "Contiguous storage provides constant-time indexing, and adding elements may allocate a larger buffer and move the old one."
+        "explanation": "They are separated by semicolons: initialization; test; increment."
+      },
+      {
+        "statement": "The body of a while loop must be enclosed in braces even when it is a single statement.",
+        "answer": false,
+        "explanation": "Braces are needed only when the body has more than one statement."
+      },
+      {
+        "statement": "A break inside a switch that is inside a loop ends both the switch and the loop.",
+        "answer": false,
+        "explanation": "break leaves only the innermost loop or switch that contains it."
+      },
+      {
+        "statement": "An else if chain is really a series of if...else statements, each nested in the previous else.",
+        "answer": true,
+        "explanation": "C++ has no separate elseif keyword; only the layout differs."
+      },
+      {
+        "statement": "With ||, both operands are evaluated even when the left one is already true.",
+        "answer": false,
+        "explanation": "The built-in || stops as soon as the left operand is true."
+      },
+      {
+        "statement": "In C++, any nonzero number used as a condition is treated as true.",
+        "answer": true,
+        "explanation": "Only zero is treated as false."
       }
     ],
     "4": [
       {
-        "statement": "An Iterator is an object that designates an element of a container and can be advanced to visit other elements.",
+        "statement": "A structure can contain another structure as one of its members.",
         "answer": true,
-        "explanation": "Algorithms operate on ranges of these positions, so one algorithm can work with many container types."
+        "explanation": "This is called nesting, and each level is reached with another dot."
       },
       {
-        "statement": "A std::string is a fixed character array that cannot grow.",
-        "answer": false,
-        "explanation": "The object tracks its size and buffer, so appending and later destruction are handled by the class."
-      },
-      {
-        "statement": "A std::map is an associative container of unique keys and their values, kept in key order with logarithmic lookup.",
+        "statement": "Structures in C++ serve a purpose similar to records in some other languages.",
         "answer": true,
-        "explanation": "Search, insertion, and removal are logarithmic in the number of elements, and walking the container visits keys in sorted order."
+        "explanation": "Both group related fields into one unit."
       },
       {
-        "statement": "An Operator overloading is a newly invented operator token.",
-        "answer": false,
-        "explanation": "The compiler rewrites the operator expression as a call to the function the class provided."
-      },
-      {
-        "statement": "A Friend function is a non-member function that a class explicitly allows to use its private and protected members.",
+        "statement": "A structure variable can be passed to a function as a single argument.",
         "answer": true,
-        "explanation": "Friendship is granted only by an explicit declaration, and it is not inherited by derived classes."
+        "explanation": "The whole structure is treated as one unit, passed by value or by reference."
       },
       {
-        "statement": "A Composition is a non-owning pointer with no member.",
+        "statement": "All members of a structure must have the same data type.",
         "answer": false,
-        "explanation": "The member objects are constructed as part of the enclosing object and destroyed with it."
+        "explanation": "Members may have different types; arrays are the construction whose elements share one type."
       },
       {
-        "statement": "A Function overloading is declaring several functions with one name and different parameter lists in the same scope.",
+        "statement": "In C++, a variable of a structure type can be declared without repeating the word struct.",
         "answer": true,
-        "explanation": "Overload resolution selects one of the functions at compile time from the arguments in the call."
+        "explanation": "After struct Part {...}; the name Part alone is a type name, unlike in C without a typedef."
       },
       {
-        "statement": "A Namespace is a function body, which limits the lifetime of its local variables.",
-        "answer": false,
-        "explanation": "A name declared in a namespace is found by qualifying it, as with the standard vector name."
-      },
-      {
-        "statement": "A Reference is an alias for an existing object that must be initialized and cannot later be reseated to another object.",
+        "statement": "The members of a structure variable can be used like ordinary variables of their types.",
         "answer": true,
-        "explanation": "Operations on the alias use the object it was bound to, and there is no assignment that makes the alias refer elsewhere."
+        "explanation": "For example, an int member can appear in arithmetic or be read with cin."
       },
       {
-        "statement": "A Move constructor is the copy constructor.",
+        "statement": "An enumeration variable can store the text of its enumerator, so cout prints the name.",
         "answer": false,
-        "explanation": "The source is expendable, so stealing its buffer avoids copying every element."
+        "explanation": "A plain enum is printed as its integer value; printing names needs extra code."
+      },
+      {
+        "statement": "The members of a structure are accessed by name rather than by an index number.",
+        "answer": true,
+        "explanation": "A member is selected with the variable name, the dot operator and the member name."
+      },
+      {
+        "statement": "Unless values are given, the first enumerator of an enumeration has the value 0.",
+        "answer": true,
+        "explanation": "Later enumerators then count up by one."
+      },
+      {
+        "statement": "Two different structure types may each have a member called x.",
+        "answer": true,
+        "explanation": "Member names belong to their own structure, so they do not conflict."
+      },
+      {
+        "statement": "The statement if(p1 == p2) compares two structure variables member by member without any extra code.",
+        "answer": false,
+        "explanation": "== is not provided automatically; you must define it or compare the members yourself."
+      },
+      {
+        "statement": "Once a structure type has been defined, only one variable of that type can be created.",
+        "answer": false,
+        "explanation": "Any number of variables can be defined, each with its own copy of the members."
+      },
+      {
+        "statement": "The dot operator takes the structure type name on its left, as in Part.cost = 5.0;.",
+        "answer": false,
+        "explanation": "For ordinary members, the left side must be a structure variable, not the type name."
+      },
+      {
+        "statement": "An initializer list for a structure assigns values to members by matching the variable names used in the list.",
+        "answer": false,
+        "explanation": "In the classic brace form, values are matched by position, in member declaration order."
+      },
+      {
+        "statement": "An enumeration and a structure are two names for the same feature.",
+        "answer": false,
+        "explanation": "A structure groups several members; an enumeration defines a set of named constant values."
       }
     ],
     "5": [
       {
-        "statement": "A Rule of Five is the guideline that if a class defines any special member for a raw resource, it should define or delete all five.",
-        "answer": true,
-        "explanation": "A destructor that releases a raw resource usually means the implicit copy would duplicate ownership, so the copy and move operations must be written or suppressed together."
-      },
-      {
-        "statement": "An Object slicing is a virtual destructor call.",
+        "statement": "A literal such as 7 can be passed to a parameter of type int&.",
         "answer": false,
-        "explanation": "The base copy constructor copies only the base subobject, so the extra derived part is not stored."
+        "explanation": "A non-const reference needs a modifiable variable; const int& would accept 7."
       },
       {
-        "statement": "A Multiple inheritance is a class with more than one direct base class.",
+        "statement": "A function whose return type is void does not give back a value to the caller.",
         "answer": true,
-        "explanation": "The derived object contains one subobject for each direct base."
+        "explanation": "It can still use return; with no expression to leave early."
       },
       {
-        "statement": "A Diamond problem is a missing virtual destructor in a single base class.",
-        "answer": false,
-        "explanation": "Without virtual inheritance, the most derived object contains two separate copies of the common ancestor."
-      },
-      {
-        "statement": "A dynamic_cast is a cast that checks at run time whether a pointer or reference in a polymorphic hierarchy refers to the target type.",
+        "statement": "A global variable is created when the program starts and lasts until the program ends.",
         "answer": true,
-        "explanation": "If a pointer conversion fails, the result is null; if a reference conversion fails, bad_cast is thrown."
+        "explanation": "It has static storage duration."
       },
       {
-        "statement": "An Exception handling is an ignored error code.",
-        "answer": false,
-        "explanation": "As each scope between the throw and the handler exits, the destructors of its automatic objects run."
-      },
-      {
-        "statement": "A std::sort is a standard algorithm that rearranges a random-access range into order and is not required to be stable.",
+        "statement": "The code of an ordinary (non-inline) function is stored once, even if the function is called many times.",
         "answer": true,
-        "explanation": "It needs random-access positions and performs on the order of N log N comparisons."
+        "explanation": "Each call transfers control to the same code, which reduces program size."
       },
       {
-        "statement": "A std::stack is std::priority_queue.",
-        "answer": false,
-        "explanation": "The adapter limits a underlying sequence to push, pop, and top so clients use last-in first-out order."
-      },
-      {
-        "statement": "An Interface is in C++, an abstract class that declares only pure virtual functions and a virtual destructor, with no data members.",
+        "statement": "With pass by reference, the function works on the caller's original variable.",
         "answer": true,
-        "explanation": "C++ expresses a contract as an abstract class of pure virtual operations that derived classes implement."
+        "explanation": "The reference parameter is another name for the argument."
       },
       {
-        "statement": "A Copy assignment operator is the constructor that takes resources from an rvalue to initialize a new object.",
+        "statement": "An ordinary C++ function can return two separate values with one return statement, as in return a, b;.",
         "answer": false,
-        "explanation": "The left-hand object is already alive and may already own resources, so assignment replaces that state."
+        "explanation": "Only one value is returned; here the comma operator yields b. Use a structure or references instead."
+      },
+      {
+        "statement": "When a function has two default arguments, a call can skip the first one and supply only the second.",
+        "answer": false,
+        "explanation": "Arguments are matched from left to right, so only trailing ones can be left out."
+      },
+      {
+        "statement": "One reason to divide a program into functions is to make its organization easier to understand.",
+        "answer": true,
+        "explanation": "Named units also remove repeated code."
+      },
+      {
+        "statement": "The values written in a function call are called parameters, and the names in the definition are called arguments.",
+        "answer": false,
+        "explanation": "It is the usual convention the other way: the call passes arguments, and the definition declares parameters."
+      },
+      {
+        "statement": "A static local variable can be accessed by name from any function in the file.",
+        "answer": false,
+        "explanation": "It lasts for the whole program but is visible only inside its own function."
+      },
+      {
+        "statement": "A local (automatic) variable exists only while its function or block is executing.",
+        "answer": true,
+        "explanation": "It is created when control reaches it and destroyed when control leaves the block."
+      },
+      {
+        "statement": "The compiler chooses among overloaded functions while the program runs, based on the values passed.",
+        "answer": false,
+        "explanation": "The choice is made at compile time from the number and types of the arguments."
+      },
+      {
+        "statement": "Making a large function inline that is called in many places can increase the size of the program.",
+        "answer": true,
+        "explanation": "A copy of the body may be placed at every call where it is inlined."
+      },
+      {
+        "statement": "Structures can be passed to functions and returned from them.",
+        "answer": true,
+        "explanation": "They are copied as whole units unless a reference is used."
+      },
+      {
+        "statement": "An ordinary local int that is not initialized is automatically set to zero.",
+        "answer": false,
+        "explanation": "Its value is indeterminate. Global and static variables are zero-initialized."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a namespace, which cannot give its members private access is called Class.",
+        "statement": "A destructor can be overloaded so that different arguments destroy an object in different ways.",
         "answer": false,
-        "explanation": "The class describes layout and behaviour, while objects created from it hold the actual member values."
+        "explanation": "A class has one destructor, and it takes no arguments."
       },
       {
-        "statement": "The declaration Counter c creates one Counter instance named c.",
-        "answer": true,
-        "explanation": "Creating an instance allocates its members and runs a constructor so there is a usable value."
-      },
-      {
-        "statement": "In standard textbooks, overloading is called Encapsulation.",
+        "statement": "A constructor should declare the return type void.",
         "answer": false,
-        "explanation": "Callers use the public operations, so the private layout can change without changing those callers."
+        "explanation": "A constructor has no return type at all, not even void."
       },
       {
-        "statement": "Members written after private can be used by the class's own functions but not by main.",
+        "statement": "A member function defined inside the class definition is implicitly inline.",
         "answer": true,
-        "explanation": "Members keep the accessibility of the latest specifier until another specifier appears."
+        "explanation": "The compiler may still choose not to inline a particular call."
       },
       {
-        "statement": "In standard textbooks, only a later assignment is called Constructor.",
+        "statement": "A class can have several constructors with different parameter lists.",
+        "answer": true,
+        "explanation": "This lets objects be initialized in different ways."
+      },
+      {
+        "statement": "Assigning one object to another of the same class with = copies the data members by default.",
+        "answer": true,
+        "explanation": "The implicit assignment operator performs member-by-member assignment."
+      },
+      {
+        "statement": "The semicolon after the closing brace of a class definition is required.",
+        "answer": true,
+        "explanation": "Leaving it out is a common cause of confusing compile errors."
+      },
+      {
+        "statement": "A member function can create a temporary object of its own class and return it by value.",
+        "answer": true,
+        "explanation": "This is common for functions that compute a new value, such as a sum of two objects."
+      },
+      {
+        "statement": "Making data private and functions public lets a class control how its data is changed.",
+        "answer": true,
+        "explanation": "Outside code must go through the public interface, which can check values."
+      },
+      {
+        "statement": "A member function cannot access the private data of another object of the same class that is passed to it.",
         "answer": false,
-        "explanation": "Creation must establish a valid initial state, and this function is the place that does so."
+        "explanation": "Access control is per class, so it can use the other object's private members."
       },
       {
-        "statement": "The declaration Sensor s with no parentheses calls a constructor that takes no arguments.",
-        "answer": true,
-        "explanation": "A declaration that supplies no constructor arguments needs a constructor that can be invoked with none."
-      },
-      {
-        "statement": "In standard textbooks, an assignment that changes an object which already exists is called Parameterized constructor.",
+        "statement": "Once any constructor is written for a class, the compiler still adds a default no-argument constructor.",
         "answer": false,
-        "explanation": "The arguments provide the initial state at the moment the object is created."
+        "explanation": "Declaring any constructor suppresses the implicit default one; you must declare it yourself if needed."
       },
       {
-        "statement": "Passing a string by value copy-constructs the parameter from the caller's string.",
-        "answer": true,
-        "explanation": "Copy initialization creates a new object, including when an argument is passed by value."
-      },
-      {
-        "statement": "In standard textbooks, the constructor is called Destructor.",
+        "statement": "Each object of a class has its own copy of every static data member.",
         "answer": false,
-        "explanation": "Automatic objects are destroyed when their scope ends, and this function is the cleanup hook."
+        "explanation": "There is only one copy of a static member, shared by all objects of the class."
       },
       {
-        "statement": "A constructor sets a const id from a parameter in the initializer list because a const member cannot be assigned in the body.",
+        "statement": "The statement C obj(); creates an object named obj using the no-argument constructor.",
+        "answer": false,
+        "explanation": "It declares a function named obj that returns a C. Write C obj; or C obj{};."
+      },
+      {
+        "statement": "A class definition must contain at least one member function.",
+        "answer": false,
+        "explanation": "A class may contain only data, although classes usually combine data and functions."
+      },
+      {
+        "statement": "In a class definition, members declared before any access specifier are private.",
         "answer": true,
-        "explanation": "Members and bases are initialized before the constructor body executes, which is required for const members and references."
+        "explanation": "This is the default for classes declared with the keyword class."
+      },
+      {
+        "statement": "Objects can be passed as function arguments and can be returned from functions.",
+        "answer": true,
+        "explanation": "They behave like other data types, with copying controlled by the class."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, a pointer to the class type is called this pointer.",
-        "answer": false,
-        "explanation": "The call is made on a particular object, and this names that object inside the function."
-      },
-      {
-        "statement": "A size function declared const can be called on a const list and cannot push a new element.",
+        "statement": "Arrays can hold objects of a user-defined class.",
         "answer": true,
-        "explanation": "The const qualifier after the parameter list makes this a pointer to const, so ordinary members cannot be assigned."
+        "explanation": "Each element is an object, and its members are reached with an index and the dot operator."
       },
       {
-        "statement": "In standard textbooks, a local static variable inside a free function is called static data member.",
+        "statement": "The strlen function counts the terminating null character as part of the length.",
         "answer": false,
-        "explanation": "The member belongs to the class, so a change made through one object is visible through every other object."
+        "explanation": "strlen returns the number of characters before the null."
       },
       {
-        "statement": "A Dog declared to derive from Animal can use Animal's eat operation and add its own bark operation.",
-        "answer": true,
-        "explanation": "A derived object contains a base subobject, so it can reuse the base members."
-      },
-      {
-        "statement": "In standard textbooks, dog is called Base class.",
+        "statement": "The declaration int a[] = { 4, 8, 15 }; is illegal because no size is written.",
         "answer": false,
-        "explanation": "The base declares the common members that each derived class receives as a subobject."
+        "explanation": "The compiler counts the initializers and creates an array of three elements."
       },
       {
-        "statement": "Dog inherits from Animal and adds bark, so Dog is the class that extends Animal.",
-        "answer": true,
-        "explanation": "The derived class extends the base and contains the base as a subobject."
-      },
-      {
-        "statement": "In standard textbooks, static is called protected access.",
+        "statement": "The strcmp function returns true (1) when two C-strings are equal.",
         "answer": false,
-        "explanation": "It is broader than private, so descendants can use details that ordinary clients still cannot use."
+        "explanation": "It returns 0 for equal strings, and a negative or positive value otherwise."
       },
       {
-        "statement": "Dog replaces Animal's virtual speak, and an Animal pointer to a Dog runs Dog's speak.",
+        "statement": "A string object adjusts its own storage when more characters are appended to it.",
         "answer": true,
-        "explanation": "Because the base function is virtual, a call through a base pointer or reference uses the derived definition."
+        "explanation": "The class manages memory, unlike a fixed char array."
       },
       {
-        "statement": "In standard textbooks, a function template, which is instantiated at compile time is called virtual function.",
+        "statement": "Two string objects can be compared by content with operators such as == and <.",
+        "answer": true,
+        "explanation": "The string class overloads the comparison operators."
+      },
+      {
+        "statement": "One built-in array can be assigned to another of the same size with the = operator.",
         "answer": false,
-        "explanation": "The call uses the dynamic type of the object, so the derived override runs."
+        "explanation": "Arrays cannot be assigned as a whole; copy them element by element or with a library function."
       },
       {
-        "statement": "Shape declares area as a pure virtual function, and Circle provides the overriding area.",
+        "statement": "The expression s[i] on a string object s always checks that i is within the string.",
+        "answer": false,
+        "explanation": "The [] operator does no range checking; the at() member function does."
+      },
+      {
+        "statement": "Passing an array to a function copies every element into the function.",
+        "answer": false,
+        "explanation": "Only the address of the first element is passed."
+      },
+      {
+        "statement": "An index used to access an array element must be a constant written in the source code.",
+        "answer": false,
+        "explanation": "Any integer expression, such as a loop variable, can be used as an index."
+      },
+      {
+        "statement": "In a classic built-in array definition, the size must be known at compile time.",
         "answer": true,
-        "explanation": "The pure specifier means this class does not provide the final implementation that a concrete class needs."
+        "explanation": "Use new or a vector when the size is only known while the program runs."
+      },
+      {
+        "statement": "An array that is a data member of a class belongs separately to each object of the class.",
+        "answer": true,
+        "explanation": "Each object gets its own copy of the array, unless the member is static."
+      },
+      {
+        "statement": "All elements of an array have the same data type.",
+        "answer": true,
+        "explanation": "This is a key difference from a structure, whose members may differ."
+      },
+      {
+        "statement": "A two-dimensional array can be viewed as an array of arrays.",
+        "answer": true,
+        "explanation": "Each element of the outer array is itself a one-dimensional array."
+      },
+      {
+        "statement": "A C-string is an array of char ended by a null character.",
+        "answer": true,
+        "explanation": "Library functions rely on the '\\0' to find the end of the text."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, a Shape object is created is called Abstract class.",
-        "answer": false,
-        "explanation": "The missing final implementation of a pure virtual function makes creating an object of that class ill-formed."
-      },
-      {
-        "statement": "A loop of Animal pointers calls speak, and each element runs the Dog or Cat version that matches its object.",
+        "statement": "Operator overloading can make code that uses a class shorter and easier to read.",
         "answer": true,
-        "explanation": "One call site can run different overrides when the pointer addresses different derived objects."
+        "explanation": "d3 = d1 + d2 is clearer than a specially named function call."
       },
       {
-        "statement": "In standard textbooks, the overload set is called Virtual table.",
+        "statement": "An overloaded + operator is required by the compiler to perform some kind of addition.",
         "answer": false,
-        "explanation": "A polymorphic object typically contains a hidden pointer to the table for its dynamic type."
+        "explanation": "It can do anything, although a surprising meaning makes code confusing."
       },
       {
-        "statement": "Deleting an Animal pointer that addresses a Dog runs Dog's destructor because Animal's destructor is virtual.",
+        "statement": "Providing both a converting constructor and a conversion operator for the same pair of classes can make a conversion ambiguous.",
         "answer": true,
-        "explanation": "If the base destructor is not virtual, deleting a derived object through a base pointer has undefined behaviour."
+        "explanation": "The compiler then has two equally good ways and may report an error."
       },
       {
-        "statement": "In standard textbooks, a macro that pastes text and does not type-check the substitution is called Function template.",
+        "statement": "Operator overloading can change the precedence of an operator such as * for a class.",
         "answer": false,
-        "explanation": "Template parameters stand for types or values, and each instantiation is a separate concrete function."
+        "explanation": "Precedence and associativity are fixed by the language."
       },
       {
-        "statement": "The standard vector blueprint generates one class for int elements and a different class for string elements.",
-        "answer": true,
-        "explanation": "Different template arguments produce different types, such as a box of int versus a box of string."
-      },
-      {
-        "statement": "In standard textbooks, a bare new with no matching delete is called RAII.",
+        "statement": "A programmer can define a new operator such as ** for raising to a power.",
         "answer": false,
-        "explanation": "If an exception unwinds the stack, automatic objects are still destroyed, so their destructors release the resources."
+        "explanation": "Only existing C++ operators can be overloaded."
       },
       {
-        "statement": "A factory returns sole ownership of a File, and the caller's smart pointer deletes that File at the end of the scope.",
-        "answer": true,
-        "explanation": "Ownership is moved rather than copied, so exactly one owner deletes the object."
-      },
-      {
-        "statement": "In standard textbooks, a raw pointer is called shared_ptr.",
+        "statement": "A const object can have any of its member functions called, as long as they do not return a value.",
         "answer": false,
-        "explanation": "Copying increases the count and destroying one owner decreases it, so the object lives while any shared owner remains."
+        "explanation": "Only const member functions can be called on it, whatever they return."
       },
       {
-        "statement": "Adding a fourth int when the buffer can hold only three allocates a larger buffer and moves the existing ints.",
+        "statement": "Overloading an operator for a class does not change how it works on two int values.",
         "answer": true,
-        "explanation": "Contiguous storage provides constant-time indexing, and adding elements may allocate a larger buffer and move the old one."
+        "explanation": "At least one operand must be of a user-defined type."
+      },
+      {
+        "statement": "The compiler converts between two unrelated classes automatically, member by member.",
+        "answer": false,
+        "explanation": "You must provide a constructor or a conversion operator."
+      },
+      {
+        "statement": "The >= operator cannot be overloaded because it has two characters.",
+        "answer": false,
+        "explanation": "Comparison operators, including >=, can be overloaded."
+      },
+      {
+        "statement": "A one-argument constructor can convert a basic type into a class type.",
+        "answer": true,
+        "explanation": "For example, a float in meters can construct a Distance object."
+      },
+      {
+        "statement": "Overloading + for a class also defines += for that class automatically.",
+        "answer": false,
+        "explanation": "They are separate operators; each must be defined if it is needed."
+      },
+      {
+        "statement": "A conversion operator must declare a return type before the keyword operator.",
+        "answer": false,
+        "explanation": "The target type in the name, as in operator float(), is the return type."
+      },
+      {
+        "statement": "In a UML association, navigability can show which class knows about the other.",
+        "answer": true,
+        "explanation": "An arrowhead shows the direction in which the association can be followed."
+      },
+      {
+        "statement": "A binary operator overloaded as a member function takes one explicit parameter.",
+        "answer": true,
+        "explanation": "The left operand is the object the function is called on."
+      },
+      {
+        "statement": "The scope resolution operator :: cannot be overloaded.",
+        "answer": true,
+        "explanation": "The same is true of the . and .* operators and ?:."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a copy of the whole container is called Iterator.",
-        "answer": false,
-        "explanation": "Algorithms operate on ranges of these positions, so one algorithm can work with many container types."
-      },
-      {
-        "statement": "Appending a character may allocate a larger buffer, and destroying the string releases that buffer.",
+        "statement": "A class derived from a derived class also inherits the members of the first base class.",
         "answer": true,
-        "explanation": "The object tracks its size and buffer, so appending and later destruction are handled by the class."
+        "explanation": "Features pass down through every level of the hierarchy."
       },
       {
-        "statement": "In standard textbooks, std::unordered_map is called std::map.",
+        "statement": "Destructors of a derived object run in the order base class first, then derived class.",
         "answer": false,
-        "explanation": "Search, insertion, and removal are logarithmic in the number of elements, and walking the container visits keys in sorted order."
+        "explanation": "The derived destructor runs first, the reverse of construction."
       },
       {
-        "statement": "A complex type defines addition so that adding two values adds their real parts and their imaginary parts.",
-        "answer": true,
-        "explanation": "The compiler rewrites the operator expression as a call to the function the class provided."
-      },
-      {
-        "statement": "In standard textbooks, the namespace can read private members is called Friend function.",
+        "statement": "Private inheritance is the usual choice when the derived class is a kind of the base class.",
         "answer": false,
-        "explanation": "Friendship is granted only by an explicit declaration, and it is not inherited by derived classes."
+        "explanation": "Public inheritance models \"is a\"; private inheritance hides the base interface."
       },
       {
-        "statement": "A Car type contains an Engine member, so constructing a Car also constructs that Engine.",
+        "statement": "Inheritance does not modify the base class.",
         "answer": true,
-        "explanation": "The member objects are constructed as part of the enclosing object and destroyed with it."
+        "explanation": "New features are added only in the derived class."
       },
       {
-        "statement": "In standard textbooks, using one function template to generate functions for many types is called Function overloading.",
+        "statement": "The scope resolution operator can be used to call an overridden base class function from the derived class.",
+        "answer": true,
+        "explanation": "Writing Base::func() selects the base version."
+      },
+      {
+        "statement": "A derived class can directly access the private members of its base class.",
         "answer": false,
-        "explanation": "Overload resolution selects one of the functions at compile time from the arguments in the call."
+        "explanation": "Private members are inherited but reachable only through the base class's public or protected functions."
       },
       {
-        "statement": "Two libraries each declare init in their own namespace, and a caller qualifies which init to run.",
-        "answer": true,
-        "explanation": "A name declared in a namespace is found by qualifying it, as with the standard vector name."
-      },
-      {
-        "statement": "In standard textbooks, a pointer is called Reference.",
+        "statement": "A base class object can use the functions that are added by its derived classes.",
         "answer": false,
-        "explanation": "Operations on the alias use the object it was bound to, and there is no assignment that makes the alias refer elsewhere."
+        "explanation": "The base class knows nothing about features added later in derived classes."
       },
       {
-        "statement": "Returning a local vector can transfer its buffer into the caller's result instead of copying each element.",
+        "statement": "A derived class can add new data members as well as new member functions.",
         "answer": true,
-        "explanation": "The source is expendable, so stealing its buffer avoids copying every element."
+        "explanation": "It extends the base class with whatever it needs."
+      },
+      {
+        "statement": "With public inheritance, a derived class object can call the public functions of the base class.",
+        "answer": true,
+        "explanation": "They remain public in the derived class."
+      },
+      {
+        "statement": "If a derived class declares a function with a base function's name but other parameters, both can be called on a derived object with no extra code.",
+        "answer": false,
+        "explanation": "The derived name hides all base versions unless they are brought in with using or named with Base::."
+      },
+      {
+        "statement": "A class can have only one direct base class in C++.",
+        "answer": false,
+        "explanation": "C++ allows multiple inheritance."
+      },
+      {
+        "statement": "In a class hierarchy, a base class can hold data and functions that several derived classes share.",
+        "answer": true,
+        "explanation": "Common features are written once, for example in an employee base class."
+      },
+      {
+        "statement": "Aggregation and inheritance are two names for the same relationship between classes.",
+        "answer": false,
+        "explanation": "Aggregation means \"has a\"; inheritance means \"is a kind of\"."
+      },
+      {
+        "statement": "In other object-oriented languages, a base class is often called a superclass.",
+        "answer": true,
+        "explanation": "The derived class is correspondingly called a subclass."
+      },
+      {
+        "statement": "A derived class automatically inherits the base constructors with arguments under the classic C++ rules.",
+        "answer": false,
+        "explanation": "They must be called from derived constructors, or imported with a using declaration since C++11."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, the as-if rule is called Rule of Five.",
+        "statement": "A void* pointer can be dereferenced directly to read the value it points to.",
         "answer": false,
-        "explanation": "A destructor that releases a raw resource usually means the implicit copy would duplicate ownership, so the copy and move operations must be written or suppressed together."
+        "explanation": "It must first be cast to a pointer of a specific type."
       },
       {
-        "statement": "Passing a Dog by value to a parameter of type Animal copies only the Animal part, and the parameter is not a Dog.",
+        "statement": "Declaring a pointer without giving it a value and then dereferencing it is a serious error.",
         "answer": true,
-        "explanation": "The base copy constructor copies only the base subobject, so the extra derived part is not stored."
+        "explanation": "It holds an unpredictable address, so the access has undefined behavior."
       },
       {
-        "statement": "In standard textbooks, a class that contains several member objects and lists no bases is called Multiple inheritance.",
+        "statement": "Creating an object with new does not call any constructor.",
         "answer": false,
-        "explanation": "The derived object contains one subobject for each direct base."
+        "explanation": "new allocates memory and then runs a constructor."
       },
       {
-        "statement": "Student and Employee each derive from Person, and a teaching assistant derives from both, so it contains two Person parts.",
+        "statement": "A string literal can be pointed to by a const char* but should not be modified.",
         "answer": true,
-        "explanation": "Without virtual inheritance, the most derived object contains two separate copies of the common ancestor."
+        "explanation": "Modifying a string literal is undefined behavior."
       },
       {
-        "statement": "In standard textbooks, static_cast is called dynamic_cast.",
+        "statement": "In int* p, q; both p and q are pointers to int.",
         "answer": false,
-        "explanation": "If a pointer conversion fails, the result is null; if a reference conversion fails, bad_cast is thrown."
+        "explanation": "Only p is a pointer; q is a plain int. The * belongs to each declarator."
       },
       {
-        "statement": "A function throws a runtime error, the caller's handler prints it, and local objects in between are destroyed.",
+        "statement": "When delete is applied to a pointer to an object, the object's destructor is called.",
         "answer": true,
-        "explanation": "As each scope between the throw and the handler exits, the destructors of its automatic objects run."
+        "explanation": "The destructor runs before the memory is returned."
       },
       {
-        "statement": "In standard textbooks, inserting into a map is called std::sort.",
+        "statement": "The delete operator destroys the pointer variable itself.",
         "answer": false,
-        "explanation": "It needs random-access positions and performs on the order of N log N comparisons."
+        "explanation": "It frees the memory pointed to; the pointer variable still exists and holds an invalid address."
       },
       {
-        "statement": "After pushing 1 and then 2, top yields 2, and pop removes 2.",
-        "answer": true,
-        "explanation": "The adapter limits a underlying sequence to push, pop, and top so clients use last-in first-out order."
-      },
-      {
-        "statement": "In standard textbooks, any concrete class whose data members are public is called Interface.",
+        "statement": "An array name is a pointer variable that can be incremented with ++.",
         "answer": false,
-        "explanation": "C++ expresses a contract as an abstract class of pure virtual operations that derived classes implement."
+        "explanation": "An array name converts to a fixed address; assign it to a pointer variable and increment that."
       },
       {
-        "statement": "After two strings both exist, assigning one to the other copies characters into the existing target.",
+        "statement": "A pointer definition includes a data type so the compiler knows what kind of thing is pointed to.",
         "answer": true,
-        "explanation": "The left-hand object is already alive and may already own resources, so assignment replaces that state."
+        "explanation": "This is needed for dereferencing and for pointer arithmetic."
+      },
+      {
+        "statement": "Passing a pointer to a function means the function can only read the original variable, not change it.",
+        "answer": false,
+        "explanation": "By dereferencing the pointer the function can modify the variable, unless it is a pointer to const."
+      },
+      {
+        "statement": "Two pointers can point to the same variable.",
+        "answer": true,
+        "explanation": "A change made through one is seen through the other."
+      },
+      {
+        "statement": "A pointer is a variable that holds a memory address.",
+        "answer": true,
+        "explanation": "The address is usually that of another variable or of allocated memory."
+      },
+      {
+        "statement": "The size of memory requested with new must be a constant known at compile time.",
+        "answer": false,
+        "explanation": "The size of a new array can be computed while the program runs."
+      },
+      {
+        "statement": "A pointer to a pointer stores the address of another pointer.",
+        "answer": true,
+        "explanation": "It is declared with two asterisks, for example int** pp."
+      },
+      {
+        "statement": "In a UML state diagram, a guard is a condition that must hold for a transition to occur.",
+        "answer": true,
+        "explanation": "Guards are written in square brackets on the transition."
       }
     ],
     "11": [
       {
-        "statement": "When a programmer specifies the data and operations of a Counter, and no counter storage exists until an instance is created. What was specified, the correct result is an object.",
+        "statement": "A pointer to an abstract class cannot be declared.",
         "answer": false,
-        "explanation": "The declaration describes the type, and later instances are objects of that class."
+        "explanation": "Pointers and references are allowed and commonly used; only objects cannot be created."
       },
       {
-        "statement": "When the statement Counter c allocates storage and runs a constructor. What does the name c denote, the correct result is a header file.",
+        "statement": "A static member function can be called with the class name and ::, without creating an object.",
+        "answer": true,
+        "explanation": "For example, Gamma::showtotal()."
+      },
+      {
+        "statement": "A function declared virtual in a base class stays virtual in derived classes even without the keyword.",
+        "answer": true,
+        "explanation": "An override with the same signature is virtual automatically."
+      },
+      {
+        "statement": "A virtual function call picks the derived version even when a derived object has been copied into a base class variable.",
         "answer": false,
-        "explanation": "c names an instance with its own storage, which is an object of the class."
+        "explanation": "Copying slices the object to a base object, so the base version runs. Use pointers or references."
       },
       {
-        "statement": "When clients of a stack may call push and pop, but they cannot read the private array inside the stack. The idea is that, the correct result is encapsulation.",
+        "statement": "One function can be a friend of two classes and use the private data of both.",
         "answer": true,
-        "explanation": "The data and operations are bundled, and the representation is hidden from clients."
+        "explanation": "Each class declares it as a friend."
       },
       {
-        "statement": "When a data member can be used by the class's member functions and not by main. The specifier states that restriction, the correct result is private.",
-        "answer": true,
-        "explanation": "private members are available to the class and its friends, not to unrelated functions such as main."
-      },
-      {
-        "statement": "When creating a Counter sets its count to 0 before any normal member function runs. Which function did that initialization, the correct result is a free function that returns a Counter.",
+        "statement": "Friendship is automatically two-way: if A names B as a friend, A can also use B's private members.",
         "answer": false,
-        "explanation": "Initialization performed as part of creating the object is the constructor's job."
+        "explanation": "Friendship is granted in one direction only."
       },
       {
-        "statement": "When the declaration Sensor s must compile and initialize s without any arguments. Which constructor is required, the correct result is the destructor.",
+        "statement": "The statement Alpha b = a; calls the overloaded assignment operator of Alpha.",
         "answer": false,
-        "explanation": "No arguments are provided, so the class needs a constructor that can be called with an empty argument list."
+        "explanation": "It is an initialization, so the copy constructor is used."
       },
       {
-        "statement": "When the declaration of point p passes 3 and 4, and p is created with those coordinates. The constructor runs, the correct result is a parameterized constructor.",
+        "statement": "A programmer should watch for self-assignment, such as x = x, when overloading operator=.",
         "answer": true,
-        "explanation": "The coordinates are arguments used to initialize a newly created object."
+        "explanation": "Freeing the old data before copying it could destroy the source."
       },
       {
-        "statement": "When string b is created from an existing string a. The special member initializes b, the correct result is the copy constructor.",
-        "answer": true,
-        "explanation": "b is a new object initialized from a, so this is copy construction rather than assignment."
-      },
-      {
-        "statement": "When a local file object leaves its block, and the handle it owns is closed automatically. Which function closed the handle, the correct result is a manual free that automatic objects always require.",
+        "statement": "A static member function can use this to reach the data of a particular object.",
         "answer": false,
-        "explanation": "Leaving the scope ends the object's lifetime and therefore runs the destructor."
+        "explanation": "It has no this pointer, since it is not called on an object."
       },
       {
-        "statement": "When a class has a const int id that must receive its value when the object is created. Where must that initialization be written, the correct result is in the member initializer list.",
+        "statement": "A constructor in C++ can be declared virtual.",
+        "answer": false,
+        "explanation": "Constructors cannot be virtual; destructors can."
+      },
+      {
+        "statement": "The assignment operator is inherited and used unchanged by a derived class with no other assignment operator.",
+        "answer": false,
+        "explanation": "The derived class gets its own implicit operator=, which assigns the base part and then its own members."
+      },
+      {
+        "statement": "The typeid operator can be used to find the type of an object while the program runs.",
         "answer": true,
-        "explanation": "A const member is initialized before the constructor body and cannot be assigned later."
+        "explanation": "For polymorphic types it reports the object's actual class."
+      },
+      {
+        "statement": "Virtual functions are the basis of runtime polymorphism in C++.",
+        "answer": true,
+        "explanation": "The same call through a base pointer can run different functions for different objects."
+      },
+      {
+        "statement": "Virtual dispatch works through references to the base class as well as through pointers.",
+        "answer": true,
+        "explanation": "A base reference bound to a derived object calls the derived override."
+      },
+      {
+        "statement": "Passing an object to a function by value uses the copy constructor or, in modern C++, possibly a move constructor.",
+        "answer": true,
+        "explanation": "A new object is created for the parameter; an lvalue argument is copied."
       }
     ],
     "12": [
       {
-        "statement": "When increment is called on object c and must name c's own count. Which pointer inside the function addresses c, the correct result is a required null pointer.",
-        "answer": false,
-        "explanation": "A non-static member function receives the address of the object used in the call as this."
-      },
-      {
-        "statement": "When a const rectangle must support a call to area, and that call must compile. How should area be declared, the correct result is as a static function marked const.",
-        "answer": false,
-        "explanation": "Only a const member function may be called on a const object."
-      },
-      {
-        "statement": "When every Counter must see one shared tally of live objects, not a separate tally inside each counter. Where should the tally be declared, the correct result is as a static data member.",
+        "statement": "An fstream object can be opened for both input and output.",
         "answer": true,
-        "explanation": "A static data member is the single class-wide object shared by all instances."
+        "explanation": "Combine modes such as ios::in | ios::out."
       },
       {
-        "statement": "When dog is declared to derive from Animal and receives Animal's members. The mechanism is that, the correct result is inheritance.",
-        "answer": true,
-        "explanation": "Deriving Dog from Animal makes Dog reuse Animal through inheritance."
-      },
-      {
-        "statement": "When dog derives from Animal. Which of those classes is the base, the correct result is std::string.",
+        "statement": "Opening a missing file with an ifstream automatically creates it as an empty file.",
         "answer": false,
-        "explanation": "The class named as the one being inherited from is the base class."
+        "explanation": "The open fails and the stream's failbit is set."
       },
       {
-        "statement": "When animal is inherited from, and Dog adds bark. Which class is derived, the correct result is animal.",
+        "statement": "When text is written with << for later reading with >>, separators should be written between numbers.",
+        "answer": true,
+        "explanation": "Without spaces or newlines, adjacent digits run together and cannot be told apart."
+      },
+      {
+        "statement": "Opening an existing file with a default ofstream discards its old contents.",
+        "answer": true,
+        "explanation": "Use ios::app to keep them."
+      },
+      {
+        "statement": "A file stream object can be tested in an if statement to see whether it is in a usable state.",
+        "answer": true,
+        "explanation": "It converts to false when an error such as a failed open has occurred."
+      },
+      {
+        "statement": "Binary files written on one computer are guaranteed to be readable on every other computer.",
         "answer": false,
-        "explanation": "Dog is the class that inherits, so Dog is the derived class."
+        "explanation": "Type sizes, byte order and padding may differ between systems and compilers."
       },
       {
-        "statement": "When a Dog method reads hunger, main cannot read hunger, and hunger is not public. The access allows the Dog method, the correct result is protected.",
-        "answer": true,
-        "explanation": "protected members are available to derived classes and hidden from unrelated functions."
-      },
-      {
-        "statement": "When dog defines virtual speak with the same parameters as Animal's virtual speak. In this case Dog's function relative to Animal's, the correct result is an override.",
-        "answer": true,
-        "explanation": "A matching definition of a virtual base function in the derived class is an override."
-      },
-      {
-        "statement": "When an Animal pointer addresses a Dog, and the call to speak runs Dog's version. What property of speak causes that, the correct result is it is static.",
+        "statement": "The function good() returns true when the end of the file has been reached.",
         "answer": false,
-        "explanation": "A virtual call selects the override that belongs to the object's dynamic type."
+        "explanation": "Reaching the end sets eofbit, so good() returns false."
       },
       {
-        "statement": "When shape declares virtual area as equal to zero, and a concrete Circle must implement area. What kind of function is Shape's area, the correct result is a pure virtual function.",
+        "statement": "A file is closed automatically when its file stream object is destroyed.",
         "answer": true,
-        "explanation": "The equal-to-zero specifier makes the virtual function pure and requires a concrete derived class to override it."
+        "explanation": "close() is needed only to close it earlier."
+      },
+      {
+        "statement": "The get() function can read a file one character at a time, including spaces.",
+        "answer": true,
+        "explanation": "It does not skip whitespace."
+      },
+      {
+        "statement": "Overloading >> and << lets objects of a user class be read and written like built-in values.",
+        "answer": true,
+        "explanation": "The same overloads work with cin, cout and file streams."
+      },
+      {
+        "statement": "The extraction operator >> normally keeps all spaces and newlines when reading words from a file.",
+        "answer": false,
+        "explanation": "It skips whitespace and uses it to separate values; get() or getline() preserve it."
+      },
+      {
+        "statement": "The seekp() function moves the position used for reading from a file.",
+        "answer": false,
+        "explanation": "seekp() moves the put (writing) pointer; seekg() moves the get pointer."
+      },
+      {
+        "statement": "In argv, the element argv[1] is the first argument typed after the program name.",
+        "answer": true,
+        "explanation": "argv[0] usually holds the program name."
+      },
+      {
+        "statement": "The setprecision manipulator sets the number of characters in the output field.",
+        "answer": false,
+        "explanation": "setw sets the field width; setprecision controls numeric precision."
+      },
+      {
+        "statement": "Saving with write() an object that holds a std::string safely stores the string's text.",
+        "answer": false,
+        "explanation": "Raw bytes may contain only an internal pointer; write the characters and length yourself."
       }
     ],
     "13": [
       {
-        "statement": "When shape has one pure virtual function, and the program declares a Shape variable. What is the result, the correct result is the variable is zero-initialized.",
-        "answer": false,
-        "explanation": "A class that still has a pure virtual function is abstract and cannot be instantiated."
-      },
-      {
-        "statement": "When one call through an Animal pointer runs either Dog's speak or Cat's speak, depending on the object addressed. What is that choice called, the correct result is overload resolution.",
-        "answer": false,
-        "explanation": "The override is selected from the dynamic type when the virtual call executes."
-      },
-      {
-        "statement": "When a virtual call loads a function address from a hidden table chosen by the object's dynamic type. In this case that table, the correct result is the virtual table.",
+        "statement": "A library of classes can serve as a set of ready-made parts for other programmers' applications.",
         "answer": true,
-        "explanation": "Virtual dispatch uses the dynamic type's table of function addresses."
+        "explanation": "Users combine the library with their own code."
       },
       {
-        "statement": "When an Animal pointer addresses a Dog created with new, and delete must run Dog's destructor. In this case Animal's destructor be, the correct result is virtual.",
+        "statement": "An include guard protects against repeated inclusion within a single source file, not against definitions in two different files.",
         "answer": true,
-        "explanation": "A virtual destructor in the base makes delete through a base pointer destroy the complete derived object."
+        "explanation": "Each source file is preprocessed separately, so each processes the header once."
       },
       {
-        "statement": "When one max blueprint is called on ints and on doubles, and the compiler produces a function for each. What is that blueprint, the correct result is a virtual function.",
+        "statement": "If a header file changes, only that header needs rebuilding and the files that include it are unaffected.",
         "answer": false,
-        "explanation": "The compiler instantiates a concrete function from the template for each argument type that is used."
+        "explanation": "Every source file that includes it must be recompiled."
       },
       {
-        "statement": "When box is written once, and Box of int is a different type from Box of string. What is Box, the correct result is a function template.",
+        "statement": "Each source file in a multifile program is compiled separately into an object file.",
+        "answer": true,
+        "explanation": "The object files are then linked together."
+      },
+      {
+        "statement": "A linker error is likely when a function is declared and called but never defined in any linked file.",
+        "answer": true,
+        "explanation": "The linker cannot resolve the reference."
+      },
+      {
+        "statement": "A member function defined inside a class in a header can be included in several source files without a link error.",
+        "answer": true,
+        "explanation": "Such functions are implicitly inline, which permits the repeated definition."
+      },
+      {
+        "statement": "A const variable can be shared between files by using extern on its definition and its declaration.",
+        "answer": true,
+        "explanation": "extern gives the const variable external linkage."
+      },
+      {
+        "statement": "A variable can be declared in many files but should be defined in only one.",
+        "answer": true,
+        "explanation": "A definition reserves storage; a declaration only announces the name and type."
+      },
+      {
+        "statement": "Header files are compiled on their own into object files before any source file is built, in a normal build.",
         "answer": false,
-        "explanation": "A class template generates a separate class for each template argument list."
+        "explanation": "A header's text is inserted into the source files that include it."
       },
       {
-        "statement": "When a function throws, a local lock object is destroyed during unwinding, and the mutex is unlocked. The practice made that reliable, the correct result is rAII.",
-        "answer": true,
-        "explanation": "The lock object's destructor runs as the stack unwinds and releases the mutex it acquired."
-      },
-      {
-        "statement": "When a factory hands off sole ownership of a File, the caller stores it in a smart pointer, and the File is deleted when that pointer ends. The type is it, the correct result is unique_ptr.",
-        "answer": true,
-        "explanation": "Exclusive ownership that deletes the object with the owner is unique_ptr."
-      },
-      {
-        "statement": "When two smart pointers address one node, and the node is deleted only after both pointers have been destroyed. Which type does that, the correct result is weak_ptr.",
+        "statement": "The statement extern int size = 10; at file scope is only a declaration.",
         "answer": false,
-        "explanation": "A reference count keeps the object alive until the last sharing owner is destroyed."
+        "explanation": "The initializer makes it a definition."
       },
       {
-        "statement": "When a container of ints supports constant-time indexing and may allocate a new buffer when an element is appended. The container is it, the correct result is std::vector.",
+        "statement": "The declaration using namespace std; creates a new namespace called std in the current file.",
+        "answer": false,
+        "explanation": "It makes names from the existing std namespace usable without the prefix."
+      },
+      {
+        "statement": "The compiler, while translating one .cpp file, reads all the other .cpp files to find names.",
+        "answer": false,
+        "explanation": "It sees only that file and what it includes, so declarations are needed."
+      },
+      {
+        "statement": "A project or build tool keeps track of which files need to be recompiled.",
         "answer": true,
-        "explanation": "A growable contiguous sequence with random-access indexing is a vector."
+        "explanation": "It rebuilds changed files and the files that depend on them."
+      },
+      {
+        "statement": "A class definition may appear in only one source file of a program that uses the class in several files.",
+        "answer": false,
+        "explanation": "It must appear in each file that uses it, normally through a shared header."
+      },
+      {
+        "statement": "Distributing a library as object files requires giving customers the source of its member functions.",
+        "answer": false,
+        "explanation": "The headers and compiled code are enough to use it."
       }
     ],
     "14": [
       {
-        "statement": "When a sort is given the first position and the past-the-end position of a vector, not the vector object itself. What are those positions, the correct result is allocators.",
-        "answer": false,
-        "explanation": "A range is denoted by iterators that mark elements, including the position just past the last element."
-      },
-      {
-        "statement": "When code builds text by appending, remembers the length, and frees its buffer when the object is destroyed. Which standard type is that, the correct result is a file stream.",
-        "answer": false,
-        "explanation": "A resizable owning sequence of characters in the standard library is std::string."
-      },
-      {
-        "statement": "When a container stores one name per student id, walks the ids in sorted order, and finds a key in logarithmic time. The container fits, the correct result is std::map.",
+        "statement": "An exception thrown in a function can be caught in a function that called it, directly or indirectly.",
         "answer": true,
-        "explanation": "Unique keys stored in order with logarithmic operations match std::map."
+        "explanation": "The exception travels up the call chain until a matching handler is found."
       },
       {
-        "statement": "When the expression a plus b adds two complex values because the class defined a function for plus. The feature is that, the correct result is operator overloading.",
+        "statement": "The keywords class and typename can both introduce a type parameter of a template.",
         "answer": true,
-        "explanation": "The class supplied behaviour for an existing operator applied to its type."
+        "explanation": "In this position they mean the same."
       },
       {
-        "statement": "When a non-member plus reads the private real part of a complex value, and the class named that function in a friend declaration. Why is the read allowed, the correct result is derived classes are friends automatically.",
+        "statement": "A template works for every possible type, whatever operations its body uses.",
         "answer": false,
-        "explanation": "The friend declaration grants that non-member access to the private members."
+        "explanation": "A type lacking an operation the body uses, such as <, causes a compile error."
       },
       {
-        "statement": "When car contains an Engine member that is created and destroyed together with the Car. Which relationship is this, the correct result is a non-owning pointer with no member.",
+        "statement": "Stack<int> and Stack<float> are two different classes generated from one template.",
+        "answer": true,
+        "explanation": "Each instantiation is a separate type."
+      },
+      {
+        "statement": "A catch block can rethrow the current exception with the statement throw;.",
+        "answer": true,
+        "explanation": "An outer handler can then deal with it."
+      },
+      {
+        "statement": "A template argument can be a built-in type or a user-defined class.",
+        "answer": true,
+        "explanation": "The type only has to support the operations the template uses."
+      },
+      {
+        "statement": "A handler written as catch(...) matches an exception of any type.",
+        "answer": true,
+        "explanation": "It should be the last handler."
+      },
+      {
+        "statement": "A constructor can throw an exception to report that an object could not be set up.",
+        "answer": true,
+        "explanation": "Constructors have no return value, so an exception is a natural way to report failure."
+      },
+      {
+        "statement": "Using a function template with three different types normally produces three versions of the function.",
+        "answer": true,
+        "explanation": "Templates save source code, not necessarily object code."
+      },
+      {
+        "statement": "Using a function template makes the program choose the data type while it is running.",
         "answer": false,
-        "explanation": "The engine is a part stored inside the car, so the car is composed of an engine."
+        "explanation": "Types are fixed at compile time."
       },
       {
-        "statement": "When two functions are both named print, one takes int and one takes string, and a call with 3 selects the int version at compile time. In this case that, the correct result is overloading.",
-        "answer": true,
-        "explanation": "The same name with different parameter lists in one scope is overloading."
-      },
-      {
-        "statement": "When library A and library B both declare init, and the program calls A::init without clashing with B::init. What keeps the names apart, the correct result is namespaces.",
-        "answer": true,
-        "explanation": "Each init is declared in a different named scope, and qualification selects one of them."
-      },
-      {
-        "statement": "When name r is bound to int x, assigning to r changes x, and r cannot later be made to mean y. What is r, the correct result is a macro.",
+        "statement": "The catch blocks may be placed anywhere in the program, apart from the try block.",
         "answer": false,
-        "explanation": "r is another name for x for the rest of r's lifetime, which is a reference."
+        "explanation": "Handlers must immediately follow their try block."
       },
       {
-        "statement": "When a function returns a local vector by value, and the caller can receive that buffer without copying every element. The constructor performs the transfer, the correct result is the move constructor.",
-        "answer": true,
-        "explanation": "The local vector is an rvalue whose buffer can be taken by the move constructor."
+        "statement": "After a catch block finishes, execution returns to the statement that follows the throw.",
+        "answer": false,
+        "explanation": "It continues after the whole try and catch sequence."
+      },
+      {
+        "statement": "Every function that is called inside a try block needs its own try block.",
+        "answer": false,
+        "explanation": "Exceptions propagate up to the enclosing handler on their own."
+      },
+      {
+        "statement": "A function template can have only one type parameter.",
+        "answer": false,
+        "explanation": "It can have several, as in template<class T, class U>."
+      },
+      {
+        "statement": "An exception object must be of a class type; values such as int cannot be thrown.",
+        "answer": false,
+        "explanation": "A value of almost any type can be thrown, although exception classes are clearer."
       }
     ],
     "15": [
       {
-        "statement": "When a class deletes a raw pointer in its destructor and still uses the compiler-generated copy constructor. Which guideline does that break, the correct result is the one-definition rule.",
+        "statement": "The size() of a vector always equals its capacity().",
         "answer": false,
-        "explanation": "Releasing a raw resource in the destructor means the copy and move members must be defined or deleted as well."
+        "explanation": "Capacity is the allocated room and can be larger than the number of elements."
       },
       {
-        "statement": "When a Dog is passed by value to a parameter of type Animal, and the parameter has none of the Dog members. What happened, the correct result is a virtual destructor call.",
+        "statement": "A map stores pairs of a key and a value, and is searched by the key.",
+        "answer": true,
+        "explanation": "Each key appears once; a multimap allows repeated keys."
+      },
+      {
+        "statement": "To sort objects of a user class with sort(), an ordering such as operator< or a comparison function is needed.",
+        "answer": true,
+        "explanation": "The algorithm must know which of two elements comes first."
+      },
+      {
+        "statement": "An ostream_iterator is used to read values from the keyboard into a container.",
         "answer": false,
-        "explanation": "Copying by value into a base object keeps only the base subobject."
+        "explanation": "It writes to an output stream; istream_iterator reads."
       },
       {
-        "statement": "When phone lists both Clock and Radio as direct bases. The inheritance form is that, the correct result is multiple inheritance.",
-        "answer": true,
-        "explanation": "Two direct base classes mean the derived class uses multiple inheritance."
-      },
-      {
-        "statement": "When a teaching assistant derives from Student and Employee, and each of those derives from Person, making an unqualified Person call ambiguous. What problem is this, the correct result is the diamond problem.",
-        "answer": true,
-        "explanation": "Two inheritance paths to Person create two Person subobjects, which is the diamond ambiguity."
-      },
-      {
-        "statement": "When an Animal pointer might address a Dog, and failure to convert it to Dog must produce a null pointer. Which cast performs that check, the correct result is reinterpret_cast.",
+        "statement": "A std::list allows fast access to any element with the [] operator.",
         "answer": false,
-        "explanation": "dynamic_cast checks the dynamic type and returns null when a pointer does not address the target type."
+        "explanation": "list has no [] operator; elements are reached by stepping with iterators."
       },
       {
-        "statement": "When a function throws, local objects of the callers are destroyed, and a handler prints the error. Which mechanism did that, the correct result is an ignored error code.",
+        "statement": "The merge() algorithm can correctly combine two ranges that are in any order.",
         "answer": false,
-        "explanation": "throw transfers control to a handler and unwinds the stack, destroying automatic objects."
+        "explanation": "Both input ranges must already be sorted."
       },
       {
-        "statement": "When a vector must be fully ordered in about N log N comparisons, and equal elements need not keep their old order. The algorithm matches, the correct result is std::sort.",
-        "answer": true,
-        "explanation": "std::sort orders a random-access range and does not promise to keep equal elements in their original order."
-      },
-      {
-        "statement": "When values are pushed, and the next pop removes the value pushed most recently. The adapter provides that interface, the correct result is std::stack.",
-        "answer": true,
-        "explanation": "Removing the most recently pushed element is last-in first-out behaviour of a stack."
-      },
-      {
-        "statement": "When a class has a virtual destructor, only pure virtual functions, and no data, and clients program to that class. What role is it playing, the correct result is a concrete value type.",
+        "statement": "The range given by begin() and end() includes the element that end() refers to.",
         "answer": false,
-        "explanation": "An abstract class made only of pure virtual operations is the C++ form of an interface."
+        "explanation": "end() is one past the last element and must not be dereferenced."
       },
       {
-        "statement": "When string a and string b both already exist, and the statement b = a copies a into b. The special member runs, the correct result is the copy assignment operator.",
+        "statement": "A deque supports efficient insertion and removal at both ends.",
         "answer": true,
-        "explanation": "b already exists, so the copy is assignment rather than initialization of a new object."
+        "explanation": "It has push_front and push_back."
+      },
+      {
+        "statement": "Some operations are available both as a general algorithm and as a container member function.",
+        "answer": true,
+        "explanation": "For example, a set has its own faster find()."
+      },
+      {
+        "statement": "Adding elements to a vector can make earlier iterators invalid.",
+        "answer": true,
+        "explanation": "If the vector reallocates, the elements move to new memory."
+      },
+      {
+        "statement": "Elements can be added to a set with push_back() at any chosen position.",
+        "answer": false,
+        "explanation": "Sets have no push_back; insert() places the element according to its order."
+      },
+      {
+        "statement": "Arrays can be used with many STL algorithms, with pointers serving as iterators.",
+        "answer": true,
+        "explanation": "For example, find(arr, arr + 8, 33)."
+      },
+      {
+        "statement": "A set may contain several copies of the same value.",
+        "answer": false,
+        "explanation": "Keys in a set are unique; a multiset permits duplicates."
+      },
+      {
+        "statement": "A reverse iterator from rbegin() moves from the last element towards the first.",
+        "answer": true,
+        "explanation": "Incrementing it steps backwards through the container."
+      },
+      {
+        "statement": "STL algorithms are stand-alone function templates that work with several kinds of containers.",
+        "answer": true,
+        "explanation": "They operate on iterator ranges, not on particular container classes."
+      }
+    ],
+    "16": [
+      {
+        "statement": "The elaboration phase mainly consists of handing the finished program to its users.",
+        "answer": false,
+        "explanation": "Elaboration determines user needs and the basic architecture; handover is transition."
+      },
+      {
+        "statement": "A use case diagram shows the order of the messages sent between objects.",
+        "answer": false,
+        "explanation": "That is shown by a sequence or collaboration diagram."
+      },
+      {
+        "statement": "One person can act as more than one actor in a system.",
+        "answer": true,
+        "explanation": "An actor is a role, such as salesperson or bookkeeper."
+      },
+      {
+        "statement": "In a use case diagram, the actors are drawn inside the system boundary.",
+        "answer": false,
+        "explanation": "Actors are outside the system; the use cases are inside."
+      },
+      {
+        "statement": "The Unified Process can be used only when the program is written in an object-oriented language.",
+        "answer": false,
+        "explanation": "It can be applied to other kinds of software architecture too."
+      },
+      {
+        "statement": "A use case describes the private data structures inside one class.",
+        "answer": false,
+        "explanation": "It describes a goal that an actor achieves using the system."
+      },
+      {
+        "statement": "Each iteration in the Unified Process involves its own analysis, design, implementation and testing.",
+        "answer": true,
+        "explanation": "This allows parts to be checked early."
+      },
+      {
+        "statement": "Every noun in the use case descriptions should be turned into a class.",
+        "answer": false,
+        "explanation": "Many are too general, too trivial or better as attributes."
+      },
+      {
+        "statement": "Sequence diagrams are one kind of UML interaction diagram.",
+        "answer": true,
+        "explanation": "The other classic kind is the collaboration (communication) diagram."
+      },
+      {
+        "statement": "Writing code right after a short talk with users may work for very small programs but not for large projects.",
+        "answer": true,
+        "explanation": "Large projects need a defined process to manage their complexity."
+      },
+      {
+        "statement": "An actor in use case modeling must be a human being.",
+        "answer": false,
+        "explanation": "Another computer system can also be an actor."
+      },
+      {
+        "statement": "The UML is the same thing as the Unified Process.",
+        "answer": false,
+        "explanation": "UML is a modeling notation; the Unified Process is a way of organizing development."
+      },
+      {
+        "statement": "Use case descriptions are written in the vocabulary of users so that they can check them.",
+        "answer": true,
+        "explanation": "This helps users and developers agree on what the system should do."
+      },
+      {
+        "statement": "Use cases can be used later as a basis for testing the system.",
+        "answer": true,
+        "explanation": "They state what the system is supposed to do."
+      },
+      {
+        "statement": "In the Unified Process, discoveries made late in a project can lead the team back to revise earlier work.",
+        "answer": true,
+        "explanation": "Unlike a strict waterfall, returning to earlier phases is expected."
       }
     ]
   }

@@ -1,5 +1,4 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { QUIZ } from '@/constants/app';
 import { colors, fonts, radius, shadows, spacing, type ColorToken } from '@/theme';
 import type { LevelProgress } from '@/types';
 import { padLevel } from '@/utils/quiz';
@@ -13,26 +12,26 @@ interface LevelCardProps {
 }
 
 export function LevelCard({ progress, selected, width, onPress }: LevelCardProps) {
-  const { level, status, bestScore, currentQuestion } = progress;
+  const { level, questions, status, bestScore, currentQuestion } = progress;
 
   let bg: string = colors.card;
   let border: string = colors.border;
   let borderWidth = 1;
   let fg: ColorToken = 'text';
   let sub: ColorToken = 'textSecondary';
-  let note = `${QUIZ.questionsPerQuiz} Qs`;
+  let note = `${questions} Qs`;
 
   if (status === 'completed') {
     bg = colors.successSurface;
     border = colors.successBorder;
     sub = 'successText';
-    note = `${bestScore ?? 0}/${QUIZ.questionsPerQuiz}`;
+    note = `${bestScore ?? 0}/${questions}`;
   }
   if (status === 'current') {
     border = colors.primary;
     borderWidth = 2;
     sub = 'primaryDark';
-    note = `Q${currentQuestion ?? 1} of ${QUIZ.questionsPerQuiz}`;
+    note = `Q${currentQuestion ?? 1} of ${questions}`;
   }
   if (selected) {
     bg = colors.primary;
@@ -42,7 +41,7 @@ export function LevelCard({ progress, selected, width, onPress }: LevelCardProps
     sub = 'onPrimaryMuted';
   }
 
-  const statusText = status === 'completed' ? `completed, best score ${bestScore} of ${QUIZ.questionsPerQuiz}` : status === 'current' ? 'in progress' : 'available';
+  const statusText = status === 'completed' ? `completed, best score ${bestScore} of ${questions}` : status === 'current' ? 'in progress' : 'available';
 
   return (
     <Pressable

@@ -1,1684 +1,2008 @@
 {
   "subjectId": "digital-image-processing",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "question": "What is Pixel?",
+        "question": "When is a two-dimensional function f(x, y) called a digital image?",
         "options": [
-          "A 3 by 3 array of filter weights.",
-          "A count of how many pixels share one gray level.",
-          "The smallest element of a digital image, located on a grid and holding an intensity or a color.",
-          "A compressed file header with no picture samples."
+          "When x, y and the values of f are all finite, discrete quantities",
+          "When f can be written as a continuous mathematical formula",
+          "When the values of f are discrete but x and y stay continuous",
+          "When x and y are discrete but the values of f stay continuous"
         ],
-        "correctAnswer": "The smallest element of a digital image, located on a grid and holding an intensity or a color.",
-        "explanation": "The image is a grid of these samples, and each one has a position plus a stored value."
+        "correctAnswer": "When x, y and the values of f are all finite, discrete quantities",
+        "explanation": "Both the coordinates and the amplitude must be finite and discrete. Each element is then a pixel."
       },
       {
-        "question": "What is Gray level?",
+        "question": "A program takes a photograph as input and outputs the same photograph with less noise. What level of process is this?",
         "options": [
-          "The integer brightness of a pixel, such as one of 256 steps in an 8-bit gray image.",
-          "The hue angle in a color wheel.",
-          "The spatial spacing between pixel centers.",
-          "The number of pixels along the width of the image."
+          "A knowledge-level process",
+          "A low-level process",
+          "A mid-level process",
+          "A high-level process"
         ],
-        "correctAnswer": "The integer brightness of a pixel, such as one of 256 steps in an 8-bit gray image.",
-        "explanation": "Quantized intensity is stored as an integer level, and more bits allow more distinct levels."
+        "correctAnswer": "A low-level process",
+        "explanation": "In a low-level process both the input and the output are images. Noise reduction is a typical example."
       },
       {
-        "question": "What is Spatial resolution?",
+        "question": "Which task is a typical mid-level image process?",
         "options": [
-          "How many bits are used to store each pixel's brightness.",
-          "How finely a scene is divided into pixels, set by pixel count or by the spacing between pixels.",
-          "The number of bins in a histogram.",
-          "The quality factor of a JPEG file."
+          "Splitting an image into objects and describing each one",
+          "Sharpening a blurred photograph for a human viewer",
+          "Stretching the contrast of a dark medical image",
+          "Interpreting the meaning of a whole traffic scene"
         ],
-        "correctAnswer": "How finely a scene is divided into pixels, set by pixel count or by the spacing between pixels.",
-        "explanation": "Finer spacing or more pixels across the scene preserves smaller spatial detail."
+        "correctAnswer": "Splitting an image into objects and describing each one",
+        "explanation": "Mid-level processes take images as input and produce attributes, such as segmented objects and their descriptions."
       },
       {
-        "question": "What is Intensity resolution?",
+        "question": "What problem did the Bartlane cable system of the early 1920s address?",
         "options": [
-          "How many bits are used for each pixel's brightness, which sets the number of gray levels.",
-          "The size of a convolution kernel in pixels.",
-          "The number of connected components in a binary image.",
-          "How many pixels span the width of the scene."
+          "Building cross-sectional views of the body from X-rays",
+          "Reading printed characters on bank cheques automatically",
+          "Removing distortion from pictures taken by lunar probes",
+          "Sending newspaper pictures across the Atlantic much faster"
         ],
-        "correctAnswer": "How many bits are used for each pixel's brightness, which sets the number of gray levels.",
-        "explanation": "Each extra bit doubles the number of representable intensities, independent of how many pixels there are."
+        "correctAnswer": "Sending newspaper pictures across the Atlantic much faster",
+        "explanation": "Coded pictures sent by submarine cable cut the transfer time from more than a week to under three hours."
       },
       {
-        "question": "What is Image histogram?",
+        "question": "Which development in the 1960s strongly pushed digital image processing forward?",
         "options": [
-          "A list of edge pixels found by a gradient operator.",
-          "A map that already equalizes those counts into a flat distribution.",
-          "A table of DCT coefficients inside one JPEG block.",
-          "A count of how many pixels have each gray level."
+          "The use of deep convolutional networks for recognition",
+          "Computer correction of pictures sent back by space probes",
+          "The first transmission of coded pictures by submarine cable",
+          "The adoption of the JPEG standard for web photographs"
         ],
-        "correctAnswer": "A count of how many pixels have each gray level.",
-        "explanation": "Each bin stores the population of one gray level, so the bins together describe the intensity distribution."
+        "correctAnswer": "Computer correction of pictures sent back by space probes",
+        "explanation": "Powerful computers and the space program together led to computer enhancement of lunar images."
       },
       {
-        "question": "What is Histogram equalization?",
+        "question": "Which part of the electromagnetic spectrum has the highest energy per photon?",
         "options": [
-          "Replacing each pixel by the average of its neighbors.",
-          "Remapping gray levels by the cumulative histogram so intensities spread across the full range.",
-          "Setting every pixel above a cutoff to white and the rest to black.",
-          "Matching the histogram to an arbitrary reference shape that is not uniform."
+          "Radio waves",
+          "Ultraviolet light",
+          "Gamma rays",
+          "Microwaves"
         ],
-        "correctAnswer": "Remapping gray levels by the cumulative histogram so intensities spread across the full range.",
-        "explanation": "The cumulative distribution is used as the mapping, which flattens the histogram as much as discrete levels allow."
+        "correctAnswer": "Gamma rays",
+        "explanation": "Photon energy rises with frequency. Gamma rays are at the high-frequency end of the spectrum."
       },
       {
-        "question": "What is Spatial filter?",
+        "question": "A hospital wants images that rely on sound reflected from tissue boundaries. Which method fits?",
         "options": [
-          "A color-space conversion that changes coordinates of one pixel alone with no neighbors.",
-          "A transform that processes an entire frequency spectrum with no neighborhood window.",
-          "A file-size reduction that only entropy-codes already quantized symbols.",
-          "An operation that computes each output pixel from a neighborhood of input pixels."
+          "Magnetic resonance imaging",
+          "Ultrasound imaging",
+          "Positron emission tomography",
+          "X-ray radiography"
         ],
-        "correctAnswer": "An operation that computes each output pixel from a neighborhood of input pixels.",
-        "explanation": "The filter mask visits each location and combines the pixels under the mask to form the output."
+        "correctAnswer": "Ultrasound imaging",
+        "explanation": "Ultrasound sends high-frequency pulses into the body and builds the image from the returning echoes."
       },
       {
-        "question": "What is Convolution kernel?",
+        "question": "An ultrasound echo returns 0.0001 s after the pulse is sent. Sound travels at 1540 m/s in tissue. How deep is the boundary?",
         "options": [
-          "The structuring element used only to test whether a shape fits in binary morphology.",
-          "The output image after filtering has already finished.",
-          "The small array of weights that a linear spatial filter slides across an image.",
-          "The histogram of the unfiltered picture."
+          "7.7 cm",
+          "77 cm",
+          "3.85 cm",
+          "15.4 cm"
         ],
-        "correctAnswer": "The small array of weights that a linear spatial filter slides across an image.",
-        "explanation": "Each output is a weighted sum of neighbors, and those weights are the kernel entries."
+        "correctAnswer": "7.7 cm",
+        "explanation": "The pulse travels there and back, so depth = 1540 × 0.0001 / 2 = 0.077 m = 7.7 cm."
       },
       {
-        "question": "What is Mean filter?",
+        "question": "Why do satellites such as LANDSAT image the same area in several spectral bands?",
         "options": [
-          "A filter that computes a second derivative with a Laplacian kernel.",
-          "A linear spatial filter that replaces each pixel with the average of its neighborhood.",
-          "A filter whose weights follow a Gaussian curve rather than equal weights.",
-          "A filter that replaces each pixel with the middle-ranked neighbor."
+          "Extra bands remove the need to store image data",
+          "Different bands reveal different surface features",
+          "Each band shows the area from a different altitude",
+          "Extra bands raise the number of pixels in each image"
         ],
-        "correctAnswer": "A linear spatial filter that replaces each pixel with the average of its neighborhood.",
-        "explanation": "Equal weights average the window, which reduces random fluctuations but also blurs edges."
+        "correctAnswer": "Different bands reveal different surface features",
+        "explanation": "Water, vegetation and minerals reflect differently in each band, so comparing bands helps to identify them."
       },
       {
-        "question": "What is Gaussian filter?",
+        "question": "In the usual chain of processing steps, what does image acquisition often include?",
         "options": [
-          "A middle-ranked value that ignores the spatial arrangement.",
-          "An equal-weight average of every neighbor in the window.",
-          "A pair of Sobel kernels that estimate gradients.",
-          "A linear smoothing filter whose weights follow a Gaussian curve, so nearer pixels count more."
+          "Extraction of region skeletons",
+          "Lossy compression of the results",
+          "Some preprocessing, such as scaling",
+          "Final recognition of each object"
         ],
-        "correctAnswer": "A linear smoothing filter whose weights follow a Gaussian curve, so nearer pixels count more.",
-        "explanation": "The Gaussian weights decay with distance, which smooths noise while blurring edges less harshly than a box average."
+        "correctAnswer": "Some preprocessing, such as scaling",
+        "explanation": "Acquisition supplies the image in digital form, and simple preprocessing such as scaling is often done here."
+      },
+      {
+        "question": "How does image restoration differ from image enhancement?",
+        "options": [
+          "Restoration divides the image into separate objects or regions",
+          "Restoration is judged mainly by what a viewer finds pleasing",
+          "Restoration reduces the number of bits needed to store data",
+          "Restoration is based on models of how the image was degraded"
+        ],
+        "correctAnswer": "Restoration is based on models of how the image was degraded",
+        "explanation": "Restoration is objective and uses mathematical or probabilistic degradation models. Enhancement is subjective."
+      },
+      {
+        "question": "What is the role of the knowledge base in an image processing system?",
+        "options": [
+          "It displays intermediate results to the operator on a monitor",
+          "It permanently archives every image the system has captured",
+          "It holds prior knowledge that guides the processing modules",
+          "It converts the analog output of a sensor into digital form"
+        ],
+        "correctAnswer": "It holds prior knowledge that guides the processing modules",
+        "explanation": "Knowledge about the problem limits searches and controls how the modules interact."
+      },
+      {
+        "question": "Which two elements are needed to acquire a digital image?",
+        "options": [
+          "A physical sensor and a digitizer",
+          "A network link and an archive",
+          "A frame buffer and a printer",
+          "A monitor and image software"
+        ],
+        "correctAnswer": "A physical sensor and a digitizer",
+        "explanation": "The sensor responds to energy from the object, and the digitizer converts its output to digital form."
+      },
+      {
+        "question": "Which kind of storage suits images that are kept for years and rarely read?",
+        "options": [
+          "A frame buffer",
+          "Short-term storage",
+          "Processor cache",
+          "Archival storage"
+        ],
+        "correctAnswer": "Archival storage",
+        "explanation": "Archival storage is very large and is accessed infrequently, for example tape or optical media."
+      },
+      {
+        "question": "What is specialized image processing hardware mainly valued for?",
+        "options": [
+          "Printing images with a wide range of gray tones",
+          "Permanent storage of very large image archives",
+          "Fast operations that need high data throughput",
+          "Turning light energy into an electrical signal"
+        ],
+        "correctAnswer": "Fast operations that need high data throughput",
+        "explanation": "Such front-end hardware performs operations, such as averaging video frames, faster than the main computer can."
       }
     ],
     "2": [
       {
-        "question": "What is Median filter?",
+        "question": "Which receptors in the eye are mainly responsible for colour and fine-detail vision in bright light?",
         "options": [
-          "A Gaussian weighted sum.",
-          "A nonlinear filter that replaces each pixel with the middle-ranked value in its neighborhood.",
-          "A global cutoff that binarizes the whole image.",
-          "A linear average of the neighborhood."
+          "Rods",
+          "Ciliary muscles",
+          "Lens fibres",
+          "Cones"
         ],
-        "correctAnswer": "A nonlinear filter that replaces each pixel with the middle-ranked value in its neighborhood.",
-        "explanation": "The median rejects extreme spikes that would pull an average, which is why it removes salt-and-pepper noise."
+        "correctAnswer": "Cones",
+        "explanation": "Cones are concentrated at the fovea and give photopic, or bright-light, colour vision."
       },
       {
-        "question": "What is Sobel operator?",
+        "question": "A small Weber ratio ΔIc/I at some intensity level means what?",
         "options": [
-          "A pair of gradient kernels that use equal weights in the smoothing direction.",
-          "A pair of 3 by 3 kernels that estimate horizontal and vertical gradients with extra weight on the center row or column.",
-          "A second-derivative kernel with a large positive center.",
-          "A multi-stage detector that adds non-maximum suppression and hysteresis."
+          "The image at that level contains very little noise",
+          "Only a very large change in intensity can be noticed",
+          "The eye has stopped adapting to the background light",
+          "A small relative change in intensity can be noticed"
         ],
-        "correctAnswer": "A pair of 3 by 3 kernels that estimate horizontal and vertical gradients with extra weight on the center row or column.",
-        "explanation": "The classic Sobel kernels place a 2 at the center of the differencing row or column and 1s beside it."
+        "correctAnswer": "A small relative change in intensity can be noticed",
+        "explanation": "ΔIc is the just noticeable increment. A small ratio means good brightness discrimination."
       },
       {
-        "question": "What is Prewitt operator?",
+        "question": "A uniform gray square looks darker on a white background than on a black one. What is this effect called?",
         "options": [
-          "A pair of 3 by 3 gradient kernels that use equal weights in the smoothing direction.",
-          "A morphological erosion followed by a dilation.",
-          "A nonlinear median of the neighborhood.",
-          "Gradient kernels that put a weight of 2 on the center sample."
+          "False contouring",
+          "Simultaneous contrast",
+          "Spatial aliasing",
+          "Brightness quantization"
         ],
-        "correctAnswer": "A pair of 3 by 3 gradient kernels that use equal weights in the smoothing direction.",
-        "explanation": "Prewitt smoothing coefficients are all 1, unlike Sobel coefficients that emphasize the center."
+        "correctAnswer": "Simultaneous contrast",
+        "explanation": "Perceived brightness depends on the surroundings, not only on the actual intensity of the square."
       },
       {
-        "question": "What is Laplacian operator?",
+        "question": "A wave has a frequency of 6 × 10^14 Hz. Using c = 3 × 10^8 m/s, what is its wavelength?",
         "options": [
-          "A histogram remapping that spreads gray levels.",
-          "A box average used to blur an image.",
-          "A second-derivative kernel that responds to intensity peaks and is very sensitive to noise.",
-          "A first-derivative pair that estimates only the gradient direction."
+          "1800 nm",
+          "50 nm",
+          "200 nm",
+          "500 nm"
         ],
-        "correctAnswer": "A second-derivative kernel that responds to intensity peaks and is very sensitive to noise.",
-        "explanation": "The Laplacian approximates the sum of second derivatives and changes sign across an edge."
+        "correctAnswer": "500 nm",
+        "explanation": "λ = c / ν = 3×10^8 / 6×10^14 = 5×10^-7 m = 500 nm."
       },
       {
-        "question": "What is Edge detection?",
+        "question": "What does quantization do when a continuous image is converted to digital form?",
         "options": [
-          "Finding pixels where intensity changes sharply, usually to mark object boundaries.",
-          "Converting RGB triples into hue, saturation, and value.",
-          "Filling holes inside a region after the boundary is already known.",
-          "Compressing a file with Huffman codes."
+          "It changes the focal length of the lens",
+          "It removes noise from the sensor signal",
+          "It digitizes the amplitude (intensity) values",
+          "It digitizes the spatial coordinate values"
         ],
-        "correctAnswer": "Finding pixels where intensity changes sharply, usually to mark object boundaries.",
-        "explanation": "Boundaries produce large gradients or Laplacian zero crossings, which edge detectors are built to locate."
+        "correctAnswer": "It digitizes the amplitude (intensity) values",
+        "explanation": "Sampling digitizes the coordinates, while quantization digitizes the intensity values."
       },
       {
-        "question": "What is Canny edge detector?",
+        "question": "How many bytes are needed to store an uncompressed 512 × 512 image with 64 intensity levels, with bits packed tightly?",
         "options": [
-          "A multi-step detector that smooths, finds gradients, thins ridges, and links edges with two thresholds.",
-          "A global intensity cutoff that produces a binary mask.",
-          "A watershed flood of a gradient surface.",
-          "A single 3 by 3 Sobel kernel with no thinning or hysteresis."
+          "2,097,152",
+          "1,572,864",
+          "196,608",
+          "262,144"
         ],
-        "correctAnswer": "A multi-step detector that smooths, finds gradients, thins ridges, and links edges with two thresholds.",
-        "explanation": "Canny combines Gaussian smoothing, gradient magnitude, non-maximum suppression, and hysteresis thresholding."
+        "correctAnswer": "196,608",
+        "explanation": "64 levels need 6 bits. 512 × 512 × 6 = 1,572,864 bits = 196,608 bytes."
       },
       {
-        "question": "What is Thresholding?",
+        "question": "A smooth gradient is stored with very few intensity levels. What defect is most likely to appear?",
         "options": [
-          "Encoding runs of identical values for compression.",
-          "Turning a gray image into a binary image by comparing each pixel with an intensity cutoff.",
-          "Spreading gray levels with a cumulative histogram.",
-          "Replacing each pixel by a neighborhood average."
+          "False contouring",
+          "Motion blur",
+          "Moiré patterns",
+          "Salt-and-pepper noise"
         ],
-        "correctAnswer": "Turning a gray image into a binary image by comparing each pixel with an intensity cutoff.",
-        "explanation": "Pixels on one side of the cutoff become foreground and pixels on the other side become background."
+        "correctAnswer": "False contouring",
+        "explanation": "Too few levels turn smooth changes into visible steps that look like contour lines."
       },
       {
-        "question": "What is Otsu method?",
+        "question": "Which interpolation method uses the 16 nearest neighbours of a point?",
         "options": [
-          "A separate cutoff computed inside every small neighborhood.",
-          "An automatic global cutoff that maximizes the gray-level variance between foreground and background.",
-          "A morphological opening used to delete small bright spots.",
-          "A cutoff chosen by hand and typed in by the user."
+          "Bilinear",
+          "Bicubic",
+          "Nearest neighbour",
+          "Linear along one row"
         ],
-        "correctAnswer": "An automatic global cutoff that maximizes the gray-level variance between foreground and background.",
-        "explanation": "Otsu searches thresholds and keeps the one with the largest between-class variance of the histogram."
+        "correctAnswer": "Bicubic",
+        "explanation": "Bicubic interpolation fits its surface using 16 neighbours. Bilinear uses 4 and nearest neighbour uses 1."
       },
       {
-        "question": "What is Segmentation?",
+        "question": "For pixels p = (2, 3) and q = (5, 7), what is the city-block distance D4?",
         "options": [
-          "Partitioning an image into regions that correspond to objects or to areas with similar properties.",
-          "Compressing the file with a DCT and quantization.",
-          "Adding Gaussian noise for a simulation.",
-          "Counting gray levels in a histogram without forming regions."
+          "5",
+          "12",
+          "4",
+          "7"
         ],
-        "correctAnswer": "Partitioning an image into regions that correspond to objects or to areas with similar properties.",
-        "explanation": "The goal is a meaningful partition of the pixels, not merely an enhanced version of the same picture."
+        "correctAnswer": "7",
+        "explanation": "D4 = |2 − 5| + |3 − 7| = 3 + 4 = 7."
       },
       {
-        "question": "What is Region growing?",
+        "question": "For pixels p = (1, 1) and q = (7, 9), what are the Euclidean distance De and the chessboard distance D8?",
         "options": [
-          "Starting from seed pixels and adding neighboring pixels that meet a similarity test.",
-          "Eroding and then dilating with one structuring element.",
-          "Voting edge points into a line-parameter accumulator.",
-          "Flooding a gradient surface from its minima as in a watershed."
+          "De = 8 and D8 = 6",
+          "De = 10 and D8 = 8",
+          "De = 14 and D8 = 8",
+          "De = 10 and D8 = 14"
         ],
-        "correctAnswer": "Starting from seed pixels and adding neighboring pixels that meet a similarity test.",
-        "explanation": "Growth expands each seed only into neighbors that satisfy the homogeneity criterion."
+        "correctAnswer": "De = 10 and D8 = 8",
+        "explanation": "The differences are 6 and 8. De = √(36 + 64) = 10 and D8 = max(6, 8) = 8."
+      },
+      {
+        "question": "Why is m-adjacency used instead of 8-adjacency in some cases?",
+        "options": [
+          "It removes ambiguous multiple paths between pixels",
+          "It makes every region in the image larger in area",
+          "It counts only the diagonal neighbours of a pixel",
+          "It allows pixels with any intensity to be adjacent"
+        ],
+        "correctAnswer": "It removes ambiguous multiple paths between pixels",
+        "explanation": "Mixed adjacency allows a diagonal link only when the two pixels share no 4-neighbour in the value set."
+      },
+      {
+        "question": "25 noisy images of the same scene are averaged. The noise is uncorrelated with zero mean. What happens to the noise standard deviation?",
+        "options": [
+          "It falls to one half of its value",
+          "It falls to one fifth of its value",
+          "It stays the same but the mean falls",
+          "It falls to one twenty-fifth of its value"
+        ],
+        "correctAnswer": "It falls to one fifth of its value",
+        "explanation": "The variance is divided by K, so the standard deviation is divided by √K = 5."
+      },
+      {
+        "question": "A technician wants to show only what changed between two aligned images of the same scene. Which operation fits best?",
+        "options": [
+          "Image subtraction",
+          "Image transposition",
+          "Image multiplication",
+          "Image averaging"
+        ],
+        "correctAnswer": "Image subtraction",
+        "explanation": "Unchanged pixels give values near zero, so the differences stand out."
+      },
+      {
+        "question": "What is the elementwise product of the matrices [1 2; 3 4] and [2 0; 1 2], written row by row?",
+        "options": [
+          "[2 0; 3 8]",
+          "[2 4; 7 10]",
+          "[4 4; 10 8]",
+          "[3 2; 4 6]"
+        ],
+        "correctAnswer": "[2 0; 3 8]",
+        "explanation": "Corresponding entries are multiplied: 1×2, 2×0, 3×1, 4×2. The option [4 4; 10 8] is the matrix product."
+      },
+      {
+        "question": "In image registration, what are tie points used for?",
+        "options": [
+          "Choosing the number of intensity levels for storage",
+          "Marking pixels that must be removed as sensor noise",
+          "Estimating the transformation that aligns two images",
+          "Setting the threshold that separates two object classes"
+        ],
+        "correctAnswer": "Estimating the transformation that aligns two images",
+        "explanation": "Tie points have known positions in both images, so the geometric mapping between them can be solved."
       }
     ],
     "3": [
       {
-        "question": "What is Lossless compression?",
+        "question": "An 8-bit pixel has intensity 60. What is its value in the image negative?",
         "options": [
-          "Blurring the image with a Gaussian kernel before saving the pixels unchanged in size.",
-          "Encoding an image so the exact original pixel values can be restored from the file.",
-          "Encoding that discards information and cannot restore every original pixel.",
-          "Quantizing DCT coefficients so high frequencies are permanently dropped."
+          "195",
+          "196",
+          "188",
+          "60"
         ],
-        "correctAnswer": "Encoding an image so the exact original pixel values can be restored from the file.",
-        "explanation": "The mapping is reversible, so decoding reproduces the identical pixel array."
+        "correctAnswer": "195",
+        "explanation": "The negative is s = L − 1 − r = 255 − 60 = 195."
       },
       {
-        "question": "What is Lossy compression?",
+        "question": "Which transformation best brings out detail hidden in the dark regions of an image?",
         "options": [
-          "Encoding that discards some information so the file is smaller and the original pixels cannot all be restored.",
-          "A reversible code that restores every pixel exactly.",
-          "A rotation that keeps every pixel value in a new position.",
-          "A histogram that only describes the image and does not encode it."
+          "Thresholding at mid-gray",
+          "Power law with γ equal to 1",
+          "Power law with γ greater than 1",
+          "Power law with γ less than 1"
         ],
-        "correctAnswer": "Encoding that discards some information so the file is smaller and the original pixels cannot all be restored.",
-        "explanation": "The discarded detail, often high-frequency coefficients, is not recoverable from the compressed file."
+        "correctAnswer": "Power law with γ less than 1",
+        "explanation": "With γ < 1 a narrow range of dark inputs is spread over a wider range of outputs."
       },
       {
-        "question": "What is JPEG?",
+        "question": "With normalized intensities and s = c·r^γ, c = 1 and γ = 2, what output does r = 0.6 give?",
         "options": [
-          "A median filter that does not change the file format.",
-          "A color model that stores hue, saturation, and value.",
-          "A lossless run-length code used mainly on binary scans.",
-          "A lossy standard that transforms 8 by 8 blocks with the DCT, quantizes coefficients, and entropy-codes them."
+          "1.2",
+          "0.36",
+          "0.77",
+          "0.3"
         ],
-        "correctAnswer": "A lossy standard that transforms 8 by 8 blocks with the DCT, quantizes coefficients, and entropy-codes them.",
-        "explanation": "Quantization of DCT coefficients is the lossy step, and the remaining symbols are then entropy coded."
+        "correctAnswer": "0.36",
+        "explanation": "s = 0.6² = 0.36, so the pixel becomes darker."
       },
       {
-        "question": "What is Run-length encoding?",
+        "question": "An 8-level image has 100 pixels. Levels 0 to 7 have counts 10, 20, 30, 20, 10, 5, 5, 0. After histogram equalization, what does level 2 become?",
         "options": [
-          "A lossy block DCT used by JPEG.",
-          "A lossless scheme that stores a value once together with how many times it repeats in a row.",
-          "A variable-length code based only on symbol probabilities, with no run counts.",
-          "A spatial average of neighboring pixels."
+          "2",
+          "6",
+          "4",
+          "3"
         ],
-        "correctAnswer": "A lossless scheme that stores a value once together with how many times it repeats in a row.",
-        "explanation": "Long constant stretches are cheaper to store as a value and a length than as repeated samples."
+        "correctAnswer": "4",
+        "explanation": "s = 7 × (10 + 20 + 30)/100 = 4.2, which rounds to 4."
       },
       {
-        "question": "What is RGB color model?",
+        "question": "In bit-plane slicing of an 8-bit image, which plane usually shows most of the visually significant structure?",
         "options": [
-          "A model that stores luma plus two chroma-difference channels.",
-          "A color representation that stores separate red, green, and blue intensities for each pixel.",
-          "A model that stores hue, saturation, and brightness.",
-          "A single gray level with no color channels."
+          "The second-lowest plane",
+          "The third-lowest plane",
+          "The lowest-order plane",
+          "The highest-order plane"
         ],
-        "correctAnswer": "A color representation that stores separate red, green, and blue intensities for each pixel.",
-        "explanation": "Displays mix red, green, and blue light, so this model matches additive color hardware."
+        "correctAnswer": "The highest-order plane",
+        "explanation": "The most significant bit carries the largest weight, 128. Low-order planes look mostly like noise."
       },
       {
-        "question": "What is HSV color model?",
+        "question": "What is the goal of histogram specification (matching)?",
         "options": [
-          "A representation with red, green, and blue channels only.",
-          "A color representation that separates hue, saturation, and brightness.",
-          "A representation with luma and two chroma differences.",
-          "A binary mask with no color at all."
+          "To keep the input histogram and sharpen the edges",
+          "To reduce the number of pixels in bright regions",
+          "To force every output histogram to be exactly uniform",
+          "To give the output a histogram with a chosen shape"
         ],
-        "correctAnswer": "A color representation that separates hue, saturation, and brightness.",
-        "explanation": "Hue names the color, saturation names its vividness, and value names its brightness, so they can be edited separately."
+        "correctAnswer": "To give the output a histogram with a chosen shape",
+        "explanation": "Unlike equalization, matching lets the user choose the target histogram."
       },
       {
-        "question": "What is YCbCr?",
+        "question": "What is the difference between correlation and convolution in spatial filtering?",
         "options": [
-          "A model of red, green, and blue intensities.",
-          "A model of hue, saturation, and value.",
-          "A color representation with a luma channel and blue-difference and red-difference chroma channels.",
-          "A grayscale histogram with one channel."
+          "Correlation requires the image to be transformed first",
+          "Correlation multiplies, while convolution only adds",
+          "Convolution works only with kernels of even size",
+          "Convolution first rotates the kernel by 180 degrees"
         ],
-        "correctAnswer": "A color representation with a luma channel and blue-difference and red-difference chroma channels.",
-        "explanation": "Luma carries brightness detail, while the chroma channels can be stored more coarsely for compression."
+        "correctAnswer": "Convolution first rotates the kernel by 180 degrees",
+        "explanation": "Both are sums of products. Convolution uses the kernel rotated by 180 degrees."
       },
       {
-        "question": "What is Salt-and-pepper noise?",
+        "question": "A separable 11 × 11 kernel is applied as two 1-D passes. About how much faster is this than direct 2-D filtering?",
         "options": [
-          "Impulse noise that randomly sets some pixels to the minimum or maximum gray level.",
-          "Multiplicative grain typical of radar and ultrasound.",
-          "Additive noise whose amplitudes follow a bell-shaped distribution.",
-          "A smooth shading gradient that is part of the scene."
+          "2 times",
+          "121 times",
+          "5.5 times",
+          "11 times"
         ],
-        "correctAnswer": "Impulse noise that randomly sets some pixels to the minimum or maximum gray level.",
-        "explanation": "The corrupted pixels are spikes at black or white, scattered among otherwise unchanged pixels."
+        "correctAnswer": "5.5 times",
+        "explanation": "Direct filtering needs 121 multiplications per pixel and two passes need 22. 121/22 = 5.5."
       },
       {
-        "question": "What is Gaussian noise?",
+        "question": "A 3 × 3 neighbourhood holds 10, 12, 11, 13, 255, 12, 0, 11, 14. What does a median filter output?",
         "options": [
-          "Additive noise whose amplitude follows a bell-shaped distribution, often from sensor electronics.",
-          "Random pixels forced only to black or white.",
-          "A single dead column stuck at one gray level.",
-          "Multiplicative speckle that scales with intensity."
+          "12",
+          "38",
+          "11",
+          "255"
         ],
-        "correctAnswer": "Additive noise whose amplitude follows a bell-shaped distribution, often from sensor electronics.",
-        "explanation": "The noise is added to the true intensity and the additions cluster near zero in a Gaussian shape."
+        "correctAnswer": "12",
+        "explanation": "Sorted: 0, 10, 11, 11, 12, 12, 13, 14, 255. The fifth value is 12."
       },
       {
-        "question": "What is Erosion?",
+        "question": "A centre pixel is 15 and its 4-neighbours are 12, 14, 10 and 16. What is the response of the Laplacian kernel with −4 at the centre and 1 at those neighbours?",
         "options": [
-          "A morphology step that keeps a foreground pixel only when the structuring element fits inside the foreground.",
-          "A dilation followed by an erosion.",
-          "A step that paints a pixel foreground whenever the structuring element touches any foreground pixel.",
-          "A linear blur with equal weights."
+          "−8",
+          "37",
+          "−2",
+          "8"
         ],
-        "correctAnswer": "A morphology step that keeps a foreground pixel only when the structuring element fits inside the foreground.",
-        "explanation": "The structuring element must be covered by foreground, so boundaries shrink and small objects can vanish."
+        "correctAnswer": "−8",
+        "explanation": "Response = 12 + 14 + 10 + 16 − 4 × 15 = 52 − 60 = −8."
+      },
+      {
+        "question": "Gaussian kernels with standard deviations 3 and 4 are applied one after the other. The result equals one Gaussian with what standard deviation?",
+        "options": [
+          "3.5",
+          "5",
+          "12",
+          "7"
+        ],
+        "correctAnswer": "5",
+        "explanation": "Variances add under convolution, so σ = √(3² + 4²) = 5."
+      },
+      {
+        "question": "In unsharp masking, how is the mask obtained?",
+        "options": [
+          "By taking the negative of the histogram of the image",
+          "By adding a blurred copy back to the original image",
+          "By subtracting a blurred copy from the original image",
+          "By thresholding the original image at its mean value"
+        ],
+        "correctAnswer": "By subtracting a blurred copy from the original image",
+        "explanation": "The mask = original − blurred. It is then added to the original, with a weight greater than 1 for highboost."
+      },
+      {
+        "question": "Which filter is usually the best choice for removing salt-and-pepper noise?",
+        "options": [
+          "Median filter",
+          "Box filter",
+          "Gaussian filter",
+          "Laplacian filter"
+        ],
+        "correctAnswer": "Median filter",
+        "explanation": "The median discards extreme values instead of spreading them into neighbours."
+      },
+      {
+        "question": "Which statistic of an image histogram is the usual measure of overall contrast?",
+        "options": [
+          "Mean of the intensities",
+          "Smallest intensity present",
+          "Variance of the intensities",
+          "Total number of pixels"
+        ],
+        "correctAnswer": "Variance of the intensities",
+        "explanation": "The mean measures average brightness, while the variance or standard deviation measures contrast."
+      },
+      {
+        "question": "A 5 × 5 kernel filters an image. How many rows of zeros are padded at the top so that the kernel can be centred on every original pixel?",
+        "options": [
+          "4",
+          "2",
+          "1",
+          "5"
+        ],
+        "correctAnswer": "2",
+        "explanation": "For an m × m kernel, (m − 1)/2 rows are padded on each side, here 2."
       }
     ],
     "4": [
       {
-        "question": "What is Dilation?",
+        "question": "A band-limited signal has a highest frequency of 300 Hz. Which sampling rate allows it to be recovered exactly?",
         "options": [
-          "A morphology step that sets a pixel to foreground when the structuring element touches any foreground pixel.",
-          "An erosion followed by a dilation.",
-          "A step that keeps a pixel only when the structuring element fits entirely inside the object.",
-          "A median of gray levels in a window."
+          "500 samples per second",
+          "150 samples per second",
+          "300 samples per second",
+          "700 samples per second"
         ],
-        "correctAnswer": "A morphology step that sets a pixel to foreground when the structuring element touches any foreground pixel.",
-        "explanation": "Any overlap with foreground turns the pixel on, so objects grow and small gaps can close."
+        "correctAnswer": "700 samples per second",
+        "explanation": "The rate must be more than twice the highest frequency, that is, above 600 samples per second."
       },
       {
-        "question": "What is Morphological opening?",
+        "question": "A 70 Hz sine wave is sampled at 100 samples per second. At what frequency does it appear?",
         "options": [
-          "Histogram equalization of a gray image.",
-          "A single erosion with no dilation afterward.",
-          "An erosion followed by a dilation with the same structuring element, which removes small bright details.",
-          "A dilation followed by an erosion, which fills small dark holes."
+          "50 Hz",
+          "30 Hz",
+          "170 Hz",
+          "70 Hz"
         ],
-        "correctAnswer": "An erosion followed by a dilation with the same structuring element, which removes small bright details.",
-        "explanation": "Erosion deletes objects smaller than the structuring element, and the following dilation restores the surviving shapes roughly to size."
+        "correctAnswer": "30 Hz",
+        "explanation": "The signal is undersampled and aliases to |70 − 100| = 30 Hz."
       },
       {
-        "question": "What is Morphological closing?",
+        "question": "When must an anti-aliasing lowpass filter be applied?",
         "options": [
-          "A dilation followed by an erosion with the same structuring element, which fills small dark holes.",
-          "Canny edge detection with hysteresis.",
-          "A single dilation with no erosion afterward.",
-          "An erosion followed by a dilation, which removes small bright spots."
+          "Before the function is sampled",
+          "Only when the image is printed",
+          "After the inverse transform",
+          "After the samples are stored"
         ],
-        "correctAnswer": "A dilation followed by an erosion with the same structuring element, which fills small dark holes.",
-        "explanation": "Dilation fills gaps and holes smaller than the structuring element, and the following erosion shrinks the outline back."
+        "correctAnswer": "Before the function is sampled",
+        "explanation": "Once aliasing has mixed the frequencies in the samples, it cannot be cleanly removed."
       },
       {
-        "question": "What is Connected component?",
+        "question": "For the 1-D sequence 1, 2, 3, 4, what is F(0) of the DFT with no scale factor on the forward transform?",
         "options": [
-          "Every foreground pixel in the image, even when objects do not touch.",
-          "An 8 by 8 JPEG coefficient block.",
-          "A single histogram bin.",
-          "A maximal set of foreground pixels that are linked to each other through a chain of neighbors."
+          "4",
+          "10",
+          "24",
+          "2.5"
         ],
-        "correctAnswer": "A maximal set of foreground pixels that are linked to each other through a chain of neighbors.",
-        "explanation": "Connectivity joins neighbors, and maximality means the set is not part of a larger connected set."
+        "correctAnswer": "10",
+        "explanation": "F(0) is the sum of the samples, 1 + 2 + 3 + 4 = 10."
       },
       {
-        "question": "What is Binary image?",
+        "question": "A 2-D image is multiplied by (−1)^(x+y) before the DFT. Why?",
         "options": [
-          "An RGB image with three 8-bit channels.",
-          "An image with 256 gray levels.",
-          "A floating-point height map.",
-          "An image in which every pixel takes one of only two values, such as object or background."
+          "To pad the image so that wraparound error is avoided",
+          "To remove the phase so only the magnitude is left over",
+          "To halve the number of samples before transforming it",
+          "To move the zero frequency to the centre of the spectrum"
         ],
-        "correctAnswer": "An image in which every pixel takes one of only two values, such as object or background.",
-        "explanation": "Two labels are enough after a decision such as thresholding, so each pixel is on or off."
+        "correctAnswer": "To move the zero frequency to the centre of the spectrum",
+        "explanation": "This modulation shifts the transform by half a period in each direction."
       },
       {
-        "question": "What is Contrast stretching?",
+        "question": "Under the convolution theorem, convolution in the spatial domain corresponds to which frequency-domain operation?",
         "options": [
-          "A linear gray-level map that spreads a narrow intensity range over a wider display range.",
-          "A cumulative-histogram map that aims at a uniform distribution.",
-          "A power-law map that bends midtones nonlinearly.",
-          "A median filter that does not remap the global scale."
+          "Matrix multiplication of the two transforms",
+          "Elementwise division of the two transforms",
+          "Elementwise multiplication of the two transforms",
+          "Elementwise addition of the two transforms"
         ],
-        "correctAnswer": "A linear gray-level map that spreads a narrow intensity range over a wider display range.",
-        "explanation": "The mapping is a straight line from the chosen low and high input levels to the full output range."
+        "correctAnswer": "Elementwise multiplication of the two transforms",
+        "explanation": "This is the basis of filtering as G(u, v) = H(u, v) F(u, v)."
       },
       {
-        "question": "What is 8-neighborhood?",
+        "question": "A 1-D signal of 400 samples is convolved with one of 100 samples using the DFT. What is the smallest padded length that avoids wraparound error?",
         "options": [
-          "The eight pixels that touch a center pixel along an edge or a corner.",
-          "The 64 pixels inside an 8 by 8 JPEG block far from the center.",
-          "Every pixel in the image.",
-          "Only the four pixels that share an edge with the center."
+          "500",
+          "799",
+          "400",
+          "499"
         ],
-        "correctAnswer": "The eight pixels that touch a center pixel along an edge or a corner.",
-        "explanation": "Both edge-adjacent and corner-adjacent pixels are included, which is 8-connectivity."
+        "correctAnswer": "499",
+        "explanation": "The length must satisfy P ≥ A + B − 1 = 400 + 100 − 1 = 499."
       },
       {
-        "question": "What is Gradient magnitude?",
+        "question": "Which part of the Fourier transform carries most of the information about where shapes are located?",
         "options": [
-          "The area of a connected component.",
-          "The gray level of the pixel itself.",
-          "The length of the local intensity gradient, which is large where neighboring pixels change sharply.",
-          "The direction of the gradient, such as an angle in degrees."
+          "The phase angle",
+          "The magnitude spectrum",
+          "The power spectrum",
+          "The dc term"
         ],
-        "correctAnswer": "The length of the local intensity gradient, which is large where neighboring pixels change sharply.",
-        "explanation": "Magnitude combines the horizontal and vertical derivatives, typically as the square root of the sum of their squares."
+        "correctAnswer": "The phase angle",
+        "explanation": "Phase determines how the sinusoids line up, which fixes the positions of edges and shapes."
       },
       {
-        "question": "What is Unsharp masking?",
+        "question": "Which lowpass filter produces the most noticeable ringing?",
         "options": [
-          "Subtracting the original from a constant to form a negative.",
-          "Replacing the image by a blurred copy only.",
-          "Sharpening made by adding a scaled copy of the original minus a blurred version back onto the original.",
-          "Equalizing the histogram."
+          "Butterworth of order 1",
+          "Butterworth of order 2",
+          "Ideal",
+          "Gaussian"
         ],
-        "correctAnswer": "Sharpening made by adding a scaled copy of the original minus a blurred version back onto the original.",
-        "explanation": "The original minus the blur is a high-frequency image, and adding it back boosts edges."
+        "correctAnswer": "Ideal",
+        "explanation": "The sharp cutoff of the ideal filter gives a spatial kernel with many oscillating lobes."
       },
       {
-        "question": "What is Non-maximum suppression?",
+        "question": "What is the value of a Butterworth lowpass transfer function of order 1 at distance D = 2D0 from the centre?",
         "options": [
-          "Growing a region from a seed.",
-          "Smoothing an image with a Gaussian kernel.",
-          "Thinning a gradient image by keeping only pixels that are local maxima along the gradient direction.",
-          "Applying two hysteresis thresholds after edges are already thin."
+          "0.8",
+          "0.25",
+          "0.2",
+          "0.5"
         ],
-        "correctAnswer": "Thinning a gradient image by keeping only pixels that are local maxima along the gradient direction.",
-        "explanation": "Pixels that are not the strongest along the gradient direction are set to zero, leaving thin ridges."
+        "correctAnswer": "0.2",
+        "explanation": "H = 1 / (1 + (D/D0)^2) = 1 / (1 + 4) = 0.2."
+      },
+      {
+        "question": "How is a highpass transfer function usually obtained from a lowpass one?",
+        "options": [
+          "H_HP = 1 + H_LP",
+          "H_HP = 1 − H_LP",
+          "H_HP = 1 / H_LP",
+          "H_HP = H_LP − 1"
+        ],
+        "correctAnswer": "H_HP = 1 − H_LP",
+        "explanation": "What the lowpass filter passes is removed from the all-pass response of 1."
+      },
+      {
+        "question": "What does homomorphic filtering try to do with an image?",
+        "options": [
+          "Compress illumination variation and enhance reflectance contrast",
+          "Recover the samples of a signal that was badly undersampled",
+          "Remove periodic noise at a few known frequencies in the spectrum",
+          "Replace each pixel with the median of its square neighbourhood"
+        ],
+        "correctAnswer": "Compress illumination variation and enhance reflectance contrast",
+        "explanation": "The logarithm turns the illumination-reflectance product into a sum, and the two parts are then filtered differently."
+      },
+      {
+        "question": "An image shows a periodic interference pattern. Which filter targets it most precisely?",
+        "options": [
+          "A Laplacian filter",
+          "A notch reject filter",
+          "An ideal highpass filter",
+          "A Gaussian lowpass filter"
+        ],
+        "correctAnswer": "A notch reject filter",
+        "explanation": "Periodic noise appears as concentrated spikes in the spectrum, which notches remove with little effect elsewhere."
+      },
+      {
+        "question": "What is the order of the number of operations for the FFT of an M × N image?",
+        "options": [
+          "(MN)²",
+          "MN",
+          "MN log2(MN)",
+          "(M + N)²"
+        ],
+        "correctAnswer": "MN log2(MN)",
+        "explanation": "The fast algorithm reduces the direct cost of order (MN)² to order MN log2(MN)."
+      },
+      {
+        "question": "A real image of size M × N is filtered using the frequency domain. Which padded size is typically chosen?",
+        "options": [
+          "P = 2M and Q = 2N",
+          "P = M/2 and Q = N/2",
+          "P = M + 1 and Q = N + 1",
+          "P = M and Q = N"
+        ],
+        "correctAnswer": "P = 2M and Q = 2N",
+        "explanation": "Doubling each dimension leaves room to prevent wraparound error."
       }
     ],
     "5": [
       {
-        "question": "What is Intensity quantization?",
+        "question": "In the common linear model of degradation, how is the degraded image g formed?",
         "options": [
-          "Sampling the scene onto a coarser pixel grid.",
-          "Stretching contrast with a linear map that keeps the same number of levels.",
-          "Detecting edges with a Sobel kernel.",
-          "Mapping intensities onto a smaller set of gray levels, which can create false contours if too few levels remain."
+          "f divided by h, then multiplied by the noise",
+          "f convolved with h, then additive noise is included",
+          "f added to h, then convolved with the noise",
+          "f multiplied by h, then the noise is subtracted"
         ],
-        "correctAnswer": "Mapping intensities onto a smaller set of gray levels, which can create false contours if too few levels remain.",
-        "explanation": "Quantization reduces amplitude precision, whereas spatial sampling reduces how finely positions are measured."
+        "correctAnswer": "f convolved with h, then additive noise is included",
+        "explanation": "g = h ⋆ f + η, or G = HF + N in the frequency domain."
       },
       {
-        "question": "What is Huffman coding?",
+        "question": "How can the parameters of the noise in an imaging system often be estimated from a single image?",
         "options": [
-          "A lossy quantization of DCT coefficients.",
-          "A lossless code that assigns shorter bit strings to more frequent symbols and is prefix-free.",
-          "A run-length pair that stores a value and a repeat count only.",
-          "A spatial median filter."
+          "Study the histogram of a small, nearly uniform region",
+          "Compare the file sizes before and after compression",
+          "Count the number of edges found across the whole image",
+          "Measure the width of the sharpest line in the picture"
         ],
-        "correctAnswer": "A lossless code that assigns shorter bit strings to more frequent symbols and is prefix-free.",
-        "explanation": "Frequent symbols get short codes, no code is a prefix of another, and decoding restores the exact symbol sequence."
+        "correctAnswer": "Study the histogram of a small, nearly uniform region",
+        "explanation": "In a flat region the variation comes mostly from noise, so its mean and variance can be measured."
       },
       {
-        "question": "What is Discrete cosine transform?",
+        "question": "A 3 × 3 region contains pepper noise (dark specks). Which filter removes it?",
         "options": [
-          "A real cosine-based block transform that packs most image energy into a few low-frequency coefficients.",
-          "A complex exponential transform identical to the DFT on the same block.",
-          "A spatial 3 by 3 averaging kernel.",
-          "A histogram of gray levels."
+          "Min filter",
+          "Contraharmonic mean with negative order Q",
+          "Harmonic mean filter",
+          "Contraharmonic mean with positive order Q"
         ],
-        "correctAnswer": "A real cosine-based block transform that packs most image energy into a few low-frequency coefficients.",
-        "explanation": "The DCT uses cosine basis functions, and natural image blocks concentrate energy near the low-frequency coefficients."
+        "correctAnswer": "Contraharmonic mean with positive order Q",
+        "explanation": "A positive Q weights large values more and removes pepper. A negative Q removes salt."
       },
       {
-        "question": "What is Chroma subsampling?",
+        "question": "What is the geometric mean of the values 1, 3 and 9?",
         "options": [
-          "Applying a median filter to a gray image.",
-          "Removing the brightness channel and keeping only hue.",
-          "Reducing the bit depth of the brightness channel only.",
-          "Storing color-difference channels at a lower spatial resolution than the brightness channel."
+          "9",
+          "4.33",
+          "3",
+          "2.08"
         ],
-        "correctAnswer": "Storing color-difference channels at a lower spatial resolution than the brightness channel.",
-        "explanation": "Human vision is less sensitive to fine color detail than to fine brightness detail, so chroma can be sampled more coarsely."
+        "correctAnswer": "3",
+        "explanation": "The product is 27 and its cube root is 3."
       },
       {
-        "question": "What is Watershed segmentation?",
+        "question": "A midpoint filter window holds 20, 22, 25, 30 and 90. What is the output?",
         "options": [
-          "A method that treats the gradient image as a landscape and splits it into flooding catchment basins.",
-          "Voting points into a rho-theta accumulator to find lines.",
-          "Growing one region from a user seed by a similarity test.",
-          "Choosing one global threshold by between-class variance."
+          "25",
+          "70",
+          "37.4",
+          "55"
         ],
-        "correctAnswer": "A method that treats the gradient image as a landscape and splits it into flooding catchment basins.",
-        "explanation": "Basins fill from minima and dams are built where floods would meet, forming the segment boundaries."
+        "correctAnswer": "55",
+        "explanation": "The midpoint is (min + max)/2 = (20 + 90)/2 = 55."
       },
       {
-        "question": "What is Adaptive thresholding?",
+        "question": "A window holds 2, 50, 51, 52, 53, 54, 55, 56, 200. An alpha-trimmed mean with d = 2 removes one lowest and one highest value. What is the output?",
         "options": [
-          "Equalizing the histogram of the whole image.",
-          "Maximizing global between-class variance with a single threshold.",
-          "Using one cutoff for every pixel in the image.",
-          "Choosing a separate intensity cutoff from nearby pixels so uneven lighting does not hide objects."
+          "52",
+          "63.7",
+          "101",
+          "53"
         ],
-        "correctAnswer": "Choosing a separate intensity cutoff from nearby pixels so uneven lighting does not hide objects.",
-        "explanation": "The cutoff follows the local background, so a dark corner and a bright corner can both be binarized."
+        "correctAnswer": "53",
+        "explanation": "The remaining values 50 to 56 sum to 371, and 371/7 = 53."
       },
       {
-        "question": "What is Speckle noise?",
+        "question": "In the adaptive local noise reduction filter, what happens where the local variance is much higher than the noise variance?",
         "options": [
-          "Isolated pixels set to black or white.",
-          "Additive bell-shaped electronic noise.",
-          "A JPEG blocking artifact on 8 by 8 boundaries.",
-          "Multiplicative grain, common in ultrasound and radar, that scales with the underlying intensity."
+          "The output is replaced by the local maximum value",
+          "The output stays close to the input pixel value",
+          "The output is set to zero to remove the outlier",
+          "The output becomes close to the local mean value"
         ],
-        "correctAnswer": "Multiplicative grain, common in ultrasound and radar, that scales with the underlying intensity.",
-        "explanation": "The observed intensity is the true intensity times a random factor, so brighter areas look more strongly grained."
+        "correctAnswer": "The output stays close to the input pixel value",
+        "explanation": "High local variance suggests an edge or detail, which the filter preserves."
       },
       {
-        "question": "What is Histogram matching?",
+        "question": "Why does direct inverse filtering often fail on noisy images?",
         "options": [
-          "Remapping specifically toward a uniform histogram.",
-          "Detecting lines with a parameter-space vote.",
-          "Replacing each pixel by its neighborhood median.",
-          "Remapping gray levels so an image histogram approximates a chosen target histogram."
+          "The noise is removed together with all of the image detail",
+          "Noise is greatly amplified where H(u, v) is very small",
+          "It cannot be computed with the discrete Fourier transform",
+          "It works only for images that have no edges or texture"
         ],
-        "correctAnswer": "Remapping gray levels so an image histogram approximates a chosen target histogram.",
-        "explanation": "The source cumulative histogram is matched to the target cumulative histogram to build the lookup."
+        "correctAnswer": "Noise is greatly amplified where H(u, v) is very small",
+        "explanation": "The estimate is F + N/H, so small values of H make the noise term dominate."
       },
       {
-        "question": "What is Gamma correction?",
+        "question": "What does the Wiener filter minimize?",
         "options": [
-          "A spatial Gaussian blur.",
-          "A power-law intensity map that brightens or darkens midtones without a straight-line stretch.",
-          "A cumulative-histogram equalization.",
-          "A linear map from one intensity interval onto another."
+          "The mean square error between the original and the estimate",
+          "The largest intensity value found in the noise component",
+          "The total number of edge pixels in the restored image",
+          "The number of bits needed to store the restored image"
         ],
-        "correctAnswer": "A power-law intensity map that brightens or darkens midtones without a straight-line stretch.",
-        "explanation": "Raising normalized intensity to a power bends the midtones: a power below 1 brightens them and a power above 1 darkens them."
+        "correctAnswer": "The mean square error between the original and the estimate",
+        "explanation": "It is the minimum mean square error estimate, using information about both degradation and noise."
       },
       {
-        "question": "What is Hough transform?",
+        "question": "Which information about the noise does constrained least squares filtering need?",
         "options": [
-          "A block DCT used for compression.",
-          "A seed-based region grower.",
-          "A voting method that maps edge points into a parameter space where peaks reveal straight lines.",
-          "A watershed flood of a gradient image."
+          "Nothing about it at all",
+          "Its value at every pixel",
+          "Its full power spectrum",
+          "Only its mean and variance"
         ],
-        "correctAnswer": "A voting method that maps edge points into a parameter space where peaks reveal straight lines.",
-        "explanation": "Each edge point votes for the lines that could pass through it, and a peak in rho-theta space is a detected line."
+        "correctAnswer": "Only its mean and variance",
+        "explanation": "This is an advantage over the Wiener filter, which needs the power spectra of image and noise."
+      },
+      {
+        "question": "A camera records a small bright dot in order to find the blur function of the system. Which estimation approach is this?",
+        "options": [
+          "Experimentation",
+          "Image observation",
+          "Mathematical modelling",
+          "Blind averaging"
+        ],
+        "correctAnswer": "Experimentation",
+        "explanation": "Imaging an impulse with similar equipment gives the point spread function directly."
+      },
+      {
+        "question": "What is a sinogram in computed tomography?",
+        "options": [
+          "The final reconstructed cross-section of the patient's body",
+          "The ramp filter drawn as a function of spatial frequency",
+          "An image of the projection data over distance and angle",
+          "A plot of the noise histogram measured by each detector"
+        ],
+        "correctAnswer": "An image of the projection data over distance and angle",
+        "explanation": "It displays the Radon transform, with one set of projection values for each angle."
+      },
+      {
+        "question": "What does the Fourier-slice theorem state?",
+        "options": [
+          "The 1-D transform of a projection equals the whole 2-D transform",
+          "The 1-D transform of a projection is a line through the 2-D transform",
+          "The backprojection of one projection equals the original object",
+          "The 2-D transform of a slice contains only real, positive values"
+        ],
+        "correctAnswer": "The 1-D transform of a projection is a line through the 2-D transform",
+        "explanation": "The line passes through the origin at the same angle as the projection."
+      },
+      {
+        "question": "In filtered backprojection, what is done to each projection before it is backprojected?",
+        "options": [
+          "It is thresholded to give a binary profile",
+          "It is filtered with a strong lowpass box filter",
+          "It is filtered with a windowed ramp filter",
+          "It is replaced by the negative of its values"
+        ],
+        "correctAnswer": "It is filtered with a windowed ramp filter",
+        "explanation": "The ramp filter counters the blur of simple backprojection, and the window limits ringing and noise."
+      },
+      {
+        "question": "Which noise type is also called impulse noise?",
+        "options": [
+          "Uniform noise",
+          "Rayleigh noise",
+          "Salt-and-pepper noise",
+          "Gaussian noise"
+        ],
+        "correctAnswer": "Salt-and-pepper noise",
+        "explanation": "It appears as isolated extreme values, either very bright or very dark."
       }
     ],
     "6": [
       {
-        "question": "Which situation illustrates Pixel?",
+        "question": "Which set gives the primary colours of light?",
         "options": [
-          "A 640 by 480 photo contains 307200 pixels, each storing an 8-bit brightness.",
-          "Changing a medical display from 8 bits to 12 bits per pixel shows subtler tissue shades.",
-          "A scan at 300 pixels per inch shows finer text edges than a scan at 72 pixels per inch.",
-          "A pixel value of 0 is black and a pixel value of 255 is white in an 8-bit scan."
+          "Red, yellow and blue",
+          "Red, green and blue",
+          "Cyan, magenta and yellow",
+          "Cyan, green and black"
         ],
-        "correctAnswer": "A 640 by 480 photo contains 307200 pixels, each storing an 8-bit brightness.",
-        "explanation": "The image is a grid of these samples, and each one has a position plus a stored value."
+        "correctAnswer": "Red, green and blue",
+        "explanation": "Cameras and displays mix red, green and blue light. Cyan, magenta and yellow are the pigment primaries."
       },
       {
-        "question": "Which situation illustrates Gray level?",
+        "question": "Which two attributes together make up chromaticity?",
         "options": [
-          "Changing a medical display from 8 bits to 12 bits per pixel shows subtler tissue shades.",
-          "A pixel value of 0 is black and a pixel value of 255 is white in an 8-bit scan.",
-          "A scan at 300 pixels per inch shows finer text edges than a scan at 72 pixels per inch.",
-          "A night photo has a histogram piled up at the dark end and almost empty at the bright end."
+          "Hue and saturation",
+          "Saturation and intensity",
+          "Hue and brightness",
+          "Intensity and luminance"
         ],
-        "correctAnswer": "A pixel value of 0 is black and a pixel value of 255 is white in an 8-bit scan.",
-        "explanation": "Quantized intensity is stored as an integer level, and more bits allow more distinct levels."
+        "correctAnswer": "Hue and saturation",
+        "explanation": "Chromaticity describes colour apart from brightness."
       },
       {
-        "question": "Which situation illustrates Spatial resolution?",
+        "question": "A colour has trichromatic coefficients x = 0.3 and y = 0.5. What is z?",
         "options": [
-          "A scan at 300 pixels per inch shows finer text edges than a scan at 72 pixels per inch.",
-          "Changing a medical display from 8 bits to 12 bits per pixel shows subtler tissue shades.",
-          "A washed-out X-ray is remapped so its gray levels occupy the full 0 to 255 display range.",
-          "A night photo has a histogram piled up at the dark end and almost empty at the bright end."
+          "0.5",
+          "0.15",
+          "0.2",
+          "0.8"
         ],
-        "correctAnswer": "A scan at 300 pixels per inch shows finer text edges than a scan at 72 pixels per inch.",
-        "explanation": "Finer spacing or more pixels across the scene preserves smaller spatial detail."
+        "correctAnswer": "0.2",
+        "explanation": "The coefficients add to 1, so z = 1 − 0.3 − 0.5 = 0.2."
       },
       {
-        "question": "Which situation illustrates Intensity resolution?",
+        "question": "How many different colours can a 24-bit RGB pixel represent?",
         "options": [
-          "A washed-out X-ray is remapped so its gray levels occupy the full 0 to 255 display range.",
-          "A 3 by 3 blur replaces every pixel by a combination of itself and the eight surrounding pixels.",
-          "A night photo has a histogram piled up at the dark end and almost empty at the bright end.",
-          "Changing a medical display from 8 bits to 12 bits per pixel shows subtler tissue shades."
+          "65,536",
+          "768",
+          "16,777,216",
+          "2,097,152"
         ],
-        "correctAnswer": "Changing a medical display from 8 bits to 12 bits per pixel shows subtler tissue shades.",
-        "explanation": "Each extra bit doubles the number of representable intensities, independent of how many pixels there are."
+        "correctAnswer": "16,777,216",
+        "explanation": "Each of the three components has 256 levels, and 256³ = 16,777,216."
       },
       {
-        "question": "Which situation illustrates Image histogram?",
+        "question": "A normalized RGB pixel is (0.2, 0.4, 0.6). What are its CMY values?",
         "options": [
-          "A 3 by 3 blur replaces every pixel by a combination of itself and the eight surrounding pixels.",
-          "A night photo has a histogram piled up at the dark end and almost empty at the bright end.",
-          "A washed-out X-ray is remapped so its gray levels occupy the full 0 to 255 display range.",
-          "A 3 by 3 box kernel holds the weight 1/9 in every cell for a mean filter."
+          "(0.8, 0.6, 0.4)",
+          "(0.2, 0.4, 0.6)",
+          "(0.4, 0.6, 0.8)",
+          "(0.6, 0.4, 0.2)"
         ],
-        "correctAnswer": "A night photo has a histogram piled up at the dark end and almost empty at the bright end.",
-        "explanation": "Each bin stores the population of one gray level, so the bins together describe the intensity distribution."
+        "correctAnswer": "(0.8, 0.6, 0.4)",
+        "explanation": "C = 1 − R, M = 1 − G and Y = 1 − B."
       },
       {
-        "question": "Which situation illustrates Histogram equalization?",
+        "question": "Why is black ink added to form the CMYK model?",
         "options": [
-          "A washed-out X-ray is remapped so its gray levels occupy the full 0 to 255 display range.",
-          "A 3 by 3 blur replaces every pixel by a combination of itself and the eight surrounding pixels.",
-          "A 3 by 3 box kernel holds the weight 1/9 in every cell for a mean filter.",
-          "A 3 by 3 mean filter softens grain in a portrait and also softens eyelash edges."
+          "Monitors can only show black by using a fourth gun",
+          "Black ink is needed to make yellow look brighter",
+          "Mixing C, M and Y gives a poor, muddy black",
+          "It turns the pigment model into an additive model"
         ],
-        "correctAnswer": "A washed-out X-ray is remapped so its gray levels occupy the full 0 to 255 display range.",
-        "explanation": "The cumulative distribution is used as the mapping, which flattens the histogram as much as discrete levels allow."
+        "correctAnswer": "Mixing C, M and Y gives a poor, muddy black",
+        "explanation": "A separate black gives a pure black and also saves coloured ink."
       },
       {
-        "question": "Which situation illustrates Spatial filter?",
+        "question": "A normalized RGB pixel is (0.2, 0.4, 0.6). What is its HSI intensity I?",
         "options": [
-          "A sigma of 1.5 pixels blurs camera grain before a Canny detector runs on a road photo.",
-          "A 3 by 3 blur replaces every pixel by a combination of itself and the eight surrounding pixels.",
-          "A 3 by 3 box kernel holds the weight 1/9 in every cell for a mean filter.",
-          "A 3 by 3 mean filter softens grain in a portrait and also softens eyelash edges."
+          "0.5",
+          "0.4",
+          "0.6",
+          "0.2"
         ],
-        "correctAnswer": "A 3 by 3 blur replaces every pixel by a combination of itself and the eight surrounding pixels.",
-        "explanation": "The filter mask visits each location and combines the pixels under the mask to form the output."
+        "correctAnswer": "0.4",
+        "explanation": "I = (R + G + B)/3 = 1.2/3 = 0.4."
       },
       {
-        "question": "Which situation illustrates Convolution kernel?",
+        "question": "For an RGB pixel (0.5, 0.25, 0.75), what is the HSI saturation S?",
         "options": [
-          "Isolated white specks on a scanned page disappear after a 3 by 3 median filter, while edges stay sharp.",
-          "A sigma of 1.5 pixels blurs camera grain before a Canny detector runs on a road photo.",
-          "A 3 by 3 box kernel holds the weight 1/9 in every cell for a mean filter.",
-          "A 3 by 3 mean filter softens grain in a portrait and also softens eyelash edges."
+          "0.75",
+          "0.25",
+          "0.33",
+          "0.5"
         ],
-        "correctAnswer": "A 3 by 3 box kernel holds the weight 1/9 in every cell for a mean filter.",
-        "explanation": "Each output is a weighted sum of neighbors, and those weights are the kernel entries."
+        "correctAnswer": "0.5",
+        "explanation": "S = 1 − 3·min/(R + G + B) = 1 − 0.75/1.5 = 0.5."
       },
       {
-        "question": "Which situation illustrates Mean filter?",
+        "question": "What is intensity slicing in pseudocolour processing?",
         "options": [
-          "Isolated white specks on a scanned page disappear after a 3 by 3 median filter, while edges stay sharp.",
-          "A 3 by 3 mean filter softens grain in a portrait and also softens eyelash edges.",
-          "Sobel Gx on a building photo responds strongly to vertical window edges.",
-          "A sigma of 1.5 pixels blurs camera grain before a Canny detector runs on a road photo."
+          "Assigning colours to ranges of gray levels",
+          "Splitting an RGB image into three planes",
+          "Cutting an image into square blocks",
+          "Removing colour to leave a gray image"
         ],
-        "correctAnswer": "A 3 by 3 mean filter softens grain in a portrait and also softens eyelash edges.",
-        "explanation": "Equal weights average the window, which reduces random fluctuations but also blurs edges."
+        "correctAnswer": "Assigning colours to ranges of gray levels",
+        "explanation": "Each intensity interval gets its own colour, which makes differences easier to see."
       },
       {
-        "question": "Which situation illustrates Gaussian filter?",
+        "question": "A user wants to improve contrast of a colour image without shifting hues. Which approach is best?",
         "options": [
-          "A Prewitt vertical kernel uses -1, 0, 1 on each of its three rows to mark vertical edges.",
-          "Isolated white specks on a scanned page disappear after a 3 by 3 median filter, while edges stay sharp.",
-          "Sobel Gx on a building photo responds strongly to vertical window edges.",
-          "A sigma of 1.5 pixels blurs camera grain before a Canny detector runs on a road photo."
+          "Equalize the R, G and B histograms independently",
+          "Equalize only the hue component in HSI space",
+          "Equalize only the red component in RGB space",
+          "Equalize only the intensity component in HSI space"
         ],
-        "correctAnswer": "A sigma of 1.5 pixels blurs camera grain before a Canny detector runs on a road photo.",
-        "explanation": "The Gaussian weights decay with distance, which smooths noise while blurring edges less harshly than a box average."
+        "correctAnswer": "Equalize only the intensity component in HSI space",
+        "explanation": "Changing intensity alone keeps hue unchanged. Independent RGB equalization can create false colours."
+      },
+      {
+        "question": "Taking colour complements of a colour image is the counterpart of which grayscale operation?",
+        "options": [
+          "Computing the image histogram",
+          "Forming the image negative",
+          "Applying a lowpass filter",
+          "Slicing into bit planes"
+        ],
+        "correctAnswer": "Forming the image negative",
+        "explanation": "Complements replace each hue with the opposite one, just as a negative reverses intensities."
+      },
+      {
+        "question": "Which colour model is designed to be device independent and roughly perceptually uniform?",
+        "options": [
+          "CMY",
+          "CIE L*a*b*",
+          "RGB",
+          "CMYK"
+        ],
+        "correctAnswer": "CIE L*a*b*",
+        "explanation": "In L*a*b*, equal numerical differences correspond to roughly equal perceived differences."
+      },
+      {
+        "question": "To find pixels of a certain red in an RGB image, which method is natural?",
+        "options": [
+          "Keep pixels within a set distance of the mean red vector",
+          "Keep pixels that lie on a strong edge in the gray image",
+          "Keep pixels whose blue value is greater than their red value",
+          "Keep pixels whose HSI saturation is close to zero"
+        ],
+        "correctAnswer": "Keep pixels within a set distance of the mean red vector",
+        "explanation": "Segmentation in RGB space measures the distance of each colour vector from a representative colour."
+      },
+      {
+        "question": "Why is the gradient of a colour image best computed with a vector method when accuracy matters?",
+        "options": [
+          "The vector method needs no derivatives of pixel values",
+          "Channel gradients can be computed only in the HSI model",
+          "Colour images cannot be differentiated one channel at a time",
+          "Separate channel gradients can miss how the channels combine"
+        ],
+        "correctAnswer": "Separate channel gradients can miss how the channels combine",
+        "explanation": "Adding per-channel gradients can give the same result for edges that differ in the joint colour direction."
+      },
+      {
+        "question": "Noise is added to each RGB channel and the image is converted to HSI. Which components usually look much noisier than the intensity?",
+        "options": [
+          "Only the intensity",
+          "Only the red plane",
+          "None, noise vanishes",
+          "Hue and saturation"
+        ],
+        "correctAnswer": "Hue and saturation",
+        "explanation": "The nonlinear conversion amplifies noise in hue and saturation, while averaging in I reduces it."
       }
     ],
     "7": [
       {
-        "question": "Which situation illustrates Median filter?",
+        "question": "In a linear transform, what does each transform coefficient measure?",
         "options": [
-          "A Prewitt vertical kernel uses -1, 0, 1 on each of its three rows to mark vertical edges.",
-          "Sobel Gx on a building photo responds strongly to vertical window edges.",
-          "Isolated white specks on a scanned page disappear after a 3 by 3 median filter, while edges stay sharp.",
-          "A 4-neighbor Laplacian lights up isolated bright dots in a star-field image more than smooth ramps."
+          "The distance between two neighbouring pixel rows",
+          "The inner product of the image with one basis function",
+          "The number of pixels that share one intensity value",
+          "The largest pixel value found inside one image block"
         ],
-        "correctAnswer": "Isolated white specks on a scanned page disappear after a 3 by 3 median filter, while edges stay sharp.",
-        "explanation": "The median rejects extreme spikes that would pull an average, which is why it removes salt-and-pepper noise."
+        "correctAnswer": "The inner product of the image with one basis function",
+        "explanation": "A coefficient shows how strongly a particular basis function is present in the image."
       },
       {
-        "question": "Which situation illustrates Sobel operator?",
+        "question": "A is a real orthogonal transformation matrix. What is its inverse?",
         "options": [
-          "Sobel Gx on a building photo responds strongly to vertical window edges.",
-          "A lane-keeping camera marks the white painted lines where asphalt brightness jumps.",
-          "A 4-neighbor Laplacian lights up isolated bright dots in a star-field image more than smooth ramps.",
-          "A Prewitt vertical kernel uses -1, 0, 1 on each of its three rows to mark vertical edges."
+          "Itself squared",
+          "Its determinant",
+          "Its transpose",
+          "Its negative"
         ],
-        "correctAnswer": "Sobel Gx on a building photo responds strongly to vertical window edges.",
-        "explanation": "The classic Sobel kernels place a 2 at the center of the differencing row or column and 1s beside it."
+        "correctAnswer": "Its transpose",
+        "explanation": "For a real orthogonal matrix A·A^T = I. In the complex unitary case the conjugate transpose is used."
       },
       {
-        "question": "Which situation illustrates Prewitt operator?",
+        "question": "The 2-point vector (5, 3) is transformed by the matrix (1/√2)·[1 1; 1 −1]. What is the result?",
         "options": [
-          "A parts inspector smooths a photo, thins gradient ridges, and keeps strong edges that connect to weaker ones.",
-          "A lane-keeping camera marks the white painted lines where asphalt brightness jumps.",
-          "A Prewitt vertical kernel uses -1, 0, 1 on each of its three rows to mark vertical edges.",
-          "A 4-neighbor Laplacian lights up isolated bright dots in a star-field image more than smooth ramps."
+          "(8/√2, 2/√2)",
+          "(4, 1)",
+          "(8, 2)",
+          "(2/√2, 8/√2)"
         ],
-        "correctAnswer": "A Prewitt vertical kernel uses -1, 0, 1 on each of its three rows to mark vertical edges.",
-        "explanation": "Prewitt smoothing coefficients are all 1, unlike Sobel coefficients that emphasize the center."
+        "correctAnswer": "(8/√2, 2/√2)",
+        "explanation": "The first coefficient is (5 + 3)/√2 and the second is (5 − 3)/√2."
       },
       {
-        "question": "Which situation illustrates Laplacian operator?",
+        "question": "A 2 × 2 image with all pixels equal to 4 is transformed by the orthonormal 2 × 2 Walsh-Hadamard transform. What is the result?",
         "options": [
-          "A document scan sets every pixel above 128 to white and every darker pixel to black.",
-          "A 4-neighbor Laplacian lights up isolated bright dots in a star-field image more than smooth ramps.",
-          "A parts inspector smooths a photo, thins gradient ridges, and keeps strong edges that connect to weaker ones.",
-          "A lane-keeping camera marks the white painted lines where asphalt brightness jumps."
+          "[16 0; 0 0]",
+          "[4 4; 4 4]",
+          "[2 2; 2 2]",
+          "[8 0; 0 0]"
         ],
-        "correctAnswer": "A 4-neighbor Laplacian lights up isolated bright dots in a star-field image more than smooth ramps.",
-        "explanation": "The Laplacian approximates the sum of second derivatives and changes sign across an edge."
+        "correctAnswer": "[8 0; 0 0]",
+        "explanation": "T = A F A^T puts all the energy in one coefficient: 8² = 4 × 4² = 64."
       },
       {
-        "question": "Which situation illustrates Edge detection?",
+        "question": "What is the kernel of the discrete Hartley transform based on?",
         "options": [
-          "A barcode photo receives an automatic threshold from its histogram without a person picking the cutoff.",
-          "A parts inspector smooths a photo, thins gradient ridges, and keeps strong edges that connect to weaker ones.",
-          "A lane-keeping camera marks the white painted lines where asphalt brightness jumps.",
-          "A document scan sets every pixel above 128 to white and every darker pixel to black."
+          "Only the values +1 and −1",
+          "The sum of a cosine and a sine term",
+          "A single square pulse at each position",
+          "A complex exponential with two parts"
         ],
-        "correctAnswer": "A lane-keeping camera marks the white painted lines where asphalt brightness jumps.",
-        "explanation": "Boundaries produce large gradients or Laplacian zero crossings, which edge detectors are built to locate."
+        "correctAnswer": "The sum of a cosine and a sine term",
+        "explanation": "The cas function, cos θ + sin θ, gives real coefficients for real input."
       },
       {
-        "question": "Which situation illustrates Canny edge detector?",
+        "question": "Why is the DCT popular for block-based image compression?",
         "options": [
-          "A document scan sets every pixel above 128 to white and every darker pixel to black.",
-          "A medical tool separates a tumor region from surrounding tissue in an MRI slice.",
-          "A parts inspector smooths a photo, thins gradient ridges, and keeps strong edges that connect to weaker ones.",
-          "A barcode photo receives an automatic threshold from its histogram without a person picking the cutoff."
+          "It produces complex values that are easy to discard",
+          "It needs no arithmetic apart from counting pixels",
+          "It packs most of the energy into a few coefficients",
+          "It makes all coefficients equal to plus or minus one"
         ],
-        "correctAnswer": "A parts inspector smooths a photo, thins gradient ridges, and keeps strong edges that connect to weaker ones.",
-        "explanation": "Canny combines Gaussian smoothing, gradient magnitude, non-maximum suppression, and hysteresis thresholding."
+        "correctAnswer": "It packs most of the energy into a few coefficients",
+        "explanation": "Good energy compaction means many small coefficients can be dropped with little visible error."
       },
       {
-        "question": "Which situation illustrates Thresholding?",
+        "question": "Compared with the DFT, why does the DCT give less obvious block boundary effects?",
         "options": [
-          "A seed inside a liver on a CT slice recruits adjacent pixels whose intensities stay within 10 levels.",
-          "A document scan sets every pixel above 128 to white and every darker pixel to black.",
-          "A barcode photo receives an automatic threshold from its histogram without a person picking the cutoff.",
-          "A medical tool separates a tumor region from surrounding tissue in an MRI slice."
+          "Its implied periodic extension is even, so it avoids jumps",
+          "Its basis functions are random noise patterns in each block",
+          "It removes all high frequencies before doing the transform",
+          "It uses larger blocks than the DFT is able to process"
         ],
-        "correctAnswer": "A document scan sets every pixel above 128 to white and every darker pixel to black.",
-        "explanation": "Pixels on one side of the cutoff become foreground and pixels on the other side become background."
+        "correctAnswer": "Its implied periodic extension is even, so it avoids jumps",
+        "explanation": "Mirrored extension removes the discontinuities that periodic repetition would create at block edges."
       },
       {
-        "question": "Which situation illustrates Otsu method?",
+        "question": "Which values appear in the basis functions of the Walsh-Hadamard transform, apart from the scale factor?",
         "options": [
-          "A seed inside a liver on a CT slice recruits adjacent pixels whose intensities stay within 10 levels.",
-          "A barcode photo receives an automatic threshold from its histogram without a person picking the cutoff.",
-          "A medical tool separates a tumor region from surrounding tissue in an MRI slice.",
-          "A PNG of a logo opens to the same pixel values that were saved."
+          "0 and 1",
+          "Gaussian weights",
+          "Sines and cosines",
+          "+1 and −1"
         ],
-        "correctAnswer": "A barcode photo receives an automatic threshold from its histogram without a person picking the cutoff.",
-        "explanation": "Otsu searches thresholds and keeps the one with the largest between-class variance of the histogram."
+        "correctAnswer": "+1 and −1",
+        "explanation": "This makes the transform very cheap to compute."
       },
       {
-        "question": "Which situation illustrates Segmentation?",
+        "question": "What is the main special feature of the slant transform?",
         "options": [
-          "A medical tool separates a tumor region from surrounding tissue in an MRI slice.",
-          "A PNG of a logo opens to the same pixel values that were saved.",
-          "A vacation JPEG is much smaller than the raw capture, and fine fabric texture does not return exactly.",
-          "A seed inside a liver on a CT slice recruits adjacent pixels whose intensities stay within 10 levels."
+          "It has a basis function that represents linear intensity changes",
+          "It can only be applied to images that have a tilted object",
+          "It produces coefficients that do not depend on the image",
+          "It has basis functions that are all zero except at one pixel"
         ],
-        "correctAnswer": "A medical tool separates a tumor region from surrounding tissue in an MRI slice.",
-        "explanation": "The goal is a meaningful partition of the pixels, not merely an enhanced version of the same picture."
+        "correctAnswer": "It has a basis function that represents linear intensity changes",
+        "explanation": "A sawtooth basis vector matches gradual ramps in intensity."
       },
       {
-        "question": "Which situation illustrates Region growing?",
+        "question": "In one level of a 2-D fast wavelet transform, how many subimages are produced?",
         "options": [
-          "A PNG of a logo opens to the same pixel values that were saved.",
-          "A seed inside a liver on a CT slice recruits adjacent pixels whose intensities stay within 10 levels.",
-          "A vacation JPEG is much smaller than the raw capture, and fine fabric texture does not return exactly.",
-          "A camera saves an 8 by 8 block transform of a sky photo and the file is labeled JPEG."
+          "Two",
+          "Three",
+          "Eight",
+          "Four"
         ],
-        "correctAnswer": "A seed inside a liver on a CT slice recruits adjacent pixels whose intensities stay within 10 levels.",
-        "explanation": "Growth expands each seed only into neighbors that satisfy the homogeneity criterion."
+        "correctAnswer": "Four",
+        "explanation": "There is one approximation and three detail subimages: horizontal, vertical and diagonal."
+      },
+      {
+        "question": "In a fast wavelet transform filter bank, what follows the lowpass and highpass filtering in the forward direction?",
+        "options": [
+          "Huffman coding",
+          "Median filtering",
+          "Downsampling by 2",
+          "Upsampling by 2"
+        ],
+        "correctAnswer": "Downsampling by 2",
+        "explanation": "Each branch keeps every second sample, so the total number of values is unchanged."
+      },
+      {
+        "question": "The next level of an ordinary wavelet decomposition is applied to which output?",
+        "options": [
+          "The diagonal detail coefficients",
+          "The approximation coefficients",
+          "All four subimages equally",
+          "The original image again"
+        ],
+        "correctAnswer": "The approximation coefficients",
+        "explanation": "Only the lowpass result is split further. Wavelet packets relax this."
+      },
+      {
+        "question": "Using the orthonormal Haar filters on the signal 6, 2, 8, 8, what are the two detail coefficients of the first level (first sample minus second)?",
+        "options": [
+          "4/√2 and 0",
+          "4 and 8",
+          "8/√2 and 16/√2",
+          "2/√2 and 8/√2"
+        ],
+        "correctAnswer": "4/√2 and 0",
+        "explanation": "The details are (6 − 2)/√2 = 4/√2 and (8 − 8)/√2 = 0."
+      },
+      {
+        "question": "What can wavelet transforms show that the Fourier transform does not show directly?",
+        "options": [
+          "The total energy contained in the complete signal",
+          "The average value of the whole signal over its length",
+          "Which frequencies are present somewhere in the signal",
+          "Roughly where in the signal each frequency band occurs"
+        ],
+        "correctAnswer": "Roughly where in the signal each frequency band occurs",
+        "explanation": "Wavelet basis functions are short, so they localize information in position as well as frequency."
+      },
+      {
+        "question": "A simple way to reduce noise with wavelets is to do what before the inverse transform?",
+        "options": [
+          "Delete all the approximation coefficients",
+          "Threshold the small detail coefficients",
+          "Double every coefficient in every subband",
+          "Reorder the coefficients from small to large"
+        ],
+        "correctAnswer": "Threshold the small detail coefficients",
+        "explanation": "Noise spreads into many small detail values, while important edges give large ones."
       }
     ],
     "8": [
       {
-        "question": "Which situation illustrates Lossless compression?",
+        "question": "A 6 MB image is compressed to 1.5 MB. What are the compression ratio C and the relative data redundancy R?",
         "options": [
-          "A camera saves an 8 by 8 block transform of a sky photo and the file is labeled JPEG.",
-          "A vacation JPEG is much smaller than the raw capture, and fine fabric texture does not return exactly.",
-          "A PNG of a logo opens to the same pixel values that were saved.",
-          "A binary fax line of 200 white pixels is stored as white times 200 instead of 200 separate bits."
+          "C = 0.25 and R = 4",
+          "C = 4.5 and R = 0.78",
+          "C = 4 and R = 0.25",
+          "C = 4 and R = 0.75"
         ],
-        "correctAnswer": "A PNG of a logo opens to the same pixel values that were saved.",
-        "explanation": "The mapping is reversible, so decoding reproduces the identical pixel array."
+        "correctAnswer": "C = 4 and R = 0.75",
+        "explanation": "C = 6/1.5 = 4 and R = 1 − 1/C = 0.75."
       },
       {
-        "question": "Which situation illustrates Lossy compression?",
+        "question": "A source has three symbols with probabilities 0.5, 0.25 and 0.25. What is its entropy?",
         "options": [
-          "A camera saves an 8 by 8 block transform of a sky photo and the file is labeled JPEG.",
-          "A pure red pixel is stored as full red with green and blue at zero.",
-          "A binary fax line of 200 white pixels is stored as white times 200 instead of 200 separate bits.",
-          "A vacation JPEG is much smaller than the raw capture, and fine fabric texture does not return exactly."
+          "1 bit per symbol",
+          "1.5 bits per symbol",
+          "2 bits per symbol",
+          "1.75 bits per symbol"
         ],
-        "correctAnswer": "A vacation JPEG is much smaller than the raw capture, and fine fabric texture does not return exactly.",
-        "explanation": "The discarded detail, often high-frequency coefficients, is not recoverable from the compressed file."
+        "correctAnswer": "1.5 bits per symbol",
+        "explanation": "H = 0.5×1 + 0.25×2 + 0.25×2 = 1.5 bits."
       },
       {
-        "question": "Which situation illustrates JPEG?",
+        "question": "Symbols have probabilities 0.4, 0.3, 0.2 and 0.1. What is the average length of a Huffman code for them?",
         "options": [
-          "A camera saves an 8 by 8 block transform of a sky photo and the file is labeled JPEG.",
-          "A binary fax line of 200 white pixels is stored as white times 200 instead of 200 separate bits.",
-          "An artist lowers saturation to make a sunset paler without changing the orange hue.",
-          "A pure red pixel is stored as full red with green and blue at zero."
+          "1.9 bits",
+          "1.6 bits",
+          "2.0 bits",
+          "2.5 bits"
         ],
-        "correctAnswer": "A camera saves an 8 by 8 block transform of a sky photo and the file is labeled JPEG.",
-        "explanation": "Quantization of DCT coefficients is the lossy step, and the remaining symbols are then entropy coded."
+        "correctAnswer": "1.9 bits",
+        "explanation": "The code lengths are 1, 2, 3 and 3, so the average is 0.4 + 0.6 + 0.6 + 0.3 = 1.9."
       },
       {
-        "question": "Which situation illustrates Run-length encoding?",
+        "question": "What is the Golomb code G4(9), using ones ended by a zero for the unary quotient?",
         "options": [
-          "An artist lowers saturation to make a sunset paler without changing the orange hue.",
-          "A video frame keeps full-resolution Y and lower-resolution Cb and Cr before encoding.",
-          "A pure red pixel is stored as full red with green and blue at zero.",
-          "A binary fax line of 200 white pixels is stored as white times 200 instead of 200 separate bits."
+          "11010",
+          "1001",
+          "00101",
+          "11001"
         ],
-        "correctAnswer": "A binary fax line of 200 white pixels is stored as white times 200 instead of 200 separate bits.",
-        "explanation": "Long constant stretches are cheaper to store as a value and a length than as repeated samples."
+        "correctAnswer": "11001",
+        "explanation": "9 = 2×4 + 1. The quotient 2 is coded 110 and the remainder 1 as 01."
       },
       {
-        "question": "Which situation illustrates RGB color model?",
+        "question": "An image has large areas of constant intensity along each row. Which simple method exploits this directly?",
         "options": [
-          "A scanned page shows random black and white dots that were not on the paper.",
-          "A pure red pixel is stored as full red with green and blue at zero.",
-          "A video frame keeps full-resolution Y and lower-resolution Cb and Cr before encoding.",
-          "An artist lowers saturation to make a sunset paler without changing the orange hue."
+          "Delta watermarking",
+          "Run-length coding",
+          "Zonal coding",
+          "Gray-level slicing"
         ],
-        "correctAnswer": "A pure red pixel is stored as full red with green and blue at zero.",
-        "explanation": "Displays mix red, green, and blue light, so this model matches additive color hardware."
+        "correctAnswer": "Run-length coding",
+        "explanation": "A run of equal pixels is stored as one value and a length."
       },
       {
-        "question": "Which situation illustrates HSV color model?",
+        "question": "What is a key property of LZW coding?",
         "options": [
-          "An artist lowers saturation to make a sunset paler without changing the orange hue.",
-          "A low-light photo shows fine grain on a gray wall, with most errors small and few errors large.",
-          "A video frame keeps full-resolution Y and lower-resolution Cb and Cr before encoding.",
-          "A scanned page shows random black and white dots that were not on the paper."
+          "It needs the symbol probabilities in advance",
+          "It discards detail that the eye cannot see",
+          "It builds a dictionary while it reads the data",
+          "It transforms each block with a cosine basis"
         ],
-        "correctAnswer": "An artist lowers saturation to make a sunset paler without changing the orange hue.",
-        "explanation": "Hue names the color, saturation names its vividness, and value names its brightness, so they can be edited separately."
+        "correctAnswer": "It builds a dictionary while it reads the data",
+        "explanation": "Fixed-length codes stand for sequences that are added to the dictionary during coding."
       },
       {
-        "question": "Which situation illustrates YCbCr?",
+        "question": "How does arithmetic coding differ from Huffman coding?",
         "options": [
-          "A video frame keeps full-resolution Y and lower-resolution Cb and Cr before encoding.",
-          "A binary letter thins when a 3 by 3 square must fit entirely on the ink.",
-          "A low-light photo shows fine grain on a gray wall, with most errors small and few errors large.",
-          "A scanned page shows random black and white dots that were not on the paper."
+          "It is always lossy because it rounds the pixel values",
+          "It can only compress images with two gray levels",
+          "It gives each symbol its own whole number of bits",
+          "It codes a whole message as one number in an interval"
         ],
-        "correctAnswer": "A video frame keeps full-resolution Y and lower-resolution Cb and Cr before encoding.",
-        "explanation": "Luma carries brightness detail, while the chroma channels can be stored more coarsely for compression."
+        "correctAnswer": "It codes a whole message as one number in an interval",
+        "explanation": "There is no one-to-one match between source symbols and code words."
       },
       {
-        "question": "Which situation illustrates Salt-and-pepper noise?",
+        "question": "In JPEG baseline coding, which step is the main source of information loss?",
         "options": [
-          "A binary letter thins when a 3 by 3 square must fit entirely on the ink.",
-          "A broken white road line becomes continuous after dilation with a short horizontal element.",
-          "A low-light photo shows fine grain on a gray wall, with most errors small and few errors large.",
-          "A scanned page shows random black and white dots that were not on the paper."
+          "Zigzag reordering of the coefficients",
+          "Huffman coding of the coefficient symbols",
+          "Quantization of the transform coefficients",
+          "Differential coding of the DC terms"
         ],
-        "correctAnswer": "A scanned page shows random black and white dots that were not on the paper.",
-        "explanation": "The corrupted pixels are spikes at black or white, scattered among otherwise unchanged pixels."
+        "correctAnswer": "Quantization of the transform coefficients",
+        "explanation": "Dividing by the step sizes and rounding cannot be undone exactly. The other steps are reversible."
       },
       {
-        "question": "Which situation illustrates Gaussian noise?",
+        "question": "Why are DCT coefficients read in a zigzag order?",
         "options": [
-          "A binary letter thins when a 3 by 3 square must fit entirely on the ink.",
-          "A broken white road line becomes continuous after dilation with a short horizontal element.",
-          "A low-light photo shows fine grain on a gray wall, with most errors small and few errors large.",
-          "Tiny bright dust spots vanish from a binary micrograph while large cells remain after opening."
+          "To group the many zero high-frequency values into long runs",
+          "To spread the low-frequency values evenly through the block",
+          "To convert the coefficients back into pixel intensities",
+          "To make the inverse transform unnecessary in the decoder"
         ],
-        "correctAnswer": "A low-light photo shows fine grain on a gray wall, with most errors small and few errors large.",
-        "explanation": "The noise is added to the true intensity and the additions cluster near zero in a Gaussian shape."
+        "correctAnswer": "To group the many zero high-frequency values into long runs",
+        "explanation": "Ordering by increasing frequency puts zeros together, which run-length coding handles well."
       },
       {
-        "question": "Which situation illustrates Erosion?",
+        "question": "Gray code is used in bit-plane coding. What is the 8-bit Gray code of 127 and of 128?",
         "options": [
-          "Tiny bright dust spots vanish from a binary micrograph while large cells remain after opening.",
-          "Small black pinholes inside a white character disappear after closing with a 3 by 3 element.",
-          "A binary letter thins when a 3 by 3 square must fit entirely on the ink.",
-          "A broken white road line becomes continuous after dilation with a short horizontal element."
+          "01111111 and 10000000",
+          "01000000 and 11000000",
+          "01000000 and 10000000",
+          "00111111 and 11000000"
         ],
-        "correctAnswer": "A binary letter thins when a 3 by 3 square must fit entirely on the ink.",
-        "explanation": "The structuring element must be covered by foreground, so boundaries shrink and small objects can vanish."
+        "correctAnswer": "01000000 and 11000000",
+        "explanation": "Each Gray bit is the XOR of adjacent binary bits. The two codes differ in only one bit."
+      },
+      {
+        "question": "In lossless predictive coding, what is actually encoded?",
+        "options": [
+          "The full value of every pixel without any change",
+          "The Fourier phase of each separate image row",
+          "Only the pixels that are brighter than the average",
+          "The difference between each pixel and its prediction"
+        ],
+        "correctAnswer": "The difference between each pixel and its prediction",
+        "explanation": "Prediction errors are small and clustered around zero, so they code in fewer bits."
+      },
+      {
+        "question": "In video coding, what does motion compensation do?",
+        "options": [
+          "Codes each frame with no reference to any other frame",
+          "Removes the camera shake by blurring every single frame",
+          "Predicts a block from a displaced block in another frame",
+          "Drops all colour information from the moving objects"
+        ],
+        "correctAnswer": "Predicts a block from a displaced block in another frame",
+        "explanation": "A motion vector gives the displacement, and only the residual is coded."
+      },
+      {
+        "question": "Which fidelity criterion is objective?",
+        "options": [
+          "Root mean square error",
+          "A panel of viewers' ratings",
+          "A side-by-side preference",
+          "An \"excellent to poor\" scale"
+        ],
+        "correctAnswer": "Root mean square error",
+        "explanation": "It is computed directly from the original and decompressed pixel values."
+      },
+      {
+        "question": "JPEG-2000 is based mainly on which transform?",
+        "options": [
+          "Discrete wavelet transform",
+          "Discrete Fourier transform",
+          "Discrete Hartley transform",
+          "Walsh-Hadamard transform"
+        ],
+        "correctAnswer": "Discrete wavelet transform",
+        "explanation": "JPEG-2000 uses wavelet coding, while the original JPEG uses the block DCT."
+      },
+      {
+        "question": "An owner wants a hidden mark that reveals any change made to an image. What kind of watermark is needed?",
+        "options": [
+          "A robust invisible watermark",
+          "A fragile invisible watermark",
+          "A robust visible watermark",
+          "A fragile visible watermark"
+        ],
+        "correctAnswer": "A fragile invisible watermark",
+        "explanation": "A fragile mark is destroyed by modification, so its damage signals tampering."
       }
     ],
     "9": [
       {
-        "question": "Which situation illustrates Dilation?",
+        "question": "A solid 6 × 8 rectangle of foreground pixels is eroded by a 3 × 3 square with its origin at the centre. What remains?",
         "options": [
-          "A broken white road line becomes continuous after dilation with a short horizontal element.",
-          "Tiny bright dust spots vanish from a binary micrograph while large cells remain after opening.",
-          "Small black pinholes inside a white character disappear after closing with a 3 by 3 element.",
-          "Two separate coins in a binary photo form two connected components if their pixels do not touch."
+          "An 8 × 10 rectangle",
+          "A 4 × 6 rectangle",
+          "A 5 × 7 rectangle",
+          "A 3 × 5 rectangle"
         ],
-        "correctAnswer": "A broken white road line becomes continuous after dilation with a short horizontal element.",
-        "explanation": "Any overlap with foreground turns the pixel on, so objects grow and small gaps can close."
+        "correctAnswer": "A 4 × 6 rectangle",
+        "explanation": "Erosion removes a one-pixel layer on every side."
       },
       {
-        "question": "Which situation illustrates Morphological opening?",
+        "question": "A solid 4 × 5 rectangle is dilated by a 3 × 3 square with its origin at the centre. How many foreground pixels result?",
         "options": [
-          "Two separate coins in a binary photo form two connected components if their pixels do not touch.",
-          "Small black pinholes inside a white character disappear after closing with a 3 by 3 element.",
-          "A thresholded signature scan stores ink as 1 and paper as 0.",
-          "Tiny bright dust spots vanish from a binary micrograph while large cells remain after opening."
+          "20",
+          "30",
+          "42",
+          "56"
         ],
-        "correctAnswer": "Tiny bright dust spots vanish from a binary micrograph while large cells remain after opening.",
-        "explanation": "Erosion deletes objects smaller than the structuring element, and the following dilation restores the surviving shapes roughly to size."
+        "correctAnswer": "42",
+        "explanation": "One layer is added on every side, giving 6 × 7 = 42 pixels."
       },
       {
-        "question": "Which situation illustrates Morphological closing?",
+        "question": "What is the opening of set A by structuring element B?",
         "options": [
-          "A thresholded signature scan stores ink as 1 and paper as 0.",
-          "Pixel values cramped between 40 and 90 are linearly mapped onto 0 through 255 for a clearer scan.",
-          "Two separate coins in a binary photo form two connected components if their pixels do not touch.",
-          "Small black pinholes inside a white character disappear after closing with a 3 by 3 element."
+          "Two erosions by B, one after the other",
+          "Erosion by B followed by dilation by B",
+          "The union of A with its erosion by B",
+          "Dilation by B followed by erosion by B"
         ],
-        "correctAnswer": "Small black pinholes inside a white character disappear after closing with a 3 by 3 element.",
-        "explanation": "Dilation fills gaps and holes smaller than the structuring element, and the following erosion shrinks the outline back."
+        "correctAnswer": "Erosion by B followed by dilation by B",
+        "explanation": "Opening erodes first and then dilates. Closing does the reverse order."
       },
       {
-        "question": "Which situation illustrates Connected component?",
+        "question": "Which operation is most suitable for filling narrow breaks and small holes in an object?",
         "options": [
-          "A thresholded signature scan stores ink as 1 and paper as 0.",
-          "A diagonal crack is treated as connected because corner-touching pixels count as neighbors.",
-          "Pixel values cramped between 40 and 90 are linearly mapped onto 0 through 255 for a clearer scan.",
-          "Two separate coins in a binary photo form two connected components if their pixels do not touch."
+          "Opening",
+          "Thinning",
+          "Erosion",
+          "Closing"
         ],
-        "correctAnswer": "Two separate coins in a binary photo form two connected components if their pixels do not touch.",
-        "explanation": "Connectivity joins neighbors, and maximality means the set is not part of a larger connected set."
+        "correctAnswer": "Closing",
+        "explanation": "Closing fuses narrow gaps and fills small holes while roughly keeping object size."
       },
       {
-        "question": "Which situation illustrates Binary image?",
+        "question": "Which expression extracts the boundary of a set A using a small structuring element B?",
         "options": [
-          "A thresholded signature scan stores ink as 1 and paper as 0.",
-          "A diagonal crack is treated as connected because corner-touching pixels count as neighbors.",
-          "Pixel values cramped between 40 and 90 are linearly mapped onto 0 through 255 for a clearer scan.",
-          "Along a black-to-white step, the gradient magnitude peaks on the step and is near zero on flat areas."
+          "The erosion of A minus A itself",
+          "The union of A and its erosion",
+          "A minus the erosion of A by B",
+          "A minus the dilation of A by B"
         ],
-        "correctAnswer": "A thresholded signature scan stores ink as 1 and paper as 0.",
-        "explanation": "Two labels are enough after a decision such as thresholding, so each pixel is on or off."
+        "correctAnswer": "A minus the erosion of A by B",
+        "explanation": "Erosion shrinks the object, and subtracting it from A leaves the outer layer."
       },
       {
-        "question": "Which situation illustrates Contrast stretching?",
+        "question": "What is the hit-or-miss transform mainly used for?",
         "options": [
-          "A portrait adds 0.6 times the difference between the photo and its Gaussian blur, so hair edges look crisper.",
-          "Along a black-to-white step, the gradient magnitude peaks on the step and is near zero on flat areas.",
-          "Pixel values cramped between 40 and 90 are linearly mapped onto 0 through 255 for a clearer scan.",
-          "A diagonal crack is treated as connected because corner-touching pixels count as neighbors."
+          "Changing the number of intensity levels in a gray image",
+          "Computing the frequency spectrum of a binary object",
+          "Smoothing Gaussian noise in a continuous-tone photograph",
+          "Finding a given local pattern of foreground and background"
         ],
-        "correctAnswer": "Pixel values cramped between 40 and 90 are linearly mapped onto 0 through 255 for a clearer scan.",
-        "explanation": "The mapping is a straight line from the chosen low and high input levels to the full output range."
+        "correctAnswer": "Finding a given local pattern of foreground and background",
+        "explanation": "The structuring element states which pixels must be foreground, background or either."
       },
       {
-        "question": "Which situation illustrates 8-neighborhood?",
+        "question": "In hole filling by conditional dilation, why is each dilation intersected with the complement of the image?",
         "options": [
-          "A diagonal crack is treated as connected because corner-touching pixels count as neighbors.",
-          "A portrait adds 0.6 times the difference between the photo and its Gaussian blur, so hair edges look crisper.",
-          "A thick bright band along a roof edge is reduced to a one-pixel-wide ridge before hysteresis.",
-          "Along a black-to-white step, the gradient magnitude peaks on the step and is near zero on flat areas."
+          "To stop the growth from crossing the object boundary",
+          "To turn the binary image into a grayscale image",
+          "To remove the starting point from the final result",
+          "To make the structuring element larger at each step"
         ],
-        "correctAnswer": "A diagonal crack is treated as connected because corner-touching pixels count as neighbors.",
-        "explanation": "Both edge-adjacent and corner-adjacent pixels are included, which is 8-connectivity."
+        "correctAnswer": "To stop the growth from crossing the object boundary",
+        "explanation": "Without this mask the repeated dilation would spread over the whole image."
       },
       {
-        "question": "Which situation illustrates Gradient magnitude?",
+        "question": "In morphological reconstruction by dilation, what is the role of the mask image?",
         "options": [
-          "A portrait adds 0.6 times the difference between the photo and its Gaussian blur, so hair edges look crisper.",
-          "Along a black-to-white step, the gradient magnitude peaks on the step and is near zero on flat areas.",
-          "A thick bright band along a roof edge is reduced to a one-pixel-wide ridge before hysteresis.",
-          "Displaying a smooth sky with only 8 gray levels produces visible bands that were not in the scene."
+          "It defines the shape of the window",
+          "It gives the point where growth begins",
+          "It stores the number of iterations",
+          "It limits how far the marker can grow"
         ],
-        "correctAnswer": "Along a black-to-white step, the gradient magnitude peaks on the step and is near zero on flat areas.",
-        "explanation": "Magnitude combines the horizontal and vertical derivatives, typically as the square root of the sum of their squares."
+        "correctAnswer": "It limits how far the marker can grow",
+        "explanation": "The marker is dilated repeatedly, and each result is restricted by the mask until nothing changes."
       },
       {
-        "question": "Which situation illustrates Unsharp masking?",
+        "question": "What is an advantage of opening by reconstruction over ordinary opening?",
         "options": [
-          "A thick bright band along a roof edge is reduced to a one-pixel-wide ridge before hysteresis.",
-          "Displaying a smooth sky with only 8 gray levels produces visible bands that were not in the scene.",
-          "In a document image, the most common byte value receives a shorter code than a rare byte value.",
-          "A portrait adds 0.6 times the difference between the photo and its Gaussian blur, so hair edges look crisper."
+          "It needs neither a structuring element nor a marker image",
+          "It restores the exact shape of objects that survive erosion",
+          "It works only on gray images that contain no noise at all",
+          "It removes no objects at all from the image under any case"
         ],
-        "correctAnswer": "A portrait adds 0.6 times the difference between the photo and its Gaussian blur, so hair edges look crisper.",
-        "explanation": "The original minus the blur is a high-frequency image, and adding it back boosts edges."
+        "correctAnswer": "It restores the exact shape of objects that survive erosion",
+        "explanation": "Ordinary opening can distort surviving shapes, while reconstruction recovers them completely."
       },
       {
-        "question": "Which situation illustrates Non-maximum suppression?",
+        "question": "With a flat structuring element, grayscale erosion at a pixel takes which value from the neighbourhood?",
         "options": [
-          "Displaying a smooth sky with only 8 gray levels produces visible bands that were not in the scene.",
-          "In a document image, the most common byte value receives a shorter code than a rare byte value.",
-          "A thick bright band along a roof edge is reduced to a one-pixel-wide ridge before hysteresis.",
-          "An 8 by 8 sky block becomes a large DC coefficient plus a few small low-frequency cosine terms."
+          "The maximum",
+          "The minimum",
+          "The average",
+          "The median"
         ],
-        "correctAnswer": "A thick bright band along a roof edge is reduced to a one-pixel-wide ridge before hysteresis.",
-        "explanation": "Pixels that are not the strongest along the gradient direction are set to zero, leaving thin ridges."
+        "correctAnswer": "The minimum",
+        "explanation": "Grayscale erosion is a local minimum and dilation is a local maximum."
+      },
+      {
+        "question": "A 1-D signal is 2, 5, 9, 4, 3. With a flat 3-element structuring element, what is the morphological gradient at the middle sample?",
+        "options": [
+          "5",
+          "9",
+          "4",
+          "13"
+        ],
+        "correctAnswer": "5",
+        "explanation": "Dilation gives max(5, 9, 4) = 9 and erosion gives min = 4, so 9 − 4 = 5."
+      },
+      {
+        "question": "Small bright objects lie on an unevenly lit dark background. Which operation helps to even out the background?",
+        "options": [
+          "Bottom-hat transformation",
+          "Morphological closing",
+          "Top-hat transformation",
+          "Grayscale dilation"
+        ],
+        "correctAnswer": "Top-hat transformation",
+        "explanation": "The top-hat is the image minus its opening, which keeps small bright details and removes slow background variation."
+      },
+      {
+        "question": "What does granulometry determine?",
+        "options": [
+          "The size distribution of particles in an image",
+          "The direction in which each particle is moving",
+          "The number of bits needed to code each particle",
+          "The colour of each particle under white light"
+        ],
+        "correctAnswer": "The size distribution of particles in an image",
+        "explanation": "Openings of increasing size are applied, and the change in total intensity shows the dominant sizes."
+      },
+      {
+        "question": "Which characters are removed by a border-clearing algorithm on a text image?",
+        "options": [
+          "Those with the smallest pixel area",
+          "Those placed nearest to the centre",
+          "Those that touch the edge of the image",
+          "Those that contain an enclosed hole"
+        ],
+        "correctAnswer": "Those that touch the edge of the image",
+        "explanation": "Reconstruction from a border marker finds objects touching the border, which are then subtracted."
+      },
+      {
+        "question": "What does pruning usually remove after thinning or skeletonizing?",
+        "options": [
+          "Short spurious branches",
+          "All enclosed loops",
+          "The background pixels",
+          "The longest main stroke"
+        ],
+        "correctAnswer": "Short spurious branches",
+        "explanation": "Thinning leaves small spurs that would disturb later shape analysis."
       }
     ],
     "10": [
       {
-        "question": "Which situation illustrates Intensity quantization?",
+        "question": "Edge-based segmentation relies mainly on which property of intensity values?",
         "options": [
-          "An 8 by 8 sky block becomes a large DC coefficient plus a few small low-frequency cosine terms.",
-          "Displaying a smooth sky with only 8 gray levels produces visible bands that were not in the scene.",
-          "In a document image, the most common byte value receives a shorter code than a rare byte value.",
-          "A video frame keeps every luma sample but only one chroma sample for each 2 by 2 luma block."
+          "Periodicity",
+          "Redundancy",
+          "Similarity",
+          "Discontinuity"
         ],
-        "correctAnswer": "Displaying a smooth sky with only 8 gray levels produces visible bands that were not in the scene.",
-        "explanation": "Quantization reduces amplitude precision, whereas spatial sampling reduces how finely positions are measured."
+        "correctAnswer": "Discontinuity",
+        "explanation": "Edges are abrupt changes in intensity. Thresholding and region methods rely on similarity."
       },
       {
-        "question": "Which situation illustrates Huffman coding?",
+        "question": "At a pixel the gradient components are gx = 3 and gy = 4. What is the gradient magnitude?",
         "options": [
-          "An 8 by 8 sky block becomes a large DC coefficient plus a few small low-frequency cosine terms.",
-          "Touching cells in a microscope image separate along ridge lines when a watershed runs on the gradient.",
-          "In a document image, the most common byte value receives a shorter code than a rare byte value.",
-          "A video frame keeps every luma sample but only one chroma sample for each 2 by 2 luma block."
+          "25",
+          "1",
+          "5",
+          "7"
         ],
-        "correctAnswer": "In a document image, the most common byte value receives a shorter code than a rare byte value.",
-        "explanation": "Frequent symbols get short codes, no code is a prefix of another, and decoding restores the exact symbol sequence."
+        "correctAnswer": "5",
+        "explanation": "The magnitude is √(3² + 4²) = 5. The value 7 is the absolute-sum approximation."
       },
       {
-        "question": "Which situation illustrates Discrete cosine transform?",
+        "question": "How is the direction of an edge related to the gradient vector at that point?",
         "options": [
-          "Touching cells in a microscope image separate along ridge lines when a watershed runs on the gradient.",
-          "A video frame keeps every luma sample but only one chroma sample for each 2 by 2 luma block.",
-          "An 8 by 8 sky block becomes a large DC coefficient plus a few small low-frequency cosine terms.",
-          "A phone photo of a page has a shadow, and each small window gets its own threshold so all letters appear."
+          "It is at 45 degrees to the gradient",
+          "It is parallel to the gradient",
+          "It is perpendicular to the gradient",
+          "It is unrelated to the gradient"
         ],
-        "correctAnswer": "An 8 by 8 sky block becomes a large DC coefficient plus a few small low-frequency cosine terms.",
-        "explanation": "The DCT uses cosine basis functions, and natural image blocks concentrate energy near the low-frequency coefficients."
+        "correctAnswer": "It is perpendicular to the gradient",
+        "explanation": "The gradient points toward the greatest intensity change, which is across the edge."
       },
       {
-        "question": "Which situation illustrates Chroma subsampling?",
+        "question": "Which feature of the second derivative is used to locate the centre of an edge?",
         "options": [
-          "A phone photo of a page has a shadow, and each small window gets its own threshold so all letters appear.",
-          "Touching cells in a microscope image separate along ridge lines when a watershed runs on the gradient.",
-          "An ultrasound image of tissue shows granular texture whose strength grows in brighter regions.",
-          "A video frame keeps every luma sample but only one chroma sample for each 2 by 2 luma block."
+          "Its value in flat regions",
+          "Its zero crossing",
+          "Its total area",
+          "Its largest positive peak"
         ],
-        "correctAnswer": "A video frame keeps every luma sample but only one chroma sample for each 2 by 2 luma block.",
-        "explanation": "Human vision is less sensitive to fine color detail than to fine brightness detail, so chroma can be sampled more coarsely."
+        "correctAnswer": "Its zero crossing",
+        "explanation": "The second derivative changes sign as it passes through the middle of the edge."
       },
       {
-        "question": "Which situation illustrates Watershed segmentation?",
+        "question": "What is the purpose of the Gaussian in the Marr-Hildreth detector?",
         "options": [
-          "A new satellite scene is remapped so its histogram resembles a reference scene from last year.",
-          "Touching cells in a microscope image separate along ridge lines when a watershed runs on the gradient.",
-          "An ultrasound image of tissue shows granular texture whose strength grows in brighter regions.",
-          "A phone photo of a page has a shadow, and each small window gets its own threshold so all letters appear."
+          "To reduce noise before taking the second derivative",
+          "To join broken edge segments after they are found",
+          "To raise the number of gray levels before thresholding",
+          "To rotate the image so that edges become vertical"
         ],
-        "correctAnswer": "Touching cells in a microscope image separate along ridge lines when a watershed runs on the gradient.",
-        "explanation": "Basins fill from minima and dams are built where floods would meet, forming the segment boundaries."
+        "correctAnswer": "To reduce noise before taking the second derivative",
+        "explanation": "Derivatives amplify noise, so smoothing at a chosen scale comes first."
       },
       {
-        "question": "Which situation illustrates Adaptive thresholding?",
+        "question": "In the Canny detector, what does non-maximum suppression achieve?",
         "options": [
-          "A phone photo of a page has a shadow, and each small window gets its own threshold so all letters appear.",
-          "An ultrasound image of tissue shows granular texture whose strength grows in brighter regions.",
-          "A display applies a power below 1 so shadow detail in a photograph becomes easier to see.",
-          "A new satellite scene is remapped so its histogram resembles a reference scene from last year."
+          "It fills the gaps left inside closed regions",
+          "It selects the two hysteresis thresholds",
+          "It removes noise before the gradient step",
+          "It thins wide ridges of gradient magnitude"
         ],
-        "correctAnswer": "A phone photo of a page has a shadow, and each small window gets its own threshold so all letters appear.",
-        "explanation": "The cutoff follows the local background, so a dark corner and a bright corner can both be binarized."
+        "correctAnswer": "It thins wide ridges of gradient magnitude",
+        "explanation": "Only pixels that are local maxima along the gradient direction are kept."
       },
       {
-        "question": "Which situation illustrates Speckle noise?",
+        "question": "In hysteresis thresholding, which weak edge pixels are kept?",
         "options": [
-          "An ultrasound image of tissue shows granular texture whose strength grows in brighter regions.",
-          "A display applies a power below 1 so shadow detail in a photograph becomes easier to see.",
-          "Lane markings in a road image produce peaks in an accumulator of distance and angle.",
-          "A new satellite scene is remapped so its histogram resembles a reference scene from last year."
+          "Those lying on the image border only",
+          "Those far from any strong edge pixel",
+          "Those connected to strong edge pixels",
+          "Those with the smallest gradient values"
         ],
-        "correctAnswer": "An ultrasound image of tissue shows granular texture whose strength grows in brighter regions.",
-        "explanation": "The observed intensity is the true intensity times a random factor, so brighter areas look more strongly grained."
+        "correctAnswer": "Those connected to strong edge pixels",
+        "explanation": "Connection to a strong pixel suggests the weak pixel belongs to a real edge."
       },
       {
-        "question": "Which situation illustrates Histogram matching?",
+        "question": "Using ρ = x cos θ + y sin θ, what is ρ for the point (3, 4) at θ = 90°?",
         "options": [
-          "Lane markings in a road image produce peaks in an accumulator of distance and angle.",
-          "A new satellite scene is remapped so its histogram resembles a reference scene from last year.",
-          "A 640 by 480 photo contains 307200 pixels, each storing an 8-bit brightness.",
-          "A display applies a power below 1 so shadow detail in a photograph becomes easier to see."
+          "4",
+          "7",
+          "3",
+          "5"
         ],
-        "correctAnswer": "A new satellite scene is remapped so its histogram resembles a reference scene from last year.",
-        "explanation": "The source cumulative histogram is matched to the target cumulative histogram to build the lookup."
+        "correctAnswer": "4",
+        "explanation": "cos 90° = 0 and sin 90° = 1, so ρ = y = 4."
       },
       {
-        "question": "Which situation illustrates Gamma correction?",
+        "question": "In the Hough transform, how is a set of collinear image points recognised?",
         "options": [
-          "Lane markings in a road image produce peaks in an accumulator of distance and angle.",
-          "A display applies a power below 1 so shadow detail in a photograph becomes easier to see.",
-          "A pixel value of 0 is black and a pixel value of 255 is white in an 8-bit scan.",
-          "A 640 by 480 photo contains 307200 pixels, each storing an 8-bit brightness."
+          "Their curves in the parameter plane never cross each other",
+          "Their curves in the parameter plane meet at a common cell",
+          "Their gray levels form two peaks in the image histogram",
+          "Their Fourier spectra are all equal to zero at the origin"
         ],
-        "correctAnswer": "A display applies a power below 1 so shadow detail in a photograph becomes easier to see.",
-        "explanation": "Raising normalized intensity to a power bends the midtones: a power below 1 brightens them and a power above 1 darkens them."
+        "correctAnswer": "Their curves in the parameter plane meet at a common cell",
+        "explanation": "Each point votes along a sinusoid, and a cell with many votes identifies a line."
       },
       {
-        "question": "Which situation illustrates Hough transform?",
+        "question": "What does Otsu's method maximize when it chooses a threshold?",
         "options": [
-          "A scan at 300 pixels per inch shows finer text edges than a scan at 72 pixels per inch.",
-          "Lane markings in a road image produce peaks in an accumulator of distance and angle.",
-          "A pixel value of 0 is black and a pixel value of 255 is white in an 8-bit scan.",
-          "A 640 by 480 photo contains 307200 pixels, each storing an 8-bit brightness."
+          "The number of pixels in the brighter class",
+          "The variance between the two classes",
+          "The variance within each of the two classes",
+          "The mean gradient along the image border"
         ],
-        "correctAnswer": "Lane markings in a road image produce peaks in an accumulator of distance and angle.",
-        "explanation": "Each edge point votes for the lines that could pass through it, and a peak in rho-theta space is a detected line."
+        "correctAnswer": "The variance between the two classes",
+        "explanation": "A large between-class variance means the two groups of intensities are well separated."
+      },
+      {
+        "question": "Strong illumination gradient makes a single global threshold fail. Which approach is sensible?",
+        "options": [
+          "A higher global threshold applied to every pixel",
+          "Image compression applied before thresholding",
+          "A Hough transform applied to the gray levels",
+          "Variable thresholding using local image properties"
+        ],
+        "correctAnswer": "Variable thresholding using local image properties",
+        "explanation": "The threshold then follows the changes in illumination across the image."
+      },
+      {
+        "question": "k-means is run on the values 1, 2, 9, 10, 11 with initial means 1 and 9. What are the final means?",
+        "options": [
+          "1.5 and 10",
+          "3 and 11",
+          "1 and 9",
+          "2 and 10"
+        ],
+        "correctAnswer": "1.5 and 10",
+        "explanation": "The clusters are {1, 2} and {9, 10, 11}, with means 1.5 and 10, and they stay stable."
+      },
+      {
+        "question": "What is the main idea of a superpixel representation?",
+        "options": [
+          "Replace the image by its set of Fourier terms",
+          "Split every pixel into many smaller sample points",
+          "Group pixels into small regions used as basic units",
+          "Keep only the brightest pixel found in each row"
+        ],
+        "correctAnswer": "Group pixels into small regions used as basic units",
+        "explanation": "This greatly reduces the number of primitives that later algorithms must handle."
+      },
+      {
+        "question": "Why are markers used with watershed segmentation?",
+        "options": [
+          "To limit oversegmentation caused by many small minima",
+          "To remove the need for any flooding of the surface",
+          "To convert the gradient image back into the original one",
+          "To make each pixel form its own separate catchment basin"
+        ],
+        "correctAnswer": "To limit oversegmentation caused by many small minima",
+        "explanation": "Noise creates many regional minima, and markers restrict which ones start regions."
+      },
+      {
+        "question": "In region splitting and merging, what happens to a region that fails the uniformity test?",
+        "options": [
+          "It is deleted from the image",
+          "It is divided into four quadrants",
+          "It is rotated and tested again",
+          "It is merged with the background"
+        ],
+        "correctAnswer": "It is divided into four quadrants",
+        "explanation": "Splitting continues until regions satisfy the test, and then similar neighbours are merged."
       }
     ],
     "11": [
       {
-        "question": "A program reads the sample at row 10, column 20 and finds brightness 180. What is that sample called?",
+        "question": "What is the difference between feature detection and feature description?",
         "options": [
-          "A pixel",
-          "A kernel weight",
-          "A histogram bin",
-          "A file header"
+          "Detection finds features; description assigns values to them",
+          "Detection assigns values; description finds the features",
+          "Detection compresses images; description restores them",
+          "Detection needs colour images; description needs binary ones"
         ],
-        "correctAnswer": "A pixel",
-        "explanation": "One located image sample with a stored value is a pixel."
+        "correctAnswer": "Detection finds features; description assigns values to them",
+        "explanation": "For example, corners are first located and then described by properties such as orientation."
       },
       {
-        "question": "An 8-bit scanner stores each pixel as an integer from 0 through 255. What is that integer called?",
+        "question": "In a 4-direction chain code numbered counterclockwise, the code is 1 followed by 0. What is the first-difference value for this step?",
         "options": [
-          "The image width",
-          "The pixel pitch",
-          "A hue angle",
-          "A gray level"
+          "0",
+          "1",
+          "3",
+          "2"
         ],
-        "correctAnswer": "A gray level",
-        "explanation": "The integer brightness code of a pixel is its gray level."
+        "correctAnswer": "3",
+        "explanation": "Counting counterclockwise quarter turns from 1 to 0 gives (0 − 1) mod 4 = 3."
       },
       {
-        "question": "Raising a scan from 72 to 300 pixels per inch reveals smaller print details. Which resolution improved?",
+        "question": "Why is the first difference of a chain code used?",
         "options": [
-          "Intensity resolution",
-          "JPEG quality",
-          "Histogram length",
-          "Spatial resolution"
+          "To make the code independent of rotation in steps of the code",
+          "To make the code independent of the size of every object",
+          "To make the code longer so that noise has less effect on it",
+          "To make the code store the gray level of each boundary pixel"
         ],
-        "correctAnswer": "Spatial resolution",
-        "explanation": "More pixels per inch means finer spatial sampling, which is spatial resolution."
+        "correctAnswer": "To make the code independent of rotation in steps of the code",
+        "explanation": "Differences record turns, which do not change when the whole shape is rotated by a multiple of the step angle."
       },
       {
-        "question": "A camera upgrade stores 12 bits per pixel instead of 8, with the same pixel count. Which resolution changed?",
+        "question": "What is the compactness p²/A of a square of any size?",
         "options": [
-          "Intensity resolution",
-          "Component count",
-          "Spatial resolution",
-          "Kernel size"
+          "1",
+          "16",
+          "12.57",
+          "4"
         ],
-        "correctAnswer": "Intensity resolution",
-        "explanation": "More bits per pixel increase the number of gray levels, which is intensity resolution."
+        "correctAnswer": "16",
+        "explanation": "With side a, p = 4a and A = a², so p²/A = 16."
       },
       {
-        "question": "Software counts how many pixels have gray level 0, how many have 1, and so on up to 255. Which plot is that?",
+        "question": "Circularity is 4πA/p². What value does a perfect circle have?",
         "options": [
-          "An edge map",
-          "A DCT block",
-          "A histogram",
-          "An equalized image"
+          "1",
+          "4π",
+          "π",
+          "0"
         ],
-        "correctAnswer": "A histogram",
-        "explanation": "Counts of pixels at each gray level form the image histogram."
+        "correctAnswer": "1",
+        "explanation": "For radius r, 4π(πr²)/(2πr)² = 1."
       },
       {
-        "question": "A pale scan is remapped with its cumulative histogram to spread intensities over the full range. Which operation is that?",
+        "question": "A connected region has two holes. What is its Euler number?",
         "options": [
-          "A mean filter",
-          "Histogram matching to a custom shape",
-          "Histogram equalization",
-          "Global thresholding"
+          "3",
+          "2",
+          "−1",
+          "1"
         ],
-        "correctAnswer": "Histogram equalization",
-        "explanation": "Using the cumulative histogram to spread gray levels is histogram equalization."
+        "correctAnswer": "−1",
+        "explanation": "E = components − holes = 1 − 2 = −1."
       },
       {
-        "question": "Each output pixel is computed from the 3 by 3 block around the matching input pixel. Which operation class is that?",
+        "question": "A row of pixels is 0, 0, 0, 1, 1. The co-occurrence position operator is \"one pixel to the right\". What is the count for the pair (0, 0)?",
         "options": [
-          "Entropy coding",
-          "A per-pixel color conversion",
-          "A spatial filter",
-          "A full-frame frequency multiply"
+          "3",
+          "1",
+          "4",
+          "2"
         ],
-        "correctAnswer": "A spatial filter",
-        "explanation": "Neighborhood-based computation at each pixel is spatial filtering."
+        "correctAnswer": "2",
+        "explanation": "The adjacent pairs are (0,0), (0,0), (0,1) and (1,1)."
       },
       {
-        "question": "A linear blur stores a 3 by 3 array of weights and slides it over the photo. What is that array called?",
+        "question": "A co-occurrence matrix of a texture has its large values along the main diagonal. What does this suggest?",
         "options": [
-          "The filtered output",
-          "The histogram",
-          "A morphological structuring element",
-          "A convolution kernel"
+          "The image contains only two distinct object shapes",
+          "Neighbouring pixels usually differ by very large steps",
+          "Every intensity level occurs the same number of times",
+          "Neighbouring pixels tend to have similar intensities"
         ],
-        "correctAnswer": "A convolution kernel",
-        "explanation": "The sliding array of linear-filter weights is the convolution kernel."
+        "correctAnswer": "Neighbouring pixels tend to have similar intensities",
+        "explanation": "Diagonal entries count pairs in which both pixels have the same value."
       },
       {
-        "question": "Every pixel is replaced by the equal-weight average of its 3 by 3 neighborhood. Which filter is that?",
+        "question": "What is the effect of reconstructing a boundary from only its low-frequency Fourier descriptors?",
         "options": [
-          "A Laplacian filter",
-          "A Gaussian filter",
-          "A mean filter",
-          "A median filter"
+          "Fine detail remains but the general shape is lost",
+          "The general shape remains but fine detail is smoothed",
+          "The boundary breaks into many separate fragments",
+          "The boundary is rotated by ninety degrees overall"
         ],
-        "correctAnswer": "A mean filter",
-        "explanation": "An equal-weight neighborhood average is a mean filter."
+        "correctAnswer": "The general shape remains but fine detail is smoothed",
+        "explanation": "High-frequency terms carry detail, while low-frequency terms carry the overall form."
       },
       {
-        "question": "Smoothing weights are highest at the center and fall off in a bell curve. Which filter uses those weights?",
+        "question": "In the principal components transform, how are the new axes chosen?",
         "options": [
-          "A mean filter",
-          "A Gaussian filter",
-          "A Sobel operator",
-          "A median filter"
+          "As eigenvectors of the covariance matrix of the data",
+          "As the chain code directions of the boundary",
+          "As the rows of the image with the highest intensity",
+          "As fixed cosine functions that ignore the data"
         ],
-        "correctAnswer": "A Gaussian filter",
-        "explanation": "Bell-shaped weights that favor the center are a Gaussian filter."
+        "correctAnswer": "As eigenvectors of the covariance matrix of the data",
+        "explanation": "The first axis follows the direction of greatest variance, then the next, and so on."
+      },
+      {
+        "question": "In the Harris-Stephens method, what indicates a corner?",
+        "options": [
+          "Both eigenvalues are zero",
+          "Both eigenvalues are large",
+          "Both eigenvalues are small",
+          "One is large, one is small"
+        ],
+        "correctAnswer": "Both eigenvalues are large",
+        "explanation": "A corner has strong variation in two directions. One large value indicates an edge, and two small ones a flat area."
+      },
+      {
+        "question": "Which quantity does SIFT examine to find candidate keypoints across scales?",
+        "options": [
+          "Ends of boundary chain codes",
+          "Zeros of the Fourier phase angle",
+          "Extrema of differences of Gaussians",
+          "Peaks of the image gray histogram"
+        ],
+        "correctAnswer": "Extrema of differences of Gaussians",
+        "explanation": "Adjacent Gaussian-smoothed images are subtracted and local extrema in position and scale are found."
+      },
+      {
+        "question": "What is the usual length of a SIFT descriptor vector?",
+        "options": [
+          "64",
+          "256",
+          "16",
+          "128"
+        ],
+        "correctAnswer": "128",
+        "explanation": "A 4 × 4 array of orientation histograms with 8 bins each gives 128 values."
+      },
+      {
+        "question": "What is the signature of a boundary?",
+        "options": [
+          "A list of the gray levels along each row",
+          "A 2-D image of all the pixels inside a region",
+          "A count of the holes and parts of an object",
+          "A 1-D function that represents the 2-D boundary"
+        ],
+        "correctAnswer": "A 1-D function that represents the 2-D boundary",
+        "explanation": "A common example is distance from the centroid plotted against angle."
+      },
+      {
+        "question": "What does the skeleton (medial axis) of a region consist of?",
+        "options": [
+          "Points that lie exactly on the outer boundary",
+          "Points with more than one closest boundary point",
+          "Points with the highest intensity in the region",
+          "Points at which the boundary curvature is zero"
+        ],
+        "correctAnswer": "Points with more than one closest boundary point",
+        "explanation": "Such points are equally near to two or more parts of the boundary."
       }
     ],
     "12": [
       {
-        "question": "Impulse specks must be removed without the averaging blur of a box filter. Which neighborhood filter fits?",
+        "question": "In pattern classification, what is a pattern class?",
         "options": [
-          "A median filter",
-          "Global thresholding",
-          "A mean filter",
-          "A Gaussian filter"
+          "The set of weights stored in one network layer",
+          "A single measurement taken from one pixel only",
+          "The computer program that trains a classifier",
+          "A family of patterns that share some properties"
         ],
-        "correctAnswer": "A median filter",
-        "explanation": "Replacing each pixel by the neighborhood median removes impulses without a linear average."
+        "correctAnswer": "A family of patterns that share some properties",
+        "explanation": "Each pattern is an arrangement of features, and similar ones are grouped into a class."
       },
       {
-        "question": "Gradient kernels use a center weight of 2, as in the row -1, 0, 1 above a row -2, 0, 2. Which operator is that?",
+        "question": "Class means are m1 = (1, 1) and m2 = (5, 5). Where does a minimum-distance classifier put x = (2, 3)?",
         "options": [
-          "The Sobel operator",
-          "The Prewitt operator",
-          "The Canny detector",
-          "The Laplacian"
+          "Class 1, because its distance to m1 is √5",
+          "Class 2, because its distance to m2 is √5",
+          "Class 1, because its distance to m1 is √13",
+          "Class 2, because its distance to m2 is √13"
         ],
-        "correctAnswer": "The Sobel operator",
-        "explanation": "The extra center weight of 2 identifies the Sobel kernels."
+        "correctAnswer": "Class 1, because its distance to m1 is √5",
+        "explanation": "The distance to m1 is √(1 + 4) = √5 and to m2 is √(9 + 4) = √13."
       },
       {
-        "question": "A gradient kernel uses equal weights of 1 in the averaging direction rather than a center weight of 2. Which operator is that?",
+        "question": "What is the decision boundary of a minimum-distance classifier between two class means?",
         "options": [
-          "A median filter",
-          "The Sobel operator",
-          "Morphological opening",
-          "The Prewitt operator"
+          "A circle centred on the mean of the larger class",
+          "The perpendicular bisector of the line joining them",
+          "The straight line that passes through both means",
+          "A parabola that bends around the first class mean"
         ],
-        "correctAnswer": "The Prewitt operator",
-        "explanation": "Equal smoothing weights on a 3 by 3 gradient kernel identify Prewitt."
+        "correctAnswer": "The perpendicular bisector of the line joining them",
+        "explanation": "It contains the points at equal distance from both means."
       },
       {
-        "question": "An isotropic kernel approximates the sum of second derivatives and flares on noisy peaks. Which operator is that?",
+        "question": "Why is the correlation coefficient preferred to plain correlation in template matching?",
         "options": [
-          "A Sobel gradient",
-          "Histogram equalization",
-          "A mean filter",
-          "The Laplacian"
+          "It can be computed without using the template pixel values",
+          "It is unaffected by any rotation or resizing of the object",
+          "It does not need the template to be moved over the image",
+          "It is unaffected by changes in brightness and contrast scale"
         ],
-        "correctAnswer": "The Laplacian",
-        "explanation": "A second-derivative isotropic kernel is the Laplacian."
+        "correctAnswer": "It is unaffected by changes in brightness and contrast scale",
+        "explanation": "Subtracting means and normalizing gives values from −1 to 1."
       },
       {
-        "question": "A robot must mark pixels where brightness jumps along obstacle outlines. Which task is that?",
+        "question": "Which classifier is optimal in the sense of minimum average loss?",
         "options": [
-          "Huffman coding",
-          "Hole filling",
-          "An HSV conversion",
-          "Edge detection"
+          "The Bayes classifier",
+          "The nearest pixel rule",
+          "The median classifier",
+          "The single perceptron"
         ],
-        "correctAnswer": "Edge detection",
-        "explanation": "Locating sharp intensity changes is edge detection."
+        "correctAnswer": "The Bayes classifier",
+        "explanation": "It assigns each pattern to the class that gives the smallest expected loss, assuming the probabilities are known."
       },
       {
-        "question": "A pipeline smooths, computes gradients, suppresses non-maximum ridge pixels, and applies two thresholds. Which detector is that?",
+        "question": "With 0-1 loss, p(x|c1) = 0.2, P(c1) = 0.7, p(x|c2) = 0.6 and P(c2) = 0.3. Which class is chosen for x?",
         "options": [
-          "Global thresholding",
-          "Watershed segmentation",
-          "A lone Sobel kernel",
-          "The Canny detector"
+          "c1, since 0.14 is larger than 0.18",
+          "c2, since 0.6 is larger than 0.7",
+          "c1, since 0.7 is larger than 0.3",
+          "c2, since 0.18 is larger than 0.14"
         ],
-        "correctAnswer": "The Canny detector",
-        "explanation": "Those four stages together are the Canny edge detector."
+        "correctAnswer": "c2, since 0.18 is larger than 0.14",
+        "explanation": "The rule compares p(x|c)P(c): 0.2×0.7 = 0.14 and 0.6×0.3 = 0.18."
       },
       {
-        "question": "All pixels brighter than 100 become white and the rest become black. Which operation is that?",
+        "question": "Gaussian classes have covariance matrices equal to the identity and equal priors. The Bayes classifier then becomes what?",
         "options": [
-          "Mean filtering",
-          "Thresholding",
-          "Histogram equalization",
-          "Run-length encoding"
+          "A string matching classifier",
+          "A random choice classifier",
+          "A minimum-distance classifier",
+          "A shape number classifier"
         ],
-        "correctAnswer": "Thresholding",
-        "explanation": "Comparing every pixel with one cutoff to make a binary image is thresholding."
+        "correctAnswer": "A minimum-distance classifier",
+        "explanation": "The decision depends only on the Euclidean distance to each class mean."
       },
       {
-        "question": "A program picks one threshold that best separates a bimodal histogram by between-class variance. Which method is that?",
+        "question": "A neuron has weights (2, −1) and bias −1. For input (3, 2), what is the net input z (bias included) before activation?",
         "options": [
-          "Morphological opening",
-          "A hand-picked threshold",
-          "Adaptive local thresholds",
-          "Otsu's method"
+          "4",
+          "7",
+          "3",
+          "5"
         ],
-        "correctAnswer": "Otsu's method",
-        "explanation": "Maximizing between-class variance of the histogram is Otsu's method."
+        "correctAnswer": "3",
+        "explanation": "z = 2×3 + (−1)×2 − 1 = 3."
       },
       {
-        "question": "A photo must be divided into sky, road, and vehicle regions. Which task is that?",
+        "question": "Which problem cannot be solved by a single perceptron?",
         "options": [
-          "Building a histogram",
-          "JPEG compression",
-          "Adding noise",
-          "Segmentation"
+          "The NOT of one input",
+          "The XOR of two inputs",
+          "The OR of two inputs",
+          "The AND of two inputs"
         ],
-        "correctAnswer": "Segmentation",
-        "explanation": "Dividing the picture into meaningful regions is segmentation."
+        "correctAnswer": "The XOR of two inputs",
+        "explanation": "XOR is not linearly separable, so it needs at least one hidden layer."
       },
       {
-        "question": "From one seed inside an organ, neighbors are added while their intensities stay close to the seed. Which method is that?",
+        "question": "What is the purpose of backpropagation?",
         "options": [
-          "Morphological opening",
-          "Watershed segmentation",
-          "Region growing",
-          "A Hough transform"
+          "To collect new labelled images for the training set",
+          "To convert the output scores into an input image",
+          "To choose the number of layers that the network has",
+          "To compute how each weight affects the output error"
         ],
-        "correctAnswer": "Region growing",
-        "explanation": "Expanding seeds into similar neighbors is region growing."
-      }
-    ],
-    "13": [
-      {
-        "question": "A legal scan must reopen with every original gray level unchanged. Which compression class is required?",
-        "options": [
-          "Lossy compression",
-          "Gaussian blurring",
-          "DCT quantization",
-          "Lossless compression"
-        ],
-        "correctAnswer": "Lossless compression",
-        "explanation": "Exact restoration of every pixel requires lossless compression."
+        "correctAnswer": "To compute how each weight affects the output error",
+        "explanation": "The error is passed back through the layers to obtain gradients for updating weights."
       },
       {
-        "question": "A photo share site shrinks images by permanently dropping some detail. Which compression class is that?",
+        "question": "A 28 × 28 image is convolved with a 5 × 5 kernel, stride 1 and no padding. What is the size of the feature map?",
         "options": [
-          "Lossless compression",
-          "Histogram display",
-          "Lossy compression",
-          "A lossless rotation"
+          "23 × 23",
+          "24 × 24",
+          "28 × 28",
+          "32 × 32"
         ],
-        "correctAnswer": "Lossy compression",
-        "explanation": "Permanent loss of detail in exchange for a smaller file is lossy compression."
+        "correctAnswer": "24 × 24",
+        "explanation": "Each side is 28 − 5 + 1 = 24."
       },
       {
-        "question": "An image is split into 8 by 8 blocks, transformed by the DCT, quantized, and Huffman coded. Which standard is that?",
+        "question": "A 24 × 24 feature map is pooled over 2 × 2 non-overlapping neighbourhoods. What is the new size?",
         "options": [
-          "JPEG",
-          "HSV",
-          "A median filter",
-          "Run-length encoding"
+          "22 × 22",
+          "23 × 23",
+          "12 × 12",
+          "6 × 6"
         ],
-        "correctAnswer": "JPEG",
-        "explanation": "Block DCT, quantization, and entropy coding are the JPEG pipeline."
+        "correctAnswer": "12 × 12",
+        "explanation": "Each 2 × 2 block becomes one value, halving each side."
       },
       {
-        "question": "A scanner stores 150 identical black pixels as the pair black and 150. Which compression method is that?",
+        "question": "A convolution layer has 6 kernels of size 5 × 5 on a one-channel image, with one bias per kernel. How many trainable parameters does it have?",
         "options": [
-          "Run-length encoding",
-          "JPEG",
-          "Huffman coding alone",
-          "A mean filter"
+          "156",
+          "4704",
+          "150",
+          "31"
         ],
-        "correctAnswer": "Run-length encoding",
-        "explanation": "Storing a repeated value together with its run length is run-length encoding."
+        "correctAnswer": "156",
+        "explanation": "Each kernel has 25 weights and 1 bias, and 6 × 26 = 156."
       },
       {
-        "question": "A monitor pixel is stored as three intensities: red, green, and blue. Which color model is that?",
+        "question": "In string matching, a and b are two strings. A larger ratio R of matching symbols to non-matching symbols means what?",
         "options": [
-          "YCbCr",
-          "RGB",
-          "HSV",
-          "Gray level"
+          "The strings have different start points",
+          "The two boundaries are less similar",
+          "The two boundaries are more similar",
+          "The strings cannot be compared at all"
         ],
-        "correctAnswer": "RGB",
-        "explanation": "Separate red, green, and blue channels are the RGB model."
+        "correctAnswer": "The two boundaries are more similar",
+        "explanation": "R grows as more positions match, and is infinite for a perfect match."
       },
       {
-        "question": "A tool lets a user change vividness without changing the color name or the brightness. Which model exposes those separate controls?",
+        "question": "What is a main advantage of convolutional networks over classifiers using hand-designed features?",
         "options": [
-          "A binary mask",
-          "RGB",
-          "HSV",
-          "YCbCr"
+          "They learn useful features directly from image data",
+          "They are guaranteed to make no errors on new images",
+          "They use a separate weight for every pixel position",
+          "They need no training examples to reach good results"
         ],
-        "correctAnswer": "HSV",
-        "explanation": "Hue, saturation, and value are the three HSV components."
-      },
-      {
-        "question": "A compressor stores brightness separately from blue and red color differences. Which model is that?",
-        "options": [
-          "A gray histogram",
-          "RGB",
-          "HSV",
-          "YCbCr"
-        ],
-        "correctAnswer": "YCbCr",
-        "explanation": "Luma plus Cb and Cr chroma differences is YCbCr."
-      },
-      {
-        "question": "Random pixels are stuck at pure black or pure white while their neighbors look normal. Which noise is that?",
-        "options": [
-          "Salt-and-pepper noise",
-          "Speckle",
-          "Gaussian noise",
-          "Scene shading"
-        ],
-        "correctAnswer": "Salt-and-pepper noise",
-        "explanation": "Isolated black and white impulses are salt-and-pepper noise."
-      },
-      {
-        "question": "Sensor grain is added to each pixel with a bell-shaped error distribution. Which noise model fits?",
-        "options": [
-          "Speckle",
-          "Salt-and-pepper noise",
-          "A stuck column",
-          "Gaussian noise"
-        ],
-        "correctAnswer": "Gaussian noise",
-        "explanation": "Additive bell-shaped errors are Gaussian noise."
-      },
-      {
-        "question": "A binary object shrinks because a pixel stays on only if a 3 by 3 square fits inside the object. Which operation is that?",
-        "options": [
-          "Dilation",
-          "Closing",
-          "A mean filter",
-          "Erosion"
-        ],
-        "correctAnswer": "Erosion",
-        "explanation": "Keeping a pixel only when the structuring element fits is erosion."
-      }
-    ],
-    "14": [
-      {
-        "question": "Object pixels spread outward wherever a structuring element touches existing foreground. Which operation is that?",
-        "options": [
-          "Erosion",
-          "A median filter",
-          "Opening",
-          "Dilation"
-        ],
-        "correctAnswer": "Dilation",
-        "explanation": "Growing foreground by contact with the structuring element is dilation."
-      },
-      {
-        "question": "Small bright specks must disappear while larger shapes are restored by a dilation after an erosion. Which operation is that?",
-        "options": [
-          "Opening",
-          "Closing",
-          "Erosion alone",
-          "Histogram equalization"
-        ],
-        "correctAnswer": "Opening",
-        "explanation": "Erosion followed by dilation is morphological opening."
-      },
-      {
-        "question": "Tiny dark holes inside a white object are filled, using dilation and then erosion. Which operation is that?",
-        "options": [
-          "Closing",
-          "Opening",
-          "Dilation alone",
-          "Canny detection"
-        ],
-        "correctAnswer": "Closing",
-        "explanation": "Dilation followed by erosion is morphological closing."
-      },
-      {
-        "question": "A binary image has three separate blobs whose pixels touch inside each blob but not across blobs. How many connected components are there?",
-        "options": [
-          "Three",
-          "Six",
-          "Two",
-          "One"
-        ],
-        "correctAnswer": "Three",
-        "explanation": "Each blob that is internally connected and separated from the others is one connected component."
-      },
-      {
-        "question": "After a cutoff, every pixel is stored as either ink or paper. Which image type is that?",
-        "options": [
-          "An RGB image",
-          "A floating-point map",
-          "A binary image",
-          "An 8-bit gray image"
-        ],
-        "correctAnswer": "A binary image",
-        "explanation": "Two pixel values mean the image is binary."
-      },
-      {
-        "question": "Intensities lying only between 50 and 100 are mapped with a straight line onto 0 through 255. Which enhancement is that?",
-        "options": [
-          "Histogram equalization",
-          "Contrast stretching",
-          "A median filter",
-          "Gamma correction"
-        ],
-        "correctAnswer": "Contrast stretching",
-        "explanation": "A linear expansion of a narrow gray range is contrast stretching."
-      },
-      {
-        "question": "Connectivity treats diagonally touching pixels as neighbors, not only pixels that share an edge. Which neighborhood is used?",
-        "options": [
-          "The 8-neighborhood",
-          "The whole image",
-          "The 4-neighborhood",
-          "An 8 by 8 block"
-        ],
-        "correctAnswer": "The 8-neighborhood",
-        "explanation": "Edge and corner neighbors together are the 8-neighborhood."
-      },
-      {
-        "question": "A program combines horizontal and vertical derivatives into one strength value that peaks on edges. Which value is that?",
-        "options": [
-          "The pixel gray level",
-          "Gradient direction",
-          "Gradient magnitude",
-          "Component area"
-        ],
-        "correctAnswer": "Gradient magnitude",
-        "explanation": "The combined size of the intensity slope is the gradient magnitude."
-      },
-      {
-        "question": "An editor adds a scaled high-frequency image, formed as original minus blur, back to the original. Which sharpening method is that?",
-        "options": [
-          "Unsharp masking",
-          "Forming a negative",
-          "Histogram equalization",
-          "Blurring only"
-        ],
-        "correctAnswer": "Unsharp masking",
-        "explanation": "Adding back a scaled original-minus-blur signal is unsharp masking."
-      },
-      {
-        "question": "Along the gradient direction, only the strongest pixel in a thick edge band is kept. Which Canny stage is that?",
-        "options": [
-          "Gaussian smoothing",
-          "Hysteresis thresholding",
-          "Non-maximum suppression",
-          "Region growing"
-        ],
-        "correctAnswer": "Non-maximum suppression",
-        "explanation": "Keeping gradient maxima along the edge normal thins the edge."
-      }
-    ],
-    "15": [
-      {
-        "question": "A smooth ramp is stored with only 4 gray levels and shows bands. Which process caused the bands?",
-        "options": [
-          "Spatial sampling",
-          "Contrast stretching",
-          "Sobel edge detection",
-          "Intensity quantization"
-        ],
-        "correctAnswer": "Intensity quantization",
-        "explanation": "Too few gray levels make smooth ramps break into false contours."
-      },
-      {
-        "question": "Common pixel symbols receive shorter bit codes, no code is a prefix of another, and decoding is exact. Which coder is that?",
-        "options": [
-          "Huffman coding",
-          "Run-length encoding",
-          "A median filter",
-          "DCT quantization"
-        ],
-        "correctAnswer": "Huffman coding",
-        "explanation": "Shorter prefix-free codes for frequent symbols are Huffman coding."
-      },
-      {
-        "question": "An 8 by 8 block is expressed with real cosine basis functions and most energy sits in the first coefficients. Which transform is that?",
-        "options": [
-          "A histogram",
-          "The DCT",
-          "A mean filter",
-          "The DFT"
-        ],
-        "correctAnswer": "The DCT",
-        "explanation": "A real cosine block transform with strong energy compaction is the discrete cosine transform."
-      },
-      {
-        "question": "Brightness is stored at full resolution while color differences are stored on a coarser grid. Which technique is that?",
-        "options": [
-          "Chroma subsampling",
-          "A gray median filter",
-          "Dropping luma",
-          "Luma bit-depth reduction"
-        ],
-        "correctAnswer": "Chroma subsampling",
-        "explanation": "Coarser sampling of color differences than of brightness is chroma subsampling."
-      },
-      {
-        "question": "A gradient image is flooded from its minima and dams form where the floods meet. Which segmentation method is that?",
-        "options": [
-          "Watershed segmentation",
-          "The Hough transform",
-          "Region growing",
-          "Otsu thresholding"
-        ],
-        "correctAnswer": "Watershed segmentation",
-        "explanation": "Flooding catchment basins of the gradient is watershed segmentation."
-      },
-      {
-        "question": "One side of a page is in shadow, so each neighborhood computes its own cutoff. Which thresholding style is that?",
-        "options": [
-          "A single global threshold",
-          "Histogram equalization",
-          "Adaptive thresholding",
-          "Otsu's single threshold"
-        ],
-        "correctAnswer": "Adaptive thresholding",
-        "explanation": "A cutoff that changes with the local neighborhood is adaptive thresholding."
-      },
-      {
-        "question": "Radar brightness fluctuations grow in proportion to the underlying brightness. Which noise model fits?",
-        "options": [
-          "Salt-and-pepper noise",
-          "Speckle",
-          "JPEG blocking",
-          "Gaussian noise"
-        ],
-        "correctAnswer": "Speckle",
-        "explanation": "Multiplicative grain that scales with intensity is speckle."
-      },
-      {
-        "question": "A photo must take on the gray-level distribution of a chosen reference image, not necessarily a flat one. Which operation is that?",
-        "options": [
-          "A Hough transform",
-          "Histogram equalization",
-          "Histogram matching",
-          "A median filter"
-        ],
-        "correctAnswer": "Histogram matching",
-        "explanation": "Forcing the histogram toward a specified target is histogram matching."
-      },
-      {
-        "question": "Midtones are brightened by raising normalized intensity to a power less than 1, not by a linear stretch. Which map is that?",
-        "options": [
-          "Gaussian smoothing",
-          "Histogram equalization",
-          "Gamma correction",
-          "Contrast stretching"
-        ],
-        "correctAnswer": "Gamma correction",
-        "explanation": "A power-law bend of intensity is gamma correction."
-      },
-      {
-        "question": "Edge pixels vote in a rho-theta accumulator, and peaks are reported as straight lines. Which method is that?",
-        "options": [
-          "Region growing",
-          "The Hough transform",
-          "The DCT",
-          "Watershed segmentation"
-        ],
-        "correctAnswer": "The Hough transform",
-        "explanation": "Parameter-space voting that finds lines is the Hough transform."
+        "correctAnswer": "They learn useful features directly from image data",
+        "explanation": "Kernels are learned during training instead of being designed by a person."
       }
     ]
   }

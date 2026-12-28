@@ -61,16 +61,16 @@ You need: a Google account, Node 18+, and the Firebase CLI (`npm i -g firebase-t
 
 ```
 users/{uid}                          uid, displayName, email, createdAt, updatedAt
-users/{uid}/quizSessions/{id}        unfinished set: quizType, subjectId, subjectName, subjectCode, level,
-                                     questionIds[10], answers{questionId: option}, checked[], currentIndex,
+users/{uid}/quizSessions/{id}        unfinished set: quizType, subjectId, subjectName, subjectCode, unit?, level,
+                                     questionIds[5–15], answers{questionId: option}, checked[], currentIndex,
                                      remainingSeconds, resultId, startedAt, updatedAt
 subjectFields/{fieldId}              name, description, icon, order
 subjects/{subjectId}                 fieldId, code, name, description, order, isActive
-questions/{questionId}               Multiple choice (A–D): subjectId, level (1–15), question, options[],
+questions/{questionId}               Multiple choice (A–D): subjectId, chapter or level, question, options[],
                                      correctAnswer, explanation, order, isActive
 (Quiz True/False)                    Bundled in the app: src/data/true-false/*.json via trueFalseBank.ts
                                      (synced from tools/firestore-seed/data/true-false/)
-quizResults/{resultId}               userId, quizType, subjectId, subjectName, subjectCode, level, totalQuestions,
+quizResults/{resultId}               userId, quizType, subjectId, subjectName, subjectCode, unit?, level, totalQuestions,
                                      correctAnswers, incorrectAnswers, score, percentage, durationSeconds,
                                      answers[{questionId, question, selectedAnswer, correctAnswer, isCorrect}],
                                      completedAt
@@ -83,7 +83,8 @@ notifications/{notificationId}      userId, type (taskDue|taskOverdue|quizComple
 
 Notes on the few additions to the brief's model:
 
-- **Two practice types.** The original A–D quiz is shown in the app as **Multiple choice**; the True / False set is shown as **Quiz**. `quizType` is `"multipleChoice"` or `"trueFalse"` on results and sessions. Documents written before Quiz existed have no `quizType` and count as Multiple choice, so nothing needs migrating. Session ids are `{subjectId}__L{level}` (Multiple choice) and `{subjectId}__TF__L{level}` (Quiz), so both can be in progress for the same level.
+- **Two practice types.** The original A–D quiz is shown in the app as **Multiple choice**; the True / False set is shown as **Quiz**. `quizType` is `"multipleChoice"` or `"trueFalse"` on results and sessions. Documents written before Quiz existed have no `quizType` and count as Multiple choice, so nothing needs migrating. Session ids are `{subjectId}__C{chapter}` (Multiple choice) and `{subjectId}__TF__C{chapter}` (Quiz), so both can be in progress for the same chapter. Subjects with levels use `L{level}`.
+- **Chapters and levels.** Subjects listed in `data/chapters.json` are split into chapters of 5–15 questions; the others keep levels 1–15 of 10 questions. Results and sessions of a chapter have `unit: "chapter"` and the chapter number in `level`. Without `unit` they are levels, so attempts made before chapters existed stay in the history as "Level 3" and never mark Chapter 3 as done. Question documents carry either `chapter` or `level`, never both, so installed app versions that still ask for levels keep working next to the new questions.
 
 - `quizResults` also stores `subjectName`, `subjectCode`, `durationSeconds` and the graded `answers`, so history and the review screen stay correct even if questions are edited later, with no extra reads.
 - `users/{uid}/quizSessions` powers **Continue quiz**: progress is saved as you answer, and deleted in the same atomic batch that writes the result.
@@ -96,7 +97,7 @@ All timestamps are set with `serverTimestamp()`, and the rules require `== reque
 - Users can only read and write **their own** `users/{uid}`, `tasks`, `quizResults`, `notifications` and `quizSessions`. The owner is always `request.auth.uid`; a `userId` sent by the client must equal it.
 - Tasks: field types, title/description lengths, priority and status values are validated. `userId` and `createdAt` can't change.
 - Notifications: create with `read: false`; updates may flip `read`; deletes allowed. Document ids are derived from `dedupeKey` so retries do not spam the inbox.
-- Quiz results: create-only (no edits or deletes). The rules check that the subject exists, the level is 1–15, there are exactly 10 questions, `incorrect = 10 − correct`, `score = correct` and `percentage = correct × 10`.
+- Quiz results: create-only (no edits or deletes). The rules check that the subject exists, the chapter is 1–60 with 5–15 questions (or the level is 1–15 with exactly 10), `incorrect = total − correct`, `score = correct` and `percentage` is the rounded score.
 - Results and sessions accept an optional `quizType` that must be `multipleChoice` or `trueFalse`.
 - `subjectFields`, `subjects` and `questions` are **read-only** for students. Writes require the custom claim `admin: true` (`tools/firestore-seed/set-admin.mjs`). The seed tool itself uses the Admin SDK, which bypasses rules. (Legacy `trueFalseQuestions` rules remain for cleanup only; the app no longer reads that collection.)
 - There is no `allow ... if true` anywhere; anything not matched is denied.
@@ -110,6 +111,7 @@ All timestamps are set with `serverTimestamp()`, and the rules require `== reque
 | `tasks` | `userId` ↑, `dueDate` ↑ | real-time task list |
 | `quizResults` | `userId` ↑, `completedAt` ↓ | attempt history, both types (filtered on the device) |
 | `notifications` | `userId` ↑, `createdAt` ↓ | notification inbox |
+| `questions` | `subjectId` ↑, `chapter` ↑, `isActive` ↑ | loading a Multiple choice chapter |
 | `questions` | `subjectId` ↑, `level` ↑, `isActive` ↑ | loading a Multiple choice level |
 | `subjects` | `fieldId` ↑, `isActive` ↑ | subjects in a field |
 
@@ -132,11 +134,19 @@ Firestore's persistent cache uses IndexedDB, which React Native doesn't have, so
 
 Add files to `tools/firestore-seed/data/questions/` and re-run the seed:
 
-- **JSON** (one file per subject):
-  `{ "subjectId": "...", "levels": { "5": [ { "question", "options", "correctAnswer", "explanation" } ] } }`
-- **CSV** (works well with Excel or Google Sheets): copy `_template.csv`. Columns: `subjectId, level, question, option1…option4 (up to option6), correctAnswer, explanation, isActive`.
+- **JSON** (one file per subject). Subjects in `data/chapters.json` use `"chapters"`, the others `"levels"`:
+  `{ "subjectId": "...", "chapters": { "5": [ { "question", "options", "correctAnswer", "explanation" } ] } }`
+- **CSV** (levels only; works well with Excel or Google Sheets): copy `_template.csv`. Columns: `subjectId, level, question, option1…option4 (up to option6), correctAnswer, explanation, isActive`.
 
-`correctAnswer` must match one option exactly. Each level needs **at least 10 active questions**; with fewer, the app shows "Not enough questions are available for this level yet" and doesn't start the quiz. Adding more than 10 is encouraged, because each attempt picks a random 10.
+`correctAnswer` must match one option exactly. A chapter needs exactly the number of questions listed for it in `data/chapters.json` (5–15); change the number there when you add or remove some, then run `npm run sync:true-false` to update the app's copy. Each level needs **at least 10 active questions**; with fewer, the app shows "Not enough questions are available for this level yet" and doesn't start the quiz.
+
+### Releasing the chapter version
+
+Order matters, because the new app needs the new rules, index and questions:
+
+1. `firebase deploy --only firestore:rules,firestore:indexes` and wait until the new index is ready. Old app versions keep working.
+2. `npm run seed -- --project <id>` (without `--prune`, which would delete the level questions old app versions still load).
+3. Release the app and the website.
 
 ### Quiz (True / False) statements
 
@@ -148,7 +158,7 @@ npm run sync:true-false
 
 ```json
 { "subjectId": "operating-system",
-  "levels": { "1": [ { "statement": "A process is a program in execution.", "answer": true, "explanation": "…" } ] } }
+  "chapters": { "1": [ { "statement": "A process is a program in execution.", "answer": true, "explanation": "…" } ] } }
 ```
 
-`answer` is a JSON boolean (`true` / `false`, no quotes). The app maps each statement to `options: ["True", "False"]` with `correctAnswer` `"True"` or `"False"`. `npm run validate` rejects statements that end with "?", duplicates and levels where more than 70% of the answers are the same. The full plan for the 5,250 statements is in [`true-false-question-plan.md`](true-false-question-plan.md). To remove a leftover Firestore `trueFalseQuestions` collection: `npm run delete:true-false -- --project <id>`.
+`answer` is a JSON boolean (`true` / `false`, no quotes). The app maps each statement to `options: ["True", "False"]` with `correctAnswer` `"True"` or `"False"`. `npm run validate` rejects statements that end with "?", duplicates and chapters or levels where more than 70% of the answers are the same. The first plan for these statements, written for levels, is in [`true-false-question-plan.md`](true-false-question-plan.md). To remove a leftover Firestore `trueFalseQuestions` collection: `npm run delete:true-false -- --project <id>`.

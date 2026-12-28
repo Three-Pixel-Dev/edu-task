@@ -1,784 +1,1007 @@
 {
   "subjectId": "cloud-computing",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Cloud computing is on-demand network access to a shared pool of computing resources that can be provisioned and released quickly.",
-        "answer": true,
-        "explanation": "NIST describes a shared, elastic pool that users provision over the network with little manual setup."
-      },
-      {
-        "statement": "An IaaS is a managed application runtime where the customer deploys only code.",
+        "statement": "Optical computing uses biological cells to carry out calculations.",
         "answer": false,
-        "explanation": "The provider virtualises hardware; the customer still patches the guest OS and runs the software stack."
+        "explanation": "Optical computing uses light (photons) for computation. Using biological material is biocomputing."
       },
       {
-        "statement": "A PaaS is a cloud service that provides a managed runtime so the customer deploys application code without operating the servers.",
-        "answer": true,
-        "explanation": "The provider runs the platform, language runtime, and scaling hooks; the customer supplies the app."
-      },
-      {
-        "statement": "A SaaS is iaaS.",
+        "statement": "Grid computing requires all the participating computers to be identical and placed in the same building.",
         "answer": false,
-        "explanation": "Users consume the application; the provider manages code, platform, and infrastructure."
+        "explanation": "Grid resources are usually heterogeneous and geographically spread across different organizations."
       },
       {
-        "statement": "A Public cloud is cloud infrastructure offered to many unrelated customers by a third-party provider over the internet.",
-        "answer": true,
-        "explanation": "Any customer who can pay may use the same provider services, isolated logically from other tenants."
-      },
-      {
-        "statement": "A Private cloud is a personal workstation.",
+        "statement": "In a distributed system, all the computers must share one physical memory and one clock.",
         "answer": false,
-        "explanation": "The organisation is the only tenant, whether the equipment sits on premises or at a host."
+        "explanation": "Distributed computers have their own memory and coordinate by passing messages over a network."
       },
       {
-        "statement": "A Hybrid cloud is a combination of private and public clouds linked so workloads and data can move between them.",
-        "answer": true,
-        "explanation": "The defining feature is portability across distinct cloud deployments, often private plus public."
-      },
-      {
-        "statement": "A Community cloud is infrastructure dedicated to only one company.",
+        "statement": "In cluster computing, the nodes work independently and do not need to communicate with each other.",
         "answer": false,
-        "explanation": "The tenants share concerns such as a regulation or research mission, and share the cloud's cost and governance."
+        "explanation": "Cluster nodes must communicate and coordinate so that they can solve a problem together."
       },
       {
-        "statement": "A Virtual machine is a software-defined computer that runs its own operating system on virtual hardware.",
+        "statement": "Nanocomputing aims to build computers from components that are only a few nanometres in size.",
         "answer": true,
-        "explanation": "A hypervisor presents virtual CPU, memory, and disks so a guest OS runs as if it had a machine."
+        "explanation": "An example is replacing silicon transistors with transistors based on carbon nanotubes."
       },
       {
-        "statement": "A Hypervisor is load balancer.",
-        "answer": false,
-        "explanation": "It schedules guest CPU and memory and traps privileged instructions so guests stay isolated."
+        "statement": "A high-performance computing system can be as small as a cluster of desktop PCs or as large as a supercomputer.",
+        "answer": true,
+        "explanation": "High-performance computing covers many sizes of connected processor systems used for demanding, often scientific, problems."
+      },
+      {
+        "statement": "A distributed system can appear to its users as a single computer even though it is made of several machines.",
+        "answer": true,
+        "explanation": "Hiding the separate machines behind one view is a central goal of distributed computing."
       }
     ],
     "2": [
       {
-        "statement": "A Container is a lightweight isolated package that runs an application while sharing the host operating-system kernel.",
+        "statement": "Interoperability requirements aim to let different systems in cloud environments work together.",
         "answer": true,
-        "explanation": "Isolation uses kernel features such as namespaces, so there is no second operating system to boot."
+        "explanation": "Well-documented and tested specifications allow heterogeneous systems to cooperate."
       },
       {
-        "statement": "A Container orchestration is contract negotiation.",
+        "statement": "Multitenancy means that every tenant can freely read the data of the other tenants.",
         "answer": false,
-        "explanation": "A control plane schedules containers, replaces failed copies, and rolls out new versions."
+        "explanation": "Tenants share resources but must be isolated from each other."
       },
       {
-        "statement": "An Elasticity is the ability to grow or shrink allocated resources automatically as demand changes.",
+        "statement": "The term \"cloud\" is used because data is stored in satellites above the Earth.",
+        "answer": false,
+        "explanation": "The cloud is a metaphor for the Internet; the data is held in data centres."
+      },
+      {
+        "statement": "Moving to the cloud removes the user's responsibility to choose strong passwords and check privacy settings.",
+        "answer": false,
+        "explanation": "Users still have to protect their accounts and control who can see their data."
+      },
+      {
+        "statement": "Rapid elasticity means that a customer must sign a new contract each time more capacity is needed.",
+        "answer": false,
+        "explanation": "Elasticity lets capacity be added or released quickly, often automatically."
+      },
+      {
+        "statement": "A cloud auditor can give an independent assessment of a cloud service's security or performance.",
         "answer": true,
-        "explanation": "Cloud resources are meant to match the current load and be released when the load falls."
+        "explanation": "The auditor is separate from the provider and consumer and evaluates the service."
       },
       {
-        "statement": "A Horizontal scaling is compressing responses so one server sends fewer bytes.",
+        "statement": "A cloud consumer must buy and maintain the provider's cooling equipment.",
         "answer": false,
-        "explanation": "Scale-out adds workers beside the existing ones instead of enlarging one machine."
+        "explanation": "The provider owns, houses, cools and maintains the physical equipment."
       },
       {
-        "statement": "A Vertical scaling is increasing capacity by giving an existing instance more CPU, memory, or storage.",
+        "statement": "Using shared, on-demand data centres can help reduce the energy used by computing as a whole.",
         "answer": true,
-        "explanation": "Scale-up enlarges one machine rather than adding peers."
+        "explanation": "Consolidation, virtualization and multitenancy raise utilization, so less idle hardware is needed."
       },
       {
-        "statement": "A Cloud region is one server rack.",
-        "answer": false,
-        "explanation": "Regions let customers place workloads near users and choose a legal location for data."
-      },
-      {
-        "statement": "An Availability zone is an isolated data-centre group inside a region, with separate power and networking from its neighbours.",
+        "statement": "An application hosted on infrastructure rented from a provider still needs someone to manage its guest operating system in the IaaS model.",
         "answer": true,
-        "explanation": "Failure of one zone's power or network should not take down the other zones in that region."
+        "explanation": "In IaaS the consumer controls the operating system and applications, while the provider runs the physical infrastructure."
       },
       {
-        "statement": "An Object storage is a transient message bus.",
-        "answer": false,
-        "explanation": "Each object has a key and metadata, and the service scales without presenting a traditional block device."
-      },
-      {
-        "statement": "A Block storage is storage presented to a virtual machine as a raw disk volume that the guest can format.",
+        "statement": "With resource pooling, the customer usually does not know the exact physical location of the resources.",
         "answer": true,
-        "explanation": "The guest sees sectors, like a hard disk, and usually builds its own file system on the volume."
+        "explanation": "Customers may sometimes choose a country or region, but not normally the exact machine."
       },
       {
-        "statement": "A Load balancing is encrypting traffic between two specific hosts only.",
+        "statement": "An organization that needs to run its own existing software package in the cloud with control over the operating system would usually pick IaaS rather than PaaS.",
+        "answer": true,
+        "explanation": "IaaS gives more control to the customer, while PaaS manages the platform for them."
+      },
+      {
+        "statement": "In cloud computing, data and programs are accessed over a network from remote resources instead of only from the local hard disk.",
+        "answer": true,
+        "explanation": "Running a program purely from the local disk is local computing, not cloud computing."
+      },
+      {
+        "statement": "PaaS gives the consumer more control over the underlying servers than IaaS does.",
         "answer": false,
-        "explanation": "A balancer spreads load and can skip servers that fail their health checks."
+        "explanation": "IaaS gives more control. In PaaS the provider manages the servers, operating system and runtime."
       }
     ],
     "3": [
       {
-        "statement": "A CAP theorem is during a network partition, a distributed store must trade off consistency against availability.",
+        "statement": "Slow provisioning by the management layer can lead to an SLA violation.",
         "answer": true,
-        "explanation": "If nodes cannot talk, they cannot both stay perfectly in sync and answer every request."
+        "explanation": "Delays or errors in providing service may break the agreed service levels."
       },
       {
-        "statement": "An Eventual consistency is linearisability.",
+        "statement": "The network has little importance in cloud computing because services run inside the data centre.",
         "answer": false,
-        "explanation": "The system favours availability and reconciles copies after communication resumes."
+        "explanation": "Users reach services, and cloud resources reach each other, over networks, so networking is essential."
       },
       {
-        "statement": "A Serverless computing is running short-lived functions on demand without the customer provisioning or managing servers.",
+        "statement": "Poor resource management in a cloud affects only cost and has no effect on performance.",
+        "answer": false,
+        "explanation": "It can harm performance, functionality and cost."
+      },
+      {
+        "statement": "Every existing application gains all cloud benefits automatically as soon as its files are copied to a cloud server.",
+        "answer": false,
+        "explanation": "Some applications need redesign to use elasticity and other cloud features properly."
+      },
+      {
+        "statement": "Migration to the cloud can target a public, private or hybrid environment.",
         "answer": true,
-        "explanation": "The platform starts a function for an event, scales it, and bills for the execution used."
+        "explanation": "The destination is chosen according to needs such as cost, control and security."
       },
       {
-        "statement": "A Cold start is hardware shipping time.",
+        "statement": "SLAs are relevant only to public clouds and cannot be used in private clouds.",
         "answer": false,
-        "explanation": "After idle time the platform may have no warm environment, so it must initialise runtime and code."
+        "explanation": "SLAs can be defined for private clouds too, between the IT function and its users."
       },
       {
-        "statement": "A Shared responsibility model is the split in which the provider secures the cloud platform and the customer secures data, access, and configuration.",
+        "statement": "Server consolidation improves efficiency by running workloads on fewer physical servers.",
         "answer": true,
-        "explanation": "Physical hosts and the hypervisor are the provider's job; identities, data, and guest settings stay with the customer, varying by service model."
+        "explanation": "Under-used servers are combined, often with virtualization, to raise utilization."
       },
       {
-        "statement": "A Multi-tenancy is running only one virtual machine on an entire data centre.",
+        "statement": "A stand-alone application is one that needs a network connection to a remote server to function.",
         "answer": false,
-        "explanation": "Sharing hardware cuts cost, so isolation must stop one tenant from seeing another's data."
+        "explanation": "A stand-alone application runs on a single system without using a network."
       },
       {
-        "statement": "A Measured service is metering resource use so customers can be billed and can monitor what they consume.",
+        "statement": "A VPN can be used to give protected access to cloud resources over a shared network.",
         "answer": true,
-        "explanation": "Cloud systems measure quantities such as hours, requests, and gigabytes."
+        "explanation": "A virtual private network creates an encrypted path across networks such as the Internet."
       },
       {
-        "statement": "An On-demand self-service is a manual sales order.",
-        "answer": false,
-        "explanation": "A portal or API fulfils the request immediately, which is one of the NIST cloud characteristics."
-      },
-      {
-        "statement": "A Resource pooling is dynamically assigning capacity from a provider's shared pool, without a customer owning a specific physical server.",
+        "statement": "The hardware resource layer contains the physical compute, storage and network equipment of the data centre.",
         "answer": true,
-        "explanation": "The provider decides which physical resources serve a tenant and can reassign them as load changes."
+        "explanation": "This bottom layer holds the actual resources that the higher layers manage and offer."
       },
       {
-        "statement": "A Broad network access is serial-cable administration.",
+        "statement": "A cloud operating system or management software helps control the large set of shared resources in a cloud.",
+        "answer": true,
+        "explanation": "It allocates and monitors resources that many users share."
+      },
+      {
+        "statement": "A multitenant application needs a separate installed copy of the software for every user.",
         "answer": false,
-        "explanation": "Users reach the service with ordinary laptops, phones, or APIs across the network."
+        "explanation": "Multitenancy lets many users share the same software while remaining independent."
       }
     ],
     "4": [
       {
-        "statement": "A Virtual private cloud is a logically isolated virtual network, with the customer's own addresses and routes, inside a public cloud.",
+        "statement": "A private cloud can be located off the organization's premises.",
         "answer": true,
-        "explanation": "The customer chooses private address ranges, subnets, and route tables that other tenants do not share."
+        "explanation": "It is private because one organization uses it, not because of where the equipment stands."
       },
       {
-        "statement": "An Autoscaling is resizing one machine's memory by shutting it down for a manual change.",
+        "statement": "A community cloud is open for use by any member of the general public.",
         "answer": false,
-        "explanation": "The control loop watches signals such as CPU or request count and changes the instance count itself."
+        "explanation": "It is reserved for a specific community of organizations with shared concerns."
       },
       {
-        "statement": "A Content delivery network is a set of geographically distributed caches that serve copies of content from a location near the user.",
+        "statement": "A community cloud offers each member more exclusive control than a private cloud does.",
+        "answer": false,
+        "explanation": "Control is shared among the members, so each has less exclusive control than in a private cloud."
+      },
+      {
+        "statement": "One deployment model is the best choice for every organization.",
+        "answer": false,
+        "explanation": "The choice depends on needs, budget, security and size."
+      },
+      {
+        "statement": "In a public cloud, the customer owns the physical servers that run the applications.",
+        "answer": false,
+        "explanation": "The provider owns and operates the infrastructure; customers rent its services."
+      },
+      {
+        "statement": "The laws of the country where data is stored can affect an organization that uses an off-site cloud.",
         "answer": true,
-        "explanation": "Edge caches shorten the path for static or cacheable responses and protect the origin from repeated fetches."
+        "explanation": "Data in another country may be subject to that country's laws, which can cause conflicts."
       },
       {
-        "statement": "An Object versioning is a disk snapshot.",
+        "statement": "A private cloud can handle any sudden rise in demand without limit, because it belongs to one organization.",
         "answer": false,
-        "explanation": "Each write can create a new version under the same key, and an old version remains readable."
+        "explanation": "Its capacity is limited to the resources the organization has made available."
       },
       {
-        "statement": "A Volume snapshot is a point-in-time copy of a block volume that can be used to create a new disk later.",
+        "statement": "A community cloud may be hosted on the premises of its members or outsourced to a third party.",
         "answer": true,
-        "explanation": "The snapshot captures the volume's blocks at one moment, often stored durably apart from the attached disk."
+        "explanation": "Both on-premise and outsourced forms exist."
       },
       {
-        "statement": "An Identity and access management is a public status page.",
-        "answer": false,
-        "explanation": "Policies bind principals such as users and roles to permissions on services and data."
-      },
-      {
-        "statement": "A Service level agreement is a contract stating a measurable service target, such as monthly uptime, and the remedy if it is missed.",
+        "statement": "Running a private cloud generally needs a larger initial investment than using a public cloud.",
         "answer": true,
-        "explanation": "The agreement makes availability or performance a commitment, often with service credits if the target is missed."
+        "explanation": "The organization must provide hardware, facilities and staff."
       },
       {
-        "statement": "A Vendor lock-in is keeping a tested exit plan and portable containers.",
+        "statement": "In a hybrid cloud, the combined clouds lose their separate identities and become one physical data centre.",
         "answer": false,
-        "explanation": "Proprietary APIs, data formats, or managed engines raise the cost and time of a move."
+        "explanation": "They remain distinct infrastructures, connected by technology that allows portability and cooperation."
       },
       {
-        "statement": "A Lift and shift is moving an existing application to the cloud with little or no change to its architecture.",
+        "statement": "A private cloud is by definition managed only by the organization that uses it.",
+        "answer": false,
+        "explanation": "It may be managed by the organization, a third party, or both."
+      },
+      {
+        "statement": "A hybrid cloud can give an organization the scalability of a public cloud while keeping some work private.",
         "answer": true,
-        "explanation": "Rehosting places the same application on cloud virtual machines to finish the move quickly."
+        "explanation": "Public resources are added when needed, and sensitive work stays in the private part."
       },
       {
-        "statement": "A Cloud bursting is a permanent full migration.",
-        "answer": false,
-        "explanation": "The private estate handles the base load, and the public cloud absorbs short peaks."
+        "statement": "A public cloud provider sets out its service commitments to customers in a formal SLA.",
+        "answer": true,
+        "explanation": "With many users from many places, the provider's duties are set out formally in SLAs."
+      },
+      {
+        "statement": "In a public cloud, data of different customers may reside on the same physical hardware.",
+        "answer": true,
+        "explanation": "This is multitenancy, so strong isolation is needed."
       }
     ],
     "5": [
       {
-        "statement": "A Reserved instance is a discounted virtual-machine rate bought by committing to a term, often one or three years.",
-        "answer": true,
-        "explanation": "The customer trades flexibility for a lower price on steady, long-running capacity."
-      },
-      {
-        "statement": "A Spot instance is a scale-to-zero function.",
+        "statement": "SaaS gives customers full control over the application's source code and servers.",
         "answer": false,
-        "explanation": "The low price reflects the risk that the workload must stop or move when capacity is needed elsewhere."
+        "explanation": "Customers usually can only configure settings; the provider controls code and infrastructure."
       },
       {
-        "statement": "An Edge computing is processing data close to where it is produced, instead of sending every event to a central region.",
+        "statement": "SaaS applications are commonly multitenant, with many customers served by the same software.",
         "answer": true,
-        "explanation": "Local processing cuts latency and the volume of data that must cross the wide-area network."
+        "explanation": "Sharing one application among tenants lowers the provider's cost."
       },
       {
-        "statement": "An API gateway is a block volume attached to one virtual machine.",
+        "statement": "Desktop as a Service requires each user's desktop operating system to run entirely on the local PC.",
         "answer": false,
-        "explanation": "Clients call one endpoint, and the gateway checks identity, limits rate, and forwards the request."
+        "explanation": "The virtual desktop runs on remote servers and is accessed over the network."
       },
       {
-        "statement": "A Message queue is a buffer that holds work items so producers and consumers can run independently.",
+        "statement": "Software that must respond in real time with extremely low delay may be a poor fit for SaaS.",
         "answer": true,
-        "explanation": "The queue absorbs bursts and lets the consumer process messages at its own pace."
+        "explanation": "Internet delay between user and provider can be too high."
       },
       {
-        "statement": "A Noisy neighbour is a dedicated single-tenant host.",
-        "answer": false,
-        "explanation": "Contended CPU, disk, or network on multi-tenant hardware lets one workload steal performance."
-      },
-      {
-        "statement": "An Infrastructure as code is defining cloud resources in versioned text templates that a tool can create and update.",
+        "statement": "A SaaS application can often be connected to other software through APIs.",
         "answer": true,
-        "explanation": "Templates can be reviewed, repeated, and rolled back like application source."
+        "explanation": "Many SaaS products expose standard interfaces for integration."
       },
       {
-        "statement": "A Blue-green deployment is a disaster-recovery drill.",
-        "answer": false,
-        "explanation": "The idle environment is upgraded and tested, then the load balancer moves traffic across in one cut."
-      },
-      {
-        "statement": "A Health check is a probe a load balancer or orchestrator uses to decide whether an instance should receive work.",
+        "statement": "SaaS is usually paid by subscription or by usage rather than by a one-time licence.",
         "answer": true,
-        "explanation": "If the probe fails, the instance is marked unhealthy and new requests are sent elsewhere."
+        "explanation": "The software is delivered as an on-demand service."
       },
       {
-        "statement": "A Data residency is the right of a user to download a copy of personal data.",
+        "statement": "Security as a Service delivers protections such as antivirus or intrusion monitoring through the cloud.",
+        "answer": true,
+        "explanation": "Security functions are provided and updated by the service provider."
+      },
+      {
+        "statement": "PaaS is mainly intended for end users who only want to use a finished application.",
         "answer": false,
-        "explanation": "Law or policy can forbid storing certain records outside a jurisdiction."
+        "explanation": "PaaS is aimed at developers; finished applications for end users are SaaS."
+      },
+      {
+        "statement": "Since a SaaS provider stores the data, a customer has no need to think about data privacy laws.",
+        "answer": false,
+        "explanation": "The customer is still responsible for complying with rules about the data it collects."
+      },
+      {
+        "statement": "PaaS can help developers in different places collaborate on one project through a shared online platform.",
+        "answer": true,
+        "explanation": "The common platform is reachable by all team members."
+      },
+      {
+        "statement": "IaaS can reduce the time needed to get a new server compared with buying hardware.",
+        "answer": true,
+        "explanation": "A virtual server can be provisioned in minutes instead of waiting for delivery and installation."
+      },
+      {
+        "statement": "IaaS resources can usually be managed through a web console or an API.",
+        "answer": true,
+        "explanation": "Customers do not need physical access to the servers."
+      },
+      {
+        "statement": "SaaS products cannot be built on top of PaaS or IaaS services.",
+        "answer": false,
+        "explanation": "Many SaaS applications run on a platform or infrastructure service underneath."
+      },
+      {
+        "statement": "A PaaS customer normally installs operating system patches on the platform servers.",
+        "answer": false,
+        "explanation": "The provider maintains the operating system and runtime."
+      },
+      {
+        "statement": "In IaaS the customer manages and controls the physical servers and the hypervisor of the provider.",
+        "answer": false,
+        "explanation": "The provider controls the underlying infrastructure; the customer controls virtual machines and software on them."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, buying and racking servers that stay dedicated to one application forever is called Cloud computing.",
-        "answer": false,
-        "explanation": "NIST describes a shared, elastic pool that users provision over the network with little manual setup."
-      },
-      {
-        "statement": "A team rents Linux virtual machines, chooses the kernel packages, and installs its own database.",
+        "statement": "A Type 1 hypervisor runs directly on the host hardware.",
         "answer": true,
-        "explanation": "The provider virtualises hardware; the customer still patches the guest OS and runs the software stack."
+        "explanation": "It is called a bare-metal hypervisor. Type 2 runs on top of a host operating system."
       },
       {
-        "statement": "In standard textbooks, iaaS is called PaaS.",
+        "statement": "In pervasive computing, users must consciously operate a desktop computer for every task.",
         "answer": false,
-        "explanation": "The provider runs the platform, language runtime, and scaling hooks; the customer supplies the app."
+        "explanation": "Embedded devices sense context and act with little direct attention from users."
       },
       {
-        "statement": "Staff use a browser-based payroll system and never install or patch that application.",
-        "answer": true,
-        "explanation": "Users consume the application; the provider manages code, platform, and infrastructure."
-      },
-      {
-        "statement": "In standard textbooks, an isolated lab cluster is called Public cloud.",
+        "statement": "Unstructured data, such as email, photos and video, is only a tiny and shrinking share of new storage needs.",
         "answer": false,
-        "explanation": "Any customer who can pay may use the same provider services, isolated logically from other tenants."
+        "explanation": "Unstructured data is a large and fast-growing part of stored data."
       },
       {
-        "statement": "A bank runs a self-service virtual-machine portal that only its own business units can use.",
-        "answer": true,
-        "explanation": "The organisation is the only tenant, whether the equipment sits on premises or at a host."
-      },
-      {
-        "statement": "In standard textbooks, a private cloud that never connects to an outside provider is called Hybrid cloud.",
+        "statement": "Network virtualization requires a separate set of physical cables for every virtual network.",
         "answer": false,
-        "explanation": "The defining feature is portability across distinct cloud deployments, often private plus public."
+        "explanation": "Several isolated virtual networks can share the same physical network."
       },
       {
-        "statement": "Several public universities share one research cloud built for the same data-protection rules.",
+        "statement": "A virtual private LAN service (VPLS) can connect separate sites so they behave like one LAN.",
         "answer": true,
-        "explanation": "The tenants share concerns such as a regulation or research mission, and share the cloud's cost and governance."
+        "explanation": "VPLS offers a transparent LAN service over an IP/MPLS provider network."
       },
       {
-        "statement": "In standard textbooks, container is called Virtual machine.",
+        "statement": "A cloud operating system should be able to detect failures and recover from them quickly.",
+        "answer": true,
+        "explanation": "Large clouds have frequent component failures, so fault tolerance is needed."
+      },
+      {
+        "statement": "SOA and cloud computing are two names for exactly the same thing.",
         "answer": false,
-        "explanation": "A hypervisor presents virtual CPU, memory, and disks so a guest OS runs as if it had a machine."
+        "explanation": "They share the service idea, but SOA is a way to design software, while cloud computing is a way to deliver computing resources."
       },
       {
-        "statement": "A type-1 hypervisor on a server hosts twenty guest machines and pauses one to free RAM.",
+        "statement": "Doubling the number of cores halves the running time of a typical program.",
+        "answer": false,
+        "explanation": "Serial parts and coordination overhead limit the speed-up."
+      },
+      {
+        "statement": "Storage as a Service can support backup and disaster recovery.",
         "answer": true,
-        "explanation": "It schedules guest CPU and memory and traps privileged instructions so guests stay isolated."
+        "explanation": "Data kept with a remote provider remains available if local systems fail."
+      },
+      {
+        "statement": "Cloud computing and SOA both let users use a service without knowing how it is implemented.",
+        "answer": true,
+        "explanation": "The task is delegated to the service provider or component."
+      },
+      {
+        "statement": "Agile development is poorly suited to cloud projects because cloud resources must be planned years in advance.",
+        "answer": false,
+        "explanation": "On-demand resources and PaaS tools suit short agile iterations well."
+      },
+      {
+        "statement": "SOA can help make cloud services independent of location and technology.",
+        "answer": true,
+        "explanation": "Standard service interfaces hide differences between the underlying platforms."
+      },
+      {
+        "statement": "Multicore processors can improve performance when programs are written to use parallelism.",
+        "answer": true,
+        "explanation": "Work must be divided among cores to gain the full benefit."
+      },
+      {
+        "statement": "Cloud APIs let programs request and manage cloud resources without manual steps.",
+        "answer": true,
+        "explanation": "An API gives software a defined way to use the provider's services."
+      },
+      {
+        "statement": "Virtualization lowers resource utilization because each physical server can host only one virtual machine.",
+        "answer": false,
+        "explanation": "Many virtual machines can share one server, which raises utilization."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, availability zone is called Container.",
+        "statement": "All virtual machines on one host must run the same operating system.",
         "answer": false,
-        "explanation": "Isolation uses kernel features such as namespaces, so there is no second operating system to boot."
+        "explanation": "Different guest operating systems can run at the same time on one host."
       },
       {
-        "statement": "After a worker node dies, the cluster starts replacement web containers on remaining nodes.",
-        "answer": true,
-        "explanation": "A control plane schedules containers, replaces failed copies, and rolls out new versions."
-      },
-      {
-        "statement": "In standard textbooks, moving an office printer closer to users is called Elasticity.",
+        "statement": "Paravirtualization works with any operating system without changing it.",
         "answer": false,
-        "explanation": "Cloud resources are meant to match the current load and be released when the load falls."
+        "explanation": "The guest kernel or its drivers must be adapted to use hypercalls."
       },
       {
-        "statement": "A web tier grows from four virtual machines to twelve during registration week.",
-        "answer": true,
-        "explanation": "Scale-out adds workers beside the existing ones instead of enlarging one machine."
-      },
-      {
-        "statement": "In standard textbooks, horizontal scaling is called Vertical scaling.",
+        "statement": "Memory virtualization means that each virtual machine needs its own physical memory module.",
         "answer": false,
-        "explanation": "Scale-up enlarges one machine rather than adding peers."
+        "explanation": "Physical memory is pooled and mapped to virtual machines by software."
       },
       {
-        "statement": "A European shop launches its servers in a Paris region so pages load quickly for local buyers.",
+        "statement": "A virtual machine has its own guest operating system.",
         "answer": true,
-        "explanation": "Regions let customers place workloads near users and choose a legal location for data."
+        "explanation": "Each VM behaves like a separate computer, so it can run its own OS."
       },
       {
-        "statement": "In standard textbooks, one container process is called Availability zone.",
+        "statement": "A Type 1 hypervisor does not need a general-purpose host operating system beneath it.",
+        "answer": true,
+        "explanation": "It runs directly on the hardware."
+      },
+      {
+        "statement": "Virtualization is an enabling technology for cloud computing.",
+        "answer": true,
+        "explanation": "It lets providers pool hardware and divide it among many users."
+      },
+      {
+        "statement": "Full virtualization does not require changes to the guest operating system.",
+        "answer": true,
+        "explanation": "The guest runs as if on real hardware."
+      },
+      {
+        "statement": "The isolation of a virtual machine makes attacks from a guest on the hypervisor impossible.",
         "answer": false,
-        "explanation": "Failure of one zone's power or network should not take down the other zones in that region."
+        "explanation": "Malicious code in a guest may exploit hypervisor flaws to escape its VM."
       },
       {
-        "statement": "A photo app stores each image under a key such as albums/2026/img-18.jpg and fetches it with HTTPS.",
-        "answer": true,
-        "explanation": "Each object has a key and metadata, and the service scales without presenting a traditional block device."
-      },
-      {
-        "statement": "In standard textbooks, a content cache at a city edge node is called Block storage.",
+        "statement": "Virtualization and cloud computing are identical, since both provide on-demand self-service by themselves.",
         "answer": false,
-        "explanation": "The guest sees sectors, like a hard disk, and usually builds its own file system on the volume."
+        "explanation": "Self-service and automated provisioning come from the cloud layer, not from virtualization alone."
       },
       {
-        "statement": "An HTTPS front end sends each new student login to one of eight application servers.",
+        "statement": "Network virtualization can create several logical networks on the same physical network.",
         "answer": true,
-        "explanation": "A balancer spreads load and can skip servers that fail their health checks."
+        "explanation": "Each logical network can be isolated and managed separately."
+      },
+      {
+        "statement": "Storage virtualization can make backup and replication of data easier.",
+        "answer": true,
+        "explanation": "Pooled logical storage can be copied and managed centrally."
+      },
+      {
+        "statement": "Binary translation adds no performance overhead at all.",
+        "answer": false,
+        "explanation": "Translating instructions costs time, which is a drawback of this approach."
+      },
+      {
+        "statement": "A Type 2 hypervisor is normally more efficient than a Type 1 hypervisor for heavy server loads.",
+        "answer": false,
+        "explanation": "A hosted hypervisor adds the overhead of the host OS, so Type 1 is preferred for servers."
+      },
+      {
+        "statement": "Paravirtualization usually has less overhead than full virtualization based on binary translation.",
+        "answer": true,
+        "explanation": "Hypercalls avoid translating instructions, though the guest must be modified."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, moore's law is called CAP theorem.",
-        "answer": false,
-        "explanation": "If nodes cannot talk, they cannot both stay perfectly in sync and answer every request."
-      },
-      {
-        "statement": "A profile photo updated in one region appears in another region a few seconds later.",
+        "statement": "Existing models such as functional and object-oriented programming can be extended for use in clouds.",
         "answer": true,
-        "explanation": "The system favours availability and reconciles copies after communication resumes."
+        "explanation": "Some cloud approaches build on known models, while others are newly designed."
       },
       {
-        "statement": "In standard textbooks, console-only editing is called Serverless computing.",
+        "statement": "A grain in Orleans can read and change another grain's state directly through shared memory.",
         "answer": false,
-        "explanation": "The platform starts a function for an event, scales it, and bills for the execution used."
+        "explanation": "Grains are isolated and interact by messages."
       },
       {
-        "statement": "The first request to an idle function takes 800 ms, while the next request on the warm copy takes 20 ms.",
+        "statement": "A function with no side effects can be safely run again after a failure.",
         "answer": true,
-        "explanation": "After idle time the platform may have no warm environment, so it must initialise runtime and code."
+        "explanation": "Repeating it gives the same result, which helps fault tolerance."
       },
       {
-        "statement": "In standard textbooks, the customer must guard the provider's physical data-centre doors is called Shared responsibility model.",
+        "statement": "Orleans is a framework from Microsoft aimed at building cloud applications on .NET.",
+        "answer": true,
+        "explanation": "It provides grains and a runtime that manages their activations."
+      },
+      {
+        "statement": "In the original Orleans research design, a busy grain could have several activations to improve throughput.",
+        "answer": true,
+        "explanation": "Multiple activations share load, though state consistency must then be handled."
+      },
+      {
+        "statement": "Every Reduce task must finish before the Map tasks can start.",
         "answer": false,
-        "explanation": "Physical hosts and the hypervisor are the provider's job; identities, data, and guest settings stay with the customer, varying by service model."
+        "explanation": "Reduce works on the output of Map, so the map work comes first."
       },
       {
-        "statement": "Two companies' virtual machines sit on one host but cannot read each other's memory.",
+        "statement": "If a worker fails during a MapReduce job, its task can be run again on another worker.",
         "answer": true,
-        "explanation": "Sharing hardware cuts cost, so isolation must stop one tenant from seeing another's data."
+        "explanation": "Re-execution is the basic way MapReduce tolerates failures."
       },
       {
-        "statement": "In standard textbooks, an unmetered flat contract is called Measured service.",
+        "statement": "Erlang processes depend on shared memory to exchange data.",
         "answer": false,
-        "explanation": "Cloud systems measure quantities such as hours, requests, and gigabytes."
+        "explanation": "Erlang processes have no shared memory; they send messages."
       },
       {
-        "statement": "A teaching assistant launches a database from a web console at midnight with no support ticket.",
-        "answer": true,
-        "explanation": "A portal or API fulfils the request immediately, which is one of the NIST cloud characteristics."
-      },
-      {
-        "statement": "In standard textbooks, edge caching is called Resource pooling.",
+        "statement": "Cloud applications can ignore scalability and multitenancy when a programming model is chosen.",
         "answer": false,
-        "explanation": "The provider decides which physical resources serve a tenant and can reassign them as load changes."
+        "explanation": "These properties strongly affect which programming model is suitable."
       },
       {
-        "statement": "The same admin console works from a laptop at home and a phone on campus Wi-Fi.",
+        "statement": "SAGA lets application code stay largely independent of the particular grid infrastructure underneath.",
         "answer": true,
-        "explanation": "Users reach the service with ordinary laptops, phones, or APIs across the network."
+        "explanation": "Adaptors connect the common API to different middleware."
+      },
+      {
+        "statement": "The Aneka thread model is meant only for applications that run on one computer.",
+        "answer": false,
+        "explanation": "It runs threads on remote machines in the Aneka cloud."
+      },
+      {
+        "statement": "MapReduce splits a large job so that pieces of data can be processed in parallel on many machines.",
+        "answer": true,
+        "explanation": "Many map and reduce tasks run at the same time on a cluster."
+      },
+      {
+        "statement": "In MapReduce, the programmer must write the code that moves data between nodes and schedules the tasks.",
+        "answer": false,
+        "explanation": "The framework handles distribution, scheduling and failures; the programmer mainly writes Map and Reduce."
+      },
+      {
+        "statement": "Idempotency means that running an operation a second time always doubles its effect.",
+        "answer": false,
+        "explanation": "An idempotent operation can be repeated with the same final result as doing it once."
+      },
+      {
+        "statement": "A sharded database is split horizontally, with each shard holding some of the rows.",
+        "answer": true,
+        "explanation": "Spreading rows over several servers helps scalability."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a physical cage rented in a colocation hall is called Virtual private cloud.",
-        "answer": false,
-        "explanation": "The customer chooses private address ranges, subnets, and route tables that other tenants do not share."
-      },
-      {
-        "statement": "When average CPU stays above 70 percent for five minutes, the group launches two more web instances.",
+        "statement": "Using a PaaS can create vendor lock-in if the application depends on features only that platform offers.",
         "answer": true,
-        "explanation": "The control loop watches signals such as CPU or request count and changes the instance count itself."
+        "explanation": "Moving it later would require changing the code that uses those features."
       },
       {
-        "statement": "In standard textbooks, origin database is called Content delivery network.",
+        "statement": "Vertical scaling, by enlarging one database server, can continue without any practical limit.",
         "answer": false,
-        "explanation": "Edge caches shorten the path for static or cacheable responses and protect the origin from repeated fetches."
+        "explanation": "A single machine has a maximum size, so large SaaS systems also scale out across several servers."
       },
       {
-        "statement": "After a script overwrites notes.txt, the previous text is still available as an older version.",
-        "answer": true,
-        "explanation": "Each write can create a new version under the same key, and an old version remains readable."
-      },
-      {
-        "statement": "In standard textbooks, a renamed virtual machine is called Volume snapshot.",
+        "statement": "SaaS customers are responsible for maintaining the servers on which the application runs.",
         "answer": false,
-        "explanation": "The snapshot captures the volume's blocks at one moment, often stored durably apart from the attached disk."
+        "explanation": "The provider deploys and maintains the infrastructure and platform."
       },
       {
-        "statement": "A teaching role may read one storage bucket but cannot delete the production database.",
-        "answer": true,
-        "explanation": "Policies bind principals such as users and roles to permissions on services and data."
-      },
-      {
-        "statement": "In standard textbooks, a monitoring graph that has no contractual target is called Service level agreement.",
+        "statement": "Adding multitenancy to a SaaS application removes all security risks between customers.",
         "answer": false,
-        "explanation": "The agreement makes availability or performance a commitment, often with service credits if the target is missed."
+        "explanation": "Sharing creates a risk of attacks or leaks between tenants, so isolation must be designed."
       },
       {
-        "statement": "An app built only on one provider's proprietary database API would need a rewrite to run elsewhere.",
-        "answer": true,
-        "explanation": "Proprietary APIs, data formats, or managed engines raise the cost and time of a move."
-      },
-      {
-        "statement": "In standard textbooks, a serverless redesign is called Lift and shift.",
+        "statement": "Usability is unimportant for SaaS because users can easily be trained on site by the provider.",
         "answer": false,
-        "explanation": "Rehosting places the same application on cloud virtual machines to finish the move quickly."
+        "explanation": "Users sign up remotely, so the interface must be easy to learn and use."
       },
       {
-        "statement": "A university cluster sends extra rendering jobs to a public provider during thesis deadline week.",
+        "statement": "A separate database per tenant is the cheapest choice when there are thousands of small tenants.",
+        "answer": false,
+        "explanation": "It costs more to run; shared databases or schemas use resources better."
+      },
+      {
+        "statement": "Keeping replicas of data and application instances helps a SaaS service stay available after a failure.",
         "answer": true,
-        "explanation": "The private estate handles the base load, and the public cloud absorbs short peaks."
+        "explanation": "A healthy copy can take over, which shortens recovery time."
+      },
+      {
+        "statement": "PaaS forces developers to set up testing and deployment tools on their own hardware.",
+        "answer": false,
+        "explanation": "PaaS offers development, testing, deployment and hosting services in one place."
+      },
+      {
+        "statement": "A company can lower its own capital expense by hosting its SaaS product on IaaS.",
+        "answer": true,
+        "explanation": "It rents servers as needed instead of buying them."
+      },
+      {
+        "statement": "SaaS delivered from traditional infrastructure automatically has all the elasticity of cloud computing.",
+        "answer": false,
+        "explanation": "Fixed traditional infrastructure cannot scale on demand the way cloud resources can."
+      },
+      {
+        "statement": "In a shared application, a badly behaving tenant can affect the performance seen by other tenants.",
+        "answer": true,
+        "explanation": "They share the same instance and resources, so limits and monitoring are needed."
+      },
+      {
+        "statement": "A SaaS service needs no monitoring once it has been deployed on a PaaS.",
+        "answer": false,
+        "explanation": "Failures, attacks and SLA compliance still have to be monitored."
+      },
+      {
+        "statement": "One SaaS application instance can serve many customers at the same time.",
+        "answer": true,
+        "explanation": "This one-to-many model is multitenancy."
+      },
+      {
+        "statement": "SaaS applications often need to integrate with other services through APIs.",
+        "answer": true,
+        "explanation": "Customers want data to flow between the SaaS product and their other systems."
+      },
+      {
+        "statement": "Large enterprises may hesitate to adopt SaaS because of data security and governance concerns.",
+        "answer": true,
+        "explanation": "Their data is stored outside their direct control and on shared systems."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, a small free tier is called Reserved instance.",
+        "statement": "Running more virtual machines on one host has no influence on network delay.",
         "answer": false,
-        "explanation": "The customer trades flexibility for a lower price on steady, long-running capacity."
+        "explanation": "Hypervisor scheduling makes VMs wait, which can raise and vary delay."
       },
       {
-        "statement": "A fault-tolerant render farm uses cheap reclaimable machines and restarts any interrupted frame.",
+        "statement": "The round-trip time inside a data centre is usually much smaller than over the Internet.",
         "answer": true,
-        "explanation": "The low price reflects the risk that the workload must stop or move when capacity is needed elsewhere."
+        "explanation": "Data centre networks are short, private, high-bandwidth and low-latency."
       },
       {
-        "statement": "In standard textbooks, running all analytics in one central region is called Edge computing.",
+        "statement": "Random early detection (RED) is one alternative to drop-tail queues that can reduce TCP outcast.",
+        "answer": true,
+        "explanation": "It drops or marks packets more evenly before the queue is full."
+      },
+      {
+        "statement": "Buffer pressure happens when the buffers are nearly empty, leaving links unused.",
         "answer": false,
-        "explanation": "Local processing cuts latency and the volume of data that must cross the wide-area network."
+        "explanation": "Long flows occupy buffer space, leaving too little room for bursts from short flows."
       },
       {
-        "statement": "Mobile apps call one HTTPS hostname that verifies tokens and routes each path to a different service.",
-        "answer": true,
-        "explanation": "Clients call one endpoint, and the gateway checks identity, limits rate, and forwards the request."
-      },
-      {
-        "statement": "In standard textbooks, a synchronous direct call is called Message queue.",
+        "statement": "DCTCP can be deployed without any support from the network switches.",
         "answer": false,
-        "explanation": "The queue absorbs bursts and lets the consumer process messages at its own pace."
+        "explanation": "Switches must mark packets using ECN."
       },
       {
-        "statement": "One virtual machine's disk storm slows another customer's database on the same physical host.",
-        "answer": true,
-        "explanation": "Contended CPU, disk, or network on multi-tenant hardware lets one workload steal performance."
-      },
-      {
-        "statement": "In standard textbooks, screenshot documentation is called Infrastructure as code.",
+        "statement": "Elephant flows are small queries that must finish within a few milliseconds.",
         "answer": false,
-        "explanation": "Templates can be reviewed, repeated, and rolled back like application source."
+        "explanation": "Elephant flows are large, throughput-sensitive transfers. The small urgent queries are mice."
       },
       {
-        "statement": "Version 5 runs in green while users still use blue; after checks, the balancer sends everyone to green.",
+        "statement": "ICTCP and IA-TCP are aimed at the receiver side, so senders and switches need not change.",
         "answer": true,
-        "explanation": "The idle environment is upgraded and tested, then the load balancer moves traffic across in one cut."
+        "explanation": "Both regulate the flow from the receiver, the aggregator in incast."
       },
       {
-        "statement": "In standard textbooks, a bill-review meeting with finance is called Health check.",
+        "statement": "Availability in a data centre network can be improved by providing redundant paths.",
+        "answer": true,
+        "explanation": "Traffic can use another path when a link or switch fails."
+      },
+      {
+        "statement": "An enhancement that changes only the sender or receiver is usually easier to deploy than one that also changes switches.",
+        "answer": true,
+        "explanation": "Fewer devices need to be modified."
+      },
+      {
+        "statement": "Disabling or shortening delayed ACKs can help when very fine-grained retransmission timers are used.",
+        "answer": true,
+        "explanation": "Otherwise the timer may expire while the receiver is still delaying the ACK."
+      },
+      {
+        "statement": "The partition/aggregate pattern splits a request among many workers and then combines their replies.",
+        "answer": true,
+        "explanation": "This many-to-one reply pattern is common in applications such as web search."
+      },
+      {
+        "statement": "Cooling is a significant part of data centre design and operating cost.",
+        "answer": true,
+        "explanation": "Servers produce much heat that must be removed continuously."
+      },
+      {
+        "statement": "TCP incast is mainly caused by switch buffers that are too large.",
         "answer": false,
-        "explanation": "If the probe fails, the instance is marked unhealthy and new requests are sent elsewhere."
+        "explanation": "It is linked to shallow buffers that overflow under synchronized bursts."
       },
       {
-        "statement": "A university policy requires student records to stay in data centres inside the country.",
-        "answer": true,
-        "explanation": "Law or policy can forbid storing certain records outside a jurisdiction."
+        "statement": "A data centre can host only one type of application at a time.",
+        "answer": false,
+        "explanation": "Many applications with different traffic needs share the same data centre network."
+      },
+      {
+        "statement": "TCP designed for the wide-area Internet works ideally in data centre networks without any tuning.",
+        "answer": false,
+        "explanation": "Low latency, shallow buffers and many-to-one traffic cause serious problems for standard TCP."
       }
     ],
     "11": [
       {
-        "statement": "When a course project needs servers for three days, created from a portal and billed only for that use. Which delivery model fits, the correct result is a dedicated on-premises mainframe.",
+        "statement": "SAP HANA keeps its working data mainly on magnetic tape to process it quickly.",
         "answer": false,
-        "explanation": "Short-lived, self-served, pooled resources delivered over the network are cloud computing."
+        "explanation": "HANA is an in-memory platform, so data is processed in main memory."
       },
       {
-        "statement": "When a customer receives virtual machines and disks but must patch the guest operating system. Which service model is that, the correct result is saaS.",
+        "statement": "Amazon S3 can be used to host a website made only of static content.",
+        "answer": true,
+        "explanation": "HTML, images and client-side scripts can be served directly from storage."
+      },
+      {
+        "statement": "SharePoint is a hypervisor that runs directly on server hardware.",
         "answer": false,
-        "explanation": "Virtual infrastructure with customer-managed operating systems is IaaS."
+        "explanation": "SharePoint is a collaboration platform. Microsoft's hypervisor is Hyper-V."
       },
       {
-        "statement": "When developers deploy application code onto a managed runtime and never log in to patch a server. The service model is that, the correct result is paaS.",
-        "answer": true,
-        "explanation": "A provider-managed runtime for customer code is PaaS."
-      },
-      {
-        "statement": "When employees open hosted email in a browser, and the vendor runs the whole application. The service model is that, the correct result is saaS.",
-        "answer": true,
-        "explanation": "A complete provider-operated application is SaaS."
-      },
-      {
-        "statement": "When anyone with a credit card can rent compute from the same provider on shared infrastructure. Which deployment model is that, the correct result is community cloud.",
+        "statement": "With Google App Engine, the developer must install and patch the server operating system.",
         "answer": false,
-        "explanation": "A provider service open to the general public is a public cloud."
+        "explanation": "App Engine is a platform service; Google manages the servers."
       },
       {
-        "statement": "When only one company's departments can provision resources on an elastic internal portal. Which deployment model is that, the correct result is a personal workstation.",
+        "statement": "A cloud provider's services can be used only after the customer buys the provider's physical servers.",
         "answer": false,
-        "explanation": "Exclusive use by one organisation is a private cloud."
+        "explanation": "Services are rented on demand over the network."
       },
       {
-        "statement": "When sensitive systems stay in the company data centre while overflow web traffic runs at a public provider, connected by a private link. The model is that, the correct result is hybrid cloud.",
-        "answer": true,
-        "explanation": "Joined private and public deployments form a hybrid cloud."
-      },
-      {
-        "statement": "When four hospitals jointly fund a cloud that only they may use, because they share the same health-data rules. The model is that, the correct result is community cloud.",
-        "answer": true,
-        "explanation": "A cloud limited to a group with a shared concern is a community cloud."
-      },
-      {
-        "statement": "When an administrator boots a full guest operating system on virtual CPU and disk allocated by a hypervisor. Which construct is that, the correct result is bare-metal host.",
+        "statement": "Amazon SQS requires the sending and receiving components to run on the same machine.",
         "answer": false,
-        "explanation": "A guest operating system on virtual hardware is a virtual machine."
+        "explanation": "It is a distributed queue that links separate components."
       },
       {
-        "statement": "When a layer under several guest operating systems allocates CPU and memory and keeps the guests apart. The component is that, the correct result is hypervisor.",
+        "statement": "VMware provides products for building private and hybrid clouds.",
         "answer": true,
-        "explanation": "The component that runs guest machines on shared hardware is the hypervisor."
+        "explanation": "Its virtualization and cloud management products are widely used inside organizations."
+      },
+      {
+        "statement": "Google App Engine applications can scale as traffic and data storage needs grow.",
+        "answer": true,
+        "explanation": "The platform handles scaling for the developer."
+      },
+      {
+        "statement": "Salesforce delivers its business applications from a multitenant cloud platform.",
+        "answer": true,
+        "explanation": "Many customer organizations share the platform while their data stays separate."
+      },
+      {
+        "statement": "Google Docs is an example of Software as a Service.",
+        "answer": true,
+        "explanation": "Users edit documents in a browser while Google runs the application and stores the files."
+      },
+      {
+        "statement": "Amazon SQS holds a message in a queue until a consumer processes and deletes it, or its retention period ends.",
+        "answer": true,
+        "explanation": "The queue is temporary storage that decouples application components."
+      },
+      {
+        "statement": "Microsoft Azure offers cloud services that include virtual machines and application platforms.",
+        "answer": true,
+        "explanation": "It provides both infrastructure and platform services."
+      },
+      {
+        "statement": "Amazon S3 is mainly a service for running virtual machines.",
+        "answer": false,
+        "explanation": "S3 is object storage. Virtual machines are provided by EC2."
+      },
+      {
+        "statement": "Rackspace Cloud Servers is an example of Software as a Service.",
+        "answer": false,
+        "explanation": "It provides virtual machines, so it is Infrastructure as a Service."
+      },
+      {
+        "statement": "Amazon EC2 is an example of Infrastructure as a Service.",
+        "answer": true,
+        "explanation": "The customer gets virtual machines and manages the software on them."
       }
     ],
     "12": [
       {
-        "statement": "When an application starts in under a second, isolated from neighbours, but uses the worker's existing kernel. Which package is that, the correct result is block volume.",
-        "answer": false,
-        "explanation": "Process isolation on a shared kernel is a container."
-      },
-      {
-        "statement": "When a control plane notices a dead node and starts new copies of the web containers elsewhere. Which capability is that, the correct result is contract negotiation.",
-        "answer": false,
-        "explanation": "Automatically placing and healing containers on a cluster is orchestration."
-      },
-      {
-        "statement": "When instances appear during a traffic spike and disappear after midnight when traffic returns to normal. The property is that, the correct result is elasticity.",
+        "statement": "Public review of source code can help bugs and vulnerabilities to be found and fixed.",
         "answer": true,
-        "explanation": "Resources that track demand up and down show elasticity."
+        "explanation": "Many people can inspect the code, although this does not guarantee that it is secure."
       },
       {
-        "statement": "When to handle more logins, operators add six more identical web servers behind the load balancer. The scaling direction is that, the correct result is horizontal scaling.",
-        "answer": true,
-        "explanation": "Adding more instances to share load is horizontal scaling."
-      },
-      {
-        "statement": "When a single database instance is resized from 16 GB of RAM to 64 GB, with no extra replicas. Which scaling direction is that, the correct result is service decomposition.",
+        "statement": "Cloud Analyst is a physical network switch used in data centres.",
         "answer": false,
-        "explanation": "Enlarging one instance is vertical scaling."
+        "explanation": "It is a simulation tool based on CloudSim for studying cloud deployments."
       },
       {
-        "statement": "When an architect picks a provider area in Singapore, containing several isolated data-centre groups, to host an app. Which area is that, the correct result is one server rack.",
+        "statement": "OpenNebula can be used to manage virtualized data centres and build private, public or hybrid clouds.",
+        "answer": true,
+        "explanation": "It is an open source cloud management platform for infrastructure."
+      },
+      {
+        "statement": "Cloudify helps to automate the deployment, management and scaling of applications in the cloud.",
+        "answer": true,
+        "explanation": "It manages the application life cycle."
+      },
+      {
+        "statement": "Open source software has no licence, so it can be used with no conditions.",
         "answer": false,
-        "explanation": "A geographic provider area of data centres is a region."
+        "explanation": "Open source software is distributed under licences whose terms users must follow."
       },
       {
-        "statement": "When a fire in one data-centre group leaves the other groups in the same region running. The isolated group failed, the correct result is availability zone.",
-        "answer": true,
-        "explanation": "An isolated data-centre group inside a region is an availability zone."
-      },
-      {
-        "statement": "When an app uploads a video with a key and later downloads that blob over HTTPS, without formatting a disk. The storage type is that, the correct result is object storage.",
-        "answer": true,
-        "explanation": "Key-addressed blobs over HTTP are object storage."
-      },
-      {
-        "statement": "When a virtual machine is given a raw 200 GB disk, which the guest formats before use. Which storage type is that, the correct result is object storage.",
+        "statement": "Dropbox and Google Docs are open source platforms for building IaaS clouds.",
         "answer": false,
-        "explanation": "A volume that behaves like a disk is block storage."
+        "explanation": "They are SaaS applications for file sharing and editing, and their service code is not open source."
       },
       {
-        "statement": "When incoming requests are spread across eight web servers, and a failed server receives none. The function does the front end perform, the correct result is load balancing.",
+        "statement": "One advantage of open source tools is that organizations can customize them.",
         "answer": true,
-        "explanation": "Spreading requests across healthy servers is load balancing."
+        "explanation": "Access to the source code allows changes to suit particular needs."
+      },
+      {
+        "statement": "Hadoop is designed with the expectation that machines will fail, and it handles failures in software.",
+        "answer": true,
+        "explanation": "Data replication and task re-execution keep the service working."
+      },
+      {
+        "statement": "Apache Cassandra depends on one master node, and the whole cluster stops if that node fails.",
+        "answer": false,
+        "explanation": "Cassandra uses masterless replication with no single point of failure."
+      },
+      {
+        "statement": "CloudSim creates real virtual machines on physical servers for paying customers.",
+        "answer": false,
+        "explanation": "CloudSim only simulates cloud environments for research and testing."
+      },
+      {
+        "statement": "MongoDB requires every document in a collection to follow one fixed table schema.",
+        "answer": false,
+        "explanation": "MongoDB supports flexible, dynamic schemas."
+      },
+      {
+        "statement": "Cassandra can replicate data across more than one data centre.",
+        "answer": true,
+        "explanation": "This improves availability and can lower latency for users."
+      },
+      {
+        "statement": "Eucalyptus is a word processor offered as a SaaS application.",
+        "answer": false,
+        "explanation": "Eucalyptus is software for building IaaS private and hybrid clouds."
+      },
+      {
+        "statement": "Apache CloudStack is designed to deploy and manage large networks of virtual machines.",
+        "answer": true,
+        "explanation": "It is an open source IaaS platform."
+      },
+      {
+        "statement": "MongoDB can use sharding to spread data across several machines.",
+        "answer": true,
+        "explanation": "Sharding lets the database scale horizontally."
       }
     ],
     "13": [
       {
-        "statement": "When a partition splits a database. Designers either refuse some requests or allow replicas to disagree for a while. Which theorem frames that choice, the correct result is nyquist's theorem.",
-        "answer": false,
-        "explanation": "Choosing consistency or availability during a partition is the CAP tradeoff."
-      },
-      {
-        "statement": "When two replicas of a shopping cart differ for a second after a write, then match once updates pause. Which consistency model is that, the correct result is linearisability.",
-        "answer": false,
-        "explanation": "Temporary disagreement that later converges is eventual consistency."
-      },
-      {
-        "statement": "When image uploads invoke a function, the platform scales it, and the team never patches a host. The model is that, the correct result is serverless computing.",
+        "statement": "Encrypting stored data helps protect it if someone gains unauthorized access to the storage.",
         "answer": true,
-        "explanation": "Event-driven functions without customer-managed servers are serverless computing."
+        "explanation": "Without the key, the stolen data cannot be read."
       },
       {
-        "statement": "When after an hour with no traffic, the next function call is much slower because a new environment must be built. The delay is that, the correct result is cold start.",
+        "statement": "A dormant virtual machine that has not been patched can be a security risk when it is started again.",
         "answer": true,
-        "explanation": "Initialising a fresh serverless environment causes a cold start."
+        "explanation": "It may still contain known vulnerabilities."
       },
       {
-        "statement": "When a provider secures the physical hosts, but a public storage bucket full of student data is traced to the customer's settings. Which model explains that split, the correct result is provider-only security.",
+        "statement": "Moving large VM images across the network can congest the storage network.",
+        "answer": true,
+        "explanation": "Big migrations carry much data and should be planned."
+      },
+      {
+        "statement": "Virtual switches and virtual firewalls can control traffic between VMs on a host.",
+        "answer": true,
+        "explanation": "Hypervisor platforms often include them."
+      },
+      {
+        "statement": "Once data is moved to a public cloud, the customer no longer has any legal responsibility for it.",
         "answer": false,
-        "explanation": "Platform security and customer configuration are split by the shared responsibility model."
+        "explanation": "The customer usually remains accountable for the data it collects and stores."
       },
       {
-        "statement": "When unrelated customers share one physical server, yet neither can read the other's disks. Which arrangement is that, the correct result is an empty data centre.",
+        "statement": "Authentication and authorization mean the same thing.",
         "answer": false,
-        "explanation": "Shared hardware with logical isolation is multi-tenancy."
+        "explanation": "Authentication checks who the user is; authorization decides what the user may do."
       },
       {
-        "statement": "When the portal graphs gigabytes stored and CPU hours, and the invoice matches those figures. The NIST characteristic is that, the correct result is measured service.",
+        "statement": "Laws about personal data may restrict which countries an organization's cloud data can be stored in.",
         "answer": true,
-        "explanation": "Metering consumption for billing and monitoring is measured service."
+        "explanation": "For example, European Union rules limit transfers of personal data."
       },
       {
-        "statement": "When a student creates a virtual machine from an API at night without emailing the provider. The characteristic is that, the correct result is on-demand self-service.",
+        "statement": "Malicious employees of a provider are one of the threats to cloud data.",
         "answer": true,
-        "explanation": "Provisioning without human provider contact is on-demand self-service."
+        "explanation": "Access controls, encryption and monitoring are needed against insiders too."
       },
       {
-        "statement": "When customers draw CPU from a common pool and are not promised one particular physical server. Which characteristic is that, the correct result is measured billing.",
+        "statement": "Privacy and integrity are the same property, so protecting one automatically protects the other.",
         "answer": false,
-        "explanation": "Dynamic assignment from a shared pool is resource pooling."
+        "explanation": "Privacy concerns who may see or use data; integrity concerns whether it stays correct."
       },
       {
-        "statement": "When administrators manage the service from laptops and phones over the internet, not from a local serial console. The characteristic is that, the correct result is broad network access.",
+        "statement": "A backup stored on the same disk as the original data is enough for disaster recovery.",
+        "answer": false,
+        "explanation": "One failure or disaster would destroy both, so a separate location is needed."
+      },
+      {
+        "statement": "A provider's security measures make strong passwords unnecessary for customers.",
+        "answer": false,
+        "explanation": "A weak password lets an attacker sign in as a legitimate user."
+      },
+      {
+        "statement": "Disaster Recovery as a Service lets an organization use cloud resources to restore systems after a disaster.",
         "answer": true,
-        "explanation": "Access from common networked clients is broad network access."
+        "explanation": "It avoids building and keeping an idle second data centre."
+      },
+      {
+        "statement": "Traffic between two VMs on the same host must pass through the external physical firewall.",
+        "answer": false,
+        "explanation": "It may stay inside the host on a virtual switch, where external devices cannot see it."
+      },
+      {
+        "statement": "In the PaaS model, the provider alone is responsible for the security of the customer's application code.",
+        "answer": false,
+        "explanation": "The customer must write and configure its application securely."
+      },
+      {
+        "statement": "Web application flaws can expose data in a SaaS service even if the network connection is encrypted.",
+        "answer": true,
+        "explanation": "Encryption protects data in transit, not errors inside the application."
       }
     ],
     "14": [
       {
-        "statement": "When a class is given its own address plan and route tables inside a public provider, isolated from other accounts. Which network construct is that, the correct result is the open internet.",
-        "answer": false,
-        "explanation": "An isolated customer network inside a public cloud is a virtual private cloud."
-      },
-      {
-        "statement": "When a group launches two more web instances after CPU stays high, then removes them when CPU falls. Which mechanism is that, the correct result is a one-off vertical resize.",
-        "answer": false,
-        "explanation": "A policy that changes instance count from metrics is autoscaling."
-      },
-      {
-        "statement": "When students in many countries receive the same course video from a nearby cache rather than the origin bucket. The service is that, the correct result is content delivery network.",
+        "statement": "Network delay and cost affect whether a mobile application should offload a task to the cloud.",
         "answer": true,
-        "explanation": "Nearby caches of content form a content delivery network."
+        "explanation": "Sending data takes time and energy, so offloading is not always worthwhile."
       },
       {
-        "statement": "When a bad upload replaces a key, but yesterday's bytes are still stored and can be restored. The object feature allowed that, the correct result is object versioning.",
-        "answer": true,
-        "explanation": "Retaining prior copies of an object is versioning."
-      },
-      {
-        "statement": "When before patching, an operator saves a point-in-time copy of a virtual machine's disk and restores a test volume from it. Which copy is that, the correct result is a synchronous mirror.",
+        "statement": "Cloud governance and cloud management mean exactly the same thing.",
         "answer": false,
-        "explanation": "A point-in-time copy of a block volume is a snapshot."
+        "explanation": "Governance sets policies and decides who is accountable; management carries out daily operations."
       },
       {
-        "statement": "When a policy lets a lab role read one bucket and denies it permission to terminate production instances. Which control plane is that, the correct result is a public status page.",
+        "statement": "A PUE value closer to 1.0 indicates a more energy-efficient data centre.",
+        "answer": true,
+        "explanation": "It means little energy goes to cooling and other overhead."
+      },
+      {
+        "statement": "Mobile devices near each other can pool their resources to form a small cloud.",
+        "answer": true,
+        "explanation": "Some mobile cloud designs let devices lend capacity to others."
+      },
+      {
+        "statement": "Trust, service level agreements and billing are issues that providers must settle before they form an intercloud.",
+        "answer": true,
+        "explanation": "Sharing resources needs agreed policies and compatible technologies."
+      },
+      {
+        "statement": "Mobile cloud computing increases battery use because it moves all cloud processing onto the phone.",
         "answer": false,
-        "explanation": "Policies that bind identities to resource actions are identity and access management."
+        "explanation": "It offloads processing to the cloud, which can save battery."
       },
       {
-        "statement": "When a contract promises 99.9 percent monthly availability and credits the bill if the service falls short. The document is that, the correct result is service level agreement.",
+        "statement": "Computational intelligence methods often give a good solution without guaranteeing the best possible one.",
         "answer": true,
-        "explanation": "A contractual uptime or performance target is a service level agreement."
+        "explanation": "They trade guaranteed optimality for much shorter running time."
       },
       {
-        "statement": "When moving a system would require rewriting calls that exist only at the current provider. The risk is that, the correct result is vendor lock-in.",
+        "statement": "Virtualization can support green computing by raising server utilization.",
         "answer": true,
-        "explanation": "Dependence on proprietary services that blocks a move is vendor lock-in."
+        "explanation": "Several workloads share one machine, so fewer machines are powered."
       },
       {
-        "statement": "When a monolith is copied onto cloud virtual machines and keeps its original structure. Which migration style is that, the correct result is backup without migration.",
+        "statement": "In a cloud federation, one provider can use another provider's resources to serve its own customers.",
+        "answer": true,
+        "explanation": "This gives the customer a transparent service."
+      },
+      {
+        "statement": "Cooling uses no significant part of a data centre's energy.",
         "answer": false,
-        "explanation": "Rehosting an unchanged architecture is lift and shift."
+        "explanation": "Cooling is a major share of data centre power consumption."
       },
       {
-        "statement": "When a private cluster is full, so extra rendering jobs run at a public provider until the peak ends. The pattern is that, the correct result is cloud bursting.",
-        "answer": true,
-        "explanation": "Overflow from private capacity into a public cloud is cloud bursting."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When an always-on database receives a lower rate after the team commits to three years of capacity. Which purchase is that, the correct result is serverless per-millisecond billing.",
+        "statement": "An idle server uses almost no electricity compared with a busy one.",
         "answer": false,
-        "explanation": "A long-term capacity commitment at a discount is a reserved instance."
+        "explanation": "An idle server still draws a large share of its full-load power."
       },
       {
-        "statement": "When a batch farm uses very cheap machines that the provider interrupts when it needs the capacity back. Which purchasing option is that, the correct result is a scale-to-zero function.",
+        "statement": "Moving virtual machines from an overloaded server to a lightly loaded one is a form of load management.",
+        "answer": true,
+        "explanation": "VM migration balances work and helps meet performance targets."
+      },
+      {
+        "statement": "Standards are unnecessary in cloud computing because all providers already use identical APIs.",
         "answer": false,
-        "explanation": "Cheap spare capacity that can be reclaimed is a spot instance."
+        "explanation": "Providers' interfaces differ, which is why interoperability standards are needed."
       },
       {
-        "statement": "When a factory gateway analyses sensor data on site and uploads only alerts, not every reading. The approach is that, the correct result is edge computing.",
-        "answer": true,
-        "explanation": "Computation near the data source is edge computing."
-      },
-      {
-        "statement": "When all mobile clients call one hostname that checks tokens, limits request rate, and forwards each path. The component is that, the correct result is aPI gateway.",
-        "answer": true,
-        "explanation": "A managed API front door for auth, limits, and routing is an API gateway."
-      },
-      {
-        "statement": "When web uploads enqueue jobs that workers process later, so a slow worker does not fail the upload request. Which component sits between them, the correct result is a session cookie.",
+        "statement": "PUE can normally be below 1.0 because cooling equipment produces extra electricity.",
         "answer": false,
-        "explanation": "A buffer that decouples producers from consumers is a message queue."
+        "explanation": "Total facility energy includes IT energy, so PUE is at least 1.0; cooling consumes power."
       },
       {
-        "statement": "When one tenant's disk storm slows another tenant's database on the same physical host. Which problem is that, the correct result is a dedicated single-tenant host.",
+        "statement": "In a federation of clouds, the customer must personally manage the connections between the providers.",
         "answer": false,
-        "explanation": "One tenant hurting others on shared hardware is a noisy neighbour."
-      },
-      {
-        "statement": "When a pull request changes a text template, and a pipeline updates the network and servers to match. The practice is that, the correct result is infrastructure as code.",
-        "answer": true,
-        "explanation": "Versioned templates that build the environment are infrastructure as code."
-      },
-      {
-        "statement": "When the new release is fully installed in an idle environment, then the load balancer moves all users to it. The release method is that, the correct result is blue-green deployment.",
-        "answer": true,
-        "explanation": "Switching traffic between two live environments is blue-green deployment."
-      },
-      {
-        "statement": "When a balancer calls /health every 10 seconds and removes an instance that keeps failing. Which mechanism is that, the correct result is a yearly penetration test.",
-        "answer": false,
-        "explanation": "A liveness probe that gates traffic is a health check."
-      },
-      {
-        "statement": "When policy forbids storing admission records outside the country's provider regions. The requirement is that, the correct result is data residency.",
-        "answer": true,
-        "explanation": "Keeping data inside a required geography is data residency."
+        "explanation": "The providers manage the interconnections."
       }
     ]
   }

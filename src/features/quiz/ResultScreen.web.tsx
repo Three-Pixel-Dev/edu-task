@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Badge, Button, Card, CodeChip, ErrorState, Icon, LoadingState, QuizTypeBadge, ScoreRing, Screen } from '@/components';
 import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName, unitOf } from '@/data/chapters';
 import { useAsync, useProfile, useQuizHistory, useUid } from '@/hooks';
 import { getQuizResult } from '@/services/quizResults';
 import { colors, fonts, radius, spacing } from '@/theme';
@@ -34,7 +35,10 @@ export function ResultScreen() {
 function ResultView({ result, timeUp, onClose }: { result: QuizResult; timeUp: boolean; onClose: () => void }) {
   const { displayName } = useProfile();
   const [showReview, setShowReview] = useState(false);
-  const message = scoreMessage(result.percentage, firstNameOf(displayName || 'there'));
+  const message = scoreMessage(result.percentage, firstNameOf(displayName || 'there'), result.unit);
+  /** The subject's unit now — an old level result may belong to a subject that has chapters today. */
+  const unit = unitOf(result.subjectId);
+  const canRetry = result.unit === unit;
 
   return (
     <Screen gap={spacing.xl}>
@@ -56,11 +60,11 @@ function ResultView({ result, timeUp, onClose }: { result: QuizResult; timeUp: b
         <View style={styles.detailsTop}>
           <View style={styles.subject}>
             <AppText variant="subheading">{result.subjectName}</AppText>
-            <View style={styles.subjectMeta}><CodeChip code={result.subjectCode} /><AppText color="textSecondary">{`· Level ${result.level}`}</AppText></View>
+            <View style={styles.subjectMeta}><CodeChip code={result.subjectCode} /><AppText color="textSecondary">{`· ${unitName(result.unit, result.level)}`}</AppText></View>
           </View>
           <View style={styles.badges}>
             <QuizTypeBadge type={result.quizType} />
-            <Badge label="Level completed" tone="success" />
+            <Badge label={result.unit === 'chapter' ? 'Chapter completed' : 'Level completed'} tone="success" />
           </View>
         </View>
         {result.answers.length ? (
@@ -99,11 +103,11 @@ function ResultView({ result, timeUp, onClose }: { result: QuizResult; timeUp: b
       </Card>
 
       <View style={styles.actions}>
-        <Button title="Try again" variant="secondary" leftIcon="rotate-ccw" fullWidth={false} style={styles.action} onPress={() => router.replace(routes.quizQuestions(result.subjectId, result.level, true, result.quizType))} />
+        {canRetry ? <Button title="Try again" variant="secondary" leftIcon="rotate-ccw" fullWidth={false} style={styles.action} onPress={() => router.replace(routes.quizQuestions(result.subjectId, result.level, true, result.quizType))} /> : null}
         <Button title={`Back to ${QUIZ_TYPES[result.quizType].label}`} fullWidth={false} style={styles.action} onPress={onClose} />
       </View>
       <Pressable onPress={() => router.dismissTo(routes.quizLevels(result.subjectId, result.quizType))} style={styles.levelLink}>
-        <AppText variant="label" color="primaryDark">Choose another level</AppText>
+        <AppText variant="label" color="primaryDark">{canRetry ? `Choose another ${unit}` : `Choose a ${unit}`}</AppText>
       </Pressable>
     </Screen>
   );

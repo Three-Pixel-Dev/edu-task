@@ -1,784 +1,1017 @@
 {
   "subjectId": "data-structures-algorithms",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "An Array is a collection of elements stored in contiguous memory and addressed by index.",
+        "statement": "When the input size doubles, the step count of a method needing n³ steps becomes eight times larger.",
         "answer": true,
-        "explanation": "The address of element i is the base address plus i times the element size."
+        "explanation": "The count goes from n³ to (2n)³ = 8n³ steps."
       },
       {
-        "statement": "A Dynamic array is a linked chain that never copies elements into a new block.",
-        "answer": false,
-        "explanation": "Most appends are cheap, and the cost of an occasional copy is spread across many insertions."
-      },
-      {
-        "statement": "A Singly linked list is a chain of nodes in which each node stores an element and a link only to the next node.",
+        "statement": "An incorrect algorithm can still be useful if its error rate can be controlled.",
         "answer": true,
-        "explanation": "Nodes need not be adjacent in memory, and insertion at a known node rewrites a few links."
+        "explanation": "Some methods, such as certain tests for large primes, may rarely be wrong but the chance of error can be made very small."
       },
       {
-        "statement": "A Doubly linked list is a singly linked list.",
+        "statement": "It has been mathematically proved that NP-complete problems cannot be solved efficiently.",
         "answer": false,
-        "explanation": "The backward link lets a known node be removed or lets the chain be walked in reverse without restarting at the head."
+        "explanation": "No efficient algorithm is known, but nobody has proved that one cannot exist."
       },
       {
-        "statement": "A Stack is a sequence in which items are inserted and removed at the same end, called the top.",
+        "statement": "If computers were infinitely fast and memory were free, there would be no reason to study algorithms.",
+        "answer": false,
+        "explanation": "We would still need to show that a method terminates and gives the correct answer."
+      },
+      {
+        "statement": "Fast hardware matters much more to total system performance than the choice of algorithm.",
+        "answer": false,
+        "explanation": "Algorithms are a technology too. A better order of growth can easily outweigh a large difference in hardware speed."
+      },
+      {
+        "statement": "One well-chosen data structure works best for every kind of application.",
+        "answer": false,
+        "explanation": "Each data structure has strengths and limitations, so the choice depends on which operations are needed."
+      },
+      {
+        "statement": "A problem statement says what input/output relationship is wanted, while an algorithm says how to achieve it.",
         "answer": true,
-        "explanation": "The last item pushed is the first item popped, which is last-in, first-out order."
+        "explanation": "The problem defines the goal in general terms; the algorithm is a specific computational procedure that meets it."
       },
       {
-        "statement": "A Queue is a hash set.",
+        "statement": "For every input size, an algorithm with a lower order of growth runs faster than one with a higher order.",
         "answer": false,
-        "explanation": "The earliest item is removed first, which is first-in, first-out order."
+        "explanation": "Constant factors and lower-order terms can make the higher-order algorithm faster on small inputs."
       },
       {
-        "statement": "A Circular queue is a queue in a fixed array whose front and rear indexes wrap back to the first slot.",
+        "statement": "The same algorithm may be described in English, in pseudocode, or as a computer program.",
         "answer": true,
-        "explanation": "Wrapping reuses empty slots at the beginning after removals, without sliding the remaining items down."
+        "explanation": "What matters is that the description gives a precise computational procedure."
       },
       {
-        "statement": "A Deque is a heap that removes the best priority from the root.",
-        "answer": false,
-        "explanation": "Either end can act as the insertion or removal point, so it can behave as a stack or as a queue."
-      },
-      {
-        "statement": "A Binary tree is a tree in which every node has at most two children, usually called left and right.",
+        "statement": "A slower computer running a Θ(n lg n) sort can beat a much faster computer running a Θ(n²) sort on large inputs.",
         "answer": true,
-        "explanation": "The two-child limit is the shape used by search trees, heaps, and expression trees."
-      },
-      {
-        "statement": "A Binary search tree is a binary heap.",
-        "answer": false,
-        "explanation": "Search, insertion, and deletion each follow one path from the root using that order."
+        "explanation": "For large n the difference between n lg n and n² grows without limit, so it eventually exceeds any fixed speed advantage."
       }
     ],
     "2": [
       {
-        "statement": "An AVL tree is a binary search tree kept balanced so the heights of every node's two subtrees differ by at most one.",
-        "answer": true,
-        "explanation": "Rotations after insertion or deletion restore the balance factor, so the height stays logarithmic."
-      },
-      {
-        "statement": "A Heap is a hash table.",
+        "statement": "In MERGE, sentinel values of ∞ are placed at the end of L and R to mark which elements are already sorted.",
         "answer": false,
-        "explanation": "The heap order puts an extreme value at the root, and sifting repairs the tree after that value is removed."
+        "explanation": "A sentinel removes the need to check whether L or R is used up, because ∞ is never chosen while real items remain."
       },
       {
-        "statement": "A Min-heap is a heap in which every parent is less than or equal to its children, so the smallest key is at the root.",
+        "statement": "Analysing merge sort with a recurrence adds the cost of dividing, of the recursive calls and of combining.",
         "answer": true,
-        "explanation": "Removing the root takes the minimum, and sifting the last element down restores the parent-child order."
+        "explanation": "For merge sort this gives T(n) = 2T(n/2) + Θ(n) when n > 1."
       },
       {
-        "statement": "A Priority queue is a sequence that always removes the element inserted last.",
-        "answer": false,
-        "explanation": "A heap is the usual implementation because it finds the extreme priority in logarithmic time."
-      },
-      {
-        "statement": "A Hash table is a structure that maps each key to a slot by computing a hash function on the key.",
+        "statement": "A loop-invariant proof is similar to mathematical induction, with initialization playing the part of the base case.",
         "answer": true,
-        "explanation": "A good hash function spreads keys so search, insertion, and deletion take constant time on average."
+        "explanation": "Maintenance is the inductive step. The difference is that the argument stops when the loop terminates."
       },
       {
-        "statement": "A Collision is a rotation.",
-        "answer": false,
-        "explanation": "A hash function has a finite range, so unequal keys can land in one bucket and need a resolution method."
-      },
-      {
-        "statement": "A Separate chaining is collision handling that stores every key hashing to one slot in a linked list at that slot.",
+        "statement": "In this pseudocode, the boolean operator \"and\" does not evaluate its second part if the first is false.",
         "answer": true,
-        "explanation": "Only the list at the chosen bucket is scanned, and that list grows as more keys collide there."
+        "explanation": "The operators are short-circuiting, so a test like i > 0 and A[i] > key is safe."
       },
       {
-        "statement": "An Open addressing is a binary search tree of keys.",
-        "answer": false,
-        "explanation": "There is no bucket list; a probe sequence looks through the array for an empty slot."
-      },
-      {
-        "statement": "A Graph is a set of vertices connected by edges, which may be directed or weighted and may contain cycles.",
+        "statement": "The running time of an algorithm on an input is the number of primitive steps it executes.",
         "answer": true,
-        "explanation": "Edges can express arbitrary connections, including more than one parent and paths that loop."
+        "explanation": "Counting steps gives a measure that does not depend on a particular computer."
       },
       {
-        "statement": "An Adjacency list is a matrix that records which vertices lie on which edges in a different layout.",
+        "statement": "In MERGE-SORT(A, p, r), the recursion stops when the subarray has at most one element.",
+        "answer": true,
+        "explanation": "The procedure does work only when p < r. A single element is already sorted."
+      },
+      {
+        "statement": "A loop invariant is a variable whose value stays the same during every iteration of a loop.",
         "answer": false,
-        "explanation": "The space used is proportional to the number of vertices plus the number of edges, which suits a sparse graph."
+        "explanation": "It is a statement that is true at the start of each iteration, even though variables change."
+      },
+      {
+        "statement": "The merge sort that uses MERGE with temporary arrays L and R sorts in place.",
+        "answer": false,
+        "explanation": "MERGE copies the two subarrays into auxiliary arrays, so it needs Θ(n) extra memory."
+      },
+      {
+        "statement": "In the pseudocode used for these sorting procedures, array parameters are passed by value as full copies.",
+        "answer": false,
+        "explanation": "A procedure receives a reference to the array, so changes to its elements are visible to the caller."
+      },
+      {
+        "statement": "If a sorting algorithm's lower-order terms are large, they decide its order of growth.",
+        "answer": false,
+        "explanation": "For large n the leading term dominates, whatever the size of the lower-order coefficients."
+      },
+      {
+        "statement": "On average, with random input, insertion sort still takes time quadratic in n.",
+        "answer": true,
+        "explanation": "A new element is compared with about half of the sorted part, which still sums to Θ(n²)."
+      },
+      {
+        "statement": "Insertion sort sorts in place, needing only a constant amount of extra storage besides the input array.",
+        "answer": true,
+        "explanation": "It rearranges elements inside the array and keeps only a few variables such as key and i."
+      },
+      {
+        "statement": "Merge sort is faster than insertion sort for every input size on every machine.",
+        "answer": false,
+        "explanation": "Its constant factors are larger, so insertion sort often wins on small arrays."
+      },
+      {
+        "statement": "In the divide-and-conquer approach, the subproblems are solved by unrelated problem types that need no recursion.",
+        "answer": false,
+        "explanation": "The subproblems are smaller instances of the same problem and are solved recursively until small enough."
+      },
+      {
+        "statement": "Merge sort on an already sorted array runs in Θ(n) time.",
+        "answer": false,
+        "explanation": "The standard merge sort still splits and merges every level, so it takes Θ(n lg n) time."
       }
     ],
     "3": [
       {
-        "statement": "An Adjacency matrix is a two-dimensional array in which an entry shows whether an edge joins a particular pair of vertices.",
-        "answer": true,
-        "explanation": "Testing one possible edge takes constant time, while the space grows with the square of the vertex count."
-      },
-      {
-        "statement": "A Breadth-first search is depth-first search.",
+        "statement": "Saying an algorithm runs in O(n³) time means that some input really takes about n³ steps.",
         "answer": false,
-        "explanation": "A queue explores every neighbor at the current distance before vertices that are farther away."
+        "explanation": "O(n³) is only an upper bound. The true worst case could be much smaller, such as Θ(n)."
       },
       {
-        "statement": "A Depth-first search is a graph traversal that follows one path as far as it can before backtracking to try another.",
-        "answer": true,
-        "explanation": "Recursion or an explicit stack finishes one neighbor's entire path before the next neighbor of the same vertex."
-      },
-      {
-        "statement": "A Dijkstra's algorithm is heap sort.",
+        "statement": "Since (n + 1)² and n² differ by 2n + 1, (n + 1)² is not Θ(n²).",
         "answer": false,
-        "explanation": "It settles the unsettled vertex with the smallest tentative distance and then relaxes that vertex's outgoing edges."
+        "explanation": "The difference is a lower-order term, so both functions are Θ(n²)."
       },
       {
-        "statement": "A Topological sort is an ordering of a directed acyclic graph in which every edge points from an earlier vertex to a later one.",
+        "statement": "Constant factors can be ignored in Θ notation because they can be absorbed into c1 and c2.",
         "answer": true,
-        "explanation": "Such an order exists only when the directed graph has no cycle, and it places prerequisites first."
+        "explanation": "Multiplying a function by a positive constant only changes the constants needed in the definition."
       },
       {
-        "statement": "A Minimum spanning tree is an order of vertices that respects directed prerequisite edges.",
-        "answer": false,
-        "explanation": "Algorithms such as Kruskal's and Prim's grow an acyclic connection of minimum total cost."
-      },
-      {
-        "statement": "A Big-O notation is an asymptotic upper bound on how a function grows, ignoring constant factors and lower-order terms.",
+        "statement": "n = O(n²) is a true statement, even though the bound is not tight.",
         "answer": true,
-        "explanation": "It classifies algorithms by how their cost grows with input size in the worst case commonly considered."
+        "explanation": "O only requires that c·n² eventually stays above n."
       },
       {
-        "statement": "A Time complexity is space complexity.",
+        "statement": "f(n) = O(g(n)) implies g(n) = O(f(n)).",
         "answer": false,
-        "explanation": "Counting dominant operations compares algorithms without depending on one machine's clock speed."
+        "explanation": "O is not symmetric. It implies g(n) = Ω(f(n)); symmetry holds for Θ."
       },
       {
-        "statement": "A Space complexity is how the extra memory an algorithm needs grows as the input size grows.",
+        "statement": "f(n) = o(g(n)) holds exactly when g(n) = ω(f(n)).",
         "answer": true,
-        "explanation": "It counts auxiliary storage, such as another array or a recursion stack, often separately from the input itself."
+        "explanation": "This is transpose symmetry, the same link that joins O with Ω."
       },
       {
-        "statement": "A Bubble sort is heap sort.",
+        "statement": "n! grows more slowly than 2^n.",
         "answer": false,
-        "explanation": "Each pass moves one more extreme element to its end by swapping it with its neighbors."
+        "explanation": "For n ≥ 4, n! is larger than 2^n, and n! = ω(2^n)."
+      },
+      {
+        "statement": "n² = o(n²) holds, because a function is always bounded by itself.",
+        "answer": false,
+        "explanation": "o requires strict slower growth for every constant c > 0. It is O and Θ that a function satisfies with itself."
+      },
+      {
+        "statement": "f(n) = Θ(g(n)) holds exactly when both f(n) = O(g(n)) and f(n) = Ω(g(n)) hold.",
+        "answer": true,
+        "explanation": "Θ is the combination of a matching upper bound and lower bound."
+      },
+      {
+        "statement": "Any positive power of n grows faster than any fixed power of lg n.",
+        "answer": true,
+        "explanation": "For constants a > 0 and b, (lg n)^b = o(n^a)."
+      },
+      {
+        "statement": "The statement \"the running time is at least O(n²)\" gives a useful lower bound.",
+        "answer": false,
+        "explanation": "O is an upper bound, so \"at least O(n²)\" says nothing useful. Use Ω for lower bounds."
+      },
+      {
+        "statement": "Θ(log n) means the same growth for every constant logarithm base greater than 1.",
+        "answer": true,
+        "explanation": "Changing the base multiplies the logarithm only by a constant factor."
+      },
+      {
+        "statement": "n! = o(n^n).",
+        "answer": true,
+        "explanation": "Each of the n factors of n! is at most n, and the ratio n!/n^n tends to 0."
+      },
+      {
+        "statement": "The function lg* n grows at about the same rate as lg n.",
+        "answer": false,
+        "explanation": "lg* n grows far more slowly; it is at most 5 for any input size met in practice."
+      },
+      {
+        "statement": "For any real x, x − 1 < floor(x) ≤ x ≤ ceil(x) < x + 1.",
+        "answer": true,
+        "explanation": "Floor and ceiling each differ from x by less than 1."
       }
     ],
     "4": [
       {
-        "statement": "A Selection sort is a sort that repeatedly selects the smallest remaining element and swaps it into the next position.",
+        "statement": "In a substitution proof, the same constant c from the guess must be obtained in the induction step.",
         "answer": true,
-        "explanation": "After i selections, the first i positions hold the i smallest elements in order."
+        "explanation": "Showing only that the result is some O of the guess does not complete the induction."
       },
       {
-        "statement": "An Insertion sort is a sort that extracts successive roots from a heap.",
-        "answer": false,
-        "explanation": "Larger elements in the sorted prefix shift right until the gap for the new element is found."
-      },
-      {
-        "statement": "A Merge sort is a divide-and-conquer sort that splits the array, sorts the halves, and then merges those sorted halves.",
+        "statement": "Strassen's algorithm is asymptotically faster than the triple-loop method for multiplying square matrices.",
         "answer": true,
-        "explanation": "Merging two sorted halves takes linear work, and the recurrence solves to linearithmic time."
+        "explanation": "It runs in Θ(n^lg 7), about n^2.81, compared with n³."
       },
       {
-        "statement": "A Quick sort is merge sort.",
+        "statement": "The recurrence T(n) = 9T(n/3) + n² has the solution Θ(n²).",
         "answer": false,
-        "explanation": "After partitioning, elements smaller than the pivot are on one side and larger elements are on the other."
+        "explanation": "n^(log3 9) = n² matches f(n), so case 2 gives Θ(n² lg n)."
       },
       {
-        "statement": "A Heap sort is a sort that turns the array into a heap and then repeatedly moves the root into the sorted end.",
+        "statement": "The divide-and-conquer maximum-subarray algorithm runs in Θ(n lg n) time.",
         "answer": true,
-        "explanation": "Each of the n extractions takes logarithmic time, and only a constant amount of extra memory is required."
+        "explanation": "Its recurrence is T(n) = 2T(n/2) + Θ(n), the same as merge sort."
       },
       {
-        "statement": "A Binary search is hashing.",
+        "statement": "Strassen's algorithm performs fewer matrix additions than the simple recursive method, which is why it is faster.",
         "answer": false,
-        "explanation": "Comparing against the middle element halves the remaining range, so the search is logarithmic."
+        "explanation": "It does more additions. The gain comes from doing seven recursive multiplications instead of eight."
       },
       {
-        "statement": "A Linear search is a search that inspects elements one by one until the key is found or the collection ends.",
+        "statement": "In the maximum-subarray problem, the answer is trivial when all elements are negative: it is the whole array.",
+        "answer": false,
+        "explanation": "With all negative values, the best nonempty subarray is the single largest element."
+      },
+      {
+        "statement": "In divide-and-conquer, the base case is the point where a subproblem is small enough to solve directly.",
         "answer": true,
-        "explanation": "Without sorted order or hashing, every element may have to be examined, so the worst case is proportional to the length."
+        "explanation": "At that point the recursion bottoms out."
       },
       {
-        "statement": "A Recursion is a table that stores answers to overlapping subproblems.",
+        "statement": "In case 1 of the master theorem it is enough for f(n) to be smaller than n^(log_b a) by any factor.",
         "answer": false,
-        "explanation": "Each call must move toward a base case that returns an answer without another call."
+        "explanation": "f(n) must be polynomially smaller, that is O(n^(log_b a − ε)) for some ε > 0."
       },
       {
-        "statement": "A Divide and conquer is a strategy that splits a problem into subproblems, solves them, and combines their answers.",
+        "statement": "Because of its lower order of growth, Strassen's algorithm is the better choice for very small matrices too.",
+        "answer": false,
+        "explanation": "Its larger constant factor and extra additions make the simple method faster for small sizes."
+      },
+      {
+        "statement": "Case 3 of the master theorem needs a regularity condition a·f(n/b) ≤ c·f(n) for some c < 1 and large n.",
         "answer": true,
-        "explanation": "The split reduces the input size, and the combine step produces the answer for the original input."
+        "explanation": "The condition makes sure the work shrinks going down the tree, so the root's cost dominates."
       },
       {
-        "statement": "A Dynamic programming is divide and conquer.",
+        "statement": "T(n) = T(n/3) + T(2n/3) + n has the solution Θ(n lg n).",
+        "answer": true,
+        "explanation": "Every full level costs n and the depth is Θ(lg n), even though the branches have different lengths."
+      },
+      {
+        "statement": "The master theorem applies to T(n) = T(n − 1) + n.",
         "answer": false,
-        "explanation": "A table or memo turns repeated recursive work into a polynomial computation when subproblems overlap."
+        "explanation": "It requires the form aT(n/b) + f(n) with b > 1. Here the size shrinks by subtraction."
+      },
+      {
+        "statement": "Floors and ceilings in a recurrence such as merge sort's usually change the asymptotic solution.",
+        "answer": false,
+        "explanation": "They normally do not affect the order of growth, so they are often left out."
+      },
+      {
+        "statement": "A recursion tree gives a rigorous proof only when all subproblems have the same size.",
+        "answer": false,
+        "explanation": "A carefully drawn and summed tree can be a proof; a sloppy one serves as a guess to check by substitution. Sizes may differ."
+      },
+      {
+        "statement": "Substituting m = lg n can turn T(n) = 2T(√n) + lg n into S(m) = 2S(m/2) + m.",
+        "answer": true,
+        "explanation": "With S(m) = T(2^m) this gives S(m) = O(m lg m), so T(n) = O(lg n · lg lg n)."
       }
     ],
     "5": [
       {
-        "statement": "A Greedy algorithm is an algorithm that builds a solution by repeatedly taking the locally best option and never revising it.",
-        "answer": true,
-        "explanation": "The choice is final when it is made, and it is correct only for problems with the greedy-choice property."
-      },
-      {
-        "statement": "A Stable sort is randomization.",
+        "statement": "In the hiring problem, interviewing is assumed to cost much more than hiring.",
         "answer": false,
-        "explanation": "Stability matters when a later key must not scramble an order already established by an earlier key."
+        "explanation": "Hiring is the expensive step, so the analysis focuses on how often a new person is hired."
       },
       {
-        "statement": "An In-order traversal is a binary-tree walk that visits the left subtree, then the node, then the right subtree.",
+        "statement": "Priorities in PERMUTE-BY-SORTING are drawn from a large range such as 1 to n³ to make repeats unlikely.",
         "answer": true,
-        "explanation": "On a binary search tree, this order visits the keys from smallest to largest."
+        "explanation": "With this range all priorities are distinct with probability at least 1 − 1/n."
       },
       {
-        "statement": "A Pre-order traversal is a walk that visits the node only after both subtrees.",
+        "statement": "To get a uniform random permutation it is enough that each element lands in each position with probability 1/n.",
         "answer": false,
-        "explanation": "The node is processed before its children, matching a prefix listing of an expression tree."
+        "explanation": "A random cyclic shift has that property but can produce only n of the n! permutations."
       },
       {
-        "statement": "A Post-order traversal is a binary-tree walk that visits the left subtree, then the right subtree, then the node.",
+        "statement": "The worst-case hiring cost occurs when every interviewed candidate is hired.",
         "answer": true,
-        "explanation": "Children are processed before their parent, which suits deleting a tree or evaluating an expression."
+        "explanation": "That happens with candidates in increasing quality and gives a hiring cost of O(c_h·n)."
       },
       {
-        "statement": "A Load factor is the balance factor.",
-        "answer": false,
-        "explanation": "A high ratio means more collisions, so tables often resize after the ratio passes a threshold."
-      },
-      {
-        "statement": "An Amortized analysis is an average of operation costs over a sequence, so an occasional expensive step is spread across cheaper ones.",
+        "statement": "PERMUTE-BY-SORTING takes Θ(n lg n) time when it uses a comparison sort on the priorities.",
         "answer": true,
-        "explanation": "A costly resize can be charged across the many cheap insertions that filled the previous capacity."
+        "explanation": "Sorting the priorities dominates the other linear work."
       },
       {
-        "statement": "A Backtracking is hashing.",
+        "statement": "An average-case running time can be computed without any assumption about how inputs are distributed.",
         "answer": false,
-        "explanation": "The latest choice is undone and the next alternative is tried, so failed branches are not kept."
+        "explanation": "The average is taken over a distribution of inputs, which must be known or assumed."
       },
       {
-        "statement": "A Cycle is a path in a graph that begins and ends at the same vertex.",
+        "statement": "When 5b balls are thrown into b bins at random, each bin receives exactly 5 balls.",
+        "answer": false,
+        "explanation": "5 is only the expected number per bin; actual counts vary."
+      },
+      {
+        "statement": "With at least one candidate, HIRE-ASSISTANT hires the first person interviewed, whatever the arrival order.",
         "answer": true,
-        "explanation": "A directed cycle means no topological order exists, and a cycle means a connected graph is not a tree."
+        "explanation": "The starting best is a dummy candidate who is less qualified than every real candidate."
       },
       {
-        "statement": "A Shortest path is an order of vertices that respects directed prerequisites.",
+        "statement": "Indicator random variables let a complicated count be split into a sum of simple 0/1 variables.",
+        "answer": true,
+        "explanation": "The expected count is then the sum of the probabilities of the individual events."
+      },
+      {
+        "statement": "RANDOMIZE-IN-PLACE needs Θ(n²) time to permute an array of n elements.",
         "answer": false,
-        "explanation": "Unweighted graphs can use breadth-first search, while nonnegative weights call for Dijkstra's algorithm."
+        "explanation": "It does one constant-time swap per position, so it takes O(n) time."
+      },
+      {
+        "statement": "Shuffling the candidates first lowers the worst possible hiring cost below that of hiring all n.",
+        "answer": false,
+        "explanation": "The shuffle may still produce increasing order. It only makes that outcome unlikely for every input."
+      },
+      {
+        "statement": "If balls are tossed uniformly into b bins, a given bin needs b tosses on average to receive its first ball.",
+        "answer": true,
+        "explanation": "Each toss succeeds with probability 1/b, so the geometric distribution has mean b."
+      },
+      {
+        "statement": "The linearity of expectation can be used only when the random variables are independent.",
+        "answer": false,
+        "explanation": "E[X + Y] = E[X] + E[Y] holds even when X and Y depend on each other."
+      },
+      {
+        "statement": "In the on-line hiring strategy that rejects the first k candidates, it fails if the best candidate is among those k.",
+        "answer": true,
+        "explanation": "The best one is rejected, and nobody later can beat the best score seen."
+      },
+      {
+        "statement": "For a randomized algorithm, no particular input always produces its worst-case behaviour.",
+        "answer": true,
+        "explanation": "Its behaviour also depends on the random numbers, which the input cannot control."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a set of vertices connected by edges that may form cycles is called Array.",
+        "statement": "The heap-size attribute of a heap array equals the array length at every point during heapsort.",
         "answer": false,
-        "explanation": "The address of element i is the base address plus i times the element size."
+        "explanation": "Heap-size counts only elements that belong to the heap, and may be smaller, as during heapsort."
       },
       {
-        "statement": "A growable vector doubles from 8 slots to 16 when the ninth item is appended.",
-        "answer": true,
-        "explanation": "Most appends are cheap, and the cost of an occasional copy is spread across many insertions."
-      },
-      {
-        "statement": "In standard textbooks, a doubly linked list is called Singly linked list.",
+        "statement": "MAX-HEAP-INSERT places the new key at the root and lets it move down.",
         "answer": false,
-        "explanation": "Nodes need not be adjacent in memory, and insertion at a known node rewrites a few links."
+        "explanation": "It adds a leaf with key −∞ at the end and then increases that key, moving it up."
       },
       {
-        "statement": "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
+        "statement": "Heapsort sorts in place and has O(n lg n) worst-case running time.",
         "answer": true,
-        "explanation": "The backward link lets a known node be removed or lets the chain be walked in reverse without restarting at the head."
+        "explanation": "Only a constant number of items are held outside the array, and each of n − 1 heapifies costs O(lg n)."
       },
       {
-        "statement": "In standard textbooks, a hash table is called Stack.",
+        "statement": "A min-heap suits an event-driven simulator that must process events in order of their time.",
+        "answer": true,
+        "explanation": "Extracting the minimum gives the next event, and newly created events can be inserted."
+      },
+      {
+        "statement": "An array sorted in increasing order is a valid min-heap.",
+        "answer": true,
+        "explanation": "Each parent has a smaller index than its children, so it is no larger than them."
+      },
+      {
+        "statement": "BUILD-MAX-HEAP calls MAX-HEAPIFY on the nodes in increasing index order, starting from the root.",
         "answer": false,
-        "explanation": "The last item pushed is the first item popped, which is last-in, first-out order."
+        "explanation": "It goes from floor(n/2) down to 1, so both subtrees are heaps before their parent is processed."
       },
       {
-        "statement": "A printer produces the document that was submitted first while later documents wait behind it.",
-        "answer": true,
-        "explanation": "The earliest item is removed first, which is first-in, first-out order."
-      },
-      {
-        "statement": "In standard textbooks, a stack stored in an array with one top index is called Circular queue.",
+        "statement": "Any max-heap stored in an array is sorted in decreasing order.",
         "answer": false,
-        "explanation": "Wrapping reuses empty slots at the beginning after removals, without sliding the remaining items down."
+        "explanation": "The property orders only parents and children. Siblings can be in any order."
       },
       {
-        "statement": "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full.",
-        "answer": true,
-        "explanation": "Either end can act as the insertion or removal point, so it can behave as a stack or as a queue."
-      },
-      {
-        "statement": "In standard textbooks, a general tree is called Binary tree.",
+        "statement": "Returning the maximum of a max-heap without removing it takes Θ(lg n) time.",
         "answer": false,
-        "explanation": "The two-child limit is the shape used by search trees, heaps, and expression trees."
+        "explanation": "The maximum is at A[1], so reading it takes Θ(1)."
       },
       {
-        "statement": "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller.",
+        "statement": "MAX-HEAPIFY runs in O(lg n) time on a heap of n elements.",
         "answer": true,
-        "explanation": "Search, insertion, and deletion each follow one path from the root using that order."
+        "explanation": "It moves down one level per step and the height is floor(lg n)."
+      },
+      {
+        "statement": "A binary heap is a nearly complete binary tree whose lowest level is filled from the left.",
+        "answer": true,
+        "explanation": "This shape lets it be stored in an array without pointers."
+      },
+      {
+        "statement": "In a max-heap, every node other than the root has a value no larger than its parent's value.",
+        "answer": true,
+        "explanation": "This is the max-heap property, so the largest element is at the root."
+      },
+      {
+        "statement": "In a 1-based heap, the children of node i are at indices i + 1 and i + 2.",
+        "answer": false,
+        "explanation": "They are at 2i and 2i + 1."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, a linked list is called AVL tree.",
-        "answer": false,
-        "explanation": "Rotations after insertion or deletion restore the balance factor, so the height stays logarithmic."
-      },
-      {
-        "statement": "Job priorities sit in a complete tree array with the most urgent priority stored at the first index.",
+        "statement": "With randomized pivots, no particular input order causes the worst-case behaviour.",
         "answer": true,
-        "explanation": "The heap order puts an extreme value at the root, and sifting repairs the tree after that value is removed."
+        "explanation": "The running time depends on the random choices rather than on the order of distinct input keys."
       },
       {
-        "statement": "In standard textbooks, a search tree whose in-order walk is sorted is called Min-heap.",
-        "answer": false,
-        "explanation": "Removing the root takes the minimum, and sifting the last element down restores the parent-child order."
-      },
-      {
-        "statement": "An emergency room next admits the most urgent patient, not the patient who arrived earliest.",
+        "statement": "Quicksort does its main work before the recursive calls, so no combining step is needed.",
         "answer": true,
-        "explanation": "A heap is the usual implementation because it finds the extreme priority in logarithmic time."
+        "explanation": "Once both sides are sorted in place, the whole subarray is sorted."
       },
       {
-        "statement": "In standard textbooks, an unsorted array is called Hash table.",
+        "statement": "If good and bad splits alternate level by level, quicksort's running time becomes Θ(n²).",
         "answer": false,
-        "explanation": "A good hash function spreads keys so search, insertion, and deletion take constant time on average."
+        "explanation": "The bad split's cost is absorbed by the next good one, so it remains O(n lg n) with a larger constant."
       },
       {
-        "statement": "In a table of 16 slots, the distinct names cat and act both compute bucket 4.",
+        "statement": "When every split is as even as possible, quicksort runs in Θ(n lg n) time.",
         "answer": true,
-        "explanation": "A hash function has a finite range, so unequal keys can land in one bucket and need a resolution method."
+        "explanation": "The recurrence is at most T(n) = 2T(n/2) + Θ(n)."
       },
       {
-        "statement": "In standard textbooks, quadratic probing is called Separate chaining.",
+        "statement": "Quicksort has a worst-case running time of Θ(n lg n).",
         "answer": false,
-        "explanation": "Only the list at the chosen bucket is scanned, and that list grows as more keys collide there."
+        "explanation": "Its worst case is Θ(n²); Θ(n lg n) is the expected time of the randomized version."
       },
       {
-        "statement": "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears.",
+        "statement": "QUICKSORT calls PARTITION at most n times in total on an n-element array.",
         "answer": true,
-        "explanation": "There is no bucket list; a probe sequence looks through the array for an empty slot."
+        "explanation": "Each call places one pivot that never takes part again."
       },
       {
-        "statement": "In standard textbooks, a last-in first-out sequence is called Graph.",
+        "statement": "Quicksort is often a good practical choice because the constant factors in its expected time are small.",
+        "answer": true,
+        "explanation": "It also sorts in place, despite the quadratic worst case."
+      },
+      {
+        "statement": "On an already sorted array, insertion sort is asymptotically faster than quicksort with last-element pivot.",
+        "answer": true,
+        "explanation": "Insertion sort takes Θ(n) there, while this quicksort takes Θ(n²)."
+      },
+      {
+        "statement": "Choosing the pivot at random removes the possibility of Θ(n²) running time.",
         "answer": false,
-        "explanation": "Edges can express arbitrary connections, including more than one parent and paths that loop."
+        "explanation": "Unlucky random choices can still give bad splits; it only becomes very unlikely."
       },
       {
-        "statement": "Person A stores only the friends B and C, not a flag for every other person in a large network.",
+        "statement": "Quicksort is a stable sorting algorithm when implemented with PARTITION.",
+        "answer": false,
+        "explanation": "Long-distance swaps can change the relative order of equal keys."
+      },
+      {
+        "statement": "Elements closer together in sorted order are less likely to be compared by randomized quicksort.",
+        "answer": false,
+        "explanation": "They are more likely: the probability 2/(j − i + 1) is 1 for adjacent keys."
+      },
+      {
+        "statement": "After PARTITION returns q, the element A[q] is already in its final sorted position.",
         "answer": true,
-        "explanation": "The space used is proportional to the number of vertices plus the number of edges, which suits a sparse graph."
+        "explanation": "Everything to its left is no larger and everything to its right is larger."
+      },
+      {
+        "statement": "In PARTITION the pivot is compared with itself and swapped during every iteration of the loop.",
+        "answer": false,
+        "explanation": "The loop runs j from p to r − 1; the pivot A[r] is moved only once, after the loop."
+      },
+      {
+        "statement": "PARTITION needs a second array of size n to separate small elements from large ones.",
+        "answer": false,
+        "explanation": "It rearranges the subarray in place using swaps."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, an adjacency list is called Adjacency matrix.",
-        "answer": false,
-        "explanation": "Testing one possible edge takes constant time, while the space grows with the square of the vertex count."
-      },
-      {
-        "statement": "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
+        "statement": "Merge sort and heapsort are asymptotically optimal comparison sorts.",
         "answer": true,
-        "explanation": "A queue explores every neighbor at the current distance before vertices that are farther away."
+        "explanation": "Their O(n lg n) worst case matches the lower bound."
       },
       {
-        "statement": "In standard textbooks, dijkstra's algorithm is called Depth-first search.",
+        "statement": "Because it runs in linear time, radix sort beats quicksort in practice on any kind of key.",
         "answer": false,
-        "explanation": "Recursion or an explicit stack finishes one neighbor's entire path before the next neighbor of the same vertex."
+        "explanation": "Constant factors, key length and memory use matter; quicksort often uses caches better and sorts in place."
       },
       {
-        "statement": "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
+        "statement": "In a decision tree for sorting, each internal node has two outcomes, such as ≤ and >.",
         "answer": true,
-        "explanation": "It settles the unsettled vertex with the smallest tentative distance and then relaxes that vertex's outgoing edges."
+        "explanation": "So the tree is binary, and a tree of height h has at most 2^h leaves."
       },
       {
-        "statement": "In standard textbooks, a path of smallest total weight between two vertices is called Topological sort.",
+        "statement": "For b-bit keys, radix sort can choose how many bits to treat as one digit, trading passes against counter size.",
+        "answer": true,
+        "explanation": "With r bits per digit it takes Θ((b/r)(n + 2^r)) time."
+      },
+      {
+        "statement": "Radix sort would still be correct if the sort used for each digit were not stable.",
         "answer": false,
-        "explanation": "Such an order exists only when the directed graph has no cycle, and it places prerequisites first."
+        "explanation": "An unstable pass can undo the order established by less significant digits."
       },
       {
-        "statement": "The cheapest cables that connect every campus building, without a redundant loop, are selected.",
-        "answer": true,
-        "explanation": "Algorithms such as Kruskal's and Prim's grow an acyclic connection of minimum total cost."
-      },
-      {
-        "statement": "In standard textbooks, big-Theta is called Big-O notation.",
+        "statement": "The Ω(n lg n) lower bound applies to every possible sorting algorithm.",
         "answer": false,
-        "explanation": "It classifies algorithms by how their cost grows with input size in the worst case commonly considered."
+        "explanation": "It applies only to comparison sorts. Counting and radix sort use key values directly."
       },
       {
-        "statement": "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons.",
+        "statement": "In counting sort, the input is read to fill the counts before any element is written to the output.",
         "answer": true,
-        "explanation": "Counting dominant operations compares algorithms without depending on one machine's clock speed."
+        "explanation": "The final positions are known only after counting and computing running totals."
       },
       {
-        "statement": "In standard textbooks, load factor is called Space complexity.",
+        "statement": "Any comparison sort needs Ω(n lg n) comparisons in the worst case.",
+        "answer": true,
+        "explanation": "The decision tree has at least n! leaves, so its height is at least lg(n!) = Ω(n lg n)."
+      },
+      {
+        "statement": "The longest root-to-leaf path in a sorting decision tree gives the best-case number of comparisons.",
         "answer": false,
-        "explanation": "It counts auxiliary storage, such as another array or a recursion stack, often separately from the input itself."
+        "explanation": "It gives the worst case; the shortest path to a reachable leaf gives the best case."
       },
       {
-        "statement": "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
+        "statement": "Counting sort assumes the keys are integers in a known range 0 to k.",
         "answer": true,
-        "explanation": "Each pass moves one more extreme element to its end by swapping it with its neighbors."
+        "explanation": "Keys are used as indices into the count array."
+      },
+      {
+        "statement": "Counting sort runs in Θ(n) time when k = O(n).",
+        "answer": true,
+        "explanation": "Then Θ(n + k) becomes Θ(n)."
+      },
+      {
+        "statement": "A decision tree for sorting models the comparisons made for a fixed input size n.",
+        "answer": true,
+        "explanation": "Data movement and other work are ignored; only comparisons are represented."
+      },
+      {
+        "statement": "With uniform inputs, the expected size of each of the n buckets is lg n.",
+        "answer": false,
+        "explanation": "n values spread over n buckets give an expected size of 1."
+      },
+      {
+        "statement": "Counting sort sorts its input in place.",
+        "answer": false,
+        "explanation": "It needs a separate output array and a count array."
+      },
+      {
+        "statement": "Bucket sort splits [0, 1) into n equal subintervals and sorts each bucket before joining them.",
+        "answer": true,
+        "explanation": "Concatenating the sorted buckets in order gives the sorted output."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a sort that swaps only adjacent out-of-order pairs is called Selection sort.",
+        "statement": "With an odd number of elements, the pairwise min-and-max method first compares the last element with infinity.",
         "answer": false,
-        "explanation": "After i selections, the first i positions hold the i smallest elements in order."
+        "explanation": "It sets both the minimum and the maximum to the first element, then processes the rest in pairs."
       },
       {
-        "statement": "A card player slides a newly drawn 2 into its place among cards that are already in order.",
+        "statement": "The selection problem can be solved in O(n lg n) time by sorting and then indexing.",
         "answer": true,
-        "explanation": "Larger elements in the sorted prefix shift right until the gap for the new element is found."
+        "explanation": "This is correct but not asymptotically optimal."
       },
       {
-        "statement": "In standard textbooks, quick sort is called Merge sort.",
+        "statement": "When n is even, a set has two medians, at positions n/2 and n/2 + 1 in sorted order.",
+        "answer": true,
+        "explanation": "They are called the lower and upper medians."
+      },
+      {
+        "statement": "SELECT guarantees a good split because many elements are known to be greater, and many smaller, than the pivot.",
+        "answer": true,
+        "explanation": "Group medians on each side of the pivot bring about two further elements each with them."
+      },
+      {
+        "statement": "In SELECT, the group medians are found by running SELECT recursively on each group of 5.",
         "answer": false,
-        "explanation": "Merging two sorted halves takes linear work, and the recurrence solves to linearithmic time."
+        "explanation": "Each group of at most 5 is simply sorted by insertion sort. The recursion is used for the median of the medians."
       },
       {
-        "statement": "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right.",
-        "answer": true,
-        "explanation": "After partitioning, elements smaller than the pivot are on one side and larger elements are on the other."
-      },
-      {
-        "statement": "In standard textbooks, insertion sort is called Heap sort.",
+        "statement": "Selecting the i-th smallest element by comparisons requires Ω(n lg n) time, just like sorting.",
         "answer": false,
-        "explanation": "Each of the n extractions takes logarithmic time, and only a constant amount of extra memory is required."
+        "explanation": "Selection can be done in linear time, because the elements need not be fully ordered."
       },
       {
-        "statement": "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right.",
-        "answer": true,
-        "explanation": "Comparing against the middle element halves the remaining range, so the search is logarithmic."
-      },
-      {
-        "statement": "In standard textbooks, a search that estimates the key's position from its value is called Linear search.",
+        "statement": "Selection algorithms like SELECT are subject to the Ω(n lg n) comparison-sorting lower bound.",
         "answer": false,
-        "explanation": "Without sorted order or hashing, every element may have to be examined, so the worst case is proportional to the length."
+        "explanation": "That bound is for sorting. SELECT uses only comparisons yet runs in linear time."
       },
       {
-        "statement": "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1.",
+        "statement": "RANDOMIZED-SELECT partitions the array in place, so it rearranges the input elements.",
         "answer": true,
-        "explanation": "Each call must move toward a base case that returns an answer without another call."
+        "explanation": "It uses RANDOMIZED-PARTITION, the same procedure as randomized quicksort."
       },
       {
-        "statement": "In standard textbooks, a greedy algorithm is called Divide and conquer.",
+        "statement": "RANDOMIZED-SELECT returns the pivot at once when its rank in the subarray equals the wanted rank.",
+        "answer": true,
+        "explanation": "No further recursion is needed then."
+      },
+      {
+        "statement": "RANDOMIZED-SELECT can hit its worst case on any input, if the random pivot choices are unlucky.",
+        "answer": true,
+        "explanation": "Its bad behaviour depends on the random choices, not on a particular input order."
+      },
+      {
+        "statement": "The i-th order statistic with i = n is the maximum of the set.",
+        "answer": true,
+        "explanation": "Exactly n − 1 elements are smaller than it."
+      },
+      {
+        "statement": "SELECT can be used only when the number of elements is an exact multiple of 5.",
         "answer": false,
-        "explanation": "The split reduces the input size, and the combine step produces the answer for the original input."
+        "explanation": "The last group simply holds the remaining elements, which may be fewer than 5."
       },
       {
-        "statement": "A Fibonacci table fills each entry from the two preceding entries so each value is computed once.",
-        "answer": true,
-        "explanation": "A table or memo turns repeated recursive work into a polynomial computation when subproblems overlap."
+        "statement": "The linear worst-case bound of SELECT depends on the input being randomly ordered.",
+        "answer": false,
+        "explanation": "SELECT is deterministic and linear for every input."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, exhaustive search is called Greedy algorithm.",
-        "answer": false,
-        "explanation": "The choice is final when it is made, and it is correct only for problems with the greedy-choice property."
-      },
-      {
-        "statement": "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first.",
+        "statement": "A binary tree node can be represented with attributes for its parent, left child and right child.",
         "answer": true,
-        "explanation": "Stability matters when a later key must not scramble an order already established by an earlier key."
+        "explanation": "A NIL pointer shows that the parent or child is missing."
       },
       {
-        "statement": "In standard textbooks, a walk that visits both subtrees before the node is called In-order traversal.",
-        "answer": false,
-        "explanation": "On a binary search tree, this order visits the keys from smallest to largest."
-      },
-      {
-        "statement": "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
+        "statement": "A stack follows a last-in, first-out policy.",
         "answer": true,
-        "explanation": "The node is processed before its children, matching a prefix listing of an expression tree."
+        "explanation": "POP removes the most recently pushed element."
       },
       {
-        "statement": "In standard textbooks, pre-order traversal is called Post-order traversal.",
+        "statement": "PUSH and POP on an array-based stack take Θ(n) time, because elements must be shifted.",
         "answer": false,
-        "explanation": "Children are processed before their parent, which suits deleting a tree or evaluating an expression."
+        "explanation": "Only the top index changes, so both take O(1)."
       },
       {
-        "statement": "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows.",
+        "statement": "A sorted linked list still needs linear time in the worst case to search.",
         "answer": true,
-        "explanation": "A high ratio means more collisions, so tables often resize after the ratio passes a threshold."
+        "explanation": "There is no direct access to the middle element, so binary search does not work."
       },
       {
-        "statement": "In standard textbooks, average-case analysis of random pivots is called Amortized analysis.",
+        "statement": "DEQUEUE on an array queue must move every remaining element one position forward.",
         "answer": false,
-        "explanation": "A costly resize can be charged across the many cheap insertions that filled the previous capacity."
+        "explanation": "It only advances the head index, in O(1) time."
       },
       {
-        "statement": "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit.",
-        "answer": true,
-        "explanation": "The latest choice is undone and the next alternative is tried, so failed branches are not kept."
-      },
-      {
-        "statement": "In standard textbooks, a set of edges that connects every vertex without repeating a vertex is called Cycle.",
+        "statement": "Sentinels save memory, so they are well suited to programs with many small lists.",
         "answer": false,
-        "explanation": "A directed cycle means no topological order exists, and a cycle means a connected graph is not a tree."
+        "explanation": "A sentinel costs extra space in every list, which can be significant when lists are small."
       },
       {
-        "statement": "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total.",
+        "statement": "A linked list supports access to its k-th element in O(1) time, like an array.",
+        "answer": false,
+        "explanation": "It must follow pointers from the head, which takes time proportional to k."
+      },
+      {
+        "statement": "A queue is a natural choice when customers must be served in the order in which they arrived.",
         "answer": true,
-        "explanation": "Unweighted graphs can use breadth-first search, while nonnegative weights call for Dijkstra's algorithm."
+        "explanation": "FIFO removes the element that has waited longest."
+      },
+      {
+        "statement": "In the multiple-array representation of objects, NIL can be any valid array index.",
+        "answer": false,
+        "explanation": "NIL must be a value that cannot be a real index, such as 0 in 1-based arrays."
+      },
+      {
+        "statement": "The elements of a linked list must be stored in consecutive memory locations.",
+        "answer": false,
+        "explanation": "Order is given by the pointers, so nodes can be anywhere."
+      },
+      {
+        "statement": "In a circular array queue, the index wraps from the last position back to position 1.",
+        "answer": true,
+        "explanation": "This reuses slots freed by DEQUEUE."
+      },
+      {
+        "statement": "Inserting a new element at the front of a doubly linked list takes O(1) time.",
+        "answer": true,
+        "explanation": "A constant number of pointers are changed, whatever the list length."
+      },
+      {
+        "statement": "Two stacks can share one array of size n if they grow toward each other from opposite ends.",
+        "answer": true,
+        "explanation": "Overflow happens only when the two together hold n elements."
+      },
+      {
+        "statement": "The left-child, right-sibling representation needs one pointer field per possible child in every node.",
+        "answer": false,
+        "explanation": "It uses a fixed number of pointers, so the space is O(n) for n nodes."
       }
     ],
     "11": [
       {
-        "statement": "When a program must read the twelfth daily temperature with a constant-time index into contiguous memory. Which structure fits, the correct result is a linked list.",
-        "answer": false,
-        "explanation": "An array stores the temperatures contiguously, so index 11 locates the twelfth value directly."
-      },
-      {
-        "statement": "When a list backed by an array is full, and the next append allocates a bigger block and copies the old items. What is that list, the correct result is a singly linked list.",
-        "answer": false,
-        "explanation": "Growing by allocating and copying is how a dynamic array increases its capacity."
-      },
-      {
-        "statement": "When each song node stores a title and a pointer only to the next song. The list is that, the correct result is a singly linked list.",
+        "statement": "With uniform hashing and α < 1, the expected probes for a successful search are at most (1/α) ln(1/(1 − α)).",
         "answer": true,
-        "explanation": "A single forward link per node is the shape of a singly linked list."
+        "explanation": "For a half-full table this is below 1.39 probes."
       },
       {
-        "statement": "When a known node must be removed by relinking both of its neighbors, using a pointer to the previous node. The list supports that, the correct result is a doubly linked list.",
+        "statement": "In double hashing, h2(k) should be relatively prime to m so that the whole table can be searched.",
         "answer": true,
-        "explanation": "The previous pointer lets the neighbors be relinked without scanning from the head."
+        "explanation": "Otherwise the probe sequence visits only part of the table."
       },
       {
-        "statement": "When an undo feature must reverse the most recent edit before older edits. Which structure matches that order, the correct result is a binary heap.",
+        "statement": "The worst-case search time in a chained hash table with n elements is Θ(1).",
         "answer": false,
-        "explanation": "Undo pops the latest edit first, which is last-in, first-out behavior."
+        "explanation": "All keys may land in one list, giving Θ(n)."
       },
       {
-        "statement": "When people who reach a help desk first should be served first. Which structure models that line, the correct result is a hash set.",
+        "statement": "With a fixed hash function, an adversary can choose keys that all hash to the same slot.",
+        "answer": true,
+        "explanation": "Choosing the function at random from a universal family removes this fixed weakness."
+      },
+      {
+        "statement": "A well-designed hash function can avoid all collisions even when the universe is larger than the table.",
         "answer": false,
-        "explanation": "Serving the earliest arrival first is first-in, first-out removal from a queue."
+        "explanation": "By the pigeonhole principle some distinct keys must share a slot."
       },
       {
-        "statement": "When a fixed array buffer should reuse freed slots at the front without sliding every remaining element. The queue layout does that, the correct result is a circular queue.",
-        "answer": true,
-        "explanation": "Front and rear wrap to the start of the array, so freed slots are reused in place."
-      },
-      {
-        "statement": "When a scheduler must add urgent jobs at the front of a line and ordinary jobs at the rear. The structure allows both ends, the correct result is a deque.",
-        "answer": true,
-        "explanation": "A deque supports insertion at either end, so urgent and ordinary jobs can enter at different ends."
-      },
-      {
-        "statement": "When an expression node stores an operator and at most one left operand and one right operand. What kind of tree is that, the correct result is a hash table.",
+        "statement": "Linear probing can use about m² different probe sequences.",
         "answer": false,
-        "explanation": "A node with at most two children is a binary-tree node."
+        "explanation": "The starting slot fixes the whole sequence, so there are only m."
       },
       {
-        "statement": "When keys must be found by going left for a smaller key and right for a larger key, starting at the root. The tree is organized that way, the correct result is a binary search tree.",
+        "statement": "In chaining, a new element can be inserted at the head of its list in O(1) worst-case time.",
         "answer": true,
-        "explanation": "Left-smaller and right-larger ordering is the search property of a binary search tree."
+        "explanation": "This assumes it is not necessary to check first whether the element is already there."
+      },
+      {
+        "statement": "As an open-addressing table gets close to full, unsuccessful searches become much more expensive.",
+        "answer": true,
+        "explanation": "The bound 1/(1 − α) grows without limit as α approaches 1."
+      },
+      {
+        "statement": "Quadratic probing gives every key its own distinct probe sequence.",
+        "answer": false,
+        "explanation": "Keys with the same first probe follow the same sequence, called secondary clustering."
+      },
+      {
+        "statement": "Open addressing saves the space of pointers, which can be used for more slots.",
+        "answer": true,
+        "explanation": "The probe sequence is computed instead of being stored."
+      },
+      {
+        "statement": "With direct addressing, search, insert and delete each take O(1) time in the worst case.",
+        "answer": true,
+        "explanation": "Each operation reads or writes one array slot."
+      },
+      {
+        "statement": "Universal hashing picks a new random hash function for every single search operation.",
+        "answer": false,
+        "explanation": "The function is chosen when the table is set up and reused, so stored keys can be found again."
+      },
+      {
+        "statement": "If n = O(m), chaining under simple uniform hashing supports search in O(1) time on average.",
+        "answer": true,
+        "explanation": "The load factor is then O(1)."
+      },
+      {
+        "statement": "Perfect hashing needs space quadratic in n in total.",
+        "answer": false,
+        "explanation": "With a suitable first-level function the expected total space is O(n)."
+      },
+      {
+        "statement": "In an open-addressing table the load factor can be greater than 1.",
+        "answer": false,
+        "explanation": "Each slot holds at most one element and there are no lists, so n ≤ m."
       }
     ],
     "12": [
       {
-        "statement": "When insertions arrive already sorted, but the search tree must rotate to keep the two subtree heights within one. Which tree does that, the correct result is a binary heap.",
+        "statement": "Every binary search tree with n nodes supports search in O(lg n) worst-case time.",
         "answer": false,
-        "explanation": "AVL trees restore a height difference of at most one with rotations after each update."
+        "explanation": "The time is O(h), and h can be n − 1 in an unbalanced tree."
       },
       {
-        "statement": "When priorities occupy a complete binary tree in which each parent is ordered against its children and the extreme value is at the root. What is that tree, the correct result is a hash table.",
+        "statement": "A BST can be used both as a dictionary and as a priority queue.",
+        "answer": true,
+        "explanation": "It supports search, insert and delete, as well as minimum and maximum."
+      },
+      {
+        "statement": "Deleting a node with exactly one child can be done by linking that child to the node's parent.",
+        "answer": true,
+        "explanation": "The whole child subtree moves up and the BST property is preserved."
+      },
+      {
+        "statement": "An inorder walk of a BST can be used to sort keys in O(n) total time starting from an unordered array.",
         "answer": false,
-        "explanation": "A complete tree with the parent-child order, and the extreme at the root, is a heap."
+        "explanation": "Building the tree first needs Ω(n lg n) comparisons in the worst case."
       },
       {
-        "statement": "When a scheduler must repeatedly remove the job with the smallest remaining time from a complete tree. The heap fits, the correct result is a min-heap.",
+        "statement": "If a node has two children, its successor has no left child.",
         "answer": true,
-        "explanation": "A min-heap keeps the smallest remaining time at the root for the next removal."
+        "explanation": "A left child would be smaller than the successor yet larger than the node."
       },
       {
-        "statement": "When patients should be treated by urgency, so the next removal is the most urgent case rather than the earliest arrival. The abstract structure is that, the correct result is a priority queue.",
+        "statement": "Two BSTs holding the same set of keys can have different shapes and heights.",
         "answer": true,
-        "explanation": "Removal follows priority rather than arrival time, which is a priority queue."
+        "explanation": "The shape depends on the order of insertions and deletions."
       },
       {
-        "statement": "When a compiler must find a variable's type from its name in expected constant time. Which structure fits, the correct result is a queue.",
+        "statement": "The average depth of a randomly built BST is Θ(n).",
         "answer": false,
-        "explanation": "Hashing the name selects a slot, giving expected constant-time lookup."
+        "explanation": "It is O(lg n), as in the analysis of randomized quicksort."
       },
       {
-        "statement": "When two different usernames compute the same index in a table of 16 slots. What is that event called, the correct result is a rotation.",
+        "statement": "Finding the maximum of a BST needs no key comparisons, only pointer following.",
+        "answer": true,
+        "explanation": "Follow right children until reaching NIL."
+      },
+      {
+        "statement": "TREE-SUCCESSOR must compare key values to find the next node.",
         "answer": false,
-        "explanation": "Unequal keys that hash to one slot have collided."
+        "explanation": "It uses only the tree structure: the right subtree minimum or a climb up parent pointers."
       },
       {
-        "statement": "When keys that hash to the same index should hang in a linked list from that bucket. The collision method is that, the correct result is separate chaining.",
-        "answer": true,
-        "explanation": "A linked list at the bucket is separate chaining."
-      },
-      {
-        "statement": "When a hash table has no per-bucket lists, and a key that hits a full slot tries later slots in the array. The collision family is that, the correct result is open addressing.",
-        "answer": true,
-        "explanation": "Probing other array slots for an empty place is open addressing."
-      },
-      {
-        "statement": "When buildings and the walkways between them must be modeled, including routes that loop. Which structure allows those cycles, the correct result is a binary tree.",
+        "statement": "An iterative tree search is usually slower than the recursive one because it uses a stack.",
         "answer": false,
-        "explanation": "A graph can contain cycles, which a tree by definition cannot."
+        "explanation": "The loop version needs no stack and is usually more efficient on most computers."
       },
       {
-        "statement": "When a social network is sparse, and each person should store only the people they are linked to. The representation fits, the correct result is an adjacency list.",
+        "statement": "Deleting a leaf from a BST requires moving its successor into its place.",
+        "answer": false,
+        "explanation": "A leaf is removed simply by setting its parent's pointer to NIL."
+      },
+      {
+        "statement": "Deleting x and then y from a BST gives the same tree as deleting y and then x.",
+        "answer": false,
+        "explanation": "Deletion is not commutative; the two orders can produce different shapes."
+      },
+      {
+        "statement": "The binary-search-tree property and the max-heap property are the same rule.",
+        "answer": false,
+        "explanation": "A heap compares parents with children only. A BST orders the whole left and right subtrees around each node."
+      },
+      {
+        "statement": "Inserting n keys in increasing order into an empty plain BST takes Θ(n²) time in total.",
         "answer": true,
-        "explanation": "Each vertex's list holds only its existing edges, which is an adjacency list."
+        "explanation": "Each insertion walks the whole chain built so far."
+      },
+      {
+        "statement": "In the version of TREE-DELETE that uses TRANSPLANT, the successor node itself is moved, rather than its key being copied.",
+        "answer": true,
+        "explanation": "This way pointers held elsewhere to nodes other than the deleted one remain valid."
       }
     ],
     "13": [
       {
-        "statement": "When a dense road network needs a constant-time test for whether one specific pair of cities has a road. Which representation fits, the correct result is a parent array.",
+        "statement": "A black node in a red-black tree cannot have a black child.",
         "answer": false,
-        "explanation": "One matrix cell answers whether that pair of cities is connected."
+        "explanation": "Black children of black nodes are allowed; the restriction applies to red nodes."
       },
       {
-        "statement": "When a maze solver must visit rooms in order of fewest corridors from the entrance, using a queue. Which traversal is that, the correct result is depth-first search.",
+        "statement": "A red-black tree stores each node's balance as an integer height difference.",
         "answer": false,
-        "explanation": "A queue visits vertices level by level, which is breadth-first search on an unweighted maze."
+        "explanation": "It needs only one extra bit per node, the color."
       },
       {
-        "statement": "When a maze solver follows one path to a dead end and then backtracks, using recursion. The traversal is that, the correct result is depth-first search.",
+        "statement": "In a red-black tree the root is black.",
         "answer": true,
-        "explanation": "Going as far as possible and then backtracking is depth-first search."
+        "explanation": "This is one of the five red-black properties."
       },
       {
-        "statement": "When road times are nonnegative, and an app needs the shortest time from campus to every other junction. The algorithm fits, the correct result is dijkstra's algorithm.",
+        "statement": "Rotations preserve the binary-search-tree property.",
         "answer": true,
-        "explanation": "Dijkstra's algorithm computes single-source shortest paths when weights are nonnegative."
+        "explanation": "They change the structure but not the inorder sequence of keys."
       },
       {
-        "statement": "When courses have prerequisite edges and no cycle. An ordering must place each prerequisite earlier than the course that needs it. What is that ordering, the correct result is a minimum spanning tree.",
+        "statement": "The height of a red-black tree is equal to its black-height.",
         "answer": false,
-        "explanation": "An order that respects every prerequisite edge is a topological sort of the course graph."
+        "explanation": "Height also counts red nodes, so it lies between the black-height and twice the black-height."
       },
       {
-        "statement": "When a campus must connect every building with cable of minimum total cost and with no redundant loop. What should be computed, the correct result is a topological order.",
+        "statement": "A red node with exactly one non-NIL child cannot exist in a valid red-black tree.",
+        "answer": true,
+        "explanation": "That child would have to be black, giving unequal black counts compared with the NIL side."
+      },
+      {
+        "statement": "A left rotation can be applied at any node, even if its right child is NIL.",
         "answer": false,
-        "explanation": "A minimum spanning tree connects all buildings at the least total cable cost without cycles."
+        "explanation": "LEFT-ROTATE assumes the right child of x is not T.nil."
       },
       {
-        "statement": "When a lecturer ignores constant factors and says one pass over n items grows linearly. The notation records that upper bound, the correct result is big-O.",
+        "statement": "RB-INSERT runs in O(lg n) time on a tree with n nodes.",
         "answer": true,
-        "explanation": "Big-O states an upper bound such as linear growth, dropping constants and lower-order terms."
+        "explanation": "The descent is O(lg n) and the fixup moves up at most O(lg n) levels."
       },
       {
-        "statement": "When two sorting programs are compared by how their comparison counts grow with n, not by one laptop's timer. In this case being compared, the correct result is time complexity.",
+        "statement": "RB-DELETE performs at most three rotations.",
         "answer": true,
-        "explanation": "Growth in the number of comparisons is time complexity."
+        "explanation": "Case 2 only recolors and may repeat; the other cases lead to termination within three rotations."
       },
       {
-        "statement": "When an algorithm allocates a second array as large as its input, and that extra memory grows with n. What is that growth called, the correct result is stability.",
+        "statement": "Red-black trees guarantee O(lg n) worst-case time for search, minimum and successor.",
+        "answer": true,
+        "explanation": "The height is O(lg n) and these queries follow one path."
+      },
+      {
+        "statement": "Deleting a red leaf node (both children NIL) can break the rule that all paths have equal numbers of black nodes.",
         "answer": false,
-        "explanation": "Growth of auxiliary memory with n is space complexity."
+        "explanation": "Removing a red node changes no black counts."
       },
       {
-        "statement": "When a student sorts a list only by swapping neighbors that are out of order, pass after pass. The sort is that, the correct result is bubble sort.",
+        "statement": "Inserting a red node changes the black-height of its ancestors.",
+        "answer": false,
+        "explanation": "Black-height counts only black nodes, so a red node leaves it unchanged."
+      },
+      {
+        "statement": "In a red-black tree, every NIL leaf is colored red.",
+        "answer": false,
+        "explanation": "Every NIL leaf is black."
+      },
+      {
+        "statement": "Every red-black tree is perfectly balanced, with all leaves at the same depth.",
+        "answer": false,
+        "explanation": "It is only approximately balanced: path lengths may differ by up to a factor of two."
+      },
+      {
+        "statement": "If RB-INSERT-FIXUP finds that the new node's parent is black, there is nothing to repair except possibly the root color.",
         "answer": true,
-        "explanation": "Swapping out-of-order neighbors on each pass is bubble sort."
+        "explanation": "The loop runs only while the parent is red."
       }
     ],
     "14": [
       {
-        "statement": "When each pass finds the smallest not-yet-placed element and swaps it into the next fixed position. Which sort is that, the correct result is insertion sort.",
-        "answer": false,
-        "explanation": "Selecting the minimum of the unsorted suffix and placing it next is selection sort."
-      },
-      {
-        "statement": "When a hand of cards is kept in order by sliding each newly drawn card into place among the cards already held. Which sort matches that, the correct result is heap sort.",
-        "answer": false,
-        "explanation": "Inserting the next item into a sorted prefix is insertion sort."
-      },
-      {
-        "statement": "When an array is split until single elements remain, and sorted halves are then combined back into order. The sort is that, the correct result is merge sort.",
+        "statement": "With subtree sizes, the i-th smallest key in a dynamic set can be found without sorting the set.",
         "answer": true,
-        "explanation": "Splitting, sorting the halves, and merging them is merge sort."
+        "explanation": "OS-SELECT walks down one path using the sizes."
       },
       {
-        "statement": "When a sort chooses a pivot, places smaller elements to its left and larger ones to its right, then repeats on each side. The sort is that, the correct result is quick sort.",
+        "statement": "During RB-INSERT in an order-statistic tree, size is increased by one on each node of the path downward.",
         "answer": true,
-        "explanation": "Partitioning around a pivot and recursing on both sides is quick sort."
+        "explanation": "The new node lies in the subtree of each of them."
       },
       {
-        "statement": "When a sort first makes the array a max-heap, then repeatedly moves the root to the end and repairs the heap. Which sort is that, the correct result is quick sort.",
+        "statement": "The sentinel T.nil in an order-statistic tree has size 0.",
+        "answer": true,
+        "explanation": "This lets x.size be computed without special cases."
+      },
+      {
+        "statement": "INTERVAL-SEARCH goes to the left child whenever a left child exists.",
         "answer": false,
-        "explanation": "Building a heap and extracting the root into the sorted suffix is heap sort."
+        "explanation": "It goes left only if the left child's max is at least the query's low endpoint; otherwise right."
       },
       {
-        "statement": "When a sorted score array is searched by comparing with the middle element and ignoring one half each time. Which search is that, the correct result is hashing.",
+        "statement": "The rank of a node is its position in a preorder walk of the tree.",
         "answer": false,
-        "explanation": "Halving a sorted range at each comparison is binary search."
+        "explanation": "Rank is the position in the inorder, or sorted, order."
       },
       {
-        "statement": "When names are unsorted, so a lookup checks the first name, then the next, until it finds a match or finishes the sheet. The search is that, the correct result is linear search.",
-        "answer": true,
-        "explanation": "Checking elements in order from the start is linear search."
-      },
-      {
-        "statement": "When a function computes n factorial by calling itself on n minus 1 until it reaches 0. What technique is that, the correct result is recursion.",
-        "answer": true,
-        "explanation": "The function calls itself on a smaller n until a base case, which is recursion."
-      },
-      {
-        "statement": "When a problem is split into independent halves, each half is solved, and the two answers are combined. Which strategy is that, the correct result is brute force.",
+        "statement": "Any attribute at all can be added to a red-black tree without affecting the O(lg n) update time.",
         "answer": false,
-        "explanation": "Splitting into subproblems and combining their results is divide and conquer."
+        "explanation": "Attributes such as each node's rank or depth may need changes in many nodes."
       },
       {
-        "statement": "When a recursive Fibonacci routine recomputes the same smaller values many times, so each result is stored in a table. The strategy is that, the correct result is dynamic programming.",
+        "statement": "Two intervals i and i′ satisfy exactly one of: they overlap, i is left of i′, or i is right of i′.",
         "answer": true,
-        "explanation": "Storing and reusing overlapping Fibonacci results is dynamic programming."
-      }
-    ],
-    "15": [
+        "explanation": "This is called interval trichotomy."
+      },
       {
-        "statement": "When coin change repeatedly picks the largest coin that does not exceed the remaining amount and never takes that pick back. Which approach is that, the correct result is divide and conquer.",
+        "statement": "INTERVAL-SEARCH runs in O(lg n) time on an interval tree with n nodes.",
+        "answer": true,
+        "explanation": "It spends constant time per level of a red-black tree."
+      },
+      {
+        "statement": "Closed intervals i and i′ overlap exactly when i.low ≤ i′.low.",
         "answer": false,
-        "explanation": "Irrevocable locally best choices are the greedy approach."
+        "explanation": "They overlap when i.low ≤ i′.high and i′.low ≤ i.high."
       },
       {
-        "statement": "When students are already ordered by name, and a later sort by grade must keep Ada before Ben when their grades are equal. Which property is required, the correct result is randomization.",
+        "statement": "OS-RANK(T, x) counts the keys in x's subtree and returns that number as the rank.",
         "answer": false,
-        "explanation": "Stability keeps the earlier name order of students whose grades compare equal."
+        "explanation": "It starts with x.left.size + 1 and adds the contributions found while climbing to the root."
       },
       {
-        "statement": "When a search tree should be printed from the smallest key to the largest by visiting left, node, then right. The traversal is that, the correct result is in-order traversal.",
-        "answer": true,
-        "explanation": "Left, node, then right visits binary-search-tree keys in sorted order."
-      },
-      {
-        "statement": "When an expression tree should list the operator before its operands by visiting the node first. The traversal is that, the correct result is pre-order traversal.",
-        "answer": true,
-        "explanation": "Visiting the node before its children lists the operator first."
-      },
-      {
-        "statement": "When a tree should be freed by releasing both subtrees before releasing the node itself. Which traversal order matches that, the correct result is level-order traversal.",
+        "statement": "The max attribute of an interval-tree node is the largest low endpoint in its subtree.",
         "answer": false,
-        "explanation": "Post-order visits both children before the node, so subtrees can be freed first."
+        "explanation": "It is the largest endpoint, that is the largest high value, in the subtree."
       },
       {
-        "statement": "When a hash table holds 6 keys in 8 slots and resizes when that ratio passes 0.75. What is the ratio called, the correct result is the balance factor.",
+        "statement": "Maintaining subtree sizes makes insertion into a red-black tree take Θ(n) time.",
         "answer": false,
-        "explanation": "Keys divided by slots is the load factor that triggers resizing."
+        "explanation": "The extra cost is O(lg n), so insertion stays O(lg n)."
       },
       {
-        "statement": "When one append copies n items, but over a long series of appends the average cost per append stays constant. What kind of analysis shows that, the correct result is amortized analysis.",
+        "statement": "INTERVAL-SEARCH returns one overlapping interval if any exists, not necessarily all of them.",
         "answer": true,
-        "explanation": "Averaging the rare copy across many cheap appends is amortized analysis."
+        "explanation": "It follows a single downward path and stops at the first overlap it meets."
       },
       {
-        "statement": "When a puzzle solver places a digit, discovers the row is illegal, removes that digit, and tries another. The technique is that, the correct result is backtracking.",
+        "statement": "Augmenting a data structure means storing extra information in it and keeping that information correct.",
         "answer": true,
-        "explanation": "Undoing a failing choice and trying the next one is backtracking."
-      },
-      {
-        "statement": "When prerequisites say A before B, B before C, and C before A. Why can no valid course order exist, the correct result is the graph is disconnected.",
-        "answer": false,
-        "explanation": "The three prerequisite edges form a cycle, and a cycle cannot be topologically ordered."
-      },
-      {
-        "statement": "When several routes connect the library to the lab, and an app must report the route whose travel times add to the smallest total. In this case that route, the correct result is a shortest path.",
-        "answer": true,
-        "explanation": "The route with the smallest total travel time between those two places is a shortest path."
+        "explanation": "The ordinary operations must be changed to maintain it, so that new operations become possible."
       }
     ]
   }

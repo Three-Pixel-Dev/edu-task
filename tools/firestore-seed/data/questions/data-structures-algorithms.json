@@ -1,1684 +1,2199 @@
 {
   "subjectId": "data-structures-algorithms",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "question": "What is the time complexity of binary search on a sorted array?",
+        "question": "Which description best matches an algorithm?",
         "options": [
-          "O(n)",
-          "O(log n)",
-          "O(n log n)",
-          "O(1)"
+          "A collection of data organised in memory so that it can be accessed and changed quickly",
+          "A statement of the desired relationship between the inputs and outputs of a problem",
+          "A program written in one particular programming language and compiled for one machine",
+          "A well-defined computational procedure that turns input values into output values"
         ],
-        "correctAnswer": "O(log n)",
-        "explanation": "Each comparison halves the search space."
+        "correctAnswer": "A well-defined computational procedure that turns input values into output values",
+        "explanation": "An algorithm is a sequence of well-defined steps from input to output. The input/output relationship alone describes the problem, not the method."
       },
       {
-        "question": "Which data structure works on Last In, First Out?",
+        "question": "For the sorting problem, what is the list ⟨8, 3, 5⟩ called?",
         "options": [
-          "Queue",
-          "Stack",
-          "Linked list",
-          "Tree"
+          "An algorithm for the problem",
+          "An instance of the problem",
+          "A solution of the problem",
+          "A specification of the problem"
         ],
-        "correctAnswer": "Stack",
-        "explanation": "A stack removes the most recently added item first."
+        "correctAnswer": "An instance of the problem",
+        "explanation": "An instance is one particular input that satisfies the problem's constraints and is needed to compute a solution."
       },
       {
-        "question": "Which data structure works on First In, First Out?",
+        "question": "When is an algorithm said to be correct?",
         "options": [
-          "Stack",
-          "Queue",
-          "Heap",
-          "Binary tree"
+          "When for every input instance it halts within polynomial time",
+          "When for the test instances used it produces no runtime error",
+          "When for every input instance it halts with the right output",
+          "When for most input instances it halts with the right output"
         ],
-        "correctAnswer": "Queue",
-        "explanation": "A queue removes items in the order they were added."
+        "correctAnswer": "When for every input instance it halts with the right output",
+        "explanation": "Correctness requires halting with the correct output on every instance. Speed and passing some tests do not prove it."
       },
       {
-        "question": "Breadth-first search (BFS) uses which structure to track nodes?",
+        "question": "Computer A runs 2 × 10^8 instructions per second. A sorting program on it needs 4n² instructions. How long does it take to sort n = 100,000 numbers?",
         "options": [
-          "Stack",
-          "Queue",
-          "Heap",
-          "Hash map"
+          "200 seconds",
+          "20 seconds",
+          "50 seconds",
+          "2,000 seconds"
         ],
-        "correctAnswer": "Queue",
-        "explanation": "BFS visits nodes level by level using a queue."
+        "correctAnswer": "200 seconds",
+        "explanation": "4 × (10^5)² = 4 × 10^10 instructions, and dividing by 2 × 10^8 instructions per second gives 200 seconds."
       },
       {
-        "question": "Which sorting algorithm has O(n log n) time in the worst case?",
+        "question": "A program's running time is proportional to n². It handles inputs of size n in one hour. On a computer 100 times faster, what input size can it handle in one hour?",
         "options": [
-          "Bubble sort",
-          "Insertion sort",
-          "Merge sort",
-          "Selection sort"
+          "About 100 × n",
+          "About n + 100",
+          "About 10 × n",
+          "About 50 × n"
         ],
-        "correctAnswer": "Merge sort",
-        "explanation": "Merge sort always divides and merges in O(n log n)."
+        "correctAnswer": "About 10 × n",
+        "explanation": "The time limit allows 100 times more operations. Since (10n)² = 100n², the input can grow only by a factor of 10."
       },
       {
-        "question": "Accessing the k-th element of a singly linked list takes:",
+        "question": "What makes NP-complete problems especially interesting?",
         "options": [
-          "O(1)",
-          "O(log n)",
-          "O(k)",
-          "O(k²)"
+          "It has been proved that no efficient algorithm can exist for any of them on any computer",
+          "They have no algorithm at all, so programs can never produce a correct answer for them",
+          "Each of them can be solved efficiently, but only on a computer with several processor cores",
+          "An efficient algorithm for any one of them would give efficient algorithms for all of them"
         ],
-        "correctAnswer": "O(k)",
-        "explanation": "You must follow k links from the head."
+        "correctAnswer": "An efficient algorithm for any one of them would give efficient algorithms for all of them",
+        "explanation": "Nobody has found an efficient algorithm or proved that none exists, and solving one efficiently would solve them all."
       },
       {
-        "question": "The average lookup time in a hash table is:",
+        "question": "A delivery firm must plan the shortest route that visits many customers and returns to the depot. This problem is NP-complete. What is a sensible approach?",
         "options": [
-          "O(1)",
-          "O(log n)",
-          "O(n)",
-          "O(n log n)"
+          "Buy a faster computer, because this turns the problem into an easy one to solve",
+          "Use an efficient method that gives a good route, though not always the best one",
+          "Sort the customers by name, because this gives the shortest route in linear time",
+          "Try every possible order of customers, because this stays fast as the number grows"
         ],
-        "correctAnswer": "O(1)",
-        "explanation": "A good hash function spreads keys evenly, so lookups are constant time on average."
+        "correctAnswer": "Use an efficient method that gives a good route, though not always the best one",
+        "explanation": "No efficient exact algorithm is known, so an approximation that is close to the best answer is usually the practical choice."
       },
       {
-        "question": "In a binary tree, each node has at most:",
+        "question": "Why are multicore processors a reason to study parallel algorithms?",
         "options": [
-          "One child",
-          "Two children",
-          "Three children",
-          "Any number of children"
+          "Power limits force all cores to execute the same instruction on the same data together",
+          "Multicore chips remove the need to measure running time, because every step becomes free",
+          "Several computations can run at once, so algorithms should be designed to use the cores",
+          "Each core runs a sequential program faster, so any old algorithm speeds up automatically"
         ],
-        "correctAnswer": "Two children",
-        "explanation": "That is the definition of a binary tree."
+        "correctAnswer": "Several computations can run at once, so algorithms should be designed to use the cores",
+        "explanation": "Raising clock speed is limited by heat, so more cores are added. Software gains only if its work can be split among them."
       },
       {
-        "question": "An in-order traversal of a binary search tree visits keys in:",
+        "question": "Two sorting methods need 100n and n² basic steps. For which input sizes does the 100n method take fewer steps?",
         "options": [
-          "Random order",
-          "Sorted order",
-          "Reverse insertion order",
-          "Level order"
+          "For every n greater than 100",
+          "For every n greater than 1,000 only",
+          "For every n greater than 10",
+          "For every n less than 100"
         ],
-        "correctAnswer": "Sorted order",
-        "explanation": "Left subtree, node, right subtree gives ascending order in a BST."
+        "correctAnswer": "For every n greater than 100",
+        "explanation": "100n < n² exactly when n > 100. At n = 100 the two counts are equal."
       },
       {
-        "question": "Every recursive function needs a:",
+        "question": "What is a data structure?",
         "options": [
-          "Global variable",
-          "Base case",
-          "Loop",
-          "Second parameter"
+          "A hardware unit that keeps data permanently when the power is turned off",
+          "A way to store and organise data to make access and modification easier",
+          "A step-by-step procedure that transforms input values into output values",
+          "A formal statement of which output is wanted for each possible input"
         ],
-        "correctAnswer": "Base case",
-        "explanation": "Without a base case the recursion never stops."
+        "correctAnswer": "A way to store and organise data to make access and modification easier",
+        "explanation": "A data structure organises data. No single one is best for every purpose, so each has strengths and limits."
       }
     ],
     "2": [
       {
-        "question": "What is AVL tree?",
+        "question": "INSERTION-SORT runs on A = ⟨7, 2, 9, 4, 1⟩ (1-based). What is the array just after the outer loop finishes the iteration with j = 4?",
         "options": [
-          "A binary search tree kept balanced so the heights of every node's two subtrees differ by at most one.",
-          "A binary search tree that may become a straight line after sorted insertions.",
-          "A heap that is complete but is not a search tree.",
-          "A linked list of keys in insertion order."
+          "⟨1, 2, 4, 7, 9⟩",
+          "⟨2, 4, 7, 9, 1⟩",
+          "⟨1, 2, 7, 9, 4⟩",
+          "⟨2, 7, 9, 4, 1⟩"
         ],
-        "correctAnswer": "A binary search tree kept balanced so the heights of every node's two subtrees differ by at most one.",
-        "explanation": "Rotations after insertion or deletion restore the balance factor, so the height stays logarithmic."
+        "correctAnswer": "⟨2, 4, 7, 9, 1⟩",
+        "explanation": "After j = 4 the subarray A[1..4] holds its original elements in sorted order, and A[5] has not been touched."
       },
       {
-        "question": "What is Heap?",
+        "question": "Which statement is the loop invariant of the outer for loop of insertion sort?",
         "options": [
-          "A linked list ordered by insertion time.",
-          "A complete binary tree in which each node is ordered relative to its children, usually stored in an array.",
-          "A binary tree ordered so the left subtree holds smaller keys and the right holds larger keys.",
-          "A hash table ordered by hash code."
+          "A[1..j−1] holds the elements first in A[1..j−1], now in sorted order",
+          "A[j..n] holds the elements first in A[j..n], now in sorted order",
+          "A[1..j−1] holds the elements first in A[1..j−1], in their old order",
+          "A[1..j−1] holds the j−1 smallest elements of the array, in sorted order"
         ],
-        "correctAnswer": "A complete binary tree in which each node is ordered relative to its children, usually stored in an array.",
-        "explanation": "The heap order puts an extreme value at the root, and sifting repairs the tree after that value is removed."
+        "correctAnswer": "A[1..j−1] holds the elements first in A[1..j−1], now in sorted order",
+        "explanation": "Insertion sort only rearranges the elements already scanned. They need not be the smallest ones in the whole array."
       },
       {
-        "question": "What is Min-heap?",
+        "question": "Which part of a loop-invariant proof shows that the algorithm produces the desired result?",
         "options": [
-          "A search tree whose in-order walk is sorted.",
-          "A heap in which every parent is less than or equal to its children, so the smallest key is at the root.",
-          "A queue that removes items in arrival order.",
-          "A heap whose root holds the largest key."
+          "Initialization",
+          "Declaration",
+          "Termination",
+          "Maintenance"
         ],
-        "correctAnswer": "A heap in which every parent is less than or equal to its children, so the smallest key is at the root.",
-        "explanation": "Removing the root takes the minimum, and sifting the last element down restores the parent-child order."
+        "correctAnswer": "Termination",
+        "explanation": "Termination combines the invariant with the reason the loop ended, giving a property that proves correctness."
       },
       {
-        "question": "What is Priority queue?",
+        "question": "In pseudocode where the loop counter keeps its value, what is j after \"for j = 2 to n\" ends normally (n ≥ 2)?",
         "options": [
-          "A line that always removes the element that arrived first.",
-          "An abstract collection that removes the element with the best priority rather than the oldest element.",
-          "A sequence that always removes the element inserted last.",
-          "A set that only tests whether an element is present."
+          "n",
+          "n − 1",
+          "2",
+          "n + 1"
         ],
-        "correctAnswer": "An abstract collection that removes the element with the best priority rather than the oldest element.",
-        "explanation": "A heap is the usual implementation because it finds the extreme priority in logarithmic time."
+        "correctAnswer": "n + 1",
+        "explanation": "The loop stops when the counter first exceeds the bound, so it holds n + 1."
       },
       {
-        "question": "What is Hash table?",
+        "question": "Insertion sort (into increasing order) is given n distinct numbers in decreasing order. How many element shifts A[i+1] = A[i] does it do?",
         "options": [
-          "A stack of keys with no lookup by value.",
-          "A queue of keys served in arrival order.",
-          "A sorted array searched by repeatedly discarding half of the remaining range.",
-          "A structure that maps each key to a slot by computing a hash function on the key."
+          "n² − n",
+          "n(n − 1)/2",
+          "n(n + 1)/2",
+          "n − 1"
         ],
-        "correctAnswer": "A structure that maps each key to a slot by computing a hash function on the key.",
-        "explanation": "A good hash function spreads keys so search, insertion, and deletion take constant time on average."
+        "correctAnswer": "n(n − 1)/2",
+        "explanation": "The element at position j must pass all j − 1 earlier ones, and 1 + 2 + … + (n − 1) = n(n − 1)/2."
       },
       {
-        "question": "What is Collision?",
+        "question": "How many element shifts does insertion sort make while sorting ⟨3, 1, 4, 2⟩ into increasing order?",
         "options": [
-          "A tree rotation that restores balance after an insertion.",
-          "The event that two different keys produce the same hash-table slot.",
-          "An array index that falls outside the allocated block.",
-          "A graph path that returns to its starting vertex."
+          "3",
+          "4",
+          "5",
+          "2"
         ],
-        "correctAnswer": "The event that two different keys produce the same hash-table slot.",
-        "explanation": "A hash function has a finite range, so unequal keys can land in one bucket and need a resolution method."
+        "correctAnswer": "3",
+        "explanation": "Each shift fixes one out-of-order pair. The pairs are (3,1), (3,2) and (4,2), so there are 3 shifts."
       },
       {
-        "question": "What is Separate chaining?",
+        "question": "What is the running time of insertion sort on an array that is already sorted?",
         "options": [
-          "Collision handling that stores every key hashing to one slot in a linked list at that slot.",
-          "A probe that stores colliding keys in later slots of the table array itself.",
-          "A directory of buckets that splits when a bucket overflows.",
-          "A second hash function used to choose the next table slot."
+          "Θ(n lg n)",
+          "Θ(n)",
+          "Θ(1)",
+          "Θ(n²)"
         ],
-        "correctAnswer": "Collision handling that stores every key hashing to one slot in a linked list at that slot.",
-        "explanation": "Only the list at the chosen bucket is scanned, and that list grows as more keys collide there."
+        "correctAnswer": "Θ(n)",
+        "explanation": "The inner while test fails immediately for every j, so each of the n − 1 iterations takes constant time."
       },
       {
-        "question": "What is Open addressing?",
+        "question": "Which assumption belongs to the RAM model of computation used to analyse algorithms?",
         "options": [
-          "Storage of colliding keys in a linked list outside the slot.",
-          "A binary search tree built inside each bucket.",
-          "Collision handling that stores every key in the table array and probes other slots when a slot is taken.",
-          "A sorted array that ignores hash codes."
+          "Instructions run one after another, and each basic one takes constant time",
+          "Sorting any array is a single basic instruction that takes constant time",
+          "Memory is a hierarchy of caches, so access time depends on the data's place",
+          "Many processors run instructions at once, and each one takes constant time"
         ],
-        "correctAnswer": "Collision handling that stores every key in the table array and probes other slots when a slot is taken.",
-        "explanation": "There is no bucket list; a probe sequence looks through the array for an empty slot."
+        "correctAnswer": "Instructions run one after another, and each basic one takes constant time",
+        "explanation": "The RAM model has one processor, sequential execution and constant-time primitive instructions. It ignores caches and virtual memory."
       },
       {
-        "question": "What is Graph?",
+        "question": "Why do analysts often focus on the worst-case running time?",
         "options": [
-          "A set of vertices connected by edges, which may be directed or weighted and may contain cycles.",
-          "A hierarchical structure in which each node has one parent.",
-          "A first-in first-out sequence.",
-          "A last-in first-out sequence."
+          "It can be found by timing the program on one randomly chosen input",
+          "It is the running time that is observed on already sorted inputs",
+          "It is equal to the average running time for every known algorithm",
+          "It gives a guarantee that no input of that size will take longer"
         ],
-        "correctAnswer": "A set of vertices connected by edges, which may be directed or weighted and may contain cycles.",
-        "explanation": "Edges can express arbitrary connections, including more than one parent and paths that loop."
+        "correctAnswer": "It gives a guarantee that no input of that size will take longer",
+        "explanation": "The worst case is an upper bound over all inputs of a size. It may also occur often, and the average case is sometimes about as bad."
       },
       {
-        "question": "What is Adjacency list?",
+        "question": "In merge sort, which of the three divide-and-conquer steps does the main work on the data?",
         "options": [
-          "A graph representation in which each vertex stores a list of the vertices it is connected to.",
-          "A parent array used only for a tree.",
-          "A matrix that records which vertices lie on which edges in a different layout.",
-          "A two-dimensional array with one entry for every possible pair of vertices."
+          "Divide, which computes the middle index",
+          "Combine, which merges two sorted halves",
+          "Conquer, which sorts arrays of size one",
+          "Divide, which moves small items leftward"
         ],
-        "correctAnswer": "A graph representation in which each vertex stores a list of the vertices it is connected to.",
-        "explanation": "The space used is proportional to the number of vertices plus the number of edges, which suits a sparse graph."
+        "correctAnswer": "Combine, which merges two sorted halves",
+        "explanation": "Dividing just computes a midpoint in constant time. The ordering work happens when MERGE combines sorted subarrays."
+      },
+      {
+        "question": "MERGE combines two sorted subarrays holding n elements in total. What is its running time?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n lg n)",
+          "Θ(lg n)",
+          "Θ(n)"
+        ],
+        "correctAnswer": "Θ(n)",
+        "explanation": "Each of the n output positions is filled once with a constant amount of work."
+      },
+      {
+        "question": "Merging sorted lists ⟨2, 6, 9⟩ and ⟨3, 4, 8⟩ compares the two front items and outputs the smaller. How many comparisons happen before one list is empty?",
+        "options": [
+          "3",
+          "6",
+          "5",
+          "4"
+        ],
+        "correctAnswer": "5",
+        "explanation": "Comparisons output 2, 3, 4, 6 and 8. Then only 9 remains, so five comparisons were needed."
+      },
+      {
+        "question": "In the recursion tree for T(n) = 2T(n/2) + cn, with T(1) = c and n a power of 2, how many levels are there?",
+        "options": [
+          "n/2 + 1",
+          "lg n",
+          "n",
+          "lg n + 1"
+        ],
+        "correctAnswer": "lg n + 1",
+        "explanation": "Sizes go n, n/2, …, 1, which is lg n + 1 levels. Each level costs cn, giving cn lg n + cn."
+      },
+      {
+        "question": "What is the worst-case running time of merge sort on n elements?",
+        "options": [
+          "Θ(n)",
+          "Θ(lg n)",
+          "Θ(n lg n)",
+          "Θ(n²)"
+        ],
+        "correctAnswer": "Θ(n lg n)",
+        "explanation": "The recurrence is T(n) = 2T(n/2) + Θ(n), whose solution is Θ(n lg n)."
+      },
+      {
+        "question": "A sorting routine needs exactly 3n² + 50n + 200 steps. What is its order of growth?",
+        "options": [
+          "Θ(n³)",
+          "Θ(n)",
+          "Θ(n²)",
+          "Θ(n² lg n)"
+        ],
+        "correctAnswer": "Θ(n²)",
+        "explanation": "Order of growth keeps only the leading term and drops its constant coefficient."
       }
     ],
     "3": [
       {
-        "question": "What is Adjacency matrix?",
+        "question": "What does f(n) = Θ(g(n)) require for all n ≥ n0, using positive constants c1, c2 and n0?",
         "options": [
-          "A parent pointer for each vertex in a traversal.",
-          "A list, per vertex, of only the vertices that share an edge.",
-          "A stack of edges in the order they were discovered.",
-          "A two-dimensional array in which an entry shows whether an edge joins a particular pair of vertices."
+          "0 ≤ f(n) = c1·g(n) + c2",
+          "0 ≤ f(n) ≤ c1·g(n) ≤ c2·g(n)",
+          "0 ≤ c1·f(n) ≤ c2·f(n) ≤ g(n)",
+          "0 ≤ c1·g(n) ≤ f(n) ≤ c2·g(n)"
         ],
-        "correctAnswer": "A two-dimensional array in which an entry shows whether an edge joins a particular pair of vertices.",
-        "explanation": "Testing one possible edge takes constant time, while the space grows with the square of the vertex count."
+        "correctAnswer": "0 ≤ c1·g(n) ≤ f(n) ≤ c2·g(n)",
+        "explanation": "Θ sandwiches f between two constant multiples of g once n is large enough."
       },
       {
-        "question": "What is Breadth-first search?",
+        "question": "Which notation states an asymptotic lower bound that may or may not be tight?",
         "options": [
-          "A graph traversal that visits vertices in order of increasing distance, in edges, from a start vertex.",
-          "A shortest-path algorithm for graphs with nonnegative weights.",
-          "A traversal that follows one path as far as possible before backtracking.",
-          "A walk that visits a tree node before either of its children."
+          "Θ-notation",
+          "Ω-notation",
+          "O-notation",
+          "Little-o notation"
         ],
-        "correctAnswer": "A graph traversal that visits vertices in order of increasing distance, in edges, from a start vertex.",
-        "explanation": "A queue explores every neighbor at the current distance before vertices that are farther away."
+        "correctAnswer": "Ω-notation",
+        "explanation": "Ω(g) bounds a function from below. O and o are upper bounds, and Θ is tight on both sides."
       },
       {
-        "question": "What is Depth-first search?",
+        "question": "Which function is o(n²)?",
         "options": [
-          "A level-order walk of a tree using a queue.",
-          "A graph traversal that follows one path as far as it can before backtracking to try another.",
-          "A traversal that visits all nearer vertices before farther ones.",
-          "An algorithm that settles the closest weighted vertex next."
+          "n² lg n",
+          "3n² + n",
+          "n²/100",
+          "100n lg n"
         ],
-        "correctAnswer": "A graph traversal that follows one path as far as it can before backtracking to try another.",
-        "explanation": "Recursion or an explicit stack finishes one neighbor's entire path before the next neighbor of the same vertex."
+        "correctAnswer": "100n lg n",
+        "explanation": "o requires the ratio to n² to tend to 0. Only 100n lg n does; constant multiples of n² do not."
       },
       {
-        "question": "What is Dijkstra's algorithm?",
+        "question": "Which function is ω(n²)?",
         "options": [
-          "A traversal that counts unweighted hops with a queue.",
-          "A traversal that backtracks along one path.",
-          "A sort that repeatedly extracts a heap root into an array.",
-          "An algorithm for shortest paths from one source when every edge weight is nonnegative."
+          "1000n²",
+          "n² + 10n",
+          "n²·lg n",
+          "n^1.9 lg n"
         ],
-        "correctAnswer": "An algorithm for shortest paths from one source when every edge weight is nonnegative.",
-        "explanation": "It settles the unsettled vertex with the smallest tentative distance and then relaxes that vertex's outgoing edges."
+        "correctAnswer": "n²·lg n",
+        "explanation": "ω means strictly faster growth, so f(n)/n² must tend to infinity. That holds for n² lg n."
       },
       {
-        "question": "What is Topological sort?",
+        "question": "Which of these values of n0 works with c = 4 to show 3n + 10 ≤ c·n for all n ≥ n0?",
         "options": [
-          "A path of smallest total weight between two vertices.",
-          "An ordering of a directed acyclic graph in which every edge points from an earlier vertex to a later one.",
-          "A minimum set of edges that connects every vertex with no cycles.",
-          "A level-order listing produced by a queue."
+          "n0 = 1",
+          "n0 = 3",
+          "n0 = 10",
+          "n0 = 5"
         ],
-        "correctAnswer": "An ordering of a directed acyclic graph in which every edge points from an earlier vertex to a later one.",
-        "explanation": "Such an order exists only when the directed graph has no cycle, and it places prerequisites first."
+        "correctAnswer": "n0 = 10",
+        "explanation": "3n + 10 ≤ 4n exactly when n ≥ 10."
       },
       {
-        "question": "What is Minimum spanning tree?",
+        "question": "Which list is ordered from slowest growth to fastest growth?",
         "options": [
-          "A path of least weight from one chosen source to the other vertices.",
-          "A cycle that visits every vertex exactly once.",
-          "A subset of a connected graph's edges that links every vertex with the smallest total weight and no cycle.",
-          "An order of vertices that respects directed prerequisite edges."
+          "√n, lg n, n lg n, n², 2^n",
+          "lg n, √n, n², n lg n, 2^n",
+          "lg n, √n, n lg n, n², 2^n",
+          "lg n, n lg n, √n, 2^n, n²"
         ],
-        "correctAnswer": "A subset of a connected graph's edges that links every vertex with the smallest total weight and no cycle.",
-        "explanation": "Algorithms such as Kruskal's and Prim's grow an acyclic connection of minimum total cost."
+        "correctAnswer": "lg n, √n, n lg n, n², 2^n",
+        "explanation": "Logarithms grow slower than any positive power of n, and exponentials grow faster than any polynomial."
       },
       {
-        "question": "What is Big-O notation?",
+        "question": "What is the relationship between lg(n!) and n lg n?",
         "options": [
-          "A count of the exact number of machine cycles on one CPU.",
-          "An asymptotic upper bound on how a function grows, ignoring constant factors and lower-order terms.",
-          "A tight bound that is both an upper and a lower bound.",
-          "A lower bound that says growth is at least some rate."
+          "lg(n!) = ω(n lg n)",
+          "lg(n!) = Θ(n lg n)",
+          "lg(n!) = o(n lg n)",
+          "lg(n!) = Θ(n)"
         ],
-        "correctAnswer": "An asymptotic upper bound on how a function grows, ignoring constant factors and lower-order terms.",
-        "explanation": "It classifies algorithms by how their cost grows with input size in the worst case commonly considered."
+        "correctAnswer": "lg(n!) = Θ(n lg n)",
+        "explanation": "Stirling's approximation shows that lg(n!) grows at the same rate as n lg n."
       },
       {
-        "question": "What is Time complexity?",
+        "question": "Which statement about 2^n and 2^(2n) is true?",
         "options": [
-          "The physical cache-line size of one processor.",
-          "Whether equal elements keep their original relative order.",
-          "How the number of basic steps an algorithm performs grows as the input size grows.",
-          "How the extra memory an algorithm uses grows with the input size."
+          "2^(2n) is ω(2^n)",
+          "2^(2n) is O(2^n)",
+          "2^(2n) is 2^n + Θ(n)",
+          "2^(2n) is Θ(2^n)"
         ],
-        "correctAnswer": "How the number of basic steps an algorithm performs grows as the input size grows.",
-        "explanation": "Counting dominant operations compares algorithms without depending on one machine's clock speed."
+        "correctAnswer": "2^(2n) is ω(2^n)",
+        "explanation": "2^(2n)/2^n = 2^n, which tends to infinity. A constant in the exponent is not a constant factor."
       },
       {
-        "question": "What is Space complexity?",
+        "question": "Which function is polynomially bounded?",
         "options": [
-          "Whether a sort keeps equal items in their original order.",
-          "The ratio of stored keys to hash-table slots.",
-          "How the number of computational steps grows with the input.",
-          "How the extra memory an algorithm needs grows as the input size grows."
+          "n^(lg n)",
+          "n³ lg n",
+          "2^n",
+          "n!"
         ],
-        "correctAnswer": "How the extra memory an algorithm needs grows as the input size grows.",
-        "explanation": "It counts auxiliary storage, such as another array or a recursion stack, often separately from the input itself."
+        "correctAnswer": "n³ lg n",
+        "explanation": "n³ lg n = O(n⁴). The other three grow faster than n^k for every constant k."
       },
       {
-        "question": "What is Bubble sort?",
+        "question": "What is lg* 16, where lg* n counts how many times lg must be applied until the value is at most 1?",
         "options": [
-          "A sort that partitions elements around a chosen pivot.",
-          "A sort that repeatedly swaps adjacent elements that are out of order.",
-          "A sort that builds a heap and repeatedly extracts the root.",
-          "A sort that merges two already sorted halves."
+          "2",
+          "3",
+          "16",
+          "4"
         ],
-        "correctAnswer": "A sort that repeatedly swaps adjacent elements that are out of order.",
-        "explanation": "Each pass moves one more extreme element to its end by swapping it with its neighbors."
+        "correctAnswer": "3",
+        "explanation": "16 → 4 → 2 → 1 takes three applications of lg."
+      },
+      {
+        "question": "An algorithm's worst-case time is Θ(n²) and its best-case time is Θ(n). Which claim about its running time on every input is correct?",
+        "options": [
+          "It is Θ(n²)",
+          "It is Θ(n lg n)",
+          "It is O(n²) and Ω(n)",
+          "It is O(n) and Ω(n²)"
+        ],
+        "correctAnswer": "It is O(n²) and Ω(n)",
+        "explanation": "The worst case gives an upper bound for all inputs and the best case gives a lower bound. No single Θ covers all inputs."
+      },
+      {
+        "question": "What does the equation 2n² + 3n + 1 = 2n² + Θ(n) mean?",
+        "options": [
+          "The extra part 3n + 1 is some function that belongs to Θ(n)",
+          "The term 2n² can be replaced by any function in Θ(n)",
+          "The extra part 3n + 1 is equal to every function in Θ(n)",
+          "The left side is a linear function, because Θ(n) appears"
+        ],
+        "correctAnswer": "The extra part 3n + 1 is some function that belongs to Θ(n)",
+        "explanation": "In a formula, asymptotic notation stands for some unnamed function in that set."
+      },
+      {
+        "question": "If f(n) = O(g(n)) and g(n) = O(h(n)), what follows?",
+        "options": [
+          "g(n) = O(f(n))",
+          "h(n) = O(f(n))",
+          "f(n) = Θ(h(n))",
+          "f(n) = O(h(n))"
+        ],
+        "correctAnswer": "f(n) = O(h(n))",
+        "explanation": "Asymptotic bounds are transitive. Nothing says the bound is tight or works in the reverse direction."
+      },
+      {
+        "question": "Which pair of functions can be compared by neither O nor Ω?",
+        "options": [
+          "n and n^(1 + sin n)",
+          "lg n and ln n",
+          "n² and 2^n",
+          "n and n lg n"
+        ],
+        "correctAnswer": "n and n^(1 + sin n)",
+        "explanation": "The exponent 1 + sin n keeps moving between 0 and 2, so n^(1 + sin n) is neither bounded by n nor bounds it."
+      },
+      {
+        "question": "How fast do the Fibonacci numbers grow?",
+        "options": [
+          "Exponentially",
+          "Quadratically",
+          "Linearly",
+          "Logarithmically"
+        ],
+        "correctAnswer": "Exponentially",
+        "explanation": "F(i) is about φ^i/√5, where φ ≈ 1.618 is the golden ratio."
       }
     ],
     "4": [
       {
-        "question": "What is Selection sort?",
+        "question": "What is the largest sum of a nonempty contiguous subarray of ⟨2, −5, 6, −2, 3, −4⟩?",
         "options": [
-          "A sort that inserts each new element into an already sorted prefix.",
-          "A sort that swaps only adjacent out-of-order pairs.",
-          "A sort that partitions around a pivot.",
-          "A sort that repeatedly selects the smallest remaining element and swaps it into the next position."
+          "5",
+          "11",
+          "7",
+          "6"
         ],
-        "correctAnswer": "A sort that repeatedly selects the smallest remaining element and swaps it into the next position.",
-        "explanation": "After i selections, the first i positions hold the i smallest elements in order."
+        "correctAnswer": "7",
+        "explanation": "The subarray ⟨6, −2, 3⟩ sums to 7. The value 11 would need non-adjacent positive items."
       },
       {
-        "question": "What is Insertion sort?",
+        "question": "In divide-and-conquer maximum-subarray search, where can a maximum subarray of A[low..high] lie, relative to the midpoint?",
         "options": [
-          "A sort that extracts successive roots from a heap.",
-          "A sort that merges sorted runs from a split array.",
-          "A sort that places each next element into its position within the already sorted prefix.",
-          "A sort that selects the minimum of the unsorted part on each pass."
+          "Entirely in the left half, entirely in the right half, or crossing the midpoint",
+          "Only across the midpoint, because it must use elements from both halves",
+          "Entirely in the left half or entirely in the right half, but never across it",
+          "Entirely in the half that has the larger total sum of all its elements"
         ],
-        "correctAnswer": "A sort that places each next element into its position within the already sorted prefix.",
-        "explanation": "Larger elements in the sorted prefix shift right until the gap for the new element is found."
+        "correctAnswer": "Entirely in the left half, entirely in the right half, or crossing the midpoint",
+        "explanation": "The first two cases are solved recursively, and the crossing case is found directly. The best of the three is returned."
       },
       {
-        "question": "What is Merge sort?",
+        "question": "How long does it take to find the best subarray that crosses the midpoint of an n-element array?",
         "options": [
-          "A sort that slides each item into a sorted prefix.",
-          "A divide-and-conquer sort that splits the array, sorts the halves, and then merges those sorted halves.",
-          "A sort that partitions around a pivot and recurses on the two sides.",
-          "A sort that repeatedly swaps adjacent items."
+          "Θ(lg n)",
+          "Θ(n²)",
+          "Θ(1)",
+          "Θ(n)"
         ],
-        "correctAnswer": "A divide-and-conquer sort that splits the array, sorts the halves, and then merges those sorted halves.",
-        "explanation": "Merging two sorted halves takes linear work, and the recurrence solves to linearithmic time."
+        "correctAnswer": "Θ(n)",
+        "explanation": "One scan goes left from the midpoint and one goes right from it, keeping the best running sum of each."
       },
       {
-        "question": "What is Quick sort?",
+        "question": "A = ⟨4, −1, −3, 5, 2, −6⟩ is split after index 3. What is the largest sum of a subarray that contains both A[3] and A[4]?",
         "options": [
-          "A sort that bubbles extreme values to the end by adjacent swaps.",
-          "A sort that merges two sorted halves after a balanced split.",
-          "A sort that builds a heap and extracts the root repeatedly.",
-          "A divide-and-conquer sort that partitions elements around a pivot and recursively sorts each side."
+          "4",
+          "5",
+          "7",
+          "11"
         ],
-        "correctAnswer": "A divide-and-conquer sort that partitions elements around a pivot and recursively sorts each side.",
-        "explanation": "After partitioning, elements smaller than the pivot are on one side and larger elements are on the other."
+        "correctAnswer": "7",
+        "explanation": "The best left part ending at A[3] is 4 − 1 − 3 = 0 (versus −3 and −4). The best right part from A[4] is 5 + 2 = 7."
       },
       {
-        "question": "What is Heap sort?",
+        "question": "How many recursive multiplications of n/2 × n/2 matrices does Strassen's algorithm perform at each level?",
         "options": [
-          "A sort that merges sorted halves.",
-          "A sort that turns the array into a heap and then repeatedly moves the root into the sorted end.",
-          "A sort that inserts each item into a sorted prefix.",
-          "A sort that partitions around a pivot."
+          "6",
+          "7",
+          "4",
+          "8"
         ],
-        "correctAnswer": "A sort that turns the array into a heap and then repeatedly moves the root into the sorted end.",
-        "explanation": "Each of the n extractions takes logarithmic time, and only a constant amount of extra memory is required."
+        "correctAnswer": "7",
+        "explanation": "It trades one multiplication for a constant number of extra additions, compared with the 8 of simple divide-and-conquer."
       },
       {
-        "question": "What is Binary search?",
+        "question": "What is the running time of the straightforward recursive matrix multiplication with eight half-size products?",
         "options": [
-          "A search that checks each element from the start until the key appears.",
-          "A search on a sorted array that discards the half of the range that cannot contain the key.",
-          "A lookup that computes a hash slot from the key.",
-          "A graph walk that uses a stack."
+          "Θ(n^2.81)",
+          "Θ(n³)",
+          "Θ(n³ lg n)",
+          "Θ(n²)"
         ],
-        "correctAnswer": "A search on a sorted array that discards the half of the range that cannot contain the key.",
-        "explanation": "Comparing against the middle element halves the remaining range, so the search is logarithmic."
+        "correctAnswer": "Θ(n³)",
+        "explanation": "T(n) = 8T(n/2) + Θ(n²), and n^(log2 8) = n³ dominates the combining cost."
       },
       {
-        "question": "What is Linear search?",
+        "question": "Which recurrence describes Strassen's algorithm for n × n matrices?",
         "options": [
-          "A graph traversal that visits vertices by increasing distance.",
-          "A search that estimates the key's position from its value.",
-          "A search that halves a sorted range at every comparison.",
-          "A search that inspects elements one by one until the key is found or the collection ends."
+          "T(n) = 7T(n/2) + Θ(n²)",
+          "T(n) = 7T(n/2) + Θ(n)",
+          "T(n) = 8T(n/2) + Θ(n²)",
+          "T(n) = 7T(n/4) + Θ(n²)"
         ],
-        "correctAnswer": "A search that inspects elements one by one until the key is found or the collection ends.",
-        "explanation": "Without sorted order or hashing, every element may have to be examined, so the worst case is proportional to the length."
+        "correctAnswer": "T(n) = 7T(n/2) + Θ(n²)",
+        "explanation": "There are seven half-size products and a constant number of matrix additions costing Θ(n²). The solution is Θ(n^lg 7)."
       },
       {
-        "question": "What is Recursion?",
+        "question": "What is the first step of the substitution method for solving a recurrence?",
         "options": [
-          "A hash computation used for lookup.",
-          "A technique in which a function solves a problem by calling itself on a smaller instance.",
-          "A single loop that updates one index until a condition fails.",
-          "A table that stores answers to overlapping subproblems."
+          "Replace n by a power of two",
+          "Draw the recursion tree to scale",
+          "Guess the form of the solution",
+          "Compare f(n) with n^(log_b a)"
         ],
-        "correctAnswer": "A technique in which a function solves a problem by calling itself on a smaller instance.",
-        "explanation": "Each call must move toward a base case that returns an answer without another call."
+        "correctAnswer": "Guess the form of the solution",
+        "explanation": "One guesses the form and then uses mathematical induction to find constants and prove it correct."
       },
       {
-        "question": "What is Divide and conquer?",
+        "question": "To prove T(n) = 2T(n/2) + 1 is O(n), the guess T(n) ≤ cn fails in the induction step. What is the usual fix?",
         "options": [
-          "A strategy that stores answers to overlapping subproblems in a table.",
-          "A strategy that tries every possible subset.",
-          "A strategy that splits a problem into subproblems, solves them, and combines their answers.",
-          "A strategy that repeatedly takes the locally best choice and never revises it."
+          "Replace the guess by T(n) ≤ c, since constants are easier",
+          "Weaken the claim to T(n) ≤ cn + d and ignore the extra term",
+          "Accept the step, because cn + 1 is O(n) and so ≤ cn holds",
+          "Strengthen the guess to T(n) ≤ cn − d for a constant d ≥ 0"
         ],
-        "correctAnswer": "A strategy that splits a problem into subproblems, solves them, and combines their answers.",
-        "explanation": "The split reduces the input size, and the combine step produces the answer for the original input."
+        "correctAnswer": "Strengthen the guess to T(n) ≤ cn − d for a constant d ≥ 0",
+        "explanation": "With cn − d the step gives cn − 2d + 1 ≤ cn − d when d ≥ 1. The exact inductive form must be proved."
       },
       {
-        "question": "What is Dynamic programming?",
+        "question": "What does each node represent in a recursion tree?",
         "options": [
-          "A strategy that splits independent subproblems and combines them without reuse.",
-          "A strategy that always commits to the locally best next choice.",
-          "A strategy that solves each overlapping subproblem once and reuses the stored answer.",
-          "A search that undoes a choice as soon as it fails."
+          "One case of the master theorem that applies to a level",
+          "The total running time of the whole algorithm at once",
+          "The cost of a single subproblem in the recursive calls",
+          "One element of the input array that is being processed"
         ],
-        "correctAnswer": "A strategy that solves each overlapping subproblem once and reuses the stored answer.",
-        "explanation": "A table or memo turns repeated recursive work into a polynomial computation when subproblems overlap."
+        "correctAnswer": "The cost of a single subproblem in the recursive calls",
+        "explanation": "Costs are summed within each level and then over all levels to get a guess for the total."
+      },
+      {
+        "question": "In the recursion tree of T(n) = 3T(n/2) + n, what is the total non-recursive cost at depth 2 (the root is depth 0)?",
+        "options": [
+          "9n/4",
+          "9n/2",
+          "3n/2",
+          "n/4"
+        ],
+        "correctAnswer": "9n/4",
+        "explanation": "Depth 2 has 3² = 9 nodes, each costing n/4."
+      },
+      {
+        "question": "What is the solution of T(n) = 4T(n/2) + n?",
+        "options": [
+          "Θ(n lg n)",
+          "Θ(n)",
+          "Θ(n² lg n)",
+          "Θ(n²)"
+        ],
+        "correctAnswer": "Θ(n²)",
+        "explanation": "n^(log2 4) = n² is polynomially larger than f(n) = n, so case 1 of the master theorem applies."
+      },
+      {
+        "question": "An algorithm makes 16 calls on inputs of size n/4 and does n² other work. What is its running time?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n² lg n)",
+          "Θ(n³)",
+          "Θ(n⁴)"
+        ],
+        "correctAnswer": "Θ(n² lg n)",
+        "explanation": "n^(log4 16) = n² matches f(n), so case 2 adds a factor of lg n."
+      },
+      {
+        "question": "Which tight bound does the master theorem give when a = 2, b = 2 and f(n) = n³?",
+        "options": [
+          "Θ(n³)",
+          "Θ(n)",
+          "Θ(n⁴)",
+          "Θ(n³ lg n)"
+        ],
+        "correctAnswer": "Θ(n³)",
+        "explanation": "f(n) = n³ is polynomially larger than n and satisfies the regularity condition, so case 3 applies."
+      },
+      {
+        "question": "Why can the three cases of the master theorem not solve T(n) = 2T(n/2) + n lg n?",
+        "options": [
+          "f(n) is smaller than n by less than any polynomial factor",
+          "f(n) contains a logarithm, which is not asymptotically positive",
+          "a and b are equal, and the theorem needs them to differ",
+          "f(n) is larger than n, but not by a polynomial factor n^ε"
+        ],
+        "correctAnswer": "f(n) is larger than n, but not by a polynomial factor n^ε",
+        "explanation": "Here n^(log_b a) = n and the ratio f(n)/n = lg n grows slower than every n^ε, so it falls in the gap between cases 2 and 3."
       }
     ],
     "5": [
       {
-        "question": "What is Greedy algorithm?",
+        "question": "A boss hires each interviewed candidate who is better than all seen before. Candidates arrive in order of quality 3, 1, 4, 2, 5 (higher is better). How many are hired?",
         "options": [
-          "An algorithm that fills a table of overlapping subproblems.",
-          "An algorithm that tries every candidate and keeps the best complete one.",
-          "An algorithm that builds a solution by repeatedly taking the locally best option and never revising it.",
-          "An algorithm that splits the input and combines independent answers."
+          "2",
+          "5",
+          "3",
+          "4"
         ],
-        "correctAnswer": "An algorithm that builds a solution by repeatedly taking the locally best option and never revising it.",
-        "explanation": "The choice is final when it is made, and it is correct only for problems with the greedy-choice property."
+        "correctAnswer": "3",
+        "explanation": "Candidates with quality 3, 4 and 5 are each better than everyone before them."
       },
       {
-        "question": "What is Stable sort?",
+        "question": "With n candidates, which arrival order makes HIRE-ASSISTANT hire all of them?",
         "options": [
-          "A sort that randomly shuffles equal elements.",
-          "A sort that uses only a constant amount of extra memory.",
-          "A sort that runs faster when the input is already nearly ordered.",
-          "A sort that preserves the original relative order of elements that compare as equal."
+          "Strictly increasing quality",
+          "Strictly decreasing quality",
+          "Worst candidate arriving last",
+          "Best candidate arriving first"
         ],
-        "correctAnswer": "A sort that preserves the original relative order of elements that compare as equal.",
-        "explanation": "Stability matters when a later key must not scramble an order already established by an earlier key."
+        "correctAnswer": "Strictly increasing quality",
+        "explanation": "Every candidate is hired only if each one is better than all who came before."
       },
       {
-        "question": "What is In-order traversal?",
+        "question": "If all n! arrival orders are equally likely, what is the probability that the i-th candidate is hired?",
         "options": [
-          "A walk that visits both subtrees before the node.",
-          "A binary-tree walk that visits the left subtree, then the node, then the right subtree.",
-          "A walk that visits nodes level by level using a queue.",
-          "A walk that visits the node before either subtree."
+          "1/2",
+          "1/n",
+          "1/i",
+          "i/n"
         ],
-        "correctAnswer": "A binary-tree walk that visits the left subtree, then the node, then the right subtree.",
-        "explanation": "On a binary search tree, this order visits the keys from smallest to largest."
+        "correctAnswer": "1/i",
+        "explanation": "Candidate i is hired when that candidate is the best of the first i, and each of the i is equally likely to be best."
       },
       {
-        "question": "What is Pre-order traversal?",
+        "question": "What is the expected number of hires for n candidates arriving in random order?",
         "options": [
-          "A binary-tree walk that visits the node, then the left subtree, then the right subtree.",
-          "A walk that visits a tree level by level.",
-          "A walk that visits the left subtree before the node.",
-          "A walk that visits the node only after both subtrees."
+          "About √n",
+          "About ln n",
+          "About n/e",
+          "About n/2"
         ],
-        "correctAnswer": "A binary-tree walk that visits the node, then the left subtree, then the right subtree.",
-        "explanation": "The node is processed before its children, matching a prefix listing of an expression tree."
+        "correctAnswer": "About ln n",
+        "explanation": "The expectation is the harmonic number 1 + 1/2 + … + 1/n = ln n + O(1)."
       },
       {
-        "question": "What is Post-order traversal?",
+        "question": "What is the expected value of the indicator random variable I{A} for an event A?",
         "options": [
-          "A binary-tree walk that visits the left subtree, then the right subtree, then the node.",
-          "A walk that uses a queue to visit level by level.",
-          "A walk that visits the node before its children.",
-          "A walk that visits the node between the two subtrees."
+          "Pr{A}²",
+          "1 − Pr{A}",
+          "Pr{A}",
+          "1/Pr{A}"
         ],
-        "correctAnswer": "A binary-tree walk that visits the left subtree, then the right subtree, then the node.",
-        "explanation": "Children are processed before their parent, which suits deleting a tree or evaluating an expression."
+        "correctAnswer": "Pr{A}",
+        "explanation": "I{A} is 1 when A occurs and 0 otherwise, so E[I{A}] = 1·Pr{A} + 0 = Pr{A}."
       },
       {
-        "question": "What is Load factor?",
+        "question": "A biased coin shows heads with probability 0.3. What is the expected number of heads in 50 flips?",
         "options": [
-          "The height difference of the two subtrees of a tree node.",
-          "The ratio of the number of stored keys to the number of slots in a hash table.",
-          "The maximum number of children a tree node may have.",
-          "The depth of the deepest leaf in a heap."
+          "15",
+          "35",
+          "3",
+          "25"
         ],
-        "correctAnswer": "The ratio of the number of stored keys to the number of slots in a hash table.",
-        "explanation": "A high ratio means more collisions, so tables often resize after the ratio passes a threshold."
+        "correctAnswer": "15",
+        "explanation": "Add one indicator per flip: 50 × 0.3 = 15."
       },
       {
-        "question": "What is Amortized analysis?",
+        "question": "n people each leave a hat, and the hats are returned in a uniformly random order. What is the expected number who get their own hat?",
         "options": [
-          "An average of operation costs over a sequence, so an occasional expensive step is spread across cheaper ones.",
-          "A bound that assumes the luckiest possible input.",
-          "An average that assumes random pivot choices inside one sort.",
-          "A bound on the single most expensive call, considered alone."
+          "1/n",
+          "1",
+          "n/2",
+          "ln n"
         ],
-        "correctAnswer": "An average of operation costs over a sequence, so an occasional expensive step is spread across cheaper ones.",
-        "explanation": "A costly resize can be charged across the many cheap insertions that filled the previous capacity."
+        "correctAnswer": "1",
+        "explanation": "Each person has probability 1/n of success, and the n indicator expectations add to 1."
       },
       {
-        "question": "What is Backtracking?",
+        "question": "What is the difference between a randomized algorithm and probabilistic analysis of a deterministic one?",
         "options": [
-          "A hash lookup that jumps directly to a slot.",
-          "A search that builds a candidate step by step and abandons it as soon as it cannot succeed.",
-          "A search that always keeps the locally best choice.",
-          "A table method that reuses overlapping subproblems."
+          "The randomized algorithm assumes random input, while the analysis makes random choices",
+          "The randomized algorithm gives only approximate answers, while the other is exact",
+          "The randomized algorithm makes its own random choices, so no fixed input is always bad",
+          "The randomized algorithm has no worst case, while the other one has no average case"
         ],
-        "correctAnswer": "A search that builds a candidate step by step and abandons it as soon as it cannot succeed.",
-        "explanation": "The latest choice is undone and the next alternative is tried, so failed branches are not kept."
+        "correctAnswer": "The randomized algorithm makes its own random choices, so no fixed input is always bad",
+        "explanation": "Probabilistic analysis relies on an assumed input distribution. A randomized algorithm creates the randomness itself."
       },
       {
-        "question": "What is Cycle?",
+        "question": "RANDOMIZE-IN-PLACE loops i from 1 to n on A[1..n]. Which step gives a uniform random permutation?",
         "options": [
-          "An order of vertices that respects every directed edge.",
-          "A set of edges that connects every vertex without repeating a vertex.",
-          "A path in a graph that begins and ends at the same vertex.",
-          "A path that visits every vertex exactly once and does not return."
+          "Swap A[i] with A[RANDOM(1, n)]",
+          "Swap A[i] with A[RANDOM(i, n)]",
+          "Swap A[1] with A[RANDOM(i, n)]",
+          "Swap A[i] with A[RANDOM(1, i − 1)]"
         ],
-        "correctAnswer": "A path in a graph that begins and ends at the same vertex.",
-        "explanation": "A directed cycle means no topological order exists, and a cycle means a connected graph is not a tree."
+        "correctAnswer": "Swap A[i] with A[RANDOM(i, n)]",
+        "explanation": "Choosing from the not-yet-fixed positions i..n gives every one of the n! orders probability 1/n!."
       },
       {
-        "question": "What is Shortest path?",
+        "question": "PERMUTE-BY-SORTING gives the elements of A = ⟨a, b, c, d⟩ the priorities ⟨41, 17, 8, 29⟩ and sorts by increasing priority. What is the result?",
         "options": [
-          "An order of vertices that respects directed prerequisites.",
-          "A path between two vertices whose total edge weight is the smallest among all such paths.",
-          "A set of edges that connects every vertex at minimum total cost.",
-          "A path that visits every vertex exactly once."
+          "⟨d, c, a, b⟩",
+          "⟨b, c, a, d⟩",
+          "⟨a, d, b, c⟩",
+          "⟨c, b, d, a⟩"
         ],
-        "correctAnswer": "A path between two vertices whose total edge weight is the smallest among all such paths.",
-        "explanation": "Unweighted graphs can use breadth-first search, while nonnegative weights call for Dijkstra's algorithm."
+        "correctAnswer": "⟨c, b, d, a⟩",
+        "explanation": "In increasing priority the order is 8 (c), 17 (b), 29 (d), 41 (a)."
+      },
+      {
+        "question": "Assuming 365 equally likely, independent birthdays, about how many people make a shared birthday more likely than not?",
+        "options": [
+          "183",
+          "366",
+          "57",
+          "23"
+        ],
+        "correctAnswer": "23",
+        "explanation": "With 23 people the chance of at least one match is just over 1/2. 366 people would make it certain."
+      },
+      {
+        "question": "k people have independent uniform birthdays among n days. What is the expected number of pairs sharing a birthday?",
+        "options": [
+          "k(k − 1)/n",
+          "k²/n²",
+          "k/n",
+          "k(k − 1)/(2n)"
+        ],
+        "correctAnswer": "k(k − 1)/(2n)",
+        "explanation": "There are k(k − 1)/2 pairs and each pair matches with probability 1/n."
+      },
+      {
+        "question": "Balls are thrown independently and uniformly into b bins. About how many throws are expected before every bin holds at least one ball?",
+        "options": [
+          "b",
+          "b ln b",
+          "b²",
+          "√b"
+        ],
+        "correctAnswer": "b ln b",
+        "explanation": "This is the coupon collector problem: with i − 1 bins full the next new one needs b/(b − i + 1) throws, summing to about b ln b."
+      },
+      {
+        "question": "What is the expected length of the longest run of heads in n fair coin flips?",
+        "options": [
+          "Θ(lg n)",
+          "Θ(√n)",
+          "Θ(1)",
+          "Θ(n)"
+        ],
+        "correctAnswer": "Θ(lg n)",
+        "explanation": "A run much longer than lg n is unlikely, while a run of about half of lg n is very likely."
+      },
+      {
+        "question": "In on-line hiring, you reject the first k of n random candidates, then take the first one better than all of them. Which k maximises the lower bound on success?",
+        "options": [
+          "About n/2",
+          "About √n",
+          "About ln n",
+          "About n/e"
+        ],
+        "correctAnswer": "About n/e",
+        "explanation": "With k = n/e you hire the best candidate with probability at least 1/e."
       }
     ],
     "6": [
       {
-        "question": "Which situation illustrates Array?",
+        "question": "In a 1-based array heap, which index holds the parent of the node at index 13?",
         "options": [
-          "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
-          "Each song record stores a title and a link to the following song, with no link backward.",
-          "Thirty exam scores sit in one block so the twelfth score is reached directly by its index.",
-          "A growable vector doubles from 8 slots to 16 when the ninth item is appended."
+          "6",
+          "7",
+          "26",
+          "12"
         ],
-        "correctAnswer": "Thirty exam scores sit in one block so the twelfth score is reached directly by its index.",
-        "explanation": "The address of element i is the base address plus i times the element size."
+        "correctAnswer": "6",
+        "explanation": "PARENT(i) = floor(i/2), and floor(13/2) = 6."
       },
       {
-        "question": "Which situation illustrates Dynamic array?",
+        "question": "A binary heap has 20 elements in A[1..20]. Which indices are leaves?",
         "options": [
-          "An editor reverses the most recent text change before it reverses any older change.",
-          "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
-          "Each song record stores a title and a link to the following song, with no link backward.",
-          "A growable vector doubles from 8 slots to 16 when the ninth item is appended."
+          "16 to 20",
+          "10 to 20",
+          "11 to 20",
+          "12 to 20"
         ],
-        "correctAnswer": "A growable vector doubles from 8 slots to 16 when the ninth item is appended.",
-        "explanation": "Most appends are cheap, and the cost of an occasional copy is spread across many insertions."
+        "correctAnswer": "11 to 20",
+        "explanation": "The leaves are at floor(n/2) + 1 through n, so indices 11 to 20."
       },
       {
-        "question": "Which situation illustrates Singly linked list?",
+        "question": "What is the height (edges on the longest root-to-leaf path) of a binary heap with 1,000 elements?",
         "options": [
-          "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
-          "Each song record stores a title and a link to the following song, with no link backward.",
-          "A printer produces the document that was submitted first while later documents wait behind it.",
-          "An editor reverses the most recent text change before it reverses any older change."
+          "500",
+          "10",
+          "31",
+          "9"
         ],
-        "correctAnswer": "Each song record stores a title and a link to the following song, with no link backward.",
-        "explanation": "Nodes need not be adjacent in memory, and insertion at a known node rewrites a few links."
+        "correctAnswer": "9",
+        "explanation": "A heap of n elements has height floor(lg n). Since 512 ≤ 1000 < 1024, this is 9."
       },
       {
-        "question": "Which situation illustrates Doubly linked list?",
+        "question": "MAX-HEAPIFY(A, 1) is run on A = ⟨5, 13, 11, 7, 9, 2, 4⟩. What is the result?",
         "options": [
-          "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
-          "An eight-slot keyboard buffer stores the next key at index 0 after index 7 has been used.",
-          "A printer produces the document that was submitted first while later documents wait behind it.",
-          "An editor reverses the most recent text change before it reverses any older change."
+          "⟨13, 5, 11, 7, 9, 2, 4⟩",
+          "⟨13, 11, 9, 7, 5, 4, 2⟩",
+          "⟨11, 13, 5, 7, 9, 2, 4⟩",
+          "⟨13, 9, 11, 7, 5, 2, 4⟩"
         ],
-        "correctAnswer": "A history entry points to both a newer page and an older page so either neighbor can be reached directly.",
-        "explanation": "The backward link lets a known node be removed or lets the chain be walked in reverse without restarting at the head."
+        "correctAnswer": "⟨13, 9, 11, 7, 5, 2, 4⟩",
+        "explanation": "5 swaps with its larger child 13, then with 9, and then it is at a leaf."
       },
       {
-        "question": "Which situation illustrates Stack?",
+        "question": "What does BUILD-MAX-HEAP produce from A = ⟨3, 9, 2, 11, 5, 7⟩?",
         "options": [
-          "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full.",
-          "A printer produces the document that was submitted first while later documents wait behind it.",
-          "An eight-slot keyboard buffer stores the next key at index 0 after index 7 has been used.",
-          "An editor reverses the most recent text change before it reverses any older change."
+          "⟨11, 9, 7, 5, 3, 2⟩",
+          "⟨11, 7, 9, 3, 5, 2⟩",
+          "⟨11, 9, 7, 3, 5, 2⟩",
+          "⟨11, 9, 2, 3, 5, 7⟩"
         ],
-        "correctAnswer": "An editor reverses the most recent text change before it reverses any older change.",
-        "explanation": "The last item pushed is the first item popped, which is last-in, first-out order."
+        "correctAnswer": "⟨11, 9, 7, 3, 5, 2⟩",
+        "explanation": "Heapify i = 3 (2 ↔ 7), then i = 2 (9 ↔ 11), then i = 1 (3 sinks past 11 and then 9)."
       },
       {
-        "question": "Which situation illustrates Queue?",
+        "question": "What must be true before MAX-HEAPIFY(A, i) is called, so that it leaves a max-heap rooted at i?",
         "options": [
-          "A printer produces the document that was submitted first while later documents wait behind it.",
-          "An eight-slot keyboard buffer stores the next key at index 0 after index 7 has been used.",
-          "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full.",
-          "An expression stores plus at the root, with the left child 2 and the right child 3."
+          "The whole array is already sorted in decreasing order",
+          "The element A[i] is already larger than both of its children",
+          "The subtrees rooted at the children of i are already max-heaps",
+          "The parent of node i is smaller than every node below i"
         ],
-        "correctAnswer": "A printer produces the document that was submitted first while later documents wait behind it.",
-        "explanation": "The earliest item is removed first, which is first-in, first-out order."
+        "correctAnswer": "The subtrees rooted at the children of i are already max-heaps",
+        "explanation": "MAX-HEAPIFY only lets A[i] float down, so it relies on the two subtrees being correct."
       },
       {
-        "question": "Which situation illustrates Circular queue?",
+        "question": "What is the tight worst-case running time of BUILD-MAX-HEAP on n elements?",
         "options": [
-          "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller.",
-          "An eight-slot keyboard buffer stores the next key at index 0 after index 7 has been used.",
-          "An expression stores plus at the root, with the left child 2 and the right child 3.",
-          "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full."
+          "Θ(n²)",
+          "Θ(lg n)",
+          "Θ(n lg n)",
+          "Θ(n)"
         ],
-        "correctAnswer": "An eight-slot keyboard buffer stores the next key at index 0 after index 7 has been used.",
-        "explanation": "Wrapping reuses empty slots at the beginning after removals, without sliding the remaining items down."
+        "correctAnswer": "Θ(n)",
+        "explanation": "Most nodes have small height, and summing the heapify costs over all heights gives O(n)."
       },
       {
-        "question": "Which situation illustrates Deque?",
+        "question": "Heapsort has just built a max-heap. What does it do next in each iteration?",
         "options": [
-          "An expression stores plus at the root, with the left child 2 and the right child 3.",
-          "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller.",
-          "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full.",
-          "Inserting keys in sorted order still triggers rotations so the search tree does not degenerate into a line."
+          "Swaps A[1] with the last heap element, shrinks the heap and heapifies the root",
+          "Swaps A[1] with A[2], grows the heap by one and heapifies the last element",
+          "Runs BUILD-MAX-HEAP again on the remaining elements before every swap",
+          "Removes the smallest leaf, appends it to a new array and rebuilds the whole heap"
         ],
-        "correctAnswer": "A history buffer adds a new page at the front and drops the oldest page from the rear when it is full.",
-        "explanation": "Either end can act as the insertion or removal point, so it can behave as a stack or as a queue."
+        "correctAnswer": "Swaps A[1] with the last heap element, shrinks the heap and heapifies the root",
+        "explanation": "The maximum goes to its final place at the end, and one MAX-HEAPIFY restores the heap."
       },
       {
-        "question": "Which situation illustrates Binary tree?",
+        "question": "HEAP-EXTRACT-MAX is applied to the max-heap ⟨20, 15, 18, 7, 12, 9, 4⟩. What is the heap afterwards?",
         "options": [
-          "Job priorities sit in a complete tree array with the most urgent priority stored at the first index.",
-          "An expression stores plus at the root, with the left child 2 and the right child 3.",
-          "Inserting keys in sorted order still triggers rotations so the search tree does not degenerate into a line.",
-          "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller."
+          "⟨18, 15, 9, 7, 12, 4⟩",
+          "⟨15, 18, 9, 7, 12, 4⟩",
+          "⟨18, 15, 4, 7, 12, 9⟩",
+          "⟨18, 15, 12, 7, 9, 4⟩"
         ],
-        "correctAnswer": "An expression stores plus at the root, with the left child 2 and the right child 3.",
-        "explanation": "The two-child limit is the shape used by search trees, heaps, and expression trees."
+        "correctAnswer": "⟨18, 15, 9, 7, 12, 4⟩",
+        "explanation": "The last element 4 moves to the root, then swaps with 18 and then with 9."
       },
       {
-        "question": "Which situation illustrates Binary search tree?",
+        "question": "How does HEAP-INCREASE-KEY restore the max-heap property after raising a key?",
         "options": [
-          "A shortest-path computation repeatedly removes the unsettled vertex with the smallest tentative distance from the root.",
-          "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller.",
-          "Job priorities sit in a complete tree array with the most urgent priority stored at the first index.",
-          "Inserting keys in sorted order still triggers rotations so the search tree does not degenerate into a line."
+          "It rebuilds the whole heap from the middle index down to the root",
+          "It exchanges the node with its parent while the parent is smaller",
+          "It exchanges the node with its sibling while the sibling is smaller",
+          "It exchanges the node with its larger child while the child is bigger"
         ],
-        "correctAnswer": "Looking for 42 goes left when the current key is larger than 42 and right when it is smaller.",
-        "explanation": "Search, insertion, and deletion each follow one path from the root using that order."
+        "correctAnswer": "It exchanges the node with its parent while the parent is smaller",
+        "explanation": "A larger key can only violate the property upward, so the node climbs toward the root."
+      },
+      {
+        "question": "A scheduler repeatedly needs the highest-priority job while new jobs keep arriving. Which structure gives O(lg n) insert and extract?",
+        "options": [
+          "A sorted array kept in decreasing order",
+          "A max-priority queue built on a binary heap",
+          "An unsorted linked list of all the jobs",
+          "A first-in, first-out queue in an array"
+        ],
+        "correctAnswer": "A max-priority queue built on a binary heap",
+        "explanation": "A heap does both in O(lg n). The other structures need linear time for insert or extract, or ignore priority."
+      },
+      {
+        "question": "In a max-heap of distinct keys, where can the smallest key be?",
+        "options": [
+          "In any node",
+          "In any leaf",
+          "Only in A[1]",
+          "Only in A[n]"
+        ],
+        "correctAnswer": "In any leaf",
+        "explanation": "Every internal node is larger than its children, so the minimum has none. It need not be the last leaf."
       }
     ],
     "7": [
       {
-        "question": "Which situation illustrates AVL tree?",
+        "question": "PARTITION (pivot = last element) is run on A = ⟨6, 2, 9, 1, 8, 5⟩. What is the array afterwards?",
         "options": [
-          "A shortest-path computation repeatedly removes the unsettled vertex with the smallest tentative distance from the root.",
-          "Inserting keys in sorted order still triggers rotations so the search tree does not degenerate into a line.",
-          "An emergency room next admits the most urgent patient, not the patient who arrived earliest.",
-          "Job priorities sit in a complete tree array with the most urgent priority stored at the first index."
+          "⟨2, 1, 5, 9, 8, 6⟩",
+          "⟨2, 1, 5, 6, 8, 9⟩",
+          "⟨2, 1, 5, 9, 6, 8⟩",
+          "⟨1, 2, 5, 6, 8, 9⟩"
         ],
-        "correctAnswer": "Inserting keys in sorted order still triggers rotations so the search tree does not degenerate into a line.",
-        "explanation": "Rotations after insertion or deletion restore the balance factor, so the height stays logarithmic."
+        "correctAnswer": "⟨2, 1, 5, 6, 8, 9⟩",
+        "explanation": "2 and 1 are swapped to the front, leaving ⟨2, 1, 9, 6, 8, 5⟩. The pivot 5 then swaps with 9."
       },
       {
-        "question": "Which situation illustrates Heap?",
+        "question": "For 1-based A = ⟨3, 8, 1, 7, 2, 9, 4⟩, what index does PARTITION (pivot = last element) return?",
         "options": [
-          "An emergency room next admits the most urgent patient, not the patient who arrived earliest.",
-          "A shortest-path computation repeatedly removes the unsettled vertex with the smallest tentative distance from the root.",
-          "Job priorities sit in a complete tree array with the most urgent priority stored at the first index.",
-          "A compiler finds a variable's type from its name without scanning every declared name."
+          "5",
+          "7",
+          "4",
+          "3"
         ],
-        "correctAnswer": "Job priorities sit in a complete tree array with the most urgent priority stored at the first index.",
-        "explanation": "The heap order puts an extreme value at the root, and sifting repairs the tree after that value is removed."
+        "correctAnswer": "4",
+        "explanation": "Three elements (3, 1, 2) are at most the pivot 4, so the pivot ends at position 4."
       },
       {
-        "question": "Which situation illustrates Min-heap?",
+        "question": "During PARTITION on A[p..r], with pivot x, what is true of the elements in A[i+1..j−1]?",
         "options": [
-          "A shortest-path computation repeatedly removes the unsettled vertex with the smallest tentative distance from the root.",
-          "An emergency room next admits the most urgent patient, not the patient who arrived earliest.",
-          "A compiler finds a variable's type from its name without scanning every declared name.",
-          "In a table of 16 slots, the distinct names cat and act both compute bucket 4."
+          "They are not yet examined",
+          "They are all equal to x",
+          "They are all at most x",
+          "They are all greater than x"
         ],
-        "correctAnswer": "A shortest-path computation repeatedly removes the unsettled vertex with the smallest tentative distance from the root.",
-        "explanation": "Removing the root takes the minimum, and sifting the last element down restores the parent-child order."
+        "correctAnswer": "They are all greater than x",
+        "explanation": "A[p..i] holds values ≤ x, A[i+1..j−1] holds values > x, and A[j..r−1] is unexamined."
       },
       {
-        "question": "Which situation illustrates Priority queue?",
+        "question": "What is the running time of PARTITION on a subarray of n elements?",
         "options": [
-          "A compiler finds a variable's type from its name without scanning every declared name.",
-          "In a table of 16 slots, the distinct names cat and act both compute bucket 4.",
-          "Bucket 4 holds a short linked list containing both cat and act.",
-          "An emergency room next admits the most urgent patient, not the patient who arrived earliest."
+          "Θ(n)",
+          "Θ(n lg n)",
+          "Θ(n²)",
+          "Θ(lg n)"
         ],
-        "correctAnswer": "An emergency room next admits the most urgent patient, not the patient who arrived earliest.",
-        "explanation": "A heap is the usual implementation because it finds the extreme priority in logarithmic time."
+        "correctAnswer": "Θ(n)",
+        "explanation": "It makes one pass with a constant amount of work per element."
       },
       {
-        "question": "Which situation illustrates Hash table?",
+        "question": "After QUICKSORT partitions A[p..r] around position q, which calls follow?",
         "options": [
-          "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears.",
-          "A compiler finds a variable's type from its name without scanning every declared name.",
-          "Bucket 4 holds a short linked list containing both cat and act.",
-          "In a table of 16 slots, the distinct names cat and act both compute bucket 4."
+          "Recursive sorts of A[p..q−1] and A[q+1..r]",
+          "A merge of A[p..q−1] with A[q+1..r]",
+          "One recursive sort of the larger side only",
+          "Recursive sorts of A[p..q] and A[q..r]"
         ],
-        "correctAnswer": "A compiler finds a variable's type from its name without scanning every declared name.",
-        "explanation": "A good hash function spreads keys so search, insertion, and deletion take constant time on average."
+        "correctAnswer": "Recursive sorts of A[p..q−1] and A[q+1..r]",
+        "explanation": "The pivot is already in its final place, so it is excluded, and no combine step is needed."
       },
       {
-        "question": "Which situation illustrates Collision?",
+        "question": "Deterministic QUICKSORT uses the last element as pivot. What is its running time on n distinct keys already in increasing order?",
         "options": [
-          "In a table of 16 slots, the distinct names cat and act both compute bucket 4.",
-          "Bucket 4 holds a short linked list containing both cat and act.",
-          "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears.",
-          "Campus buildings are vertices, and the walkways between them are edges labeled with walking times."
+          "Θ(n)",
+          "Θ(lg n)",
+          "Θ(n²)",
+          "Θ(n lg n)"
         ],
-        "correctAnswer": "In a table of 16 slots, the distinct names cat and act both compute bucket 4.",
-        "explanation": "A hash function has a finite range, so unequal keys can land in one bucket and need a resolution method."
+        "correctAnswer": "Θ(n²)",
+        "explanation": "Every pivot is the maximum, giving subproblems of sizes n − 1 and 0 each time."
       },
       {
-        "question": "Which situation illustrates Separate chaining?",
+        "question": "What does PARTITION do when all n elements of A[p..r] are equal?",
         "options": [
-          "Bucket 4 holds a short linked list containing both cat and act.",
-          "Campus buildings are vertices, and the walkways between them are edges labeled with walking times.",
-          "Person A stores only the friends B and C, not a flag for every other person in a large network.",
-          "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears."
+          "It returns q = r, giving a very unbalanced split",
+          "It returns the middle index, giving an even split",
+          "It returns q = p, giving a very unbalanced split",
+          "It returns without moving j past the first element"
         ],
-        "correctAnswer": "Bucket 4 holds a short linked list containing both cat and act.",
-        "explanation": "Only the list at the chosen bucket is scanned, and that list grows as more keys collide there."
+        "correctAnswer": "It returns q = r, giving a very unbalanced split",
+        "explanation": "Every element satisfies A[j] ≤ x, so all go to the low side. Quicksort then takes Θ(n²) on such input."
       },
       {
-        "question": "Which situation illustrates Open addressing?",
+        "question": "Suppose every partition splits the array in a 9-to-1 ratio. What is the running time of quicksort?",
         "options": [
-          "An entry at row 2 and column 5 equals 1 when a road runs from city 2 to city 5.",
-          "Person A stores only the friends B and C, not a flag for every other person in a large network.",
-          "Campus buildings are vertices, and the walkways between them are edges labeled with walking times.",
-          "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears."
+          "Θ(n^1.9)",
+          "Θ(n)",
+          "Θ(n²)",
+          "Θ(n lg n)"
         ],
-        "correctAnswer": "When slot 4 is occupied, the next attempt tries slot 5 and then slot 6 until an empty slot appears.",
-        "explanation": "There is no bucket list; a probe sequence looks through the array for an empty slot."
+        "correctAnswer": "Θ(n lg n)",
+        "explanation": "The depth is still logarithmic (base 10/9) and each level costs at most about cn."
       },
       {
-        "question": "Which situation illustrates Graph?",
+        "question": "Which recurrence describes quicksort's worst case?",
         "options": [
-          "An entry at row 2 and column 5 equals 1 when a road runs from city 2 to city 5.",
-          "Campus buildings are vertices, and the walkways between them are edges labeled with walking times.",
-          "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
-          "Person A stores only the friends B and C, not a flag for every other person in a large network."
+          "T(n) = T(n − 1) + Θ(n)",
+          "T(n) = T(n/2) + Θ(n)",
+          "T(n) = 2T(n − 1) + Θ(1)",
+          "T(n) = 2T(n/2) + Θ(n)"
         ],
-        "correctAnswer": "Campus buildings are vertices, and the walkways between them are edges labeled with walking times.",
-        "explanation": "Edges can express arbitrary connections, including more than one parent and paths that loop."
+        "correctAnswer": "T(n) = T(n − 1) + Θ(n)",
+        "explanation": "One side is empty and the other has n − 1 elements, after Θ(n) partitioning work."
       },
       {
-        "question": "Which situation illustrates Adjacency list?",
+        "question": "How does RANDOMIZED-PARTITION choose its pivot?",
         "options": [
-          "An entry at row 2 and column 5 equals 1 when a road runs from city 2 to city 5.",
-          "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
-          "A maze walk continues down one corridor to a dead end, then returns to try the next turn.",
-          "Person A stores only the friends B and C, not a flag for every other person in a large network."
+          "It takes the average value of the elements in A[p..r] as pivot",
+          "It shuffles the whole input array again before every recursive call",
+          "It always takes the middle element of A[p..r] and moves it to A[p]",
+          "It swaps a random element of A[p..r] into A[r], then partitions"
         ],
-        "correctAnswer": "Person A stores only the friends B and C, not a flag for every other person in a large network.",
-        "explanation": "The space used is proportional to the number of vertices plus the number of edges, which suits a sparse graph."
+        "correctAnswer": "It swaps a random element of A[p..r] into A[r], then partitions",
+        "explanation": "Random sampling makes each element of the subarray equally likely to be the pivot."
+      },
+      {
+        "question": "Keys in randomized quicksort are distinct, with sorted order z1 < z2 < … < zn. What is the probability that z2 and z6 are compared?",
+        "options": [
+          "2/4",
+          "2/5",
+          "1/3",
+          "1/5"
+        ],
+        "correctAnswer": "2/5",
+        "explanation": "They are compared only if z2 or z6 is the first pivot among z2..z6, which is 2 of 5 equally likely choices."
+      },
+      {
+        "question": "In randomized quicksort on distinct keys, when are the smallest and largest of n keys compared?",
+        "options": [
+          "In every run, because both must be placed at the ends",
+          "Only if one of the two is chosen as the very first pivot",
+          "In no run, because they end up in different subarrays",
+          "Only if the median is chosen as the very first pivot"
+        ],
+        "correctAnswer": "Only if one of the two is chosen as the very first pivot",
+        "explanation": "Any other first pivot separates them into different sides for good, so the chance is 2/n."
+      },
+      {
+        "question": "What is the maximum number of times the same two elements can be compared during one run of quicksort using PARTITION?",
+        "options": [
+          "Twice",
+          "n times",
+          "lg n times",
+          "Once"
+        ],
+        "correctAnswer": "Once",
+        "explanation": "Elements are compared only with a pivot, and that pivot is never included in later subarrays."
+      },
+      {
+        "question": "What is the expected running time of RANDOMIZED-QUICKSORT on n distinct keys?",
+        "options": [
+          "O(n²) but not O(n lg n)",
+          "O(lg n)",
+          "O(n lg n)",
+          "O(n)"
+        ],
+        "correctAnswer": "O(n lg n)",
+        "explanation": "The expected number of comparisons is a sum of 2/(j − i + 1) over all pairs, which is O(n lg n)."
       }
     ],
     "8": [
       {
-        "question": "Which situation illustrates Adjacency matrix?",
+        "question": "What makes a sorting algorithm a comparison sort?",
         "options": [
-          "A maze walk continues down one corridor to a dead end, then returns to try the next turn.",
-          "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
-          "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
-          "An entry at row 2 and column 5 equals 1 when a road runs from city 2 to city 5."
+          "It learns the order only by comparing pairs of input elements",
+          "It compares each element with every other element exactly once",
+          "It counts how many times each key value appears in the input",
+          "It uses the digits of each key to decide where the key belongs"
         ],
-        "correctAnswer": "An entry at row 2 and column 5 equals 1 when a road runs from city 2 to city 5.",
-        "explanation": "Testing one possible edge takes constant time, while the space grows with the square of the vertex count."
+        "correctAnswer": "It learns the order only by comparing pairs of input elements",
+        "explanation": "A comparison sort may not look at key values in any other way. It need not compare every pair."
       },
       {
-        "question": "Which situation illustrates Breadth-first search?",
+        "question": "In the decision-tree model of sorting n distinct elements, what does a leaf stand for?",
         "options": [
-          "A maze walk continues down one corridor to a dead end, then returns to try the next turn.",
-          "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
-          "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
-          "A course plan lists the introductory course before the course that requires it."
+          "One pass over the whole array by the algorithm",
+          "One final ordering (permutation) of the input",
+          "One element of the input array being sorted",
+          "One comparison between two input elements"
         ],
-        "correctAnswer": "From a maze entrance, rooms one corridor away are listed before rooms two corridors away.",
-        "explanation": "A queue explores every neighbor at the current distance before vertices that are farther away."
+        "correctAnswer": "One final ordering (permutation) of the input",
+        "explanation": "Internal nodes are comparisons, and each leaf states the permutation the algorithm concludes."
       },
       {
-        "question": "Which situation illustrates Depth-first search?",
+        "question": "What is the minimum number of leaves a correct decision tree for sorting n distinct elements must reach?",
         "options": [
-          "The cheapest cables that connect every campus building, without a redundant loop, are selected.",
-          "A maze walk continues down one corridor to a dead end, then returns to try the next turn.",
-          "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
-          "A course plan lists the introductory course before the course that requires it."
+          "n²",
+          "n",
+          "2^n",
+          "n!"
         ],
-        "correctAnswer": "A maze walk continues down one corridor to a dead end, then returns to try the next turn.",
-        "explanation": "Recursion or an explicit stack finishes one neighbor's entire path before the next neighbor of the same vertex."
+        "correctAnswer": "n!",
+        "explanation": "Every one of the n! input orderings must lead to its own leaf."
       },
       {
-        "question": "Which situation illustrates Dijkstra's algorithm?",
+        "question": "What is the minimum worst-case number of comparisons any comparison sort needs for 4 distinct elements?",
         "options": [
-          "A single pass over n exam scores is described as linear even though each score update does a few constant steps.",
-          "A course plan lists the introductory course before the course that requires it.",
-          "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
-          "The cheapest cables that connect every campus building, without a redundant loop, are selected."
+          "24",
+          "6",
+          "5",
+          "4"
         ],
-        "correctAnswer": "A navigation tool computes the smallest total driving time from campus to every junction when road times are nonnegative.",
-        "explanation": "It settles the unsettled vertex with the smallest tentative distance and then relaxes that vertex's outgoing edges."
+        "correctAnswer": "5",
+        "explanation": "The tree needs 4! = 24 leaves. A binary tree of height 4 has at most 16, so height at least 5 is needed."
       },
       {
-        "question": "Which situation illustrates Topological sort?",
+        "question": "COUNTING-SORT runs on A = ⟨3, 0, 2, 3, 0, 3⟩ with k = 3. What is C[0..3] after the running totals are computed?",
         "options": [
-          "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons.",
-          "A single pass over n exam scores is described as linear even though each score update does a few constant steps.",
-          "The cheapest cables that connect every campus building, without a redundant loop, are selected.",
-          "A course plan lists the introductory course before the course that requires it."
+          "⟨2, 2, 3, 6⟩",
+          "⟨2, 0, 1, 3⟩",
+          "⟨2, 3, 4, 6⟩",
+          "⟨0, 2, 2, 3⟩"
         ],
-        "correctAnswer": "A course plan lists the introductory course before the course that requires it.",
-        "explanation": "Such an order exists only when the directed graph has no cycle, and it places prerequisites first."
+        "correctAnswer": "⟨2, 2, 3, 6⟩",
+        "explanation": "The counts are ⟨2, 0, 1, 3⟩, and their running sums are ⟨2, 2, 3, 6⟩."
       },
       {
-        "question": "Which situation illustrates Minimum spanning tree?",
+        "question": "What is the running time of counting sort for n integers in the range 0 to k?",
         "options": [
-          "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons.",
-          "The cheapest cables that connect every campus building, without a redundant loop, are selected.",
-          "A single pass over n exam scores is described as linear even though each score update does a few constant steps.",
-          "Combining sorted halves uses a second array as large as the input, so the extra memory grows linearly."
+          "Θ(n lg n)",
+          "Θ(n + k)",
+          "Θ(n lg k)",
+          "Θ(n·k)"
         ],
-        "correctAnswer": "The cheapest cables that connect every campus building, without a redundant loop, are selected.",
-        "explanation": "Algorithms such as Kruskal's and Prim's grow an acyclic connection of minimum total cost."
+        "correctAnswer": "Θ(n + k)",
+        "explanation": "There are loops over k + 1 counters and over n elements, each doing constant work."
       },
       {
-        "question": "Which situation illustrates Big-O notation?",
+        "question": "Why does the last loop of COUNTING-SORT go from j = n down to 1?",
         "options": [
-          "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
-          "Combining sorted halves uses a second array as large as the input, so the extra memory grows linearly.",
-          "A single pass over n exam scores is described as linear even though each score update does a few constant steps.",
-          "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons."
+          "So that equal keys keep their original relative order",
+          "So that the count array can be reused for a second input",
+          "So that the running time stays linear in the input size",
+          "So that the largest keys are placed in the output first"
         ],
-        "correctAnswer": "A single pass over n exam scores is described as linear even though each score update does a few constant steps.",
-        "explanation": "It classifies algorithms by how their cost grows with input size in the worst case commonly considered."
+        "correctAnswer": "So that equal keys keep their original relative order",
+        "explanation": "The later of two equal keys is placed at the later position first, which makes the sort stable."
       },
       {
-        "question": "Which situation illustrates Time complexity?",
+        "question": "In which order does radix sort process the digits of d-digit numbers?",
         "options": [
-          "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons.",
-          "On 4, 1, 3, the smallest value 1 is swapped into the first position, then 3 is swapped into the next.",
-          "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
-          "Combining sorted halves uses a second array as large as the input, so the extra memory grows linearly."
+          "Most significant digit first, using any in-place sort",
+          "Digits in random order, using a comparison sort",
+          "Least significant digit first, using any unstable sort",
+          "Least significant digit first, using a stable sort"
         ],
-        "correctAnswer": "Finding a score in a sorted list by halving the range does a logarithmic number of comparisons.",
-        "explanation": "Counting dominant operations compares algorithms without depending on one machine's clock speed."
+        "correctAnswer": "Least significant digit first, using a stable sort",
+        "explanation": "Stability preserves the order set by earlier, less significant digits when the current digits tie."
       },
       {
-        "question": "Which situation illustrates Space complexity?",
+        "question": "Radix sort starts on ⟨463, 217, 851, 125⟩. What is the list after the passes on the units and tens digits?",
         "options": [
-          "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
-          "On 4, 1, 3, the smallest value 1 is swapped into the first position, then 3 is swapped into the next.",
-          "A card player slides a newly drawn 2 into its place among cards that are already in order.",
-          "Combining sorted halves uses a second array as large as the input, so the extra memory grows linearly."
+          "⟨217, 125, 463, 851⟩",
+          "⟨851, 463, 125, 217⟩",
+          "⟨125, 217, 463, 851⟩",
+          "⟨217, 125, 851, 463⟩"
         ],
-        "correctAnswer": "Combining sorted halves uses a second array as large as the input, so the extra memory grows linearly.",
-        "explanation": "It counts auxiliary storage, such as another array or a recursion stack, often separately from the input itself."
+        "correctAnswer": "⟨217, 125, 851, 463⟩",
+        "explanation": "After units: 851, 463, 125, 217. Sorting that stably by tens gives 217, 125, 851, 463."
       },
       {
-        "question": "Which situation illustrates Bubble sort?",
+        "question": "What is the running time of radix sort on n numbers of d digits, each digit sorted by counting sort over k values?",
         "options": [
-          "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
-          "On 4, 1, 3, the smallest value 1 is swapped into the first position, then 3 is swapped into the next.",
-          "A card player slides a newly drawn 2 into its place among cards that are already in order.",
-          "The list 4, 1, 3, 2 is split into halves, each half is sorted, and the halves are then combined into order."
+          "Θ(d·n·k)",
+          "Θ(d(n + k))",
+          "Θ(n + d + k)",
+          "Θ(k(n + d))"
         ],
-        "correctAnswer": "On the list 3, 1, 2, the value 3 swaps with 1 and then with 2 so it reaches the end on the first pass.",
-        "explanation": "Each pass moves one more extreme element to its end by swapping it with its neighbors."
+        "correctAnswer": "Θ(d(n + k))",
+        "explanation": "There are d passes and each costs Θ(n + k)."
+      },
+      {
+        "question": "What input assumption gives bucket sort its linear average-case time?",
+        "options": [
+          "Values come from any distribution but contain no duplicates",
+          "Values are integers no larger than the square of the input size",
+          "Values are independent and uniformly distributed over [0, 1)",
+          "Values are distinct integers that are already nearly sorted"
+        ],
+        "correctAnswer": "Values are independent and uniformly distributed over [0, 1)",
+        "explanation": "With uniform values each bucket is expected to receive few elements, so sorting inside buckets is cheap."
+      },
+      {
+        "question": "BUCKET-SORT uses 10 buckets numbered 0 to 9 for values in [0, 1). Which bucket receives 0.73?",
+        "options": [
+          "Bucket 8",
+          "Bucket 73",
+          "Bucket 3",
+          "Bucket 7"
+        ],
+        "correctAnswer": "Bucket 7",
+        "explanation": "The index is floor(n·A[i]) = floor(10 × 0.73) = 7."
+      },
+      {
+        "question": "What is the worst-case running time of bucket sort when insertion sort is used inside each bucket?",
+        "options": [
+          "Θ(lg n)",
+          "Θ(n²)",
+          "Θ(n)",
+          "Θ(n lg n)"
+        ],
+        "correctAnswer": "Θ(n²)",
+        "explanation": "All elements may fall into one bucket, which insertion sort then handles in quadratic time."
+      },
+      {
+        "question": "A system must sort 1,000,000 exam scores, each an integer from 0 to 100, keeping ties in entry order. Which method fits best?",
+        "options": [
+          "Counting sort",
+          "Heapsort",
+          "Quicksort",
+          "Selection by repeated minimum"
+        ],
+        "correctAnswer": "Counting sort",
+        "explanation": "The range is tiny compared with n, so counting sort runs in linear time and is stable."
+      },
+      {
+        "question": "Counting sort is applied to n keys in the range 0 to n² − 1. What is its running time?",
+        "options": [
+          "Θ(n lg n)",
+          "Θ(n)",
+          "Θ(n²)",
+          "Θ(n³)"
+        ],
+        "correctAnswer": "Θ(n²)",
+        "explanation": "The time is Θ(n + k) with k about n², so the counter array dominates."
       }
     ],
     "9": [
       {
-        "question": "Which situation illustrates Selection sort?",
+        "question": "What is the i-th order statistic of a set of n distinct numbers?",
         "options": [
-          "On 4, 1, 3, the smallest value 1 is swapped into the first position, then 3 is swapped into the next.",
-          "A card player slides a newly drawn 2 into its place among cards that are already in order.",
-          "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right.",
-          "The list 4, 1, 3, 2 is split into halves, each half is sorted, and the halves are then combined into order."
+          "The element stored at index i of the array",
+          "The number of elements smaller than i",
+          "The i-th element that was added to the set",
+          "The i-th smallest element of the set"
         ],
-        "correctAnswer": "On 4, 1, 3, the smallest value 1 is swapped into the first position, then 3 is swapped into the next.",
-        "explanation": "After i selections, the first i positions hold the i smallest elements in order."
+        "correctAnswer": "The i-th smallest element of the set",
+        "explanation": "The minimum is the 1st order statistic and the maximum is the n-th."
       },
       {
-        "question": "Which situation illustrates Insertion sort?",
+        "question": "Using the lower median, what is the median of {12, 4, 19, 7, 15, 9}?",
         "options": [
-          "The list 4, 1, 3, 2 is split into halves, each half is sorted, and the halves are then combined into order.",
-          "A card player slides a newly drawn 2 into its place among cards that are already in order.",
-          "An array is arranged so the largest value is at the root, and that root is then swapped into the last position.",
-          "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right."
+          "7",
+          "9",
+          "10.5",
+          "12"
         ],
-        "correctAnswer": "A card player slides a newly drawn 2 into its place among cards that are already in order.",
-        "explanation": "Larger elements in the sorted prefix shift right until the gap for the new element is found."
+        "correctAnswer": "9",
+        "explanation": "Sorted: 4, 7, 9, 12, 15, 19. For n = 6 the lower median is the 3rd element."
       },
       {
-        "question": "Which situation illustrates Merge sort?",
+        "question": "How many comparisons are needed to find the minimum of n elements in the worst case?",
         "options": [
-          "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right.",
-          "An array is arranged so the largest value is at the root, and that root is then swapped into the last position.",
-          "The list 4, 1, 3, 2 is split into halves, each half is sorted, and the halves are then combined into order.",
-          "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right."
+          "n − 1",
+          "n/2",
+          "n lg n",
+          "n"
         ],
-        "correctAnswer": "The list 4, 1, 3, 2 is split into halves, each half is sorted, and the halves are then combined into order.",
-        "explanation": "Merging two sorted halves takes linear work, and the recurrence solves to linearithmic time."
+        "correctAnswer": "n − 1",
+        "explanation": "Every element except the winner must lose at least one comparison, and n − 1 is enough."
       },
       {
-        "question": "Which situation illustrates Quick sort?",
+        "question": "How can the minimum and maximum be found together using at most about 3n/2 comparisons?",
         "options": [
-          "Finding the name Mei in an unsorted attendance sheet checks each name from the first row onward.",
-          "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right.",
-          "An array is arranged so the largest value is at the root, and that root is then swapped into the last position.",
-          "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right."
+          "Compare each element with both the current minimum and the current maximum",
+          "Scan once for the minimum and then scan all elements again for the maximum",
+          "Compare elements in pairs, then test the smaller with min and the larger with max",
+          "Sort the whole array with merge sort, then read its first and its last elements"
         ],
-        "correctAnswer": "Choosing 3 as the pivot rearranges a list so smaller values sit to its left and larger values sit to its right.",
-        "explanation": "After partitioning, elements smaller than the pivot are on one side and larger elements are on the other."
+        "correctAnswer": "Compare elements in pairs, then test the smaller with min and the larger with max",
+        "explanation": "Each pair costs 3 comparisons instead of 4, for at most 3·floor(n/2) in total."
       },
       {
-        "question": "Which situation illustrates Heap sort?",
+        "question": "How does RANDOMIZED-SELECT differ from randomized quicksort after partitioning?",
         "options": [
-          "An array is arranged so the largest value is at the root, and that root is then swapped into the last position.",
-          "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right.",
-          "Finding the name Mei in an unsorted attendance sheet checks each name from the first row onward.",
-          "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1."
+          "It merges the two sides before it recurses",
+          "It recurses into both sides of the partition",
+          "It sorts both sides by using insertion sort",
+          "It recurses into only one side of the partition"
         ],
-        "correctAnswer": "An array is arranged so the largest value is at the root, and that root is then swapped into the last position.",
-        "explanation": "Each of the n extractions takes logarithmic time, and only a constant amount of extra memory is required."
+        "correctAnswer": "It recurses into only one side of the partition",
+        "explanation": "Only the side that contains the wanted rank matters."
       },
       {
-        "question": "Which situation illustrates Binary search?",
+        "question": "RANDOMIZED-SELECT seeks the 9th smallest of 15 distinct elements. The pivot turns out to be the 6th smallest. What happens next?",
         "options": [
-          "Finding the name Mei in an unsorted attendance sheet checks each name from the first row onward.",
-          "A sort divides an array into two halves, sorts each half, and then merges the sorted halves.",
-          "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1.",
-          "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right."
+          "It seeks the 9th smallest among the 9 larger elements",
+          "It seeks the 3rd smallest among the 5 smaller elements",
+          "It seeks the 6th smallest among the 9 larger elements",
+          "It seeks the 3rd smallest among the 9 larger elements"
         ],
-        "correctAnswer": "Looking for 8 in the sorted scores 1, 3, 8, 9 compares with the middle and then looks only to the right.",
-        "explanation": "Comparing against the middle element halves the remaining range, so the search is logarithmic."
+        "correctAnswer": "It seeks the 3rd smallest among the 9 larger elements",
+        "explanation": "The pivot and the 5 smaller elements are discarded, so the rank becomes 9 − 6 = 3."
       },
       {
-        "question": "Which situation illustrates Linear search?",
+        "question": "What is the expected running time of RANDOMIZED-SELECT on n distinct elements?",
         "options": [
-          "Finding the name Mei in an unsorted attendance sheet checks each name from the first row onward.",
-          "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1.",
-          "A Fibonacci table fills each entry from the two preceding entries so each value is computed once.",
-          "A sort divides an array into two halves, sorts each half, and then merges the sorted halves."
+          "Θ(n²)",
+          "Θ(n)",
+          "Θ(lg n)",
+          "Θ(n lg n)"
         ],
-        "correctAnswer": "Finding the name Mei in an unsorted attendance sheet checks each name from the first row onward.",
-        "explanation": "Without sorted order or hashing, every element may have to be examined, so the worst case is proportional to the length."
+        "correctAnswer": "Θ(n)",
+        "explanation": "On average the part that remains shrinks by a constant factor, so the costs form a geometric-like sum."
       },
       {
-        "question": "Which situation illustrates Recursion?",
+        "question": "What is the worst-case running time of RANDOMIZED-SELECT?",
         "options": [
-          "Making change repeatedly takes the largest coin that does not exceed the amount still owed.",
-          "A sort divides an array into two halves, sorts each half, and then merges the sorted halves.",
-          "A Fibonacci table fills each entry from the two preceding entries so each value is computed once.",
-          "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1."
+          "Θ(n³)",
+          "Θ(n lg n)",
+          "Θ(n²)",
+          "Θ(n)"
         ],
-        "correctAnswer": "Computing 5 factorial calls the same function on 4, continuing down until the call on 0 returns 1.",
-        "explanation": "Each call must move toward a base case that returns an answer without another call."
+        "correctAnswer": "Θ(n²)",
+        "explanation": "If every random pivot is extreme, only one element is removed per partition."
       },
       {
-        "question": "Which situation illustrates Divide and conquer?",
+        "question": "What does the worst-case linear SELECT algorithm use as its partitioning pivot?",
         "options": [
-          "A Fibonacci table fills each entry from the two preceding entries so each value is computed once.",
-          "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first.",
-          "Making change repeatedly takes the largest coin that does not exceed the amount still owed.",
-          "A sort divides an array into two halves, sorts each half, and then merges the sorted halves."
+          "The median of the medians of groups of 5",
+          "The average of the maximum and the minimum",
+          "An element picked uniformly at random",
+          "The median of the first 5 array elements"
         ],
-        "correctAnswer": "A sort divides an array into two halves, sorts each half, and then merges the sorted halves.",
-        "explanation": "The split reduces the input size, and the combine step produces the answer for the original input."
+        "correctAnswer": "The median of the medians of groups of 5",
+        "explanation": "SELECT finds each group's median and then recursively selects the median of those medians."
       },
       {
-        "question": "Which situation illustrates Dynamic programming?",
+        "question": "SELECT splits 33 elements into groups of 5. How many group medians does it pass to the recursive call?",
         "options": [
-          "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first.",
-          "Making change repeatedly takes the largest coin that does not exceed the amount still owed.",
-          "A search tree with root 4, left child 2, and right child 6 yields 2, then 4, then 6.",
-          "A Fibonacci table fills each entry from the two preceding entries so each value is computed once."
+          "33",
+          "7",
+          "6",
+          "5"
         ],
-        "correctAnswer": "A Fibonacci table fills each entry from the two preceding entries so each value is computed once.",
-        "explanation": "A table or memo turns repeated recursive work into a polynomial computation when subproblems overlap."
+        "correctAnswer": "7",
+        "explanation": "There are ceil(33/5) = 7 groups (the last has 3 elements), each giving one median."
+      },
+      {
+        "question": "In SELECT with groups of 5, about how large can the recursive call after partitioning be, at most?",
+        "options": [
+          "n/5 plus a constant",
+          "9n/10 plus a constant",
+          "n/2 plus a constant",
+          "7n/10 plus a constant"
+        ],
+        "correctAnswer": "7n/10 plus a constant",
+        "explanation": "At least about 3n/10 elements are guaranteed to be on the other side of the median of medians."
+      },
+      {
+        "question": "Which recurrence matches the recursive calls and extra work of SELECT for large n?",
+        "options": [
+          "T(n) ≤ 5T(n/5) + T(n/2 + 6) + O(1)",
+          "T(n) ≤ T(n/5) + T(4n/5 + 6) + O(n lg n)",
+          "T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n)",
+          "T(n) ≤ 2T(n/2) + T(n/5 + 6) + O(n)"
+        ],
+        "correctAnswer": "T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n)",
+        "explanation": "One call of size about n/5 finds the median of medians and one of size at most 7n/10 + 6 continues. It solves to O(n)."
+      },
+      {
+        "question": "You need the 100th smallest of 10 million unsorted values once. Which approach is asymptotically best?",
+        "options": [
+          "A linear-time selection algorithm",
+          "Merge sort followed by indexing",
+          "Insertion sort followed by indexing",
+          "Heapsort followed by indexing"
+        ],
+        "correctAnswer": "A linear-time selection algorithm",
+        "explanation": "Selection takes O(n) time, while any full comparison sort needs at least n lg n."
       }
     ],
     "10": [
       {
-        "question": "Which situation illustrates Greedy algorithm?",
+        "question": "On an empty stack run PUSH 5, PUSH 2, PUSH 8, POP, PUSH 6, POP, POP. What does the last POP return?",
         "options": [
-          "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
-          "Making change repeatedly takes the largest coin that does not exceed the amount still owed.",
-          "A search tree with root 4, left child 2, and right child 6 yields 2, then 4, then 6.",
-          "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first."
+          "8",
+          "5",
+          "2",
+          "6"
         ],
-        "correctAnswer": "Making change repeatedly takes the largest coin that does not exceed the amount still owed.",
-        "explanation": "The choice is final when it is made, and it is correct only for problems with the greedy-choice property."
+        "correctAnswer": "2",
+        "explanation": "The POPs return 8, then 6, then 2."
       },
       {
-        "question": "Which situation illustrates Stable sort?",
+        "question": "A queue receives ENQUEUE 3, ENQUEUE 9, DEQUEUE, ENQUEUE 4, DEQUEUE. What value does the second DEQUEUE return?",
         "options": [
-          "A search tree with root 4, left child 2, and right child 6 yields 2, then 4, then 6.",
-          "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
-          "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first.",
-          "An expression tree rooted at plus with children 2 and 3 yields 2, then 3, then plus."
+          "9",
+          "4",
+          "3",
+          "Underflow"
         ],
-        "correctAnswer": "Students already ordered by name keep Ada before Ben after a grade sort when Ada and Ben share a grade and Ada was first.",
-        "explanation": "Stability matters when a later key must not scramble an order already established by an earlier key."
+        "correctAnswer": "9",
+        "explanation": "A queue is first-in, first-out: the first DEQUEUE removes 3 and the second removes 9."
       },
       {
-        "question": "Which situation illustrates In-order traversal?",
+        "question": "A circular queue uses Q[1..8] with head = 6 and tail = 3, where tail is the next free slot. How many elements does it hold?",
         "options": [
-          "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
-          "An expression tree rooted at plus with children 2 and 3 yields 2, then 3, then plus.",
-          "A search tree with root 4, left child 2, and right child 6 yields 2, then 4, then 6.",
-          "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows."
+          "5",
+          "4",
+          "3",
+          "6"
         ],
-        "correctAnswer": "A search tree with root 4, left child 2, and right child 6 yields 2, then 4, then 6.",
-        "explanation": "On a binary search tree, this order visits the keys from smallest to largest."
+        "correctAnswer": "5",
+        "explanation": "The elements occupy slots 6, 7, 8, 1 and 2."
       },
       {
-        "question": "Which situation illustrates Pre-order traversal?",
+        "question": "A circular queue in Q[1..n] keeps head and tail, with head = tail meaning empty. How many elements can it hold at most?",
         "options": [
-          "One append copies every item in a doubling array, yet across a long series of appends the average cost per append stays constant.",
-          "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
-          "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows.",
-          "An expression tree rooted at plus with children 2 and 3 yields 2, then 3, then plus."
+          "n/2",
+          "n",
+          "n − 1",
+          "n + 1"
         ],
-        "correctAnswer": "An expression tree rooted at plus with children 2 and 3 yields plus, then 2, then 3.",
-        "explanation": "The node is processed before its children, matching a prefix listing of an expression tree."
+        "correctAnswer": "n − 1",
+        "explanation": "One slot stays unused so that a full queue can be told apart from an empty one."
       },
       {
-        "question": "Which situation illustrates Post-order traversal?",
+        "question": "What happens when POP is called on an empty array-based stack?",
         "options": [
-          "One append copies every item in a doubling array, yet across a long series of appends the average cost per append stays constant.",
-          "An expression tree rooted at plus with children 2 and 3 yields 2, then 3, then plus.",
-          "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit.",
-          "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows."
+          "The stack overflows",
+          "The last pushed value returns",
+          "The top index wraps to n",
+          "The stack underflows"
         ],
-        "correctAnswer": "An expression tree rooted at plus with children 2 and 3 yields 2, then 3, then plus.",
-        "explanation": "Children are processed before their parent, which suits deleting a tree or evaluating an expression."
+        "correctAnswer": "The stack underflows",
+        "explanation": "Popping with S.top = 0 is an underflow error. Overflow is pushing onto a full stack."
       },
       {
-        "question": "Which situation illustrates Load factor?",
+        "question": "What is the worst-case time to search an unsorted linked list of n elements for a key?",
         "options": [
-          "One append copies every item in a doubling array, yet across a long series of appends the average cost per append stays constant.",
-          "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows.",
-          "Prerequisite links from A to B, B to C, and C back to A loop, so those courses cannot be ordered.",
-          "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit."
+          "Θ(lg n)",
+          "Θ(1)",
+          "Θ(n lg n)",
+          "Θ(n)"
         ],
-        "correctAnswer": "A table with 8 slots and 6 keys has a ratio of 0.75, a common point at which the table grows.",
-        "explanation": "A high ratio means more collisions, so tables often resize after the ratio passes a threshold."
+        "correctAnswer": "Θ(n)",
+        "explanation": "The search may have to visit every node."
       },
       {
-        "question": "Which situation illustrates Amortized analysis?",
+        "question": "Given a pointer to node x in a doubly linked list, how long does deleting x take?",
         "options": [
-          "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total.",
-          "One append copies every item in a doubling array, yet across a long series of appends the average cost per append stays constant.",
-          "Prerequisite links from A to B, B to C, and C back to A loop, so those courses cannot be ordered.",
-          "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit."
+          "Θ(n)",
+          "Θ(1)",
+          "Θ(lg n)",
+          "Θ(n²)"
         ],
-        "correctAnswer": "One append copies every item in a doubling array, yet across a long series of appends the average cost per append stays constant.",
-        "explanation": "A costly resize can be charged across the many cheap insertions that filled the previous capacity."
+        "correctAnswer": "Θ(1)",
+        "explanation": "Only the neighbours' next and prev pointers need updating. Finding x by key would cost Θ(n)."
       },
       {
-        "question": "Which situation illustrates Backtracking?",
+        "question": "Why is deleting a given node x harder in a singly linked list than in a doubly linked one?",
         "options": [
-          "Prerequisite links from A to B, B to C, and C back to A loop, so those courses cannot be ordered.",
-          "Thirty exam scores sit in one block so the twelfth score is reached directly by its index.",
-          "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit.",
-          "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total."
+          "The head pointer must be rebuilt after every single deletion",
+          "The predecessor of x must be found by walking from the head",
+          "The successor of x cannot be reached from x without a search",
+          "The list must be sorted again after the node has been removed"
         ],
-        "correctAnswer": "A puzzle solver places a digit, finds the row illegal, removes that digit, and tries the next digit.",
-        "explanation": "The latest choice is undone and the next alternative is tried, so failed branches are not kept."
+        "correctAnswer": "The predecessor of x must be found by walking from the head",
+        "explanation": "The predecessor's next pointer must change, and a singly linked node stores no link back to it."
       },
       {
-        "question": "Which situation illustrates Cycle?",
+        "question": "What is the main purpose of a sentinel in a linked list?",
         "options": [
-          "A growable vector doubles from 8 slots to 16 when the ninth item is appended.",
-          "Thirty exam scores sit in one block so the twelfth score is reached directly by its index.",
-          "Prerequisite links from A to B, B to C, and C back to A loop, so those courses cannot be ordered.",
-          "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total."
+          "To keep the keys sorted automatically after each new insertion",
+          "To simplify code by removing special cases at the list's ends",
+          "To save memory when the program has many very short lists",
+          "To reduce the worst-case search time from linear to logarithmic"
         ],
-        "correctAnswer": "Prerequisite links from A to B, B to C, and C back to A loop, so those courses cannot be ordered.",
-        "explanation": "A directed cycle means no topological order exists, and a cycle means a connected graph is not a tree."
+        "correctAnswer": "To simplify code by removing special cases at the list's ends",
+        "explanation": "The dummy node removes boundary tests. It may improve constants but not asymptotic time, and it uses extra space."
       },
       {
-        "question": "Which situation illustrates Shortest path?",
+        "question": "When objects are stored in parallel arrays key, next and prev, what is a \"pointer\" to an object?",
         "options": [
-          "A growable vector doubles from 8 slots to 16 when the ninth item is appended.",
-          "Each song record stores a title and a link to the following song, with no link backward.",
-          "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total.",
-          "Thirty exam scores sit in one block so the twelfth score is reached directly by its index."
+          "A memory size",
+          "A key value",
+          "An array index",
+          "A list length"
         ],
-        "correctAnswer": "Among several campus routes from the library to the lab, the route whose times add to 6 minutes is the smallest total.",
-        "explanation": "Unweighted graphs can use breadth-first search, while nonnegative weights call for Dijkstra's algorithm."
+        "correctAnswer": "An array index",
+        "explanation": "The same index in all three arrays refers to the fields of one object."
+      },
+      {
+        "question": "How does the array-based free list usually hand out and take back objects?",
+        "options": [
+          "By random choice among all positions that are not in use",
+          "By key order: the free object with the smallest key is used",
+          "Like a stack: the last object freed is the next one allocated",
+          "Like a queue: the object freed longest ago is allocated first"
+        ],
+        "correctAnswer": "Like a stack: the last object freed is the next one allocated",
+        "explanation": "The free objects form a singly linked list used only at its head, so both operations take O(1)."
+      },
+      {
+        "question": "In the left-child, right-sibling representation, which two tree pointers does each node keep besides its parent?",
+        "options": [
+          "Its leftmost child and its next sibling to the right",
+          "Its leftmost child and its rightmost child",
+          "Its previous sibling and its next sibling",
+          "Its rightmost sibling and its first grandchild"
+        ],
+        "correctAnswer": "Its leftmost child and its next sibling to the right",
+        "explanation": "This handles any number of children with a fixed number of pointers per node."
+      },
+      {
+        "question": "A node has 4 children in a left-child, right-sibling tree. How many pointer steps from the node reach the 4th child?",
+        "options": [
+          "8",
+          "3",
+          "1",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "One step goes to the leftmost child, then three right-sibling steps follow."
+      },
+      {
+        "question": "A program must reverse the order of a word's letters. Which structure does this most naturally?",
+        "options": [
+          "A hash table",
+          "A stack",
+          "A sorted list",
+          "A queue"
+        ],
+        "correctAnswer": "A stack",
+        "explanation": "Pushing all letters and then popping them returns them last-in, first-out."
       }
     ],
     "11": [
       {
-        "question": "A program must read the twelfth daily temperature with a constant-time index into contiguous memory. Which structure fits?",
+        "question": "When is a direct-address table a good choice?",
         "options": [
-          "A hash table",
-          "A graph",
-          "A linked list",
-          "An array"
+          "When keys are long character strings of very different lengths",
+          "When many elements in the set are expected to share the same key",
+          "When the universe of keys is small enough to give each key its own slot",
+          "When the universe of keys is huge but only a few of them are ever stored"
         ],
-        "correctAnswer": "An array",
-        "explanation": "An array stores the temperatures contiguously, so index 11 locates the twelfth value directly."
+        "correctAnswer": "When the universe of keys is small enough to give each key its own slot",
+        "explanation": "Each possible key needs one slot, so the table size equals the universe size. Operations then take O(1)."
       },
       {
-        "question": "A list backed by an array is full, and the next append allocates a bigger block and copies the old items. What is that list?",
+        "question": "What is a collision in a hash table?",
         "options": [
-          "A singly linked list",
-          "A binary heap",
-          "A dynamic array",
-          "A fixed-size array"
+          "Two different slots hold equal keys",
+          "Two different keys hash to the same slot",
+          "One key hashes to two different slots",
+          "A key hashes outside the table bounds"
         ],
-        "correctAnswer": "A dynamic array",
-        "explanation": "Growing by allocating and copying is how a dynamic array increases its capacity."
+        "correctAnswer": "Two different keys hash to the same slot",
+        "explanation": "Collisions are unavoidable when there are more possible keys than slots."
       },
       {
-        "question": "Each song node stores a title and a pointer only to the next song. Which list is that?",
+        "question": "Using chaining with h(k) = k mod 9, how long is the longest list after inserting 10, 19, 28 and 12?",
         "options": [
-          "A singly linked list",
-          "A binary tree",
-          "A doubly linked list",
-          "An array"
+          "2",
+          "3",
+          "4",
+          "1"
         ],
-        "correctAnswer": "A singly linked list",
-        "explanation": "A single forward link per node is the shape of a singly linked list."
+        "correctAnswer": "3",
+        "explanation": "10, 19 and 28 all hash to slot 1, while 12 hashes to slot 3."
       },
       {
-        "question": "A known node must be removed by relinking both of its neighbors, using a pointer to the previous node. Which list supports that?",
+        "question": "A chained hash table has 40 slots and stores 120 elements. What is its load factor?",
         "options": [
-          "A stack",
-          "A singly linked list",
-          "A doubly linked list",
-          "A hash table"
+          "40",
+          "160",
+          "1/3",
+          "3"
         ],
-        "correctAnswer": "A doubly linked list",
-        "explanation": "The previous pointer lets the neighbors be relinked without scanning from the head."
+        "correctAnswer": "3",
+        "explanation": "The load factor is α = n/m = 120/40, the average chain length."
       },
       {
-        "question": "An undo feature must reverse the most recent edit before older edits. Which structure matches that order?",
+        "question": "Under simple uniform hashing with chaining, what is the average time of an unsuccessful search?",
         "options": [
-          "A binary heap",
-          "A stack",
-          "A queue",
-          "A hash table"
+          "Θ(α²)",
+          "Θ(lg α)",
+          "Θ(m + α)",
+          "Θ(1 + α)"
         ],
-        "correctAnswer": "A stack",
-        "explanation": "Undo pops the latest edit first, which is last-in, first-out behavior."
+        "correctAnswer": "Θ(1 + α)",
+        "explanation": "It costs O(1) to compute the hash and then examines a whole list of expected length α."
       },
       {
-        "question": "People who reach a help desk first should be served first. Which structure models that line?",
+        "question": "With the division method h(k) = k mod m, which value of m is usually a good choice?",
         "options": [
-          "A queue",
-          "A stack",
-          "A binary search tree",
-          "A hash set"
+          "A prime not too close to an exact power of 2",
+          "A power of 10 close to the expected table size",
+          "An even number equal to the largest key value",
+          "A power of 2 close to the expected table size"
         ],
-        "correctAnswer": "A queue",
-        "explanation": "Serving the earliest arrival first is first-in, first-out removal from a queue."
+        "correctAnswer": "A prime not too close to an exact power of 2",
+        "explanation": "With m = 2^p only the lowest p bits of k matter. A suitable prime uses the key better."
       },
       {
-        "question": "A fixed array buffer should reuse freed slots at the front without sliding every remaining element. Which queue layout does that?",
+        "question": "In the multiplication method, what is done with the product k·A, where 0 < A < 1?",
         "options": [
-          "A stack",
-          "A linear queue that never wraps",
-          "A linked binary tree",
-          "A circular queue"
+          "Its integer part is multiplied by m and then truncated",
+          "Its fractional part is multiplied by m and rounded down",
+          "Its fractional part is divided by m and rounded down",
+          "Its integer part is taken modulo m and rounded upward"
         ],
-        "correctAnswer": "A circular queue",
-        "explanation": "Front and rear wrap to the start of the array, so freed slots are reused in place."
+        "correctAnswer": "Its fractional part is multiplied by m and rounded down",
+        "explanation": "h(k) = floor(m(kA mod 1)). The choice of m is then not critical, and a power of 2 is convenient."
       },
       {
-        "question": "A scheduler must add urgent jobs at the front of a line and ordinary jobs at the rear. Which structure allows both ends?",
+        "question": "What property defines a universal collection of hash functions into m slots?",
         "options": [
-          "A binary heap",
-          "A stack",
-          "A singly linked stack",
-          "A deque"
+          "Every member function spreads any fixed set of keys with no collisions at all",
+          "Every member function maps consecutive keys into consecutive table slots",
+          "For distinct keys, a random member collides them with probability at most 1/m",
+          "For distinct keys, a random member collides them with probability exactly zero"
         ],
-        "correctAnswer": "A deque",
-        "explanation": "A deque supports insertion at either end, so urgent and ordinary jobs can enter at different ends."
+        "correctAnswer": "For distinct keys, a random member collides them with probability at most 1/m",
+        "explanation": "The guarantee is over the random choice of function, so no fixed set of keys is bad for all choices."
       },
       {
-        "question": "An expression node stores an operator and at most one left operand and one right operand. What kind of tree is that?",
+        "question": "Using linear probing with h'(k) = k mod 11, the keys 22, 33, 14 and 44 are inserted in that order into an empty table T[0..10]. Where does 44 go?",
         "options": [
-          "A hash table",
-          "A general tree",
-          "A binary tree",
-          "A directed graph"
+          "Slot 1",
+          "Slot 4",
+          "Slot 0",
+          "Slot 2"
         ],
-        "correctAnswer": "A binary tree",
-        "explanation": "A node with at most two children is a binary-tree node."
+        "correctAnswer": "Slot 2",
+        "explanation": "22 takes slot 0, 33 moves to slot 1 and 14 takes slot 3. So 44 probes 0, 1 and then 2."
       },
       {
-        "question": "Keys must be found by going left for a smaller key and right for a larger key, starting at the root. Which tree is organized that way?",
+        "question": "Double hashing uses h(k, i) = (h1(k) + i·h2(k)) mod 11, with h1(k) = k mod 11 and h2(k) = 1 + (k mod 10). What is the second slot probed (i = 1) for k = 27?",
         "options": [
-          "A breadth-first tree",
-          "A binary search tree",
-          "An unordered linked list",
-          "A binary heap"
+          "Slot 2",
+          "Slot 5",
+          "Slot 8",
+          "Slot 6"
         ],
-        "correctAnswer": "A binary search tree",
-        "explanation": "Left-smaller and right-larger ordering is the search property of a binary search tree."
+        "correctAnswer": "Slot 2",
+        "explanation": "h1 = 5 and h2 = 1 + 7 = 8, so the second probe is (5 + 8) mod 11 = 2."
+      },
+      {
+        "question": "What is primary clustering?",
+        "options": [
+          "Keys with equal first probes share a sequence under double hashing",
+          "Long runs of occupied slots build up and grow under linear probing",
+          "Long linked lists build up in a few slots when chaining is used",
+          "Deleted markers fill the whole table under quadratic probing"
+        ],
+        "correctAnswer": "Long runs of occupied slots build up and grow under linear probing",
+        "explanation": "A run of length i gets the next insertion with probability (i + 1)/m, so long runs tend to grow longer."
+      },
+      {
+        "question": "Under uniform hashing, what bounds the expected probes in an unsuccessful open-addressing search when α = 0.75?",
+        "options": [
+          "1.75",
+          "2",
+          "75",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The bound is 1/(1 − α) = 1/0.25 = 4."
+      },
+      {
+        "question": "Why can deleting from an open-addressing table not simply set the slot to NIL?",
+        "options": [
+          "A later search could stop there and miss keys placed beyond that slot",
+          "The hash function would have to be changed for all the remaining keys",
+          "The load factor would then become larger than one after the deletion",
+          "A NIL slot can never be used again by any later insertion into the table"
+        ],
+        "correctAnswer": "A later search could stop there and miss keys placed beyond that slot",
+        "explanation": "A special DELETED value keeps probe sequences unbroken, while insertion may reuse such slots."
+      },
+      {
+        "question": "In perfect hashing, how large is the second-level table for a slot that received nj keys?",
+        "options": [
+          "nj·lg nj",
+          "nj",
+          "nj²",
+          "2·nj"
+        ],
+        "correctAnswer": "nj²",
+        "explanation": "Quadratic size lets a randomly chosen universal hash function avoid collisions with good probability."
+      },
+      {
+        "question": "Which hashing scheme gives O(1) worst-case search for a set of keys that never changes?",
+        "options": [
+          "Linear probing",
+          "Double hashing",
+          "Perfect hashing",
+          "Simple chaining"
+        ],
+        "correctAnswer": "Perfect hashing",
+        "explanation": "Two levels of universal hashing, with no collisions at the second level, give constant worst-case search."
       }
     ],
     "12": [
       {
-        "question": "Insertions arrive already sorted, but the search tree must rotate to keep the two subtree heights within one. Which tree does that?",
+        "question": "Which statement is the binary-search-tree property for a node x?",
         "options": [
-          "An unbalanced binary search tree",
-          "An AVL tree",
-          "A linked list",
-          "A binary heap"
+          "Only the two children of x must be in order, not the deeper keys below them",
+          "Keys in x's left subtree are ≥ x.key and keys in its right subtree are ≤ x.key",
+          "The key of x is ≥ the keys of both of its children, whatever their sides are",
+          "Keys in x's left subtree are ≤ x.key and keys in its right subtree are ≥ x.key"
         ],
-        "correctAnswer": "An AVL tree",
-        "explanation": "AVL trees restore a height difference of at most one with rotations after each update."
+        "correctAnswer": "Keys in x's left subtree are ≤ x.key and keys in its right subtree are ≥ x.key",
+        "explanation": "The property applies to whole subtrees, not just to immediate children."
       },
       {
-        "question": "Priorities occupy a complete binary tree in which each parent is ordered against its children and the extreme value is at the root. What is that tree?",
+        "question": "Keys 50, 30, 70, 20, 40, 60, 80, 65 are inserted in that order into an empty BST. What is the preorder walk?",
         "options": [
-          "A binary search tree",
-          "A hash table",
-          "A singly linked list",
-          "A heap"
+          "20, 40, 30, 65, 60, 80, 70, 50",
+          "50, 30, 20, 40, 70, 60, 65, 80",
+          "50, 30, 70, 20, 40, 60, 80, 65",
+          "20, 30, 40, 50, 60, 65, 70, 80"
         ],
-        "correctAnswer": "A heap",
-        "explanation": "A complete tree with the parent-child order, and the extreme at the root, is a heap."
+        "correctAnswer": "50, 30, 20, 40, 70, 60, 65, 80",
+        "explanation": "Preorder visits a node, then its left subtree, then its right subtree."
       },
       {
-        "question": "A scheduler must repeatedly remove the job with the smallest remaining time from a complete tree. Which heap fits?",
+        "question": "Which walk of a binary search tree prints the keys in sorted order?",
         "options": [
-          "A binary search tree",
-          "A FIFO queue",
-          "A min-heap",
-          "A max-heap"
+          "Inorder",
+          "Level by level",
+          "Preorder",
+          "Postorder"
         ],
-        "correctAnswer": "A min-heap",
-        "explanation": "A min-heap keeps the smallest remaining time at the root for the next removal."
+        "correctAnswer": "Inorder",
+        "explanation": "An inorder walk prints the left subtree, then the node, then the right subtree."
       },
       {
-        "question": "Patients should be treated by urgency, so the next removal is the most urgent case rather than the earliest arrival. Which abstract structure is that?",
+        "question": "How long does an inorder walk of an n-node binary search tree take?",
         "options": [
-          "A FIFO queue",
-          "A priority queue",
-          "A hash set",
-          "A stack"
+          "Θ(n²)",
+          "Θ(n lg n)",
+          "Θ(lg n)",
+          "Θ(n)"
         ],
-        "correctAnswer": "A priority queue",
-        "explanation": "Removal follows priority rather than arrival time, which is a priority queue."
+        "correctAnswer": "Θ(n)",
+        "explanation": "Each node is handled a constant number of times."
       },
       {
-        "question": "A compiler must find a variable's type from its name in expected constant time. Which structure fits?",
+        "question": "Keys 50, 30, 70, 20, 40, 60, 80, 65 are inserted in order into an empty BST. Which nodes does a search for 65 visit?",
         "options": [
-          "A queue",
-          "An unsorted array",
-          "A hash table",
-          "A stack"
+          "50, 60, 65",
+          "50, 70, 60, 65",
+          "50, 70, 80, 65",
+          "50, 30, 60, 65"
         ],
-        "correctAnswer": "A hash table",
-        "explanation": "Hashing the name selects a slot, giving expected constant-time lookup."
+        "correctAnswer": "50, 70, 60, 65",
+        "explanation": "65 > 50 goes right, 65 < 70 goes left, and 65 > 60 goes right."
       },
       {
-        "question": "Two different usernames compute the same index in a table of 16 slots. What is that event called?",
+        "question": "Where is the minimum key of a nonempty binary search tree?",
         "options": [
-          "An overflow of the array bounds",
-          "A collision",
-          "A rotation",
-          "A cycle"
+          "At the node reached by following left children from the root",
+          "At the left child of the root, if the root has one",
+          "At the leaf that lies deepest in the whole tree",
+          "At the node reached by following right children from the root"
         ],
-        "correctAnswer": "A collision",
-        "explanation": "Unequal keys that hash to one slot have collided."
+        "correctAnswer": "At the node reached by following left children from the root",
+        "explanation": "Follow left pointers until one is NIL. That node need not be a leaf or the deepest node."
       },
       {
-        "question": "Keys that hash to the same index should hang in a linked list from that bucket. Which collision method is that?",
+        "question": "Node x has a nonempty right subtree. What is the successor of x?",
         "options": [
-          "Separate chaining",
-          "Double hashing",
-          "Linear probing",
-          "Quadratic probing"
+          "The minimum of x's right subtree",
+          "The parent of x in every case",
+          "The maximum of x's left subtree",
+          "The maximum of x's right subtree"
         ],
-        "correctAnswer": "Separate chaining",
-        "explanation": "A linked list at the bucket is separate chaining."
+        "correctAnswer": "The minimum of x's right subtree",
+        "explanation": "The successor is the smallest key larger than x.key, which is the leftmost node of the right subtree."
       },
       {
-        "question": "A hash table has no per-bucket lists, and a key that hits a full slot tries later slots in the array. Which collision family is that?",
+        "question": "Node x has no right subtree but has a successor y. Which node is y?",
         "options": [
-          "Separate chaining",
-          "Extendible hashing",
-          "A binary search tree of keys",
-          "Open addressing"
+          "The lowest ancestor of x whose right child is also an ancestor of x",
+          "The left child of x, or the sibling of x if x has no left child",
+          "The highest ancestor of x, which is always the root of the tree",
+          "The lowest ancestor of x whose left child is also an ancestor of x"
         ],
-        "correctAnswer": "Open addressing",
-        "explanation": "Probing other array slots for an empty place is open addressing."
+        "correctAnswer": "The lowest ancestor of x whose left child is also an ancestor of x",
+        "explanation": "Go up until you move from a left child to its parent. Here every node counts as its own ancestor."
       },
       {
-        "question": "Buildings and the walkways between them must be modeled, including routes that loop. Which structure allows those cycles?",
+        "question": "Where does TREE-INSERT place a new key?",
         "options": [
-          "A graph",
-          "A queue",
-          "A binary tree",
-          "A stack"
+          "Between the root and whichever child is smaller",
+          "At the root, pushing the old tree down as a child",
+          "In the first node from the root that has one child",
+          "In place of a NIL child, so the new node is a leaf"
         ],
-        "correctAnswer": "A graph",
-        "explanation": "A graph can contain cycles, which a tree by definition cannot."
+        "correctAnswer": "In place of a NIL child, so the new node is a leaf",
+        "explanation": "It walks down from the root comparing keys until it finds an empty position."
       },
       {
-        "question": "A social network is sparse, and each person should store only the people they are linked to. Which representation fits?",
+        "question": "A BST has root 40; 40 has children 20 and 60; 20 has children 10 and 30; 60 has children 50 and 70; 50 has children 45 and 55. TREE-DELETE removes 40. What is the new root?",
         "options": [
-          "An adjacency list",
-          "An adjacency matrix",
-          "A distance matrix of all pairs",
-          "An incidence matrix"
+          "60",
+          "30",
+          "45",
+          "50"
         ],
-        "correctAnswer": "An adjacency list",
-        "explanation": "Each vertex's list holds only its existing edges, which is an adjacency list."
+        "correctAnswer": "45",
+        "explanation": "With two children, the node is replaced by its successor, the minimum of the right subtree, which is 45."
+      },
+      {
+        "question": "A node z to be deleted has two children, and its successor y is z's right child. What does TREE-DELETE do?",
+        "options": [
+          "Swaps the two children of z and then removes z",
+          "Puts z's left child in z's place and drops subtree y",
+          "Puts y in z's place and gives y the left subtree of z",
+          "Removes y first and then deletes z as a leaf node"
+        ],
+        "correctAnswer": "Puts y in z's place and gives y the left subtree of z",
+        "explanation": "y has no left child, so it can take over z's position directly, keeping its own right subtree."
+      },
+      {
+        "question": "What does the procedure TRANSPLANT(T, u, v) do?",
+        "options": [
+          "It merges the subtrees of u and v into one balanced tree",
+          "It replaces the subtree rooted at u with the subtree rooted at v",
+          "It exchanges only the keys stored in the two nodes u and v",
+          "It rotates node u so that node v becomes the parent of u"
+        ],
+        "correctAnswer": "It replaces the subtree rooted at u with the subtree rooted at v",
+        "explanation": "It updates u's parent to point to v and sets v's parent. It does not move children between u and v."
+      },
+      {
+        "question": "What is the largest possible height (in edges) of a binary search tree with n nodes?",
+        "options": [
+          "lg n",
+          "n − 1",
+          "n²",
+          "n/2"
+        ],
+        "correctAnswer": "n − 1",
+        "explanation": "Inserting keys in sorted order produces a single chain."
+      },
+      {
+        "question": "What is the tightest bound on the expected height of a BST built by inserting n distinct keys in uniformly random order?",
+        "options": [
+          "O(n)",
+          "O(√n)",
+          "O(lg n)",
+          "O(1)"
+        ],
+        "correctAnswer": "O(lg n)",
+        "explanation": "A randomly built tree is balanced enough on average that its expected height is logarithmic."
+      },
+      {
+        "question": "What is the tightest worst-case time bound for search, insert and delete in a BST of height h?",
+        "options": [
+          "O(h)",
+          "O(1)",
+          "O(h²)",
+          "O(h lg h)"
+        ],
+        "correctAnswer": "O(h)",
+        "explanation": "Each operation follows a simple path down or up the tree."
       }
     ],
     "13": [
       {
-        "question": "A dense road network needs a constant-time test for whether one specific pair of cities has a road. Which representation fits?",
+        "question": "Which rule is one of the red-black properties?",
         "options": [
-          "An adjacency list",
-          "An adjacency matrix",
-          "A parent array",
-          "An edge stack"
+          "Both children of a red node are black",
+          "The two children of a node differ in color",
+          "A red node must have two red children",
+          "Both children of a black node are red"
         ],
-        "correctAnswer": "An adjacency matrix",
-        "explanation": "One matrix cell answers whether that pair of cities is connected."
+        "correctAnswer": "Both children of a red node are black",
+        "explanation": "Red nodes cannot have red children. A black node may have children of either color."
       },
       {
-        "question": "A maze solver must visit rooms in order of fewest corridors from the entrance, using a queue. Which traversal is that?",
+        "question": "What is the black-height bh(x) of a node x?",
         "options": [
-          "Dijkstra's algorithm",
-          "Depth-first search",
-          "Breadth-first search",
-          "Pre-order traversal"
+          "Black nodes on a path from the root down to x, including both ends",
+          "Edges on the longest path from x down to any leaf of its subtree",
+          "Black nodes on a path from x down to a leaf, not counting x itself",
+          "Total black nodes in the whole subtree that has x as its root"
         ],
-        "correctAnswer": "Breadth-first search",
-        "explanation": "A queue visits vertices level by level, which is breadth-first search on an unweighted maze."
+        "correctAnswer": "Black nodes on a path from x down to a leaf, not counting x itself",
+        "explanation": "By property 5 this count is the same on every downward path from x. The NIL leaf is counted."
       },
       {
-        "question": "A maze solver follows one path to a dead end and then backtracks, using recursion. Which traversal is that?",
+        "question": "Which is the tightest standard upper bound on the height of a red-black tree with n internal nodes?",
         "options": [
-          "Dijkstra's algorithm",
-          "Level-order traversal",
-          "Depth-first search",
-          "Breadth-first search"
+          "4 lg(n + 1)",
+          "n/2 + 1",
+          "lg(n + 1)",
+          "2 lg(n + 1)"
         ],
-        "correctAnswer": "Depth-first search",
-        "explanation": "Going as far as possible and then backtracking is depth-first search."
+        "correctAnswer": "2 lg(n + 1)",
+        "explanation": "At least half the nodes on any root-to-leaf path are black, which leads to h ≤ 2 lg(n + 1)."
       },
       {
-        "question": "Road times are nonnegative, and an app needs the shortest time from campus to every other junction. Which algorithm fits?",
+        "question": "What is the smallest number of internal nodes a red-black subtree of black-height 3 can have?",
         "options": [
-          "Dijkstra's algorithm",
-          "Depth-first search",
-          "Heap sort",
-          "Breadth-first search"
+          "3",
+          "15",
+          "7",
+          "8"
         ],
-        "correctAnswer": "Dijkstra's algorithm",
-        "explanation": "Dijkstra's algorithm computes single-source shortest paths when weights are nonnegative."
+        "correctAnswer": "7",
+        "explanation": "A subtree rooted at x has at least 2^bh(x) − 1 internal nodes, here 2³ − 1."
       },
       {
-        "question": "Courses have prerequisite edges and no cycle. An ordering must place each prerequisite earlier than the course that needs it. What is that ordering?",
+        "question": "Compare the longest and shortest simple paths from a red-black node down to a descendant leaf. What holds?",
         "options": [
-          "A breadth-first layering",
-          "A topological sort",
-          "A minimum spanning tree",
-          "A shortest-path tree"
+          "The longest is at most the square of the shortest",
+          "The longest is at most one more than the shortest",
+          "The two paths always have the same number of edges",
+          "The longest is at most twice the shortest"
         ],
-        "correctAnswer": "A topological sort",
-        "explanation": "An order that respects every prerequisite edge is a topological sort of the course graph."
+        "correctAnswer": "The longest is at most twice the shortest",
+        "explanation": "Both have the same number of black nodes, and red nodes can at most double a path's length."
       },
       {
-        "question": "A campus must connect every building with cable of minimum total cost and with no redundant loop. What should be computed?",
+        "question": "What does a left rotation on node x do, where y is x's right child?",
         "options": [
-          "A shortest path from one building",
-          "A minimum spanning tree",
-          "A Hamiltonian cycle",
-          "A topological order"
+          "y takes x's place, x becomes y's right child, and y's old right subtree moves under x",
+          "y takes x's place, x becomes y's left child, and y's old left subtree moves under x",
+          "x and y exchange their keys and colors while all the child pointers stay unchanged",
+          "x takes y's place, y becomes x's left child, and x's old left subtree moves under y"
         ],
-        "correctAnswer": "A minimum spanning tree",
-        "explanation": "A minimum spanning tree connects all buildings at the least total cable cost without cycles."
+        "correctAnswer": "y takes x's place, x becomes y's left child, and y's old left subtree moves under x",
+        "explanation": "The former left subtree of y becomes x's right subtree, which keeps the BST order."
       },
       {
-        "question": "A lecturer ignores constant factors and says one pass over n items grows linearly. Which notation records that upper bound?",
+        "question": "What is the running time of a single rotation?",
         "options": [
-          "Big-Omega",
-          "Big-O",
-          "Big-Theta",
-          "A raw cycle count"
+          "Θ(lg n)",
+          "Θ(n)",
+          "Θ(n lg n)",
+          "Θ(1)"
         ],
-        "correctAnswer": "Big-O",
-        "explanation": "Big-O states an upper bound such as linear growth, dropping constants and lower-order terms."
+        "correctAnswer": "Θ(1)",
+        "explanation": "Only a constant number of pointers change."
       },
       {
-        "question": "Two sorting programs are compared by how their comparison counts grow with n, not by one laptop's timer. What is being compared?",
+        "question": "What color does RB-INSERT give the newly inserted node before the fixup?",
         "options": [
-          "Time complexity",
-          "Space complexity",
-          "Stability",
-          "Cache-line size"
+          "The opposite of the root's color",
+          "Red",
+          "Black",
+          "The color of its parent"
         ],
-        "correctAnswer": "Time complexity",
-        "explanation": "Growth in the number of comparisons is time complexity."
+        "correctAnswer": "Red",
+        "explanation": "A red node does not change any black-height, so at most property 2 or property 4 can be violated."
       },
       {
-        "question": "An algorithm allocates a second array as large as its input, and that extra memory grows with n. What is that growth called?",
+        "question": "In RB-INSERT-FIXUP, z and its parent are red and z's uncle is also red. What is done?",
         "options": [
-          "Stability",
-          "Load factor",
-          "Time complexity",
-          "Space complexity"
+          "Color parent and uncle black, grandparent red, and continue from the grandparent",
+          "Color the parent red and the uncle black, then rotate once at the parent and stop",
+          "Delete z, rotate at the root, and then insert the same key again as a black node",
+          "Color the grandparent black and z black, then rotate twice around the uncle node"
         ],
-        "correctAnswer": "Space complexity",
-        "explanation": "Growth of auxiliary memory with n is space complexity."
+        "correctAnswer": "Color parent and uncle black, grandparent red, and continue from the grandparent",
+        "explanation": "This recoloring keeps black-heights and moves the possible violation two levels up, with no rotation."
       },
       {
-        "question": "A student sorts a list only by swapping neighbors that are out of order, pass after pass. Which sort is that?",
+        "question": "Keys 10, 20, 30, 40 are inserted into an empty red-black tree. Which nodes are red at the end?",
         "options": [
-          "Bubble sort",
-          "Merge sort",
-          "Quick sort",
-          "Heap sort"
+          "20 and 40",
+          "10 and 30",
+          "Only 40",
+          "30 and 40"
         ],
-        "correctAnswer": "Bubble sort",
-        "explanation": "Swapping out-of-order neighbors on each pass is bubble sort."
+        "correctAnswer": "Only 40",
+        "explanation": "After 10, 20, 30 the root is 20 with red children. Inserting 40 recolors 10 and 30 black, and 40 stays red."
+      },
+      {
+        "question": "Keys 10, 5, 1 are inserted into an empty red-black tree. What is the resulting tree?",
+        "options": [
+          "Root 1 black, with red children 5 and 10",
+          "Root 5 red, with black children 1 and 10",
+          "Root 10 black, with 5 red and 1 black below it",
+          "Root 5 black, with red children 1 and 10"
+        ],
+        "correctAnswer": "Root 5 black, with red children 1 and 10",
+        "explanation": "Inserting 1 creates a red-red pair in a straight line with a black (NIL) uncle: recolor and rotate right at 10."
+      },
+      {
+        "question": "What is the maximum number of rotations performed by one RB-INSERT on an n-node tree?",
+        "options": [
+          "1",
+          "2",
+          "lg n",
+          "n"
+        ],
+        "correctAnswer": "2",
+        "explanation": "Recoloring may repeat up the tree, but once a rotation case is entered the loop ends after at most two rotations."
+      },
+      {
+        "question": "When does RB-DELETE need to call the fixup procedure?",
+        "options": [
+          "When the node removed or moved was originally black",
+          "When the node removed or moved was originally red",
+          "When the deleted key was smaller than the root key",
+          "When the tree has an odd number of internal nodes"
+        ],
+        "correctAnswer": "When the node removed or moved was originally black",
+        "explanation": "Removing a black node can leave a path with one black node too few."
+      },
+      {
+        "question": "In RB-DELETE-FIXUP, x's sibling w is black and both of w's children are black. What is done?",
+        "options": [
+          "Color x red and move down into w's left subtree",
+          "Color w red and move the extra black up to x's parent",
+          "Color w's children red and stop at once",
+          "Color w black and rotate twice at x's parent"
+        ],
+        "correctAnswer": "Color w red and move the extra black up to x's parent",
+        "explanation": "This removes one black from both x's and w's sides. It is the only case that can repeat up the tree."
+      },
+      {
+        "question": "Why does the implementation use one sentinel T.nil for all the NIL leaves?",
+        "options": [
+          "To make each search finish in constant time",
+          "To store the number of keys that are in the tree",
+          "To treat a NIL child like a node and save space",
+          "To let red nodes have red children safely"
+        ],
+        "correctAnswer": "To treat a NIL child like a node and save space",
+        "explanation": "A single black sentinel simplifies boundary cases without a separate NIL object for every leaf."
       }
     ],
     "14": [
       {
-        "question": "Each pass finds the smallest not-yet-placed element and swaps it into the next fixed position. Which sort is that?",
+        "question": "What extra attribute does an order-statistic tree store in each node x?",
         "options": [
-          "Quick sort",
-          "Insertion sort",
-          "Selection sort",
-          "Bubble sort"
+          "The number of internal nodes in the subtree rooted at x",
+          "The sum of all keys that lie in the subtree rooted at x",
+          "The number of nodes on the path from the root down to x",
+          "The rank of x among all the keys stored in the whole tree"
         ],
-        "correctAnswer": "Selection sort",
-        "explanation": "Selecting the minimum of the unsorted suffix and placing it next is selection sort."
+        "correctAnswer": "The number of internal nodes in the subtree rooted at x",
+        "explanation": "x.size = x.left.size + x.right.size + 1, with the sentinel having size 0."
       },
       {
-        "question": "A hand of cards is kept in order by sliding each newly drawn card into place among the cards already held. Which sort matches that?",
+        "question": "In an order-statistic tree, x.left.size = 7 and x.right.size = 4. What is x.size?",
         "options": [
-          "Selection sort",
-          "Merge sort",
-          "Heap sort",
-          "Insertion sort"
+          "29",
+          "12",
+          "8",
+          "11"
         ],
-        "correctAnswer": "Insertion sort",
-        "explanation": "Inserting the next item into a sorted prefix is insertion sort."
+        "correctAnswer": "12",
+        "explanation": "The size is 7 + 4 + 1, counting x itself."
       },
       {
-        "question": "An array is split until single elements remain, and sorted halves are then combined back into order. Which sort is that?",
+        "question": "A BST has root 30; 30 has children 15 and 45; 15 has children 10 and 20; 20 has children 18 and 25; 45 has children 40 and 50. Which key does OS-SELECT(root, 4) return?",
         "options": [
-          "Merge sort",
-          "Quick sort",
-          "Insertion sort",
-          "Selection sort"
+          "18",
+          "15",
+          "20",
+          "25"
         ],
-        "correctAnswer": "Merge sort",
-        "explanation": "Splitting, sorting the halves, and merging them is merge sort."
+        "correctAnswer": "20",
+        "explanation": "The keys in order are 10, 15, 18, 20, …, so the 4th smallest is 20."
       },
       {
-        "question": "A sort chooses a pivot, places smaller elements to its left and larger ones to its right, then repeats on each side. Which sort is that?",
+        "question": "OS-SELECT(x, i) finds that r = x.left.size + 1 is smaller than i. What does it do?",
         "options": [
-          "Quick sort",
-          "Heap sort",
-          "Merge sort",
-          "Bubble sort"
+          "Searches the left subtree for rank i − r",
+          "Searches the right subtree for rank i",
+          "Searches the right subtree for rank i − r",
+          "Searches the left subtree for rank i"
         ],
-        "correctAnswer": "Quick sort",
-        "explanation": "Partitioning around a pivot and recursing on both sides is quick sort."
+        "correctAnswer": "Searches the right subtree for rank i − r",
+        "explanation": "The r smallest keys of this subtree (left subtree and x) are skipped."
       },
       {
-        "question": "A sort first makes the array a max-heap, then repeatedly moves the root to the end and repairs the heap. Which sort is that?",
+        "question": "OS-RANK climbs from node y to its parent. When does it add y.p.left.size + 1 to the rank?",
         "options": [
-          "Heap sort",
-          "Insertion sort",
-          "Quick sort",
-          "Merge sort"
+          "When y is a right child",
+          "When y is a left child",
+          "When y is a red node",
+          "On every step upward"
         ],
-        "correctAnswer": "Heap sort",
-        "explanation": "Building a heap and extracting the root into the sorted suffix is heap sort."
+        "correctAnswer": "When y is a right child",
+        "explanation": "Only then do the parent and its left subtree come before y in inorder."
       },
       {
-        "question": "A sorted score array is searched by comparing with the middle element and ignoring one half each time. Which search is that?",
+        "question": "What is the tightest worst-case time bound for OS-SELECT on an order-statistic tree built on a red-black tree with n keys?",
         "options": [
-          "Hashing",
-          "Linear search",
-          "Depth-first search",
-          "Binary search"
+          "O(n lg n)",
+          "O(n)",
+          "O(1)",
+          "O(lg n)"
         ],
-        "correctAnswer": "Binary search",
-        "explanation": "Halving a sorted range at each comparison is binary search."
+        "correctAnswer": "O(lg n)",
+        "explanation": "Each step goes down one level and the height is O(lg n)."
       },
       {
-        "question": "Names are unsorted, so a lookup checks the first name, then the next, until it finds a match or finishes the sheet. Which search is that?",
+        "question": "Why is storing each node's rank in the node a poor choice for a dynamic set?",
         "options": [
-          "Binary search",
-          "Breadth-first search",
-          "Linear search",
-          "Interpolation search"
+          "Finding the i-th smallest key would then need Θ(n²) time",
+          "Rotations would then break the binary-search-tree property",
+          "Inserting a new minimum would change the rank of every node",
+          "Ranks cannot be stored as integers inside red-black nodes"
         ],
-        "correctAnswer": "Linear search",
-        "explanation": "Checking elements in order from the start is linear search."
+        "correctAnswer": "Inserting a new minimum would change the rank of every node",
+        "explanation": "Such information cannot be maintained efficiently, whereas subtree sizes change only along a path and in rotations."
       },
       {
-        "question": "A function computes n factorial by calling itself on n minus 1 until it reaches 0. What technique is that?",
+        "question": "After a rotation in an order-statistic tree, how much work is needed to repair the size attributes?",
         "options": [
-          "Dynamic programming",
-          "Iteration",
-          "Hashing",
-          "Recursion"
+          "O(n), since every node below must be recounted",
+          "O(lg n), since all of their ancestors change",
+          "O(1), since only the two rotated nodes change",
+          "None, since no subtree sizes change at all"
         ],
-        "correctAnswer": "Recursion",
-        "explanation": "The function calls itself on a smaller n until a base case, which is recursion."
+        "correctAnswer": "O(1), since only the two rotated nodes change",
+        "explanation": "The new top takes the old size, and the other node is recomputed from its children."
       },
       {
-        "question": "A problem is split into independent halves, each half is solved, and the two answers are combined. Which strategy is that?",
+        "question": "What is the usual first step when augmenting a data structure?",
         "options": [
-          "Divide and conquer",
-          "A greedy algorithm",
-          "Brute force",
-          "Dynamic programming"
+          "Measure the running time on test data",
+          "Choose an underlying data structure",
+          "Write the new query operations first",
+          "Delete the attributes that are not used"
         ],
-        "correctAnswer": "Divide and conquer",
-        "explanation": "Splitting into subproblems and combining their results is divide and conquer."
+        "correctAnswer": "Choose an underlying data structure",
+        "explanation": "Then decide the extra information, check it can be maintained, and develop the new operations."
       },
       {
-        "question": "A recursive Fibonacci routine recomputes the same smaller values many times, so each result is stored in a table. Which strategy is that?",
+        "question": "A red-black tree is augmented with attribute f. Insert and delete stay O(lg n) if x.f depends only on what?",
         "options": [
-          "Dynamic programming",
-          "A greedy algorithm",
-          "Divide and conquer",
-          "Backtracking"
+          "Information in x's parent and grandparent, including their f values",
+          "Information in all the nodes that have a smaller key than x does",
+          "Information in the root node and in the minimum node of the tree",
+          "Information in x, x.left and x.right, including their f values"
         ],
-        "correctAnswer": "Dynamic programming",
-        "explanation": "Storing and reusing overlapping Fibonacci results is dynamic programming."
-      }
-    ],
-    "15": [
-      {
-        "question": "Coin change repeatedly picks the largest coin that does not exceed the remaining amount and never takes that pick back. Which approach is that?",
-        "options": [
-          "A greedy algorithm",
-          "Dynamic programming",
-          "Exhaustive search",
-          "Divide and conquer"
-        ],
-        "correctAnswer": "A greedy algorithm",
-        "explanation": "Irrevocable locally best choices are the greedy approach."
+        "correctAnswer": "Information in x, x.left and x.right, including their f values",
+        "explanation": "A change then affects only ancestors, so updates follow one path to the root."
       },
       {
-        "question": "Students are already ordered by name, and a later sort by grade must keep Ada before Ben when their grades are equal. Which property is required?",
+        "question": "In an interval tree built on a red-black tree, what is the key of each node?",
         "options": [
-          "Stability",
-          "Randomization",
-          "In-place rearrangement",
-          "Adaptivity"
+          "The high endpoint of its interval",
+          "The low endpoint of its interval",
+          "The midpoint of its interval",
+          "The length of its interval"
         ],
-        "correctAnswer": "Stability",
-        "explanation": "Stability keeps the earlier name order of students whose grades compare equal."
+        "correctAnswer": "The low endpoint of its interval",
+        "explanation": "An inorder walk lists the intervals sorted by low endpoint."
       },
       {
-        "question": "A search tree should be printed from the smallest key to the largest by visiting left, node, then right. Which traversal is that?",
+        "question": "An interval-tree node holds [10, 14]. Its left child's max is 25 and its right child's max is 18. What is the node's max?",
         "options": [
-          "Level-order traversal",
-          "Post-order traversal",
-          "Pre-order traversal",
-          "In-order traversal"
+          "25",
+          "14",
+          "35",
+          "18"
         ],
-        "correctAnswer": "In-order traversal",
-        "explanation": "Left, node, then right visits binary-search-tree keys in sorted order."
+        "correctAnswer": "25",
+        "explanation": "x.max is the largest of x's high endpoint and the max values of its two children: max(14, 25, 18)."
       },
       {
-        "question": "An expression tree should list the operator before its operands by visiting the node first. Which traversal is that?",
+        "question": "Which closed interval does NOT overlap [5, 9]?",
         "options": [
-          "Level-order traversal",
-          "Post-order traversal",
-          "Pre-order traversal",
-          "In-order traversal"
+          "[6, 7]",
+          "[9, 11]",
+          "[1, 5]",
+          "[10, 12]"
         ],
-        "correctAnswer": "Pre-order traversal",
-        "explanation": "Visiting the node before its children lists the operator first."
+        "correctAnswer": "[10, 12]",
+        "explanation": "[10, 12] starts after 9. Closed intervals that share an endpoint do overlap."
       },
       {
-        "question": "A tree should be freed by releasing both subtrees before releasing the node itself. Which traversal order matches that?",
+        "question": "Interval tree: root [20,24] has children [9,12] and [30,36]; [9,12] has children [4,7] and [14,27]. What does INTERVAL-SEARCH return for [26,28]?",
         "options": [
-          "Post-order traversal",
-          "Level-order traversal",
-          "In-order traversal",
-          "Pre-order traversal"
+          "[30,36]",
+          "[14,27]",
+          "[20,24]",
+          "T.nil"
         ],
-        "correctAnswer": "Post-order traversal",
-        "explanation": "Post-order visits both children before the node, so subtrees can be freed first."
-      },
-      {
-        "question": "A hash table holds 6 keys in 8 slots and resizes when that ratio passes 0.75. What is the ratio called?",
-        "options": [
-          "The balance factor",
-          "The heap height",
-          "The load factor",
-          "The branching factor"
-        ],
-        "correctAnswer": "The load factor",
-        "explanation": "Keys divided by slots is the load factor that triggers resizing."
-      },
-      {
-        "question": "One append copies n items, but over a long series of appends the average cost per append stays constant. What kind of analysis shows that?",
-        "options": [
-          "Average-case analysis of random pivots",
-          "Best-case analysis",
-          "Worst-case analysis of one call",
-          "Amortized analysis"
-        ],
-        "correctAnswer": "Amortized analysis",
-        "explanation": "Averaging the rare copy across many cheap appends is amortized analysis."
-      },
-      {
-        "question": "A puzzle solver places a digit, discovers the row is illegal, removes that digit, and tries another. Which technique is that?",
-        "options": [
-          "Backtracking",
-          "Dynamic programming",
-          "Hashing",
-          "A greedy algorithm"
-        ],
-        "correctAnswer": "Backtracking",
-        "explanation": "Undoing a failing choice and trying the next one is backtracking."
-      },
-      {
-        "question": "Prerequisites say A before B, B before C, and C before A. Why can no valid course order exist?",
-        "options": [
-          "The graph has a cycle",
-          "The edges are weighted",
-          "The graph is a tree",
-          "The graph is disconnected"
-        ],
-        "correctAnswer": "The graph has a cycle",
-        "explanation": "The three prerequisite edges form a cycle, and a cycle cannot be topologically ordered."
-      },
-      {
-        "question": "Several routes connect the library to the lab, and an app must report the route whose travel times add to the smallest total. What is that route?",
-        "options": [
-          "A topological order",
-          "A shortest path",
-          "A Hamiltonian path",
-          "A minimum spanning tree"
-        ],
-        "correctAnswer": "A shortest path",
-        "explanation": "The route with the smallest total travel time between those two places is a shortest path."
+        "correctAnswer": "[14,27]",
+        "explanation": "Left max is 27 ≥ 26, so go left to [9,12]. Its left max is 7 < 26, so go right to [14,27], which overlaps."
       }
     ]
   }

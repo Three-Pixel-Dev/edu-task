@@ -20,7 +20,7 @@ import {
   TaskCard,
   type IconName,
 } from '@/components';
-import { HIDE_TRUE_FALSE, QUIZ, QUIZ_TYPES } from '@/constants/app';
+import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import {
   useActiveSession,
@@ -92,7 +92,7 @@ export function HomeScreen() {
                 Start learning
               </AppText>
               <AppText variant="heading" color="onPrimary">
-                Pick a subject and practise with 10 questions.
+                Pick a subject and practise chapter by chapter.
               </AppText>
               <Button title="Browse subjects" variant="inverse" size="md" rightIcon="arrow-right" onPress={() => router.push(routes.quizFields())} />
             </Card>
@@ -177,7 +177,7 @@ export function HomeScreen() {
                       </AppText>
                       <View style={styles.subjectMeta}>
                         {item.subjectCode ? <CodeChip code={item.subjectCode} /> : null}
-                        <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[item.quizType].label} · Level ${item.level} of ${QUIZ.levelCount}`}</AppText>
+                        <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[item.quizType].label} · ${item.status}`}</AppText>
                       </View>
                     </View>
                     <View style={styles.miniProgress}>

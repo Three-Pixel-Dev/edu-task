@@ -15,7 +15,7 @@ import {
   StatGroup,
   StatTile,
 } from '@/components';
-import { QUIZ, QUIZ_TYPES } from '@/constants/app';
+import { QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useActiveSession, useQuizHistoryFor, useQuizStats } from '@/hooks';
 import { colors, radius, spacing } from '@/theme';
@@ -48,7 +48,7 @@ export function QuizHomeScreen({ type = 'multipleChoice' }: { type?: QuizType })
           <StatGroup>
             <StatTile label={isQuiz ? 'Quizzes taken' : 'Sets taken'} value={loading ? '–' : stats.attempts} />
             <StatTile label="Average score" value={loading ? '–' : `${stats.average}%`} valueColor="primaryDark" />
-            <StatTile label="Levels done" value={loading ? '–' : stats.levelsCompleted} />
+            <StatTile label="Chapters done" value={loading ? '–' : stats.levelsCompleted} />
           </StatGroup>
 
           {active ? (
@@ -59,11 +59,11 @@ export function QuizHomeScreen({ type = 'multipleChoice' }: { type?: QuizType })
             <SectionHeader title={isQuiz ? 'Start a new quiz' : 'Start multiple choice'} />
             <AppText variant="body" color="textSecondary">
               {isQuiz
-                ? `Every quiz has ${QUIZ.questionsPerQuiz} true-or-false statements.`
-                : `Every set has ${QUIZ.questionsPerQuiz} multiple-choice questions (A–D).`}
+                ? 'True-or-false statements, chapter by chapter.'
+                : 'Multiple-choice questions (A–D), chapter by chapter.'}
             </AppText>
-            <View style={styles.steps} accessible accessibilityLabel={`Three steps: choose a field, pick a subject, select a level from 1 to ${QUIZ.levelCount}`}>
-              {['Field', 'Subject', `Level 1–${QUIZ.levelCount}`].map((label, i) => (
+            <View style={styles.steps} accessible accessibilityLabel="Three steps: choose a field, pick a subject, select a chapter">
+              {['Field', 'Subject', 'Chapter'].map((label, i) => (
                 <View key={label} style={styles.step}>
                   <View style={styles.stepNumber}>
                     <AppText variant="tiny" color="primaryDark">

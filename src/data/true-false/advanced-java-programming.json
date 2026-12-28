@@ -1,784 +1,2391 @@
 {
   "subjectId": "advanced-java-programming",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A JVM is software that loads Java bytecode and executes it on a particular operating system and CPU.",
-        "answer": true,
-        "explanation": "Java compiles to bytecode, and the JVM on each host is what actually runs that bytecode."
-      },
-      {
-        "statement": "A Bytecode is the original Java source kept inside a JAR manifest.",
+        "statement": "The World Wide Web and the Internet are two names for exactly the same thing.",
         "answer": false,
-        "explanation": "javac emits bytecode rather than native machine code so a runtime can execute it on many hosts."
+        "explanation": "The Internet is the network of computers. The web is one service that runs on it."
       },
       {
-        "statement": "A Class loader is the runtime subsystem that finds class files, reads them, and links them before they can be used.",
+        "statement": "When a JVM runs a program, the class loader brings the required .class files into memory.",
         "answer": true,
-        "explanation": "Classes are brought in on demand, and the class loader is the part that locates and defines them."
+        "explanation": "Loading happens before verification and execution."
       },
       {
-        "statement": "A Just-in-time compilation is the heap was deleted.",
-        "answer": false,
-        "explanation": "The runtime watches hot methods and compiles them so later calls can skip interpretation."
-      },
-      {
-        "statement": "A Garbage collection is automatic reclamation of heap objects that running code can no longer reach.",
+        "statement": "The java command starts a Java Virtual Machine to run an application.",
         "answer": true,
-        "explanation": "The collector traces references from roots and reclaims objects that nothing can still use."
+        "explanation": "The javac command compiles the program. The java command then executes it in a JVM."
       },
       {
-        "statement": "A Heap is the source-file cache.",
-        "answer": false,
-        "explanation": "A new expression reserves object storage on the heap, which all threads of the process can share."
-      },
-      {
-        "statement": "A Java stack is per-thread memory that holds a frame for each method the thread is currently executing.",
+        "statement": "In cloud computing, software and data can be stored on remote servers and accessed over the Internet.",
         "answer": true,
-        "explanation": "Each call pushes a frame of local variables and a return address, and the frame is popped when the method returns."
+        "explanation": "Users reach the resources on demand instead of keeping everything on their own computer."
       },
       {
-        "statement": "A Metaspace is a per-thread stack of method frames.",
-        "answer": false,
-        "explanation": "Since Java 8, class metadata has lived in metaspace instead of a fixed permanent generation on the heap."
-      },
-      {
-        "statement": "A Package is a named namespace that groups related classes and gives them package-private access to one another.",
+        "statement": "Calling a method on an object can be described as sending a message to that object.",
         "answer": true,
-        "explanation": "The package organizes types on the classpath and is the boundary for members with no access modifier."
+        "explanation": "The message asks the object to perform one of its tasks."
       },
       {
-        "statement": "An Import declaration is a synchronized block.",
+        "statement": "Java source code files are normally saved with the .class extension.",
         "answer": false,
-        "explanation": "The declaration does not load or copy code; it tells the compiler which full type name a short name means."
+        "explanation": "Source files end in .java. The .class extension is used for compiled bytecode files."
+      },
+      {
+        "statement": "Computers can directly execute only their own machine language.",
+        "answer": true,
+        "explanation": "Programs written in assembly or high-level languages must first be translated or interpreted."
+      },
+      {
+        "statement": "Reusing existing classes usually makes a system less reliable than writing every class again.",
+        "answer": false,
+        "explanation": "Reused components have often been tested and debugged already, which tends to improve reliability."
+      },
+      {
+        "statement": "An interpreter translates the whole program into a machine language file before any of it can run.",
+        "answer": false,
+        "explanation": "That describes a compiler. An interpreter executes the program statement by statement."
+      },
+      {
+        "statement": "A byte is made of eight bits.",
+        "answer": true,
+        "explanation": "A byte is the common unit of eight bits used to measure memory and storage."
+      },
+      {
+        "statement": "Java's Unicode characters can represent only English letters, digits and punctuation.",
+        "answer": false,
+        "explanation": "Unicode covers the characters of many of the world's languages, not only English."
+      },
+      {
+        "statement": "Because of encapsulation, other objects are expected to read an object's data directly and ignore how its methods work.",
+        "answer": false,
+        "explanation": "Encapsulation hides data. Other objects normally use the object's methods to access it."
+      },
+      {
+        "statement": "An operating system manages resources so that several applications can run concurrently.",
+        "answer": true,
+        "explanation": "It shares the processor, memory and devices among the running programs."
+      },
+      {
+        "statement": "Refactoring means improving the structure of code without changing what it does.",
+        "answer": true,
+        "explanation": "It makes programs clearer and easier to maintain while keeping the same behavior."
+      },
+      {
+        "statement": "Machine language programs can usually run unchanged on any kind of processor.",
+        "answer": false,
+        "explanation": "Machine language is defined by the hardware design, so it is machine dependent."
       }
     ],
     "2": [
       {
-        "statement": "An Interface is a reference type that declares a contract of methods without holding instance fields.",
+        "statement": "An int variable cannot store the value 2.5 without an explicit conversion.",
         "answer": true,
-        "explanation": "Implementing classes supply the method bodies, so callers can depend on the contract rather than one class."
+        "explanation": "int holds whole numbers only. Assigning a double to it needs a cast, which drops the fraction."
       },
       {
-        "statement": "An Abstract class is a primitive type.",
-        "answer": false,
-        "explanation": "Subclasses complete the unimplemented methods, while shared fields and code can live in the abstract superclass."
-      },
-      {
-        "statement": "An Inheritance is a mechanism that lets a subclass acquire fields and methods from a superclass.",
+        "statement": "Execution of a Java application begins in its main method.",
         "answer": true,
-        "explanation": "The extends clause reuses the superclass implementation and lets the subclass add or replace behavior."
+        "explanation": "The JVM calls main, declared public static void, to start the program."
       },
       {
-        "statement": "A Method overriding is a generic method whose type arguments disappear at runtime.",
+        "statement": "Classes in the java.lang package, such as System and String, must be imported explicitly.",
         "answer": false,
-        "explanation": "At a call through a superclass reference, the runtime uses the override belonging to the actual object."
+        "explanation": "java.lang is imported automatically into every program."
       },
       {
-        "statement": "A Method overloading is several methods in one class that share a name but have different parameter lists.",
+        "statement": "If the user types hello when input.nextInt() is waiting, the method returns 0.",
+        "answer": false,
+        "explanation": "nextInt throws an InputMismatchException when the input is not a valid integer."
+      },
+      {
+        "statement": "A syntax error is detected by the compiler before the program runs.",
         "answer": true,
-        "explanation": "The compiler picks the overload from the argument types at the call site."
+        "explanation": "Code that breaks the language rules is rejected, so no runnable class is produced for it."
       },
       {
-        "statement": "A Polymorphism is package-private access.",
-        "answer": false,
-        "explanation": "A supertype reference may point at any subtype, and overridden methods run the subtype's version."
-      },
-      {
-        "statement": "An Encapsulation is hiding an object's data and allowing changes only through its methods.",
+        "statement": "The remainder operator % can be used with floating-point operands in Java.",
         "answer": true,
-        "explanation": "Private fields plus public methods keep the object's invariants inside the class."
+        "explanation": "For example, 7.5 % 2 gives 1.5."
       },
       {
-        "statement": "A Generics is varargs.",
-        "answer": false,
-        "explanation": "A type such as List of String is rejected at compile time if the code adds the wrong kind of element."
-      },
-      {
-        "statement": "A Type erasure is the compiler's removal of generic type arguments so they are not kept as separate runtime types.",
+        "statement": "Arithmetic operators have higher precedence than relational operators such as < and >.",
         "answer": true,
-        "explanation": "The runtime sees a raw type, and the compiler inserts casts that enforce the generic constraints."
+        "explanation": "So a + 1 < b compares the result of a + 1 with b."
       },
       {
-        "statement": "A Bounded type parameter is a raw type with all generic checks turned off.",
+        "statement": "Every statement in Java, including a class declaration header, must end with a semicolon.",
         "answer": false,
-        "explanation": "The bound lets the method call operations of the upper bound while still accepting any subtype."
+        "explanation": "Statements end with semicolons, but class and method headers are followed by a brace-enclosed body."
+      },
+      {
+        "statement": "The format specifier %n in printf outputs a line separator.",
+        "answer": true,
+        "explanation": "%n moves to a new line using the platform's own line separator."
+      },
+      {
+        "statement": "In the expression a + b * c, the addition is performed before the multiplication.",
+        "answer": false,
+        "explanation": "Multiplication, division and remainder have higher precedence than addition and subtraction."
+      },
+      {
+        "statement": "The condition if (x = 5) compiles for an int variable x and tests whether x equals 5.",
+        "answer": false,
+        "explanation": "x = 5 is an assignment with an int result, not a boolean, so it does not compile. Use ==."
+      },
+      {
+        "statement": "Java treats total and Total as two different identifiers.",
+        "answer": true,
+        "explanation": "Java is case sensitive."
+      },
+      {
+        "statement": "A Java keyword may be used as a variable name if it is written inside a method.",
+        "answer": false,
+        "explanation": "Keywords are reserved everywhere and cannot be used as identifiers."
+      },
+      {
+        "statement": "Removing all indentation from a correct Java program causes compilation errors.",
+        "answer": false,
+        "explanation": "The compiler ignores extra white space. Indentation only helps people read the code."
+      },
+      {
+        "statement": "An import declaration helps the compiler find a class that the program uses.",
+        "answer": true,
+        "explanation": "For example, import java.util.Scanner; lets the code refer to Scanner by its simple name."
       }
     ],
     "3": [
       {
-        "statement": "An ArrayList is a resizable list that stores its elements in a contiguous array.",
+        "statement": "A float value usually keeps fewer significant digits than a double value.",
         "answer": true,
-        "explanation": "Index access jumps directly into the array, and the list copies into a larger array when it is full."
+        "explanation": "float has about 7 significant digits, while double has about 15."
       },
       {
-        "statement": "A LinkedList is arrayList.",
+        "statement": "A primitive-type variable holds a reference to an object stored elsewhere.",
         "answer": false,
-        "explanation": "Inserting or removing at a known node changes a few links instead of shifting an array of elements."
+        "explanation": "A primitive variable holds its value directly. Reference variables hold references."
       },
       {
-        "statement": "A HashMap is a map from keys to values that places entries in buckets chosen by the key's hash code.",
+        "statement": "A literal such as 3.14 in Java source code is treated as a float by default.",
+        "answer": false,
+        "explanation": "Floating-point literals are double unless marked with f or F."
+      },
+      {
+        "statement": "A local variable declared in one method can be used directly by other methods of the class.",
+        "answer": false,
+        "explanation": "A local variable exists only in the method (block) that declares it."
+      },
+      {
+        "statement": "A method with return type void gives no value back to its caller.",
         "answer": true,
-        "explanation": "When hash codes spread keys across buckets, get and put take constant time on average."
+        "explanation": "It performs its task and then returns control only."
       },
       {
-        "statement": "A HashSet is arrayDeque.",
-        "answer": false,
-        "explanation": "Membership tests use hashing, and equals decides whether two objects count as the same element."
-      },
-      {
-        "statement": "A TreeMap is a map that keeps its keys in sorted order inside a red-black tree.",
+        "statement": "Classes in the same package can use each other without import declarations.",
         "answer": true,
-        "explanation": "Keys follow Comparable or a Comparator, so iterating the map yields that order."
+        "explanation": "Imports are needed only for classes from other packages, apart from java.lang."
       },
       {
-        "statement": "An Iterator is a lock shared by every thread in a pool.",
-        "answer": false,
-        "explanation": "The iterator hides whether the collection is an array, a linked structure, or a tree, and it can remove the current element safely."
-      },
-      {
-        "statement": "A Comparable is an interface whose compareTo method defines a class's natural order.",
+        "statement": "In printf, the specifier %.2f shows a floating-point value with two digits after the decimal point.",
         "answer": true,
-        "explanation": "Sort methods and tree collections use compareTo when the caller does not supply another ordering."
+        "explanation": "The .2 is the precision, and the value is rounded for display."
       },
       {
-        "statement": "A Comparator is a ClassLoader.",
+        "statement": "Calling an instance method usually requires no object, because the class name is enough.",
         "answer": false,
-        "explanation": "An external comparator can order one class in several ways without changing its compareTo method."
+        "explanation": "Instance methods are called on an object. The class name alone is used for static methods."
       },
       {
-        "statement": "An Exception is an object that reports an abnormal condition and can transfer control to a handler.",
+        "statement": "A get method must change the value of the instance variable that it reads.",
+        "answer": false,
+        "explanation": "A get method only returns the value. Changing it is the job of a set method."
+      },
+      {
+        "statement": "JOptionPane.showMessageDialog can display a message without creating a JOptionPane object first.",
         "answer": true,
-        "explanation": "Throwing the object skips the rest of the normal path and looks for a matching catch."
+        "explanation": "It is a static method, so it is called through the class name."
       },
       {
-        "statement": "A Checked exception is a suppressed warning.",
+        "statement": "A local variable of type int is automatically set to 0 before it is used.",
         "answer": false,
-        "explanation": "Exceptions other than RuntimeException and Error are checked, so they must be handled or declared."
+        "explanation": "Local variables get no default value. Using one before assigning it is a compile error."
+      },
+      {
+        "statement": "A method call's arguments must be compatible in number and type with the method's parameters.",
+        "answer": true,
+        "explanation": "Otherwise the compiler cannot match the call to the method."
+      },
+      {
+        "statement": "Each object of a class has its own copy of each instance variable.",
+        "answer": true,
+        "explanation": "Changing the variable in one object does not affect the same variable in another."
+      },
+      {
+        "statement": "A private method of a class can be called directly from any class in the same program.",
+        "answer": false,
+        "explanation": "Private members are accessible only inside the class that declares them."
+      },
+      {
+        "statement": "A constructor can take parameters to set the initial values of instance variables.",
+        "answer": true,
+        "explanation": "The arguments given after new are passed to the constructor."
       }
     ],
     "4": [
       {
-        "statement": "An Unchecked exception is a RuntimeException that callers are not forced to catch or declare.",
-        "answer": true,
-        "explanation": "Unchecked exceptions usually report programming bugs such as a bad index or a null reference."
-      },
-      {
-        "statement": "A Finally block is a clause on the method header that lists exceptions.",
+        "statement": "The increment operator can be applied to an expression such as ++(x + 1).",
         "answer": false,
-        "explanation": "Cleanup placed there runs on both the normal path and the exceptional path."
+        "explanation": "++ needs a variable to change. x + 1 is only a value."
       },
       {
-        "statement": "A Try-with-resources is a try statement that automatically closes AutoCloseable resources declared in its parentheses.",
-        "answer": true,
-        "explanation": "Resources declared in the try header are closed when the block ends, including when an exception is thrown."
-      },
-      {
-        "statement": "A Throws clause is a generic bound.",
+        "statement": "When an int is added to a double, Java converts the double to int first.",
         "answer": false,
-        "explanation": "Declaring the exception forces callers to catch it or declare it themselves."
+        "explanation": "The int is promoted to double, and the result is a double."
       },
       {
-        "statement": "A Lambda expression is a compact expression that supplies the body of a functional interface without a named class.",
+        "statement": "Braces can group several statements so that they form the body of one if statement.",
         "answer": true,
-        "explanation": "The compiler turns the expression into an instance of the target interface's single abstract method."
+        "explanation": "A block may appear anywhere a single statement is allowed."
       },
       {
-        "statement": "A Functional interface is a record.",
+        "statement": "A variable used to accumulate a total needs no initial value if it is a local variable.",
         "answer": false,
-        "explanation": "The single abstract method gives the lambda exactly one signature to implement."
+        "explanation": "A local variable must be assigned before use. A total is normally initialized to 0."
       },
       {
-        "statement": "A Method reference is a shorthand that refers to an existing method where a lambda would otherwise be written.",
+        "statement": "A cast such as (double) total creates a temporary double value and leaves total unchanged.",
         "answer": true,
-        "explanation": "The referenced method must match the single abstract method of the target functional interface."
+        "explanation": "The variable keeps its declared type and value."
       },
       {
-        "statement": "A Stream is a thread pool that runs one task per element immediately.",
-        "answer": false,
-        "explanation": "The pipeline describes work but does not run it until a terminal operation asks for a result."
-      },
-      {
-        "statement": "An Intermediate operation is a lazy stream step, such as filter or map, that returns another stream.",
+        "statement": "In a UML activity diagram, a diamond can represent a decision.",
         "answer": true,
-        "explanation": "These steps are recorded and run only when a later terminal operation pulls values through the pipeline."
+        "explanation": "Transition arrows leaving the diamond carry guard conditions for each choice."
       },
       {
-        "statement": "A Terminal operation is another filter call.",
+        "statement": "Java matches an else with the nearest if that has the same indentation.",
         "answer": false,
-        "explanation": "Operations such as collect, reduce, and forEach start evaluation, and the stream cannot be reused afterward."
+        "explanation": "Indentation is ignored. An else pairs with the closest unmatched if unless braces say otherwise."
+      },
+      {
+        "statement": "Pseudocode is an informal aid for designing algorithms and is not executed by the computer.",
+        "answer": true,
+        "explanation": "It helps the programmer think out the logic before writing real code."
+      },
+      {
+        "statement": "As a statement on its own, ++count; has the same effect as count++;.",
+        "answer": true,
+        "explanation": "The two differ only when the expression's value is used in the same statement."
+      },
+      {
+        "statement": "The condition of an if statement may be any int value, with zero meaning false.",
+        "answer": false,
+        "explanation": "Java requires a boolean condition. An int is not converted to boolean."
+      },
+      {
+        "statement": "A while loop executes its body once before it tests the condition for the first time.",
+        "answer": false,
+        "explanation": "while tests first, so its body may run zero times. do…while runs the body first."
+      },
+      {
+        "statement": "A while loop with no break, whose condition never becomes false, repeats without end.",
+        "answer": true,
+        "explanation": "Something in the body must eventually make the condition false."
+      },
+      {
+        "statement": "The statement total + = 5; is a valid compound assignment in Java.",
+        "answer": false,
+        "explanation": "The operator += must be written without a space between + and =."
+      },
+      {
+        "statement": "An if…else statement chooses between two alternative actions.",
+        "answer": true,
+        "explanation": "One branch runs when the condition is true and the other when it is false."
+      },
+      {
+        "statement": "Dividing by a counter that can be zero should be guarded by a test, especially with int values.",
+        "answer": true,
+        "explanation": "Integer division by zero throws an ArithmeticException."
       }
     ],
     "5": [
       {
-        "statement": "An Optional is a container that either holds one value or is empty, used instead of returning null.",
-        "answer": true,
-        "explanation": "Callers handle presence with methods such as orElse or ifPresent, so a missing value is explicit."
-      },
-      {
-        "statement": "A Thread is a generic wildcard.",
+        "statement": "In a traditional switch with case labels using a colon, each case stops automatically before the next one.",
         "answer": false,
-        "explanation": "Each thread has its own stack and program counter while sharing the process heap."
+        "explanation": "Execution falls through to the following case unless break or another jump is used."
       },
       {
-        "statement": "A Runnable is a functional interface whose run method is the code a thread or executor should execute.",
+        "statement": "Two case labels can be written one after the other so that they share the same statements.",
         "answer": true,
-        "explanation": "Thread and executor APIs accept it and call run on the chosen worker."
+        "explanation": "For example, case 'a': case 'A': handles both letters with one body."
       },
       {
-        "statement": "A synchronized keyword is a modifier that skips serialization of a field.",
+        "statement": "For two boolean operands, & and && can give different final truth values.",
         "answer": false,
-        "explanation": "The lock is acquired on entry and released on exit, including when the block throws."
+        "explanation": "Their results are the same. The difference is that && may skip evaluating the right operand."
       },
       {
-        "statement": "A volatile variable is a field whose writes are made visible to other threads and are not freely reordered.",
+        "statement": "Using a float or double as a loop counter can give an unexpected number of iterations.",
         "answer": true,
-        "explanation": "A write to the field happens-before a later read of that field, but a compound action such as increment is still not atomic."
+        "explanation": "Rounding errors make equality and boundary tests unreliable, so integer counters are preferred."
       },
       {
-        "statement": "A Thread pool is a new JVM per task.",
-        "answer": false,
-        "explanation": "Reusing workers avoids the cost of creating a thread for every short task."
-      },
-      {
-        "statement": "A JDBC is the standard Java API for connecting to relational databases and executing SQL.",
+        "statement": "A variable declared in the initialization part of a for header cannot be used after the loop.",
         "answer": true,
-        "explanation": "Drivers implement the same interfaces, so application code can talk to different databases through one API."
+        "explanation": "Its scope is limited to the for statement."
       },
       {
-        "statement": "A PreparedStatement is databaseMetaData.",
+        "statement": "A case label in a switch may test a range such as case x > 90:.",
         "answer": false,
-        "explanation": "Placeholders keep values out of the SQL text, which blocks injection and lets the database reuse a plan."
+        "explanation": "Case labels must be constants. Ranges are normally tested with if…else."
       },
       {
-        "statement": "A ResultSet is an object that represents the rows returned by a JDBC query and lets the code read them.",
+        "statement": "A for loop requires all three expressions in its header to be present.",
+        "answer": false,
+        "explanation": "Each of them may be omitted. With no condition, the loop continues until something else ends it."
+      },
+      {
+        "statement": "In a for loop, continue causes the update expression to run before the condition is tested again.",
         "answer": true,
-        "explanation": "next moves the cursor, and getter methods read column values from the current row."
+        "explanation": "Only the rest of the body is skipped."
       },
       {
-        "statement": "A Serialization is compiling a class into bytecode.",
+        "statement": "A do…while statement ends with a semicolon after its condition.",
+        "answer": true,
+        "explanation": "The form is do statement while (condition);"
+      },
+      {
+        "statement": "A semicolon directly after a for header makes the next block the loop body.",
         "answer": false,
-        "explanation": "A class implements Serializable so an object output stream can write its non-transient fields."
+        "explanation": "The semicolon forms an empty body. The block then runs just once after the loop."
+      },
+      {
+        "statement": "A for loop can test its condition only after the body has run for the first time.",
+        "answer": false,
+        "explanation": "for tests the condition before each iteration, so its body may run zero times."
+      },
+      {
+        "statement": "The && operator has higher precedence than the || operator.",
+        "answer": true,
+        "explanation": "So a || b && c means a || (b && c)."
+      },
+      {
+        "statement": "Structured control statements each have one entry point and one exit point.",
+        "answer": true,
+        "explanation": "This lets them be combined simply by stacking and nesting."
+      },
+      {
+        "statement": "The logical negation operator ! takes only one operand.",
+        "answer": true,
+        "explanation": "It is a unary operator that reverses a boolean value."
+      },
+      {
+        "statement": "An unlabeled break inside a nested inner loop ends both the inner and the outer loop.",
+        "answer": false,
+        "explanation": "It ends only the innermost enclosing loop or switch."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a source editor that checks syntax before a file is saved is called JVM.",
+        "statement": "Casting 9.8 to int with (int) 9.8 gives 10.",
         "answer": false,
-        "explanation": "Java compiles to bytecode, and the JVM on each host is what actually runs that bytecode."
+        "explanation": "A cast to int cuts off the fraction, giving 9. Math.round would round to the nearest value."
       },
       {
-        "statement": "Compiling Hello.java produces Hello.class, and a runtime reads those instructions when the program starts.",
+        "statement": "Dividing a program into methods can reduce repeated code.",
         "answer": true,
-        "explanation": "javac emits bytecode rather than native machine code so a runtime can execute it on many hosts."
+        "explanation": "A task is written once and called wherever it is needed."
       },
       {
-        "statement": "In standard textbooks, the just-in-time compiler is called Class loader.",
+        "statement": "Enumeration constants are conventionally written in uppercase letters.",
+        "answer": true,
+        "explanation": "This makes them stand out as constants."
+      },
+      {
+        "statement": "In an expression mixing char and int values, the char is promoted to int.",
+        "answer": true,
+        "explanation": "For example, 'A' + 1 is the int value 66."
+      },
+      {
+        "statement": "A variable declared inside a block can be used after the block's closing brace.",
         "answer": false,
-        "explanation": "Classes are brought in on demand, and the class loader is the part that locates and defines them."
+        "explanation": "Its scope ends at the end of the block."
       },
       {
-        "statement": "A loop that ranks a million scores speeds up after the runtime compiles the comparison method.",
+        "statement": "Too many nested method calls, for example endless recursion, can cause a stack overflow.",
         "answer": true,
-        "explanation": "The runtime watches hot methods and compiles them so later calls can skip interpretation."
+        "explanation": "Each call uses a stack frame, and the stack has limited space."
       },
       {
-        "statement": "In standard textbooks, package unloading is called Garbage collection.",
+        "statement": "A field and a local variable may have the same name, in which case the local one hides the field.",
+        "answer": true,
+        "explanation": "The field can still be reached with this or the class name."
+      },
+      {
+        "statement": "A method with return type void may use return; to leave early.",
+        "answer": true,
+        "explanation": "A plain return ends the method without giving back a value."
+      },
+      {
+        "statement": "A local variable keeps its value from one call of its method to the next.",
         "answer": false,
-        "explanation": "The collector traces references from roots and reclaims objects that nothing can still use."
+        "explanation": "It is created again for each call and disappears when the method ends."
       },
       {
-        "statement": "Each new Order() created while handling a web request allocates that Order on the shared object area.",
-        "answer": true,
-        "explanation": "A new expression reserves object storage on the heap, which all threads of the process can share."
-      },
-      {
-        "statement": "In standard textbooks, native memory that holds loaded class metadata is called Java stack.",
+        "statement": "A static method can use an instance variable of its class without referring to any object.",
         "answer": false,
-        "explanation": "Each call pushes a frame of local variables and a return address, and the frame is popped when the method returns."
+        "explanation": "A static method has no this reference. It needs an object reference to reach instance members."
       },
       {
-        "statement": "Generating a new proxy class for every tenant makes native class-metadata memory grow until it hits its limit.",
+        "statement": "Math.PI is a constant, so a program cannot assign a new value to it.",
         "answer": true,
-        "explanation": "Since Java 8, class metadata has lived in metaspace instead of a fixed permanent generation on the heap."
+        "explanation": "It is declared public, static and final."
       },
       {
-        "statement": "In standard textbooks, a lambda is called Package.",
+        "statement": "An argument is always evaluated after the called method has started to run.",
         "answer": false,
-        "explanation": "The package organizes types on the classpath and is the boundary for members with no access modifier."
+        "explanation": "All arguments are evaluated first, and then their values are passed to the method."
       },
       {
-        "statement": "A file that declares import java.util.List can write List instead of java.util.List.",
+        "statement": "A Java method can return several separate values with one return statement.",
+        "answer": false,
+        "explanation": "A method returns at most one value, though that value may be an object holding several items."
+      },
+      {
+        "statement": "A package groups related classes and interfaces.",
         "answer": true,
-        "explanation": "The declaration does not load or copy code; it tells the compiler which full type name a short name means."
+        "explanation": "Packages help organize code, avoid name clashes and support reuse."
+      },
+      {
+        "statement": "The values produced by class Random are truly random physical events.",
+        "answer": false,
+        "explanation": "They are pseudorandom numbers computed from a seed by a formula."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, a primitive type is called Interface.",
+        "statement": "In int[] a, b; only a is declared as an array and b is a single int.",
         "answer": false,
-        "explanation": "Implementing classes supply the method bodies, so callers can depend on the contract rather than one class."
+        "explanation": "With the brackets on the type, both a and b are int arrays."
       },
       {
-        "statement": "Shape stores a color and a concrete move method, while Circle and Square each implement area.",
+        "statement": "In a two-dimensional Java array, each row is itself an array.",
         "answer": true,
-        "explanation": "Subclasses complete the unimplemented methods, while shared fields and code can live in the abstract superclass."
+        "explanation": "That is why rows can have different lengths."
       },
       {
-        "statement": "In standard textbooks, a compiler feature that erases generic type arguments is called Inheritance.",
+        "statement": "All elements of one array have the same declared type.",
+        "answer": true,
+        "explanation": "An int array holds ints. A reference array holds references of its element type or its subtypes."
+      },
+      {
+        "statement": "Passing one int element of an array to a method passes a copy of that value.",
+        "answer": true,
+        "explanation": "The method cannot change the element through the parameter."
+      },
+      {
+        "statement": "Declaring final int[] a means the elements of the array cannot be changed.",
         "answer": false,
-        "explanation": "The extends clause reuses the superclass implementation and lets the subclass add or replace behavior."
+        "explanation": "final fixes the reference in a. The elements can still be modified."
       },
       {
-        "statement": "Animal declares speak, and a Dog object reached through an Animal variable prints bark from Dog's method.",
-        "answer": true,
-        "explanation": "At a call through a superclass reference, the runtime uses the override belonging to the actual object."
-      },
-      {
-        "statement": "In standard textbooks, overridden methods is called Method overloading.",
+        "statement": "A variable-length parameter may be placed before other parameters in the method header.",
         "answer": false,
-        "explanation": "The compiler picks the overload from the argument types at the call site."
+        "explanation": "It must be the last parameter, and there can be only one."
       },
       {
-        "statement": "A list of shape references holds circles and squares, and a loop calls area on each reference.",
+        "statement": "The elements of a new boolean array are false.",
         "answer": true,
-        "explanation": "A supertype reference may point at any subtype, and overridden methods run the subtype's version."
+        "explanation": "Each array element receives the default value of its type."
       },
       {
-        "statement": "In standard textbooks, static import is called Encapsulation.",
+        "statement": "A constant declared with final must not be assigned a new value after initialization.",
+        "answer": true,
+        "explanation": "Trying to change it is a compile error."
+      },
+      {
+        "statement": "Elements of a new String array are null until objects are assigned to them.",
+        "answer": true,
+        "explanation": "Creating the array creates references, not String objects."
+      },
+      {
+        "statement": "System.arraycopy copies elements from one array into another.",
+        "answer": true,
+        "explanation": "It takes the source, source position, destination, destination position and number of elements."
+      },
+      {
+        "statement": "Arrays.fill searches an array for a value and returns its index.",
         "answer": false,
-        "explanation": "Private fields plus public methods keep the object's invariants inside the class."
+        "explanation": "fill assigns the given value to elements. binarySearch is used for searching."
       },
       {
-        "statement": "A List of String names fails to compile when the code tries to add the integer 42.",
+        "statement": "In Java, an array is an object, so an array variable holds a reference.",
         "answer": true,
-        "explanation": "A type such as List of String is rejected at compile time if the code adds the wrong kind of element."
+        "explanation": "The array itself is created with new or an initializer and referred to by the variable."
       },
       {
-        "statement": "In standard textbooks, a class-loader step that refuses raw types is called Type erasure.",
+        "statement": "The length of an array object can be increased after it has been created.",
         "answer": false,
-        "explanation": "The runtime sees a raw type, and the compiler inserts casts that enforce the generic constraints."
+        "explanation": "Its length is fixed. A variable can be made to refer to a new, longer array instead."
       },
       {
-        "statement": "A method declared with T extends Number can call doubleValue on every element of a List of T.",
-        "answer": true,
-        "explanation": "The bound lets the method call operations of the upper bound while still accepting any subtype."
+        "statement": "An ArrayList<int> can be declared to store primitive ints directly.",
+        "answer": false,
+        "explanation": "Type arguments must be reference types. Use ArrayList<Integer>."
+      },
+      {
+        "statement": "An array's size is read with the method call a.length().",
+        "answer": false,
+        "explanation": "length is a field of arrays, written a.length. length() is a String method."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, linkedList is called ArrayList.",
+        "statement": "If a class declares a constructor with parameters, Java still adds a default constructor as well.",
         "answer": false,
-        "explanation": "Index access jumps directly into the array, and the list copies into a larger array when it is full."
+        "explanation": "The default constructor is generated only when the class declares no constructor."
       },
       {
-        "statement": "A playlist removes the current song by relinking the neighboring songs instead of shifting every later song.",
+        "statement": "Reverse Internet domain names are a common convention for making package names unique.",
         "answer": true,
-        "explanation": "Inserting or removing at a known node changes a few links instead of shifting an array of elements."
+        "explanation": "For example, the domain example.com leads to package names starting com.example."
       },
       {
-        "statement": "In standard textbooks, arrayDeque is called HashMap.",
+        "statement": "A static variable can exist and be used before any object of its class is created.",
+        "answer": true,
+        "explanation": "It belongs to the class and is available once the class is loaded."
+      },
+      {
+        "statement": "Java programs must free each object's memory explicitly to avoid leaks.",
         "answer": false,
-        "explanation": "When hash codes spread keys across buckets, get and put take constant time on average."
+        "explanation": "The garbage collector reclaims memory automatically. Other resources may still need closing."
       },
       {
-        "statement": "Adding an email address a second time leaves the set of used addresses unchanged.",
-        "answer": true,
-        "explanation": "Membership tests use hashing, and equals decides whether two objects count as the same element."
-      },
-      {
-        "statement": "In standard textbooks, a set of array indexes with no keys is called TreeMap.",
+        "statement": "A static method can call an instance method of its class without any object reference.",
         "answer": false,
-        "explanation": "Keys follow Comparable or a Comparator, so iterating the map yields that order."
+        "explanation": "An instance method needs an object to work on."
       },
       {
-        "statement": "A loop walks a task collection and removes a task during the visit when that task is already done.",
-        "answer": true,
-        "explanation": "The iterator hides whether the collection is an array, a linked structure, or a tree, and it can remove the current element safely."
-      },
-      {
-        "statement": "In standard textbooks, serializable is called Comparable.",
+        "statement": "Returning a reference to a private mutable object from a get method keeps that object fully protected.",
         "answer": false,
-        "explanation": "Sort methods and tree collections use compareTo when the caller does not supply another ordering."
+        "explanation": "The caller can change the object through the reference. Returning a copy avoids this."
       },
       {
-        "statement": "Products already order themselves by name, while a separate object orders the same products by price.",
+        "statement": "A class's private members are not directly accessible to client code.",
         "answer": true,
-        "explanation": "An external comparator can order one class in several ways without changing its compareTo method."
+        "explanation": "Clients go through the public interface."
       },
       {
-        "statement": "In standard textbooks, a stack frame is called Exception.",
+        "statement": "Constructors of one class can be overloaded if their signatures differ.",
+        "answer": true,
+        "explanation": "This lets objects be initialized in several ways."
+      },
+      {
+        "statement": "A field and a parameter may share a name, and this.field then refers to the field.",
+        "answer": true,
+        "explanation": "The parameter shadows the field, and this removes the ambiguity."
+      },
+      {
+        "statement": "System.gc() only suggests that the JVM perform garbage collection.",
+        "answer": true,
+        "explanation": "There is no guarantee of when objects are actually reclaimed."
+      },
+      {
+        "statement": "A final instance variable must have the same value in every object of the class.",
         "answer": false,
-        "explanation": "Throwing the object skips the rest of the normal path and looks for a matching catch."
+        "explanation": "Each object can receive its own value in its constructor. It then cannot change."
       },
       {
-        "statement": "Constructing a FileReader can throw FileNotFoundException, so the caller catches it or adds a throws clause.",
+        "statement": "An enum type can declare fields, constructors and methods.",
         "answer": true,
-        "explanation": "Exceptions other than RuntimeException and Error are checked, so they must be handled or declared."
+        "explanation": "An enum is a special kind of class, so its constants can carry data."
+      },
+      {
+        "statement": "Declaring instance variables private is enough to guarantee that they always hold valid values.",
+        "answer": false,
+        "explanation": "The set methods and constructors must also check the values they accept."
+      },
+      {
+        "statement": "String.format returns a formatted string instead of printing it.",
+        "answer": true,
+        "explanation": "It uses the same format specifiers as printf."
+      },
+      {
+        "statement": "Members with package access are visible to every class that imports the package.",
+        "answer": false,
+        "explanation": "Importing does not grant access. Only classes inside the same package can use them."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a checked I/O failure from the file APIs is called Unchecked exception.",
-        "answer": false,
-        "explanation": "Unchecked exceptions usually report programming bugs such as a bad index or a null reference."
-      },
-      {
-        "statement": "A method closes a scanner in this block so the scanner closes even when parsing throws.",
+        "statement": "A superclass can be the direct superclass of several subclasses.",
         "answer": true,
-        "explanation": "Cleanup placed there runs on both the normal path and the exceptional path."
+        "explanation": "For example, Car and Truck may both extend Vehicle."
       },
       {
-        "statement": "In standard textbooks, a synchronized method is called Try-with-resources.",
+        "statement": "A subclass inherits its superclass's constructors and can use them in new expressions.",
         "answer": false,
-        "explanation": "Resources declared in the try header are closed when the block ends, including when an exception is thrown."
+        "explanation": "Constructors are not inherited. A subclass calls them with super(...)."
       },
       {
-        "statement": "A load method header lists IOException so callers know load may fail while reading.",
-        "answer": true,
-        "explanation": "Declaring the exception forces callers to catch it or declare it themselves."
-      },
-      {
-        "statement": "In standard textbooks, a static initializer is called Lambda expression.",
+        "statement": "super can be used only to call superclass constructors, not superclass methods.",
         "answer": false,
-        "explanation": "The compiler turns the expression into an instance of the target interface's single abstract method."
+        "explanation": "super.method() calls the superclass version of an overridden method."
       },
       {
-        "statement": "Predicate declares only the abstract method test, so a lambda can act as a Predicate.",
+        "statement": "A subclass can add new fields and methods of its own.",
         "answer": true,
-        "explanation": "The single abstract method gives the lambda exactly one signature to implement."
+        "explanation": "It is usually more specific than its superclass."
       },
       {
-        "statement": "In standard textbooks, a wildcard import of every type in a package is called Method reference.",
+        "statement": "A Java class may extend two classes at the same time.",
         "answer": false,
-        "explanation": "The referenced method must match the single abstract method of the target functional interface."
+        "explanation": "Java allows only one direct superclass. A class can implement several interfaces."
       },
       {
-        "statement": "Orders are filtered to the open ones, mapped to totals, and collected, leaving the original list unchanged.",
-        "answer": true,
-        "explanation": "The pipeline describes work but does not run it until a terminal operation asks for a result."
-      },
-      {
-        "statement": "In standard textbooks, filter deletes the source list is called Intermediate operation.",
+        "statement": "Every object of a superclass is also an object of each of its subclasses.",
         "answer": false,
-        "explanation": "These steps are recorded and run only when a later terminal operation pulls values through the pipeline."
+        "explanation": "Not every Vehicle is a Car. The relationship works in one direction only."
       },
       {
-        "statement": "Calling collect to build a list forces the earlier filter and map steps to run.",
+        "statement": "Changes made to a superclass can affect all of its subclasses.",
         "answer": true,
-        "explanation": "Operations such as collect, reduce, and forEach start evaluation, and the stream cannot be reused afterward."
+        "explanation": "Subclasses inherit the changed behaviour unless they override it."
+      },
+      {
+        "statement": "The last constructor in a subclass's constructor chain to be called is that of Object.",
+        "answer": true,
+        "explanation": "Each constructor calls its superclass constructor first, up to Object."
+      },
+      {
+        "statement": "Copying code from one class into another gives the same maintenance benefit as inheritance.",
+        "answer": false,
+        "explanation": "Copies must each be fixed separately. Inheritance keeps the shared code in one place."
+      },
+      {
+        "statement": "A private method of a superclass is overridden by a subclass method with the same header.",
+        "answer": false,
+        "explanation": "Private methods are not inherited, so the subclass method is simply a separate method."
+      },
+      {
+        "statement": "The default equals method inherited from Object compares references.",
+        "answer": true,
+        "explanation": "Classes such as String override it to compare contents."
+      },
+      {
+        "statement": "An overriding method may give a public superclass method private access.",
+        "answer": false,
+        "explanation": "The overriding method cannot reduce visibility, so it must stay public."
+      },
+      {
+        "statement": "Arrays inherit the methods of class Object.",
+        "answer": true,
+        "explanation": "Arrays are objects, so methods such as toString and clone are available."
+      },
+      {
+        "statement": "A protected member can be accessed by subclasses and by classes in the same package.",
+        "answer": true,
+        "explanation": "protected is wider than package access and narrower than public."
+      },
+      {
+        "statement": "Every object of a subclass is also an object of its superclass.",
+        "answer": true,
+        "explanation": "This is the is-a relationship of inheritance."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, a new thread is called Optional.",
-        "answer": false,
-        "explanation": "Callers handle presence with methods such as orElse or ifPresent, so a missing value is explicit."
-      },
-      {
-        "statement": "A server handles a slow report on a worker so the thread that accepts new connections can keep running.",
+        "statement": "Calling getClass().getName() on an object gives the name of its runtime class.",
         "answer": true,
-        "explanation": "Each thread has its own stack and program counter while sharing the process heap."
+        "explanation": "getClass reports the actual class of the object, not the variable's type."
       },
       {
-        "statement": "In standard textbooks, an interface that defines a natural sort order is called Runnable.",
+        "statement": "Through a superclass variable, any method declared only in the subclass can be called directly.",
         "answer": false,
-        "explanation": "Thread and executor APIs accept it and call run on the chosen worker."
+        "explanation": "The compiler allows only the members of the variable's declared type. A downcast is needed."
       },
       {
-        "statement": "Two threads calling a locked increment method cannot lose updates to a shared counter.",
+        "statement": "A downcast is checked at run time even when the compiler accepts it.",
         "answer": true,
-        "explanation": "The lock is acquired on entry and released on exit, including when the block throws."
+        "explanation": "If the object is not of the target type, ClassCastException is thrown."
       },
       {
-        "statement": "In standard textbooks, transient is called volatile variable.",
+        "statement": "A concrete class is one from which objects can be created.",
+        "answer": true,
+        "explanation": "It supplies implementations for all its methods."
+      },
+      {
+        "statement": "An abstract class can be used to declare variables that refer to subclass objects.",
+        "answer": true,
+        "explanation": "Such references are used for polymorphic processing."
+      },
+      {
+        "statement": "A class with an abstract method need not be declared abstract.",
         "answer": false,
-        "explanation": "A write to the field happens-before a later read of that field, but a compound action such as increment is still not atomic."
+        "explanation": "A class that declares or keeps an unimplemented abstract method must be declared abstract."
       },
       {
-        "statement": "A fixed pool of eight workers runs incoming web jobs instead of allocating a new thread per request.",
-        "answer": true,
-        "explanation": "Reusing workers avoids the cost of creating a thread for every short task."
-      },
-      {
-        "statement": "In standard textbooks, rMI is called JDBC.",
+        "statement": "A final method can be overridden if the subclass method is also marked final.",
         "answer": false,
-        "explanation": "Drivers implement the same interfaces, so application code can talk to different databases through one API."
+        "explanation": "A final method cannot be overridden at all."
       },
       {
-        "statement": "A query uses a question-mark placeholder for a user id, then setInt binds the id before execution.",
-        "answer": true,
-        "explanation": "Placeholders keep values out of the SQL text, which blocks injection and lets the database reuse a plan."
-      },
-      {
-        "statement": "In standard textbooks, a precompiled statement with unbound placeholders is called ResultSet.",
+        "statement": "null instanceof String evaluates to true.",
         "answer": false,
-        "explanation": "next moves the cursor, and getter methods read column values from the current row."
+        "explanation": "instanceof returns false for null."
       },
       {
-        "statement": "A game writes a Player with an object output stream and later reads that stream back into a Player.",
+        "statement": "A class can implement more than one interface.",
         "answer": true,
-        "explanation": "A class implements Serializable so an object output stream can write its non-transient fields."
+        "explanation": "The interface names are listed after implements, separated by commas."
+      },
+      {
+        "statement": "Polymorphism lets a program handle objects of several subclasses through a superclass type.",
+        "answer": true,
+        "explanation": "Each object then responds with its own version of the called method."
+      },
+      {
+        "statement": "The overridden method to run is chosen only from the variable's type when compiling.",
+        "answer": false,
+        "explanation": "For instance methods it is chosen at run time from the object's class."
+      },
+      {
+        "statement": "An object of an interface type can be created with new using only the interface name.",
+        "answer": false,
+        "explanation": "An interface cannot be instantiated. A class must implement it."
+      },
+      {
+        "statement": "A final class cannot be extended.",
+        "answer": true,
+        "explanation": "String is an example of a final class."
+      },
+      {
+        "statement": "If a superclass implements an interface, its subclasses also have that interface type.",
+        "answer": true,
+        "explanation": "The is-a relationship is inherited."
+      },
+      {
+        "statement": "A subclass reference cannot be stored in a superclass variable without a cast.",
+        "answer": false,
+        "explanation": "Upcasting is implicit because a subclass object is a superclass object."
       }
     ],
     "11": [
       {
-        "statement": "When a team ships one JAR to Windows servers and Linux laptops. Which component lets that same bytecode run on both, the correct result is the Java compiler.",
-        "answer": false,
-        "explanation": "Each machine's JVM executes the same bytecode, so the JAR needs no separate native build per system."
-      },
-      {
-        "statement": "When after a build, the output folder contains class files but no operating-system executable. What do those class files hold, the correct result is sQL scripts.",
-        "answer": false,
-        "explanation": "The compiler writes bytecode into class files, leaving native code generation to the runtime if it happens at all."
-      },
-      {
-        "statement": "When a rarely used feature fails with NoClassDefFoundError only when it is first called. The runtime part failed to locate that class, the correct result is the class loader.",
+        "statement": "A try block must be followed by a catch block, a finally block or both, unless it declares resources.",
         "answer": true,
-        "explanation": "The class is loaded when it is first needed, so a missing class file shows up as a class-loader failure at that moment."
+        "explanation": "A plain try with neither is a syntax error."
       },
       {
-        "statement": "When a server's first requests are slow, then the same endpoint becomes much faster with no code change. What most likely happened, the correct result is hot methods were compiled at runtime.",
+        "statement": "Catching an exception object by the parameter name lets the handler examine its details.",
         "answer": true,
-        "explanation": "After methods run often enough, just-in-time compilation turns them into native code for later calls."
+        "explanation": "For example, the handler can call getMessage on it."
       },
       {
-        "statement": "When a service allocates many short-lived request objects. Which mechanism frees them once no thread can reach them, the correct result is an explicit free call.",
+        "statement": "A catch block for a superclass can also catch exceptions of its subclasses.",
+        "answer": true,
+        "explanation": "The handler matches any object that is an instance of the declared type."
+      },
+      {
+        "statement": "With try-with-resources, a declared resource is closed automatically when the block ends.",
+        "answer": true,
+        "explanation": "This happens whether the block ends normally or through an exception."
+      },
+      {
+        "statement": "A stack trace shows the chain of method calls that led to the exception.",
+        "answer": true,
+        "explanation": "It is very useful when debugging."
+      },
+      {
+        "statement": "An assert statement is checked by default when a Java application runs.",
         "answer": false,
-        "explanation": "Unreachable request objects stay on the heap until the collector decides they can be reclaimed."
+        "explanation": "Assertions are disabled by default and enabled with the -ea option."
       },
       {
-        "statement": "When creating millions of objects throws OutOfMemoryError: Java heap space. Which memory region is exhausted, the correct result is the source-file cache.",
+        "statement": "An integer division by zero and a double division by zero both throw ArithmeticException.",
         "answer": false,
-        "explanation": "Objects created with new live on the heap, so exhausting that region raises a heap-space error."
+        "explanation": "Only the integer case throws. Floating-point division by zero gives Infinity or NaN."
       },
       {
-        "statement": "When deep recursion throws StackOverflowError while plenty of heap space remains. The memory is exhausted, the correct result is that thread's Java stack.",
-        "answer": true,
-        "explanation": "Each recursive call needs a new frame on that thread's stack, independent of free heap space."
-      },
-      {
-        "statement": "When an app that defines a new class for every tenant eventually fails with Metaspace. What has filled up, the correct result is class metadata.",
-        "answer": true,
-        "explanation": "Each loaded class adds metadata in metaspace, so unbounded class generation can exhaust that area."
-      },
-      {
-        "statement": "When two classes should share helper methods that outside code must not call, and they should share a namespace. What groups them, the correct result is a result set.",
+        "statement": "A finally block runs only when an exception is thrown in the try block.",
         "answer": false,
-        "explanation": "Classes in the same package share a namespace and can use each other's package-private members."
+        "explanation": "It runs after normal completion too, and also when the try block returns."
       },
       {
-        "statement": "When a source file uses ArrayList with no java.util prefix and still compiles. The declaration makes that short name legal, the correct result is an import declaration.",
+        "statement": "A catch block may rethrow the exception it received.",
         "answer": true,
-        "explanation": "An import tells the compiler that the simple name ArrayList means java.util.ArrayList."
+        "explanation": "An enclosing try statement or a caller can then handle it."
+      },
+      {
+        "statement": "After a catch block finishes, control returns to the point where the exception was thrown.",
+        "answer": false,
+        "explanation": "Java uses the termination model. Execution continues after the try statement."
+      },
+      {
+        "statement": "If a catch block itself throws an exception, the finally block of the same statement is skipped.",
+        "answer": false,
+        "explanation": "finally still runs before the new exception moves outward."
+      },
+      {
+        "statement": "The Java compiler forces every unchecked exception to be caught or declared.",
+        "answer": false,
+        "explanation": "The catch-or-declare rule applies only to checked exceptions."
+      },
+      {
+        "statement": "Error and its subclasses usually represent serious problems that applications do not try to recover from.",
+        "answer": true,
+        "explanation": "An example is OutOfMemoryError."
+      },
+      {
+        "statement": "Exception handling helps separate error-handling code from the normal program logic.",
+        "answer": true,
+        "explanation": "The main path stays clear and the handlers are placed in catch blocks."
+      },
+      {
+        "statement": "Assertions are the recommended way to validate the arguments of public methods.",
+        "answer": false,
+        "explanation": "Assertions may be disabled, so public arguments should be checked with exceptions."
       }
     ],
     "12": [
       {
-        "statement": "When unrelated payment classes must all be passable to a method that expects a charge operation. What should they share, the correct result is a static initializer.",
+        "statement": "The UML is a software development process that lays down the order of all project steps.",
         "answer": false,
-        "explanation": "An interface lets unrelated classes offer the same methods without sharing one superclass."
+        "explanation": "UML is a modeling language. It can be used with many different processes."
       },
       {
-        "statement": "When shapes share a color field and a move method, but Shape itself must not be constructed and each shape computes area differently. What should Shape be, the correct result is a primitive type.",
+        "statement": "Object-oriented analysis focuses on what a system must do, and design on how to build it.",
+        "answer": true,
+        "explanation": "Together they are often called object-oriented analysis and design."
+      },
+      {
+        "statement": "The UML is a graphical notation for modeling systems and is independent of any one programming language.",
+        "answer": true,
+        "explanation": "UML models can be implemented in Java, C++, C# and other languages."
+      },
+      {
+        "statement": "An object's state can often be represented by the values of some of its attributes.",
+        "answer": true,
+        "explanation": "For example, a Boolean attribute may record whether a user is authenticated."
+      },
+      {
+        "statement": "Modeling before coding can reveal missing or unclear requirements early.",
+        "answer": true,
+        "explanation": "Correcting them at this stage is usually much cheaper than after implementation."
+      },
+      {
+        "statement": "In composition, a part is normally shared by several wholes at the same time.",
         "answer": false,
-        "explanation": "An abstract class can hold shared state and code while leaving area for concrete subclasses."
+        "explanation": "A part in a composition belongs to only one whole at a time."
       },
       {
-        "statement": "When a new account type should reuse deposit and withdraw instead of copying those methods. The feature provides that reuse, the correct result is inheritance.",
+        "statement": "In a class box, an attribute can be written with its type and an initial value, such as count : Integer = 500.",
         "answer": true,
-        "explanation": "A subclass inherits the superclass methods, so deposit and withdraw do not need to be copied."
+        "explanation": "The type follows a colon and the initial value follows an equals sign."
       },
       {
-        "statement": "When a variable of type Animal refers to a Dog, and speak prints bark. The feature selected Dog's method, the correct result is method overriding.",
-        "answer": true,
-        "explanation": "The call uses the Dog object's overriding method, not the version declared on the Animal variable."
-      },
-      {
-        "statement": "When a utility class has two methods named max, one taking int values and one taking double values. What is that pair, the correct result is native methods.",
+        "statement": "A state diagram shows all the classes of a system and how they are associated.",
         "answer": false,
-        "explanation": "The methods share a name and differ in parameter types, so they are overloads resolved at compile time."
+        "explanation": "That is a class diagram. A state diagram describes the behaviour of one object or part."
       },
       {
-        "statement": "When a checkout method accepts any discount rule, and holiday and student rules compute different amounts. Which idea is in use, the correct result is package-private access.",
+        "statement": "A communication diagram numbers its messages to show the order in which they occur.",
+        "answer": true,
+        "explanation": "The layout shows the links between objects, so numbers give the order."
+      },
+      {
+        "statement": "An actor in a use case diagram must be a human being.",
         "answer": false,
-        "explanation": "One discount-rule type stands for several implementations, and each object applies its own formula."
+        "explanation": "An actor can also be an external system or device."
       },
       {
-        "statement": "When callers were setting a balance field negative by writing it directly. The practice stops that direct write, the correct result is encapsulation.",
-        "answer": true,
-        "explanation": "Keeping the field private forces every change to go through methods that can reject a negative balance."
-      },
-      {
-        "statement": "When a box type should accept only Invoice objects, and inserting a String should fail at compile time. The feature does that, the correct result is generics.",
-        "answer": true,
-        "explanation": "A generic box of Invoice lets the compiler reject a String before the program runs."
-      },
-      {
-        "statement": "When a method cannot use instanceof to test whether a List is specifically a List of String. Which compilation rule explains that, the correct result is class loading.",
+        "statement": "Each message an object receives needs no matching operation in its class.",
         "answer": false,
-        "explanation": "Generic arguments are erased, so the runtime type of the list does not include String."
+        "explanation": "A message invokes an operation, so the receiving class must provide it."
       },
       {
-        "statement": "When a method must accept a List of Integer or a List of Double and call doubleValue on the elements. How should the type parameter be bounded, the correct result is t extends Number.",
+        "statement": "A class diagram mainly shows the order in which messages are sent while the program runs.",
+        "answer": false,
+        "explanation": "It shows static structure: classes, attributes, operations and relationships. Sequence diagrams show order."
+      },
+      {
+        "statement": "An operation may have parameters, each written with a name and a type.",
         "answer": true,
-        "explanation": "An extends Number bound allows Integer and Double and permits calls to Number methods."
+        "explanation": "For example, debit(amount : Double)."
+      },
+      {
+        "statement": "Iterative development revisits requirements, design and implementation in repeated cycles.",
+        "answer": true,
+        "explanation": "Each cycle refines or extends the system."
+      },
+      {
+        "statement": "Every noun in a requirements document should become a class in the design.",
+        "answer": false,
+        "explanation": "Some nouns are attributes, duplicates or things outside the system."
       }
     ],
     "13": [
       {
-        "statement": "When a leaderboard needs fast access by position and almost always adds items at the end. Which List implementation fits best, the correct result is priorityQueue.",
+        "statement": "Once coding starts, the design must stay completely unchanged.",
         "answer": false,
-        "explanation": "An array-backed list offers constant-time index access and cheap appends until a resize is needed."
+        "explanation": "Implementation often reveals details, such as extra attributes, that refine the design."
       },
       {
-        "statement": "When a queue often inserts and deletes at the ends and almost never looks up an element by index. Which List is a natural fit, the correct result is arrayList.",
+        "statement": "In the UML, a subclass inherits the attributes and operations of its superclass.",
+        "answer": true,
+        "explanation": "So they are not repeated in the subclass box unless overridden."
+      },
+      {
+        "statement": "A subclass of an abstract class must implement its abstract methods before it can be instantiated.",
+        "answer": true,
+        "explanation": "Otherwise the subclass is abstract too."
+      },
+      {
+        "statement": "A constructor is a suitable place to create the part objects that a whole object owns.",
+        "answer": true,
+        "explanation": "The whole then has its parts as soon as it exists."
+      },
+      {
+        "statement": "Adding inheritance to a design usually forces each subclass to repeat the shared code.",
         "answer": false,
-        "explanation": "Link updates at the ends avoid shifting a contiguous array when the index is rarely needed."
+        "explanation": "Shared code is written once in the superclass, which reduces repetition."
       },
       {
-        "statement": "When session data must be retrieved by a unique token in expected constant time. The collection fits, the correct result is hashMap.",
+        "statement": "Several objects can hold references to the same shared object, such as one bank database.",
         "answer": true,
-        "explanation": "Hashing the token selects a bucket, so the session can be found without scanning every entry."
+        "explanation": "Passing the same reference to their constructors lets them work on the same data."
       },
       {
-        "statement": "When a signup form must remember emails already used and reject a duplicate quickly. The collection fits, the correct result is hashSet.",
-        "answer": true,
-        "explanation": "A hash set treats equal emails as one element and tests membership without scanning a list."
-      },
-      {
-        "statement": "When a leaderboard must stay sorted by its score key and still map each key to a player name. Which map fits, the correct result is hashMap.",
+        "statement": "A screen class is a poor idea because a program can print from any class.",
         "answer": false,
-        "explanation": "A tree map keeps keys ordered, so iteration follows the score order without a separate sort."
+        "explanation": "Keeping output in one class makes the display easier to change and models a real part."
       },
       {
-        "statement": "When code must visit every element and delete some during the visit without knowing whether the collection is an array or a tree. What should it use, the correct result is a volatile field.",
+        "statement": "An interface can be used in a design when unrelated classes must offer the same operation.",
+        "answer": true,
+        "explanation": "It gives them a common type without a shared superclass."
+      },
+      {
+        "statement": "A controller class can coordinate the other objects while they keep their own data.",
+        "answer": true,
+        "explanation": "This divides responsibilities clearly among the classes."
+      },
+      {
+        "statement": "An abstract class is chosen when the program must create many objects of exactly that class.",
         "answer": false,
-        "explanation": "An iterator provides uniform traversal and a remove operation that stays consistent with the collection."
+        "explanation": "An abstract class cannot be instantiated. Only its concrete subclasses can."
       },
       {
-        "statement": "When student objects should sort by student id inside a tree set, with no extra ordering object. The interface should Student implement, the correct result is comparable.",
-        "answer": true,
-        "explanation": "Comparable puts the natural order inside the class, which a tree set uses automatically."
-      },
-      {
-        "statement": "When products already sort by name, but one screen must sort those same objects by price. In this case that screen pass to the sort, the correct result is a Comparator.",
-        "answer": true,
-        "explanation": "A comparator supplies a price ordering without replacing the class's natural name order."
-      },
-      {
-        "statement": "When a parser hits bad input and must jump to a handler instead of returning a normal value. What should it throw, the correct result is a generic bound.",
+        "statement": "Attributes are normally declared public so that collaborating objects can change them directly.",
         "answer": false,
-        "explanation": "Throwing an exception transfers control to a matching handler instead of continuing the normal return path."
+        "explanation": "They are normally private, and other objects use public methods."
       },
       {
-        "statement": "When the compiler rejects a method that calls a file API and neither catches nor declares the failure. What kind of exception is that, the correct result is a checked exception.",
+        "statement": "A helper attribute that was not in the original diagram may be added during implementation.",
         "answer": true,
-        "explanation": "Checked exceptions must be caught or declared, so ignoring a file failure is a compile-time error."
+        "explanation": "Design is refined as more is learned while coding."
+      },
+      {
+        "statement": "A class diagram can be used to write the skeleton of each Java class, with its fields and method headers.",
+        "answer": true,
+        "explanation": "Classes, attributes and operations map quite directly to code."
+      },
+      {
+        "statement": "Methods that other classes must call are declared public.",
+        "answer": true,
+        "explanation": "Methods used only inside the class can be private."
+      },
+      {
+        "statement": "Composition is implemented in Java by declaring the whole as a subclass of each part.",
+        "answer": false,
+        "explanation": "The whole keeps references to its parts as fields. It has parts; it is not one of them."
       }
     ],
     "14": [
       {
-        "statement": "When a method may throw ArithmeticException when a computed divisor is zero. What must that method do about the exception, the correct result is catch it or add a throws clause.",
-        "answer": false,
-        "explanation": "ArithmeticException is a RuntimeException, so the compiler does not require a catch or a throws clause."
-      },
-      {
-        "statement": "When a lock must be released both when the work succeeds and when it throws. Where should the unlock call go, the correct result is before the try block.",
-        "answer": false,
-        "explanation": "Finally runs after success and after an exception, so the lock is released on both paths."
-      },
-      {
-        "statement": "When a file reader must close even if reading throws, and the team does not want a handwritten close call. The statement does that, the correct result is try-with-resources.",
+        "statement": "A JLabel is normally used to display text or an image that the user does not edit.",
         "answer": true,
-        "explanation": "Declaring the reader in the try header closes it automatically when the block exits."
+        "explanation": "It often describes a neighbouring component."
       },
       {
-        "statement": "When a method does not catch IOException and wants its caller to handle that failure. In this case the method header include, the correct result is a throws clause.",
-        "answer": true,
-        "explanation": "A throws clause passes the checked IOException to the caller instead of handling it inside the method."
-      },
-      {
-        "statement": "When a button needs one piece of click behavior, and the team wants to avoid declaring a named class. What should they write, the correct result is a native method.",
+        "statement": "A BorderLayout region can show several components added directly to it at once.",
         "answer": false,
-        "explanation": "A lambda implements the listener's single method inline, so no named class is required."
+        "explanation": "Only the last one added is shown. Put them in a JPanel and add the panel."
       },
       {
-        "statement": "When an interface is meant to be implemented by lambdas and declares only one abstract method. What kind of interface is it, the correct result is a record.",
+        "statement": "keyTyped is the method to use for detecting the arrow keys.",
         "answer": false,
-        "explanation": "One abstract method is what lets the compiler match a lambda to that interface."
+        "explanation": "Action keys such as arrows produce no typed character. Use keyPressed and getKeyCode."
       },
       {
-        "statement": "When a stream's forEach should call the existing println method without writing lambda parameters. The syntax does that, the correct result is a method reference.",
+        "statement": "An inner class can access the instance variables of its enclosing class, even private ones.",
         "answer": true,
-        "explanation": "A method reference points at println, and its signature matches the consumer forEach expects."
+        "explanation": "This is why event handlers are often written as inner classes."
       },
       {
-        "statement": "When a list of orders should be filtered and mapped without changing the original list in place. The API fits, the correct result is the Stream API.",
+        "statement": "FlowLayout places components from left to right and starts a new row when space runs out.",
         "answer": true,
-        "explanation": "A stream builds a new result from the list instead of rewriting the list's elements."
+        "explanation": "It keeps the components' preferred sizes."
       },
       {
-        "statement": "When a pipeline calls filter and map but never a terminating call, and logging inside map never appears. Why did the work not run, the correct result is the logger ignores stream calls.",
+        "statement": "Dragging the mouse is reported through the MouseMotionListener interface.",
+        "answer": true,
+        "explanation": "It declares mouseDragged and mouseMoved."
+      },
+      {
+        "statement": "Events in Swing are delivered to every listener class in the program, registered or not.",
         "answer": false,
-        "explanation": "Filter and map are intermediate, so they do no work until a terminal operation pulls elements."
+        "explanation": "Only listeners registered with the event source are notified."
       },
       {
-        "statement": "When a pipeline of filter and map should actually run and return a list. What kind of call must finish the pipeline, the correct result is a terminal operation.",
+        "statement": "One listener object can be registered with several components.",
         "answer": true,
-        "explanation": "Only a terminal operation such as collect pulls values through the pipeline and yields the list."
+        "explanation": "The handler can use getSource to find which component raised the event."
+      },
+      {
+        "statement": "In a ButtonGroup, several radio buttons can be selected at the same time.",
+        "answer": false,
+        "explanation": "Selecting one button clears the previously selected one."
+      },
+      {
+        "statement": "JList adds its own scroll bar automatically when it has many items.",
+        "answer": false,
+        "explanation": "It must be placed in a JScrollPane to scroll."
+      },
+      {
+        "statement": "A class that directly implements a listener interface may leave some of its methods out and still be concrete.",
+        "answer": false,
+        "explanation": "A concrete class must implement every method of the interface."
+      },
+      {
+        "statement": "A component can have more than one listener registered for the same event type.",
+        "answer": true,
+        "explanation": "All of them are notified when the event occurs."
+      },
+      {
+        "statement": "A layout manager decides the size and position of components in a container.",
+        "answer": true,
+        "explanation": "This avoids placing each component by exact coordinates."
+      },
+      {
+        "statement": "A JList can be set to allow only one selection or several.",
+        "answer": true,
+        "explanation": "setSelectionMode controls this."
+      },
+      {
+        "statement": "Swing components are mostly written in Java and are therefore called lightweight components.",
+        "answer": true,
+        "explanation": "They do not depend on a matching native widget for each component."
       }
     ],
     "15": [
       {
-        "statement": "When a lookup may find no user, and callers should handle absence without testing a null return. What should the method return, the correct result is void.",
+        "statement": "The point (0, 0) of a component is at its center.",
         "answer": false,
-        "explanation": "Optional makes the missing user explicit, so the caller uses orElse or a similar method instead of a null test."
+        "explanation": "It is at the upper-left corner."
       },
       {
-        "statement": "When a download should continue while the user-interface path keeps painting the window. What should run the download, the correct result is a generic wildcard.",
+        "statement": "fillRect draws only the border of a rectangle.",
         "answer": false,
-        "explanation": "A second thread can run the download while the interface thread continues to paint."
+        "explanation": "fillRect paints the whole area. drawRect draws the border."
       },
       {
-        "statement": "When work should be handed to a Thread without subclassing Thread. The type should that work implement, the correct result is runnable.",
+        "statement": "Coordinates on the screen are measured in pixels.",
         "answer": true,
-        "explanation": "Thread accepts a Runnable and calls its run method, so Thread itself need not be subclassed."
+        "explanation": "A pixel is the smallest unit of display resolution."
       },
       {
-        "statement": "When two threads update a shared balance and sometimes lose an increment. The keyword can make the update method mutually exclusive, the correct result is synchronized.",
+        "statement": "Calling super.paintComponent(g) first in a JPanel helps clear earlier drawing correctly.",
         "answer": true,
-        "explanation": "synchronized acquires the method's lock so only one thread runs the balance update at a time."
+        "explanation": "The superclass paints the background before the new drawing is made."
       },
       {
-        "statement": "When a worker loops on a boolean that another thread sets to true, but the worker never notices the write. Which modifier should the field have, the correct result is final.",
+        "statement": "After g.setColor(Color.BLUE), later drawing uses blue until the color is changed.",
+        "answer": true,
+        "explanation": "The graphics context keeps the current color."
+      },
+      {
+        "statement": "The y argument of drawString gives the baseline of the text, not its top.",
+        "answer": true,
+        "explanation": "Most of each letter is drawn above that y value."
+      },
+      {
+        "statement": "A negative arc angle in drawArc causes an exception.",
         "answer": false,
-        "explanation": "volatile makes the write to the flag visible to the worker thread that keeps reading it."
+        "explanation": "It is valid and sweeps the arc clockwise."
       },
       {
-        "statement": "When a server runs thousands of short tasks per minute and should not construct a new Thread for each one. What should execute the tasks, the correct result is a new JVM per task.",
+        "statement": "Graphics2D is a subclass of Graphics.",
+        "answer": true,
+        "explanation": "It keeps the older methods and adds Java 2D features."
+      },
+      {
+        "statement": "A program can create a Graphics object with new Graphics() and draw with it.",
         "answer": false,
-        "explanation": "Workers in a pool stay alive and take the next submitted task, avoiding a thread creation per task."
+        "explanation": "Graphics is abstract. The system supplies an object, for example to paintComponent."
       },
       {
-        "statement": "When java code must send SQL to a relational database without tying every call site to one vendor's classes. The API is the usual choice, the correct result is jDBC.",
-        "answer": true,
-        "explanation": "JDBC defines the connection and statement interfaces, and a vendor driver supplies the implementation."
-      },
-      {
-        "statement": "When user input must filter a query and must not be pasted into the SQL string. The JDBC type should run that query, the correct result is preparedStatement.",
-        "answer": true,
-        "explanation": "Binding the input to a placeholder sends it as data, not as part of the SQL text."
-      },
-      {
-        "statement": "When a query has already run, and the code must walk each returned row to read column values. Which object does it advance, the correct result is a Savepoint.",
+        "statement": "RGB components given as int values can range from 0 to 1000.",
         "answer": false,
-        "explanation": "The result set is the cursor over the query rows, advanced with next and read with column getters."
+        "explanation": "Each integer component ranges from 0 to 255."
       },
       {
-        "statement": "When a game must save a Player object's fields to a file and rebuild that object later with JDK object streams. The mechanism fits, the correct result is java object serialization.",
+        "statement": "Oval methods take the bounding rectangle of the oval, not its center and radius.",
         "answer": true,
-        "explanation": "Object streams write a Serializable object's fields and can read those bytes back into an object."
+        "explanation": "The arguments are the upper-left x and y, then width and height."
+      },
+      {
+        "statement": "A Polygon object can have points added to it with addPoint.",
+        "answer": true,
+        "explanation": "Each call adds one (x, y) vertex."
+      },
+      {
+        "statement": "In Java 2D, one fill method can paint any object that implements the Shape interface.",
+        "answer": true,
+        "explanation": "Rectangles, ellipses, arcs and paths are all Shapes."
+      },
+      {
+        "statement": "Font.BOLD and Font.ITALIC cannot be combined in one font.",
+        "answer": false,
+        "explanation": "They can be added, as in Font.BOLD + Font.ITALIC."
+      },
+      {
+        "statement": "Shapes such as Line2D.Double accept only int coordinates.",
+        "answer": false,
+        "explanation": "The .Double classes take double values."
+      }
+    ],
+    "16": [
+      {
+        "statement": "Identical string literals in a Java program refer to the same String object.",
+        "answer": true,
+        "explanation": "Literals are shared, although equals should still be used to compare content."
+      },
+      {
+        "statement": "A String's length is read from a field named length, as for arrays.",
+        "answer": false,
+        "explanation": "Strings use the method length(). Arrays use the field length."
+      },
+      {
+        "statement": "A String's characters cannot be changed after the String object is created.",
+        "answer": true,
+        "explanation": "Methods that seem to modify it return new strings."
+      },
+      {
+        "statement": "In a regular expression, \\w matches only white-space characters.",
+        "answer": false,
+        "explanation": "\\w matches letters, digits and underscore. \\s matches white space."
+      },
+      {
+        "statement": "The quantifier + requires at least one occurrence of the preceding element.",
+        "answer": true,
+        "explanation": "* allows zero occurrences, but + does not."
+      },
+      {
+        "statement": "The capacity of a StringBuilder is always equal to its length.",
+        "answer": false,
+        "explanation": "Capacity is the space available and can be larger than the number of characters."
+      },
+      {
+        "statement": "A char value holds a numeric code and can be used in integer arithmetic.",
+        "answer": true,
+        "explanation": "For example, 'a' + 1 gives 98."
+      },
+      {
+        "statement": "To split text at a literal dot with split, the dot must be escaped.",
+        "answer": true,
+        "explanation": "An unescaped dot matches any character, so the string \"\\\\.\" is used."
+      },
+      {
+        "statement": "trim removes every space from a string, including spaces between words.",
+        "answer": false,
+        "explanation": "It removes white space only at the beginning and the end."
+      },
+      {
+        "statement": "startsWith and endsWith return boolean values.",
+        "answer": true,
+        "explanation": "They test a prefix or a suffix."
+      },
+      {
+        "statement": "The first character of a string s is s.charAt(0).",
+        "answer": true,
+        "explanation": "String positions start at index 0."
+      },
+      {
+        "statement": "StringBuffer offers much the same operations as StringBuilder but is thread safe.",
+        "answer": true,
+        "explanation": "Its methods are synchronized, which adds some overhead."
+      },
+      {
+        "statement": "String.matches returns true if only a part of the string fits the regular expression.",
+        "answer": false,
+        "explanation": "The whole string must match. Matcher.find searches for parts."
+      },
+      {
+        "statement": "equalsIgnoreCase treats \"Java\" and \"JAVA\" as unequal.",
+        "answer": false,
+        "explanation": "It ignores case differences, so it returns true."
+      },
+      {
+        "statement": "indexOf returns 0 when the searched text is not found.",
+        "answer": false,
+        "explanation": "It returns -1. Zero means a match at the start."
+      }
+    ],
+    "17": [
+      {
+        "statement": "A class can be serializable even if it has a non-transient field whose class is not serializable, and that field's object will be saved too.",
+        "answer": false,
+        "explanation": "Writing such an object fails with NotSerializableException. The field must be serializable or declared transient."
+      },
+      {
+        "statement": "ClassNotFoundException during deserialization means that the data file itself could not be found.",
+        "answer": false,
+        "explanation": "It means the class of the stored object cannot be located. A missing file gives FileNotFoundException."
+      },
+      {
+        "statement": "Creating a File object for a path does not by itself create a file on disk.",
+        "answer": true,
+        "explanation": "A File object only represents a path. Methods such as exists tell whether something is really there."
+      },
+      {
+        "statement": "The character used to separate directory names in a path differs between operating systems.",
+        "answer": true,
+        "explanation": "Windows uses a backslash and UNIX-like systems use a slash. File.separator gives the local one."
+      },
+      {
+        "statement": "Data written to a buffered output stream is guaranteed to be on disk as soon as the write call returns.",
+        "answer": false,
+        "explanation": "It may still be in the buffer. flush or close forces the buffered data out."
+      },
+      {
+        "statement": "FileReader and FileWriter are character-based classes used to read and write text files.",
+        "answer": true,
+        "explanation": "They are subclasses of the character-stream classes and work with characters rather than raw bytes."
+      },
+      {
+        "statement": "A plain text file stores the Java type of every value, so a reader can tell whether 3 was written from an int or a String.",
+        "answer": false,
+        "explanation": "A text file holds only characters. The reading program must already know what type each value is."
+      },
+      {
+        "statement": "Writing the int value 5 with a character-based stream stores exactly the same bytes as writing it in binary form.",
+        "answer": false,
+        "explanation": "Text output stores the character '5'. Binary output of an int stores a four-byte numeric value."
+      },
+      {
+        "statement": "DataOutputStream can write primitive values such as int and double in binary form.",
+        "answer": true,
+        "explanation": "It implements DataOutput, with methods such as writeInt and writeDouble."
+      },
+      {
+        "statement": "Files created with byte-based streams are binary files and are not meant to be read in a text editor.",
+        "answer": true,
+        "explanation": "Binary files hold data in binary form. A program must convert it to a human-readable format."
+      },
+      {
+        "statement": "An object read with readObject is returned as type Object, so it normally needs a cast to its real class.",
+        "answer": true,
+        "explanation": "The method's return type is Object. A downcast is needed to use the methods of the specific class."
+      },
+      {
+        "statement": "Java requires every data file to be divided into records with a key field.",
+        "answer": false,
+        "explanation": "Java imposes no structure on files. Records and keys are a design choice made by the programmer."
+      },
+      {
+        "statement": "Closing a file when the program no longer needs it releases resources that other programs may be waiting for.",
+        "answer": true,
+        "explanation": "Open files hold system resources, so they should be closed as soon as possible."
+      },
+      {
+        "statement": "By default a JFileChooser lets the user select both files and directories.",
+        "answer": false,
+        "explanation": "The default mode selects files only. setFileSelectionMode can allow directories too."
+      },
+      {
+        "statement": "Instance variables of primitive types such as int are serializable without any extra work.",
+        "answer": true,
+        "explanation": "All primitive-type values can be serialized. Only reference types must be Serializable."
+      }
+    ],
+    "18": [
+      {
+        "statement": "Any problem that can be solved recursively can also be solved with an iterative method.",
+        "answer": true,
+        "explanation": "Iteration, sometimes with an explicit stack, can replace recursion."
+      },
+      {
+        "statement": "Infinite recursion can happen if the recursion step skips past the base case, for example going from 1 to -1 when only 0 is tested.",
+        "answer": true,
+        "explanation": "The value never equals the base case, so the calls continue until the stack overflows."
+      },
+      {
+        "statement": "A recursive method is limited to exactly one base case.",
+        "answer": false,
+        "explanation": "A method can have several. Fibonacci commonly uses both 0 and 1."
+      },
+      {
+        "statement": "A recursive solution is usually preferred because it runs faster than the iterative one.",
+        "answer": false,
+        "explanation": "Recursion often runs slower. It is chosen when it makes the program clearer and easier to write."
+      },
+      {
+        "statement": "Backtracking is useful only when the first choice at every step is certain to be correct.",
+        "answer": false,
+        "explanation": "It is useful when choices may fail, because it can return and try alternatives."
+      },
+      {
+        "statement": "In a recursive solution, each recursive call should work on a simpler or smaller version of the problem.",
+        "answer": true,
+        "explanation": "The calls must move toward a base case, or the recursion will not end."
+      },
+      {
+        "statement": "Adding one more disk to the Towers of Hanoi adds only one more move.",
+        "answer": false,
+        "explanation": "The minimum is 2^n - 1, so one more disk slightly more than doubles the moves."
+      },
+      {
+        "statement": "In a recursive fractal method, level 0 can serve as the base case that draws the simplest shape.",
+        "answer": true,
+        "explanation": "Higher levels call the method with level - 1 until level 0 is reached."
+      },
+      {
+        "statement": "Method A calling method B, which then calls method A again, is a form of recursion.",
+        "answer": true,
+        "explanation": "This is indirect recursion: A is invoked again while an earlier call of A is still active."
+      },
+      {
+        "statement": "The Koch curve can be drawn recursively by replacing the middle third of each line with two lines that form a point.",
+        "answer": true,
+        "explanation": "Applying the same replacement to every new segment builds the fractal level by level."
+      },
+      {
+        "statement": "Iteration ends when a base case is recognized, and recursion ends when a loop-continuation condition fails.",
+        "answer": false,
+        "explanation": "It is the other way round: iteration uses the loop condition, and recursion uses the base case."
+      },
+      {
+        "statement": "All active calls of a recursive method share a single copy of its local variables.",
+        "answer": false,
+        "explanation": "Each call has its own stack frame with its own parameters and local variables."
+      },
+      {
+        "statement": "A simple recursive Fibonacci method computes some of the same values many times.",
+        "answer": true,
+        "explanation": "Both branches recompute smaller Fibonacci numbers, so the number of calls grows exponentially."
+      },
+      {
+        "statement": "The factorial of 0 is 0, which is why it is used as a base case.",
+        "answer": false,
+        "explanation": "0! is defined as 1. It is commonly a base case together with 1!."
+      },
+      {
+        "statement": "In a chain of nested recursive calls, the most recent call is the first one to return.",
+        "answer": true,
+        "explanation": "The method-call stack is last-in, first-out."
+      }
+    ],
+    "19": [
+      {
+        "statement": "After the i-th pass of insertion sort, the first elements are in their final positions in the whole array.",
+        "answer": false,
+        "explanation": "They are sorted among themselves, but a later smaller value can still be inserted before them."
+      },
+      {
+        "statement": "Binary search removes about half of the remaining elements after each unsuccessful comparison.",
+        "answer": true,
+        "explanation": "It keeps only the half that can still contain the key, which gives O(log n) time."
+      },
+      {
+        "statement": "Merge sort divides the array, sorts each half recursively and then merges the sorted halves.",
+        "answer": true,
+        "explanation": "This divide-and-merge process is the core of the algorithm."
+      },
+      {
+        "statement": "Most of the ordering work in merge sort happens while the array is being split.",
+        "answer": false,
+        "explanation": "Splitting only divides the index range. The values are put in order during merging."
+      },
+      {
+        "statement": "Big O notation describes how the amount of work grows as the number of data items increases.",
+        "answer": true,
+        "explanation": "It compares growth rates and ignores constant factors and smaller terms."
+      },
+      {
+        "statement": "An algorithm that always compares only the first and last elements of an array is O(1).",
+        "answer": true,
+        "explanation": "The number of comparisons stays the same for any array size."
+      },
+      {
+        "statement": "Two algorithms that are both O(n²) must take the same time on the same input.",
+        "answer": false,
+        "explanation": "Constant factors and lower-order terms can make one much faster than the other."
+      },
+      {
+        "statement": "Binary search is O(log n), so it is faster than linear search for every single key in every array.",
+        "answer": false,
+        "explanation": "If the key is the first element, linear search finds it at once. Big O describes growth, not each case."
+      },
+      {
+        "statement": "Selection sort and insertion sort both have O(n²) worst-case run time.",
+        "answer": true,
+        "explanation": "Both use nested repetition over the elements in the worst case."
+      },
+      {
+        "statement": "Insertion sort does about the same amount of work on already sorted data as on reversed data.",
+        "answer": false,
+        "explanation": "On sorted data each value is already in place, so it runs in about O(n). Reversed data needs O(n²)."
+      },
+      {
+        "statement": "If linear search finds the key in the first element, its worst-case run time is O(1).",
+        "answer": false,
+        "explanation": "A lucky case does not change the worst case. Linear search is O(n)."
+      },
+      {
+        "statement": "After the i-th pass of selection sort, the i smallest values are in their final positions.",
+        "answer": true,
+        "explanation": "Each pass fixes the next smallest value permanently."
+      },
+      {
+        "statement": "Doubling the size of a sorted array adds only about one more comparison to the worst case of binary search.",
+        "answer": true,
+        "explanation": "log2(2n) = log2 n + 1."
+      },
+      {
+        "statement": "An O(n) algorithm and an O(n²) algorithm differ very little when n is very large.",
+        "answer": false,
+        "explanation": "The gap widens quickly. For n = one million, n² is a million times larger than n."
+      },
+      {
+        "statement": "Linear search works on an array whether or not the array is sorted.",
+        "answer": true,
+        "explanation": "It checks elements one by one, so their order does not matter."
+      }
+    ],
+    "20": [
+      {
+        "statement": "A HashSet keeps its elements in the order in which they were inserted.",
+        "answer": false,
+        "explanation": "HashSet gives no ordering guarantee. LinkedHashSet keeps insertion order."
+      },
+      {
+        "statement": "getProperty throws an exception when the requested key does not exist.",
+        "answer": false,
+        "explanation": "It returns null, or the default value if one was given."
+      },
+      {
+        "statement": "With generic collections, adding an object of the wrong type is detected only while the program is running.",
+        "answer": false,
+        "explanation": "The type argument is checked at compile time, which is the main benefit of generics."
+      },
+      {
+        "statement": "Arrays.asList creates a list that can grow freely with add.",
+        "answer": false,
+        "explanation": "It is a fixed-size view of the array. set works, but add and remove throw UnsupportedOperationException."
+      },
+      {
+        "statement": "Collections.max can find the largest element of a list that has not been sorted.",
+        "answer": true,
+        "explanation": "max examines the elements, so no prior sorting is needed."
+      },
+      {
+        "statement": "The List method toArray moves the elements out of the list, leaving it empty.",
+        "answer": false,
+        "explanation": "It returns an array containing the elements. The list itself keeps them."
+      },
+      {
+        "statement": "A hash table uses a key's hash code to decide where to store the entry.",
+        "answer": true,
+        "explanation": "This allows lookups and insertions that are fast on average."
+      },
+      {
+        "statement": "Collections store references to objects, so primitive values are wrapped in objects such as Integer or Double.",
+        "answer": true,
+        "explanation": "Type-wrapper classes allow primitive values to be used as objects in collections."
+      },
+      {
+        "statement": "A TreeMap keeps its keys in sorted order.",
+        "answer": true,
+        "explanation": "It stores the entries in a tree, so iteration follows the order of the keys."
+      },
+      {
+        "statement": "Collections is a class of static utility methods, while Collection is an interface.",
+        "answer": true,
+        "explanation": "Methods such as sort and shuffle belong to Collections. Collection is the root interface for lists and sets."
+      },
+      {
+        "statement": "A Properties object stores keys and values that are Strings, and can save them to a file.",
+        "answer": true,
+        "explanation": "It offers setProperty, getProperty, store and load."
+      },
+      {
+        "statement": "Both Set and List are interfaces that extend the Collection interface.",
+        "answer": true,
+        "explanation": "They share basic operations such as add, contains and iterator. Map does not extend Collection."
+      },
+      {
+        "statement": "Interface Map extends interface Collection.",
+        "answer": false,
+        "explanation": "Map is part of the collections framework but stores key-value pairs and does not extend Collection."
+      },
+      {
+        "statement": "A synchronization wrapper can make a collection safer to share among several threads.",
+        "answer": true,
+        "explanation": "Methods such as Collections.synchronizedList return synchronized views."
+      },
+      {
+        "statement": "Collections.shuffle puts the elements of a list into descending order.",
+        "answer": false,
+        "explanation": "shuffle arranges the elements in random order."
+      }
+    ],
+    "21": [
+      {
+        "statement": "If an unbounded type parameter is erased, Object takes its place.",
+        "answer": true,
+        "explanation": "With a bound such as extends Number, the bound type is used instead."
+      },
+      {
+        "statement": "A type-parameter name used in the parameter list of a generic method must be declared in its type-parameter section or by the enclosing class.",
+        "answer": true,
+        "explanation": "Otherwise the compiler does not know that the name is a type."
+      },
+      {
+        "statement": "A method with a parameter of type ArrayList<Number> can add both Integer and Double objects to that list.",
+        "answer": true,
+        "explanation": "Both are subclasses of Number, so both can be stored in it."
+      },
+      {
+        "statement": "Using raw types is recommended because the compiler then checks types more strictly.",
+        "answer": false,
+        "explanation": "Raw types switch off type checking and may cause ClassCastException at run time."
+      },
+      {
+        "statement": "A static method in a generic class that needs a type parameter declares its own.",
+        "answer": true,
+        "explanation": "Static members cannot use the class's type parameters."
+      },
+      {
+        "statement": "A generic method cannot be overloaded.",
+        "answer": false,
+        "explanation": "It can be overloaded by other generic methods or by non-generic methods with the same name."
+      },
+      {
+        "statement": "The type-parameter section of a generic method is written after the parameter list.",
+        "answer": false,
+        "explanation": "It is written before the return type."
+      },
+      {
+        "statement": "ArrayList<Integer> is a subclass of ArrayList<Number>.",
+        "answer": false,
+        "explanation": "Generic types are not related this way, even though Integer is a subclass of Number."
+      },
+      {
+        "statement": "Erasure means the compiler deletes generic methods that are never called.",
+        "answer": false,
+        "explanation": "Erasure removes type-parameter information and replaces it with actual types."
+      },
+      {
+        "statement": "A generic class can be used to create a stack of Strings and a separate stack of Integers from the same source code.",
+        "answer": true,
+        "explanation": "Only the type argument changes; the class is declared once."
+      },
+      {
+        "statement": "A wildcard written as ? extends Number accepts only the class Number itself.",
+        "answer": false,
+        "explanation": "It accepts Number and any subclass of it."
+      },
+      {
+        "statement": "The compiler can infer the type of a generic method call from the arguments passed to it.",
+        "answer": true,
+        "explanation": "A call such as print(intArray) needs no explicit type argument."
+      },
+      {
+        "statement": "A generic method may declare more than one type parameter, separated by commas.",
+        "answer": true,
+        "explanation": "For example, <K, V> declares two type parameters."
+      },
+      {
+        "statement": "A generic interface can describe a set of related types with a single declaration.",
+        "answer": true,
+        "explanation": "Comparable<T> is an example that many classes implement with their own type."
+      },
+      {
+        "statement": "Primitive type names such as char may be used to instantiate a generic class.",
+        "answer": false,
+        "explanation": "Use the wrapper class, such as Character. Autoboxing converts the values."
+      }
+    ],
+    "22": [
+      {
+        "statement": "The type stored in a binary search tree must support comparison, for example through Comparable.",
+        "answer": true,
+        "explanation": "Insertion needs to decide whether a value goes left or right."
+      },
+      {
+        "statement": "A binary search tree can detect duplicate values while they are being inserted.",
+        "answer": true,
+        "explanation": "A duplicate follows the same path and meets the equal value."
+      },
+      {
+        "statement": "A stack can be implemented with a linked list by inserting and removing only at the front.",
+        "answer": true,
+        "explanation": "Both operations then take constant time and follow last-in, first-out order."
+      },
+      {
+        "statement": "A linked list gives direct access to its tenth element by index, as an array does.",
+        "answer": false,
+        "explanation": "The list must be followed node by node from the start."
+      },
+      {
+        "statement": "Removing an item from an empty list should be reported, for example by throwing an exception.",
+        "answer": true,
+        "explanation": "There is nothing to return, so the caller must be informed."
+      },
+      {
+        "statement": "Linked data structures can grow and shrink while the program runs.",
+        "answer": true,
+        "explanation": "Nodes are created when needed and reclaimed when no longer referenced."
+      },
+      {
+        "statement": "The method-call stack is an example of a stack in everyday program execution.",
+        "answer": true,
+        "explanation": "The most recently called method returns first."
+      },
+      {
+        "statement": "Inserting already sorted values one by one into a simple binary search tree produces a balanced tree.",
+        "answer": false,
+        "explanation": "Each value goes to the same side, so the tree becomes like a linked list."
+      },
+      {
+        "statement": "A new value inserted into a binary search tree usually becomes the new root.",
+        "answer": false,
+        "explanation": "It is added as a new leaf. Only the first value inserted becomes the root."
+      },
+      {
+        "statement": "A preorder traversal processes a node before it processes the node's subtrees.",
+        "answer": true,
+        "explanation": "The order is node, left subtree, right subtree."
+      },
+      {
+        "statement": "Inserting into the middle of a linked list changes links and does not shift the other elements.",
+        "answer": true,
+        "explanation": "Once the position is found, only a couple of references are updated."
+      },
+      {
+        "statement": "In a binary tree, each node has exactly two non-null children.",
+        "answer": false,
+        "explanation": "A node has at most two children. Either link may be null."
+      },
+      {
+        "statement": "A queue inserts and removes items at the same end.",
+        "answer": false,
+        "explanation": "Items are inserted at the tail and removed from the head."
+      },
+      {
+        "statement": "Removing a node in Java requires the program to free its memory explicitly.",
+        "answer": false,
+        "explanation": "When no references to the node remain, the garbage collector can reclaim it."
+      },
+      {
+        "statement": "Generic node classes can store only objects of class String.",
+        "answer": false,
+        "explanation": "A type parameter lets the same structure hold objects of any chosen reference type."
+      }
+    ],
+    "23": [
+      {
+        "statement": "Applet code is downloaded to the client and executed on the client's machine.",
+        "answer": true,
+        "explanation": "This is why security restrictions are needed for code from unknown sources."
+      },
+      {
+        "statement": "An applet container creates the applet object and manages its life cycle.",
+        "answer": true,
+        "explanation": "The programmer overrides life-cycle methods, and the container calls them."
+      },
+      {
+        "statement": "Every applet must declare a main method, which the browser calls to start it.",
+        "answer": false,
+        "explanation": "The container calls init, start and paint. An applet needs no main method."
+      },
+      {
+        "statement": "The class of an applet must be public for the container to create an object of it.",
+        "answer": true,
+        "explanation": "The container creates instances only of public classes that extend JApplet or Applet."
+      },
+      {
+        "statement": "Java Web Start can create a desktop shortcut so that a program can be relaunched without visiting the website again.",
+        "answer": true,
+        "explanation": "The downloaded program can then be started from the shortcut."
+      },
+      {
+        "statement": "A JNLP document is written in Java and must be compiled with javac.",
+        "answer": false,
+        "explanation": "It is a text document in XML format."
+      },
+      {
+        "statement": "In XML, an element is usually marked by a start tag and a matching end tag.",
+        "answer": true,
+        "explanation": "The end tag has a forward slash before the element name."
+      },
+      {
+        "statement": "The Java Plug-In is the component that let web browsers execute applets.",
+        "answer": true,
+        "explanation": "It connects the browser to a Java runtime. Modern browsers no longer support it."
+      },
+      {
+        "statement": "The appletviewer displays all the text and images of an HTML page around the applet.",
+        "answer": false,
+        "explanation": "It handles only the applet elements and ignores other page content."
+      },
+      {
+        "statement": "An unsigned sandboxed applet can freely read and delete files on the user's disk.",
+        "answer": false,
+        "explanation": "The sandbox blocks local file access for untrusted applets."
+      },
+      {
+        "statement": "The init method of an applet is called every time the applet has to be repainted.",
+        "answer": false,
+        "explanation": "init runs once when the applet is initialized. Repainting calls paint."
+      },
+      {
+        "statement": "In screen coordinates used by paint, the y value increases upward from the bottom edge.",
+        "answer": false,
+        "explanation": "The origin is the upper-left corner, and y increases downward."
+      },
+      {
+        "statement": "Applet classes inherit default versions of init, start, paint, stop and destroy.",
+        "answer": true,
+        "explanation": "A subclass of JApplet overrides only the methods it needs."
+      },
+      {
+        "statement": "The start method of an applet runs only once during the applet's whole life.",
+        "answer": false,
+        "explanation": "It can run again each time the applet is restarted, for example on returning to the page."
+      },
+      {
+        "statement": "A digital signature helps the user identify who published a piece of code.",
+        "answer": true,
+        "explanation": "It lets the user decide whether to trust the source before granting more rights."
+      }
+    ],
+    "24": [
+      {
+        "statement": "An ImageIcon can load images only from the local disk.",
+        "answer": false,
+        "explanation": "It can also load an image from the Internet using a URL."
+      },
+      {
+        "statement": "Java Media Framework is not part of the standard Java SE libraries and is installed separately.",
+        "answer": true,
+        "explanation": "It is an optional package that must be added before its classes can be used."
+      },
+      {
+        "statement": "Stopping an animation when its window is minimized can save processor time.",
+        "answer": true,
+        "explanation": "There is no point drawing frames that nobody can see."
+      },
+      {
+        "statement": "A JMF player for an audio-only file must have a visual component.",
+        "answer": false,
+        "explanation": "The visual component may be null, so the program should check before adding it."
+      },
+      {
+        "statement": "In an applet, images and sounds can be located relative to the URL returned by getCodeBase.",
+        "answer": true,
+        "explanation": "getCodeBase gives the location from which the applet's code was loaded."
+      },
+      {
+        "statement": "For security, the JNLP FileContents object gives the program the full path of the chosen file.",
+        "answer": false,
+        "explanation": "It does not reveal the location. The program reads the data through a stream."
+      },
+      {
+        "statement": "An ImageIcon can be created from a file name or from a URL.",
+        "answer": true,
+        "explanation": "Its constructors accept several kinds of image source."
+      },
+      {
+        "statement": "A Swing Timer runs its action listeners only once unless it is created again.",
+        "answer": false,
+        "explanation": "By default it keeps firing at the set interval until stop is called."
+      },
+      {
+        "statement": "An ImageIcon can draw itself on a component by calling its paintIcon method.",
+        "answer": true,
+        "explanation": "paintIcon receives the component, the Graphics object and the coordinates."
+      },
+      {
+        "statement": "The play method of an AudioClip repeats the sound continuously.",
+        "answer": false,
+        "explanation": "play plays it once. loop repeats it."
+      },
+      {
+        "statement": "The sizes of an applet's images must always match the size of the applet exactly.",
+        "answer": false,
+        "explanation": "Images can be any size and can be scaled when drawn."
+      },
+      {
+        "statement": "In an image map, the program can compare the mouse x coordinate with region widths to find the region.",
+        "answer": true,
+        "explanation": "For equally wide regions, dividing x by the region width gives the region number."
+      },
+      {
+        "statement": "A shorter Timer delay makes an animation run more slowly.",
+        "answer": false,
+        "explanation": "A shorter delay means more frames per second, so the animation runs faster."
+      },
+      {
+        "statement": "Calling repaint asks Swing to call the component's painting method again.",
+        "answer": true,
+        "explanation": "The program changes its state and then requests a repaint to show the new frame."
+      },
+      {
+        "statement": "An applet that loops a sound should normally stop it when the user leaves the page.",
+        "answer": true,
+        "explanation": "Calling stop on the clip in the applet's stop method prevents unwanted noise."
+      }
+    ],
+    "25": [
+      {
+        "statement": "Mnemonics make a menu item run automatically after a short delay.",
+        "answer": false,
+        "explanation": "A mnemonic is a keyboard letter, shown underlined, that selects the menu or item."
+      },
+      {
+        "statement": "Changing the look-and-feel requires the Java source to be recompiled for each operating system.",
+        "answer": false,
+        "explanation": "Swing's pluggable look-and-feel can be changed while the program runs."
+      },
+      {
+        "statement": "Selecting a checked JCheckBoxMenuItem again removes the check mark.",
+        "answer": true,
+        "explanation": "It works as an on/off toggle."
+      },
+      {
+        "statement": "A menu bar can be attached to a JPanel by calling setJMenuBar.",
+        "answer": false,
+        "explanation": "setJMenuBar belongs to windows such as JFrame, JDialog, JApplet and JInternalFrame, not JPanel."
+      },
+      {
+        "statement": "GridBagLayout requires every row to have the same height.",
+        "answer": false,
+        "explanation": "Rows and columns can differ in size, unlike in a simple GridLayout."
+      },
+      {
+        "statement": "In a GridBagLayout, one component can span several rows or columns.",
+        "answer": true,
+        "explanation": "gridheight and gridwidth set how many cells it covers."
+      },
+      {
+        "statement": "A JInternalFrame can be dragged anywhere on the screen, outside its parent desktop pane.",
+        "answer": false,
+        "explanation": "It stays within the JDesktopPane that contains it."
+      },
+      {
+        "statement": "An adapter class such as WindowAdapter lets a program override only the window events it needs.",
+        "answer": true,
+        "explanation": "It provides empty versions of all the methods of the listener interfaces."
+      },
+      {
+        "statement": "Horizontal glue always occupies exactly the same number of pixels.",
+        "answer": false,
+        "explanation": "Glue expands to take extra space. A strut or rigid area has a fixed size."
+      },
+      {
+        "statement": "A JSlider can be drawn either horizontally or vertically.",
+        "answer": true,
+        "explanation": "The orientation is chosen when the slider is created or set later."
+      },
+      {
+        "statement": "A BoxLayout arranges components either in a horizontal row or in a vertical column.",
+        "answer": true,
+        "explanation": "The axis is chosen when the layout is created."
+      },
+      {
+        "statement": "Swing's default Metal look-and-feel can give an application a similar appearance on different platforms.",
+        "answer": true,
+        "explanation": "Metal is Java's cross-platform look-and-feel."
+      },
+      {
+        "statement": "With snap-to-ticks enabled, a thumb released between two tick marks moves to the nearest one.",
+        "answer": true,
+        "explanation": "This restricts the chosen value to tick positions."
+      },
+      {
+        "statement": "A JSlider returns the thumb position as a double with any number of decimal places.",
+        "answer": false,
+        "explanation": "getValue returns an int."
+      },
+      {
+        "statement": "A JInternalFrame can be configured to be resizable, closable, maximizable and iconifiable.",
+        "answer": true,
+        "explanation": "Its constructor or setter methods control these abilities."
+      }
+    ],
+    "26": [
+      {
+        "statement": "A bounded buffer with several cells can reduce waiting when producer and consumer speeds differ briefly.",
+        "answer": true,
+        "explanation": "The producer can fill free cells while the consumer catches up."
+      },
+      {
+        "statement": "Immutable data can be shared by threads without synchronization.",
+        "answer": true,
+        "explanation": "Since the data never changes after it is safely created, there are no conflicting updates."
+      },
+      {
+        "statement": "The order in which threads are started guarantees the order in which they finish.",
+        "answer": false,
+        "explanation": "The scheduler decides when each thread runs, so completion order can vary."
+      },
+      {
+        "statement": "A SwingWorker can use publish and process to show intermediate results.",
+        "answer": true,
+        "explanation": "publish is called in the worker thread and process receives the values on the event dispatch thread."
+      },
+      {
+        "statement": "An ExecutorService can reuse its threads to run several tasks.",
+        "answer": true,
+        "explanation": "Reusing pool threads avoids the cost of creating a new thread for every task."
+      },
+      {
+        "statement": "A terminated thread can be restarted by calling start on it again.",
+        "answer": false,
+        "explanation": "A second start call throws IllegalThreadStateException."
+      },
+      {
+        "statement": "ArrayBlockingQueue needs the programmer to add synchronized blocks around its put and take calls.",
+        "answer": false,
+        "explanation": "It is thread-safe and handles the waiting and locking itself."
+      },
+      {
+        "statement": "Thread priorities guarantee the exact order in which threads are scheduled on every platform.",
+        "answer": false,
+        "explanation": "Scheduling depends on the operating system, so priorities are only hints."
+      },
+      {
+        "statement": "On a computer with one single-core processor, concurrency is achieved by switching rapidly between threads.",
+        "answer": true,
+        "explanation": "Only one instruction stream runs at a time, but the switching gives the appearance of parallel work."
+      },
+      {
+        "statement": "A synchronized instance method acquires the object's monitor lock before it executes.",
+        "answer": true,
+        "explanation": "The lock is released when the method returns or throws an exception."
+      },
+      {
+        "statement": "notifyAll wakes all the threads that are waiting on the object's monitor.",
+        "answer": true,
+        "explanation": "They then compete to reacquire the lock one at a time."
+      },
+      {
+        "statement": "ConcurrentHashMap is a collection designed for use by several threads.",
+        "answer": true,
+        "explanation": "It belongs to the concurrent collections in java.util.concurrent."
+      },
+      {
+        "statement": "Calling notify releases the monitor lock at the exact moment of the call.",
+        "answer": false,
+        "explanation": "The lock is released only when the thread leaves the synchronized block or calls wait."
+      },
+      {
+        "statement": "While one thread runs a synchronized method, other threads are prevented from calling unsynchronized methods of the same object.",
+        "answer": false,
+        "explanation": "Unsynchronized methods do not need the lock, so other threads can run them."
+      },
+      {
+        "statement": "Any thread may safely update Swing components directly.",
+        "answer": false,
+        "explanation": "Swing components should be updated on the event dispatch thread, for example with invokeLater."
+      }
+    ],
+    "27": [
+      {
+        "statement": "A multithreaded game server can use locks and conditions so that players take turns correctly.",
+        "answer": true,
+        "explanation": "One player's thread waits on a condition until the other has moved."
+      },
+      {
+        "statement": "With stream sockets, each message is sent independently without setting up any connection.",
+        "answer": false,
+        "explanation": "A TCP connection is established first and data then flows as a stream."
+      },
+      {
+        "statement": "The client must call accept to complete a connection to a server.",
+        "answer": false,
+        "explanation": "accept is called by the server's ServerSocket. The client just creates a Socket."
+      },
+      {
+        "statement": "The host name localhost refers to the computer on which the program is running.",
+        "answer": true,
+        "explanation": "It is useful for testing a client and server on one machine."
+      },
+      {
+        "statement": "A port number identifies which computer on the Internet should receive the data.",
+        "answer": false,
+        "explanation": "The IP address identifies the computer. The port identifies the service on it."
+      },
+      {
+        "statement": "UDP does not guarantee that datagrams arrive, or that they arrive in order.",
+        "answer": true,
+        "explanation": "Packets may be lost, duplicated or reordered."
+      },
+      {
+        "statement": "An unsigned applet may open a network connection to any server it likes.",
+        "answer": false,
+        "explanation": "The sandbox generally limits it to the host it was downloaded from."
+      },
+      {
+        "statement": "Calling flush on an output stream pushes buffered data toward the other side without waiting for the buffer to fill.",
+        "answer": true,
+        "explanation": "Without flushing, a short message may remain in the buffer."
+      },
+      {
+        "statement": "A URL can identify only HTML files.",
+        "answer": false,
+        "explanation": "It can identify images, other files, or resources produced by programs on the server."
+      },
+      {
+        "statement": "A port number can be any 32-bit integer.",
+        "answer": false,
+        "explanation": "Ports are 16-bit numbers from 0 to 65535."
+      },
+      {
+        "statement": "In the client/server model, the client requests an action and the server performs it and responds.",
+        "answer": true,
+        "explanation": "This request-response pattern underlies web browsing."
+      },
+      {
+        "statement": "When a connection is finished, the program should close the streams and the socket.",
+        "answer": true,
+        "explanation": "This releases system resources and tells the other side the connection has ended."
+      },
+      {
+        "statement": "Reading from a socket whose other end has closed an object stream can produce an EOFException.",
+        "answer": true,
+        "explanation": "The reader reaches the end of the stream while expecting more data."
+      },
+      {
+        "statement": "Both ends of a TCP connection can obtain an input stream and an output stream from their Socket.",
+        "answer": true,
+        "explanation": "getInputStream and getOutputStream give two-way communication."
+      },
+      {
+        "statement": "A datagram server uses a ServerSocket to receive DatagramPacket objects.",
+        "answer": false,
+        "explanation": "It uses a DatagramSocket. ServerSocket is for TCP connections."
+      }
+    ],
+    "28": [
+      {
+        "statement": "SELECT * returns only the first column of every row.",
+        "answer": false,
+        "explanation": "The asterisk selects all columns."
+      },
+      {
+        "statement": "A table's primary key can consist of only one column.",
+        "answer": false,
+        "explanation": "It can be composite, made of several columns."
+      },
+      {
+        "statement": "A new JDBC connection has auto-commit turned off by default.",
+        "answer": false,
+        "explanation": "Auto-commit is on by default, so each statement is committed by itself."
+      },
+      {
+        "statement": "Closing a Statement also closes its current ResultSet.",
+        "answer": true,
+        "explanation": "Data needed later must be read or copied before closing."
+      },
+      {
+        "statement": "A ResultSet must be moved with next before its first row can be read.",
+        "answer": true,
+        "explanation": "The cursor starts before the first row."
+      },
+      {
+        "statement": "Since JDBC 4.0, a driver on the classpath can be discovered automatically.",
+        "answer": true,
+        "explanation": "An explicit Class.forName call to load the driver is usually no longer needed."
+      },
+      {
+        "statement": "A JDBC driver lets a Java program communicate with a particular database management system.",
+        "answer": true,
+        "explanation": "Each DBMS has its own driver that implements the JDBC interfaces."
+      },
+      {
+        "statement": "A stored procedure is SQL code kept in the database that a program can call by name.",
+        "answer": true,
+        "explanation": "It can accept parameters and be reused by several programs."
+      },
+      {
+        "statement": "A DELETE statement without a WHERE clause removes all rows of the table.",
+        "answer": true,
+        "explanation": "With no condition, every row matches."
+      },
+      {
+        "statement": "The parameters of a PreparedStatement are numbered starting from 0.",
+        "answer": false,
+        "explanation": "The first ? is parameter 1."
+      },
+      {
+        "statement": "ORDER BY sorts in descending order when neither ASC nor DESC is given.",
+        "answer": false,
+        "explanation": "The default is ascending."
+      },
+      {
+        "statement": "Referential integrity allows a foreign key to hold a value that matches no primary key.",
+        "answer": false,
+        "explanation": "A non-null foreign-key value must match an existing primary key."
+      },
+      {
+        "statement": "A disconnected RowSet such as CachedRowSet can keep data in memory after the connection is closed.",
+        "answer": true,
+        "explanation": "It can reconnect later to write changes back."
+      },
+      {
+        "statement": "A JDBC database URL consists only of the database name.",
+        "answer": false,
+        "explanation": "It also names the protocol and subprotocol, as in jdbc:mysql://localhost/books."
+      },
+      {
+        "statement": "In a one-to-many relationship, one row of a table can be referred to by many rows of another table.",
+        "answer": true,
+        "explanation": "For example, one author's key can appear in many related rows."
+      }
+    ],
+    "29": [
+      {
+        "statement": "A JSF app requires the programmer to write code that reads each HTTP request from a socket.",
+        "answer": false,
+        "explanation": "The framework handles receiving requests and returning responses."
+      },
+      {
+        "statement": "A session typically continues unchanged for years after the browser is closed.",
+        "answer": false,
+        "explanation": "A session usually ends when the browser is closed or after a time-out."
+      },
+      {
+        "statement": "NetBeans can be used to create, build and deploy a JSF web application to a server such as GlassFish.",
+        "answer": true,
+        "explanation": "The IDE and application server together support development and testing."
+      },
+      {
+        "statement": "A JSF input element can have only one validator.",
+        "answer": false,
+        "explanation": "Several validators can be attached to the same element."
+      },
+      {
+        "statement": "MIME is a protocol for tracking the sessions of web users.",
+        "answer": false,
+        "explanation": "MIME is a standard that specifies data formats."
+      },
+      {
+        "statement": "Validation helps ensure that users submit data in the required format before it is processed.",
+        "answer": true,
+        "explanation": "Invalid input produces messages instead of reaching the application logic."
+      },
+      {
+        "statement": "POST requests place the submitted form data in the visible URL.",
+        "answer": false,
+        "explanation": "POST sends the data in the body of the request. GET appends it to the URL."
+      },
+      {
+        "statement": "XHTML is an XML vocabulary based on HTML.",
+        "answer": true,
+        "explanation": "It follows XML rules, such as properly closed elements."
+      },
+      {
+        "statement": "An HTTP response can include headers that describe the data being sent, such as its MIME type.",
+        "answer": true,
+        "explanation": "The content type tells the browser how to handle the data."
+      },
+      {
+        "statement": "In the MVC design, the view is responsible for storing the application's data permanently.",
+        "answer": false,
+        "explanation": "The view presents data. The model manages it."
+      },
+      {
+        "statement": "A managed bean can supply data to a page and process values submitted from it.",
+        "answer": true,
+        "explanation": "It represents the model part and is referred to from expressions in the page."
+      },
+      {
+        "statement": "Expressions such as #{bean.property} are evaluated by the database server.",
+        "answer": false,
+        "explanation": "JSF evaluates them on the web server while processing the page."
+      },
+      {
+        "statement": "Because a bean can be session-scoped, two users can have different values stored in the same property.",
+        "answer": true,
+        "explanation": "Each session has its own bean instance."
+      },
+      {
+        "statement": "Cookies can be used to personalize pages when a user visits a site again.",
+        "answer": true,
+        "explanation": "Stored data identifies the client or its preferences."
+      },
+      {
+        "statement": "A web server can make resources such as web pages, images and PDF documents available to clients.",
+        "answer": true,
+        "explanation": "Clients locate these resources with URLs over HTTP."
+      }
+    ],
+    "30": [
+      {
+        "statement": "Java DB is a database that can be used to store the data of a JSF application.",
+        "answer": true,
+        "explanation": "It is Oracle's distribution of Apache Derby."
+      },
+      {
+        "statement": "A data source allows a web application to interact with a database.",
+        "answer": true,
+        "explanation": "It is configured on the server and supplies connections."
+      },
+      {
+        "statement": "Ajax can make a web application feel more like a desktop application.",
+        "answer": true,
+        "explanation": "Partial updates give faster, smoother feedback."
+      },
+      {
+        "statement": "With Ajax, the user can continue to interact with the page while a request is being processed.",
+        "answer": true,
+        "explanation": "Requests are asynchronous."
+      },
+      {
+        "statement": "A PreparedStatement cannot be used inside a JSF managed bean.",
+        "answer": false,
+        "explanation": "Managed beans are Java classes and can use JDBC normally, including PreparedStatement."
+      },
+      {
+        "statement": "Partial page updates can reduce the amount of data that has to be redrawn.",
+        "answer": true,
+        "explanation": "Only the designated parts of the page are changed."
+      },
+      {
+        "statement": "A form field with required=\"true\" must be given a value before the form is accepted.",
+        "answer": true,
+        "explanation": "JSF reports a validation error when it is left empty."
+      },
+      {
+        "statement": "In a traditional synchronous web request, the browser updates only the changed field.",
+        "answer": false,
+        "explanation": "Without Ajax, the browser typically loads a whole new page."
+      },
+      {
+        "statement": "A web application should open a separate new physical database connection for every request and leave it open.",
+        "answer": false,
+        "explanation": "A connection pool is used, and connections are returned promptly."
+      },
+      {
+        "statement": "An h:dataTable needs one h:column element written for every row of the data.",
+        "answer": false,
+        "explanation": "Each h:column defines a column. The table repeats them for each element."
+      },
+      {
+        "statement": "The data source name is associated with a connection pool managed by the server.",
+        "answer": true,
+        "explanation": "The application refers to the name and the server handles the details."
+      },
+      {
+        "statement": "Data entered on one page can be saved to a database by a method of a managed bean.",
+        "answer": true,
+        "explanation": "The command button invokes the method, which runs the INSERT."
+      },
+      {
+        "statement": "Ajax requires the user to install a Java applet in the browser.",
+        "answer": false,
+        "explanation": "It relies on JavaScript and the browser's request facilities, not on applets."
+      },
+      {
+        "statement": "With Ajax, the whole page must be reloaded before the user can see any part of the server's reply.",
+        "answer": false,
+        "explanation": "The server can return only the changed data, and only that part of the page is updated."
+      },
+      {
+        "statement": "The f:facet element is used to open a connection to the database.",
+        "answer": false,
+        "explanation": "It attaches content such as a header or footer to a component."
+      }
+    ],
+    "31": [
+      {
+        "statement": "Session tracking lets a service remember information about one client between method calls.",
+        "answer": true,
+        "explanation": "Without it, each call would be handled independently."
+      },
+      {
+        "statement": "WADL plays a role for RESTful services similar to the role of WSDL for SOAP services.",
+        "answer": true,
+        "explanation": "WADL describes the resources of a RESTful service."
+      },
+      {
+        "statement": "A client needs the source code of a SOAP web service in order to call it.",
+        "answer": false,
+        "explanation": "The published description, the WSDL, is enough to generate the client classes."
+      },
+      {
+        "statement": "REST-based services commonly use HTTP request types such as GET and POST.",
+        "answer": true,
+        "explanation": "REST builds on the web's standard request/response mechanism."
+      },
+      {
+        "statement": "A web service and the client that calls it must run on the same computer.",
+        "answer": false,
+        "explanation": "They usually run on different computers connected by a network."
+      },
+      {
+        "statement": "WSDL is the usual format in which the data returned by a REST JSON service is written.",
+        "answer": false,
+        "explanation": "The data is in JSON. WSDL describes SOAP services."
+      },
+      {
+        "statement": "A SOAP web service and its client must be written in the same programming language.",
+        "answer": false,
+        "explanation": "XML messages allow different languages and platforms to communicate."
+      },
+      {
+        "statement": "In JAX-WS, a web service class can be a plain Java class without extending a special superclass.",
+        "answer": true,
+        "explanation": "Annotations tell the server how to publish it."
+      },
+      {
+        "statement": "A desktop application can consume a web service, not only a web application.",
+        "answer": true,
+        "explanation": "Any program that can send the requests can be a client."
+      },
+      {
+        "statement": "RESTful web services are limited to returning data in XML.",
+        "answer": false,
+        "explanation": "They can return JSON, XML, plain text and other formats."
+      },
+      {
+        "statement": "JSON stands for Java Serialized Object Network, a format that only Java can read.",
+        "answer": false,
+        "explanation": "It stands for JavaScript Object Notation and is supported by many languages."
+      },
+      {
+        "statement": "Web services promote reuse, because many applications can call the same service.",
+        "answer": true,
+        "explanation": "The functionality is written once and offered over the network."
+      },
+      {
+        "statement": "A web service can connect to a database and return results to its clients.",
+        "answer": true,
+        "explanation": "The service can use JDBC like other server-side code."
+      },
+      {
+        "statement": "A JSON array is written between parentheses.",
+        "answer": false,
+        "explanation": "Arrays use square brackets. Braces enclose objects."
+      },
+      {
+        "statement": "If a web service's interface changes, the client's generated artifacts may need to be refreshed.",
+        "answer": true,
+        "explanation": "They are generated from the service description, so they must match it."
       }
     ]
   }

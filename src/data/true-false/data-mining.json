@@ -1,784 +1,1005 @@
 {
   "subjectId": "data-mining",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Data preprocessing is cleaning, transforming, and organizing raw records so a mining algorithm can use them reliably.",
-        "answer": true,
-        "explanation": "Models expect consistent, usable fields, so cleaning and transforming records is the preparation step before mining."
-      },
-      {
-        "statement": "A Classification is partitioning customers into similar groups when no group label exists.",
+        "statement": "Every pattern that a mining system can generate is interesting to the user.",
         "answer": false,
-        "explanation": "The target is a known class, and the model learns that class from labeled examples."
+        "explanation": "Systems can produce thousands of patterns, and only a small fraction are valid, novel, useful and understandable enough to matter."
       },
       {
-        "statement": "A Clustering is dividing unlabeled records into groups whose members are more similar to each other than to other groups.",
+        "statement": "In some applications, rare events are more valuable to find than the common ones.",
         "answer": true,
-        "explanation": "No target label is supplied, so groups are formed from similarity alone."
+        "explanation": "In fraud or intrusion detection, the unusual cases are the target, so outliers must not simply be thrown away as noise."
       },
       {
-        "statement": "An Association rule is a decision-tree leaf.",
+        "statement": "The results of data characterisation can only be presented as plain lists of the original records.",
         "answer": false,
-        "explanation": "The pattern links a condition itemset to a result itemset and is accepted only when support and confidence are high enough."
+        "explanation": "They can be shown as charts, curves, tables, data cubes or rules that summarise the class."
       },
       {
-        "statement": "A Decision tree is a classifier that tests one attribute at each internal node and assigns a class label at each leaf.",
+        "statement": "Data integration combines data from multiple sources and may be done before or together with data cleaning.",
         "answer": true,
-        "explanation": "Each internal test routes a record, and the leaf that is reached supplies the predicted class."
+        "explanation": "Cleaning and integration are preprocessing steps that are often carried out together to build a consistent store."
       },
       {
-        "statement": "A k-means is apriori.",
+        "statement": "The term data mining cannot refer to the whole knowledge discovery process, only to one step inside it.",
         "answer": false,
-        "explanation": "The algorithm alternates nearest-center assignment and center updates, and k is chosen before the run."
+        "explanation": "Many people use data mining for the whole discovery process. It is also used for just the pattern extraction step, so both usages exist."
       },
       {
-        "statement": "A Model evaluation is judging how well a trained model predicts on records that were not used to fit it.",
+        "statement": "One general data mining system is the realistic way to handle every kind of data and every mining goal well.",
+        "answer": false,
+        "explanation": "Data types and goals are very diverse, so systems dedicated to particular domains or kinds of data are often built."
+      },
+      {
+        "statement": "Data mining draws on several fields, including statistics, machine learning, database systems and information retrieval.",
         "answer": true,
-        "explanation": "Performance on unseen records estimates generalization, which is the point of evaluating a mined model."
+        "explanation": "It is a meeting point of many disciplines, which supply models, learning methods, scalable storage and text handling."
       },
       {
-        "statement": "An Overfitting is holding out a single test slice and never training on it.",
-        "answer": false,
-        "explanation": "The model has memorized sample quirks, so the training fit does not carry over to new data."
-      },
-      {
-        "statement": "A Confusion matrix is a table of counts for every pair of actual class and predicted class.",
+        "statement": "A pattern that confirms a hunch the user wanted to check can count as interesting.",
         "answer": true,
-        "explanation": "Each cell records how often a particular true class received a particular predicted class."
+        "explanation": "Besides being new and useful, a pattern is interesting if it validates a hypothesis that the user wished to confirm."
       },
       {
-        "statement": "A Feature selection is one-hot encoding.",
+        "statement": "Protecting privacy is not a concern of data mining, because mining only produces general patterns.",
         "answer": false,
-        "explanation": "Selection keeps some existing attributes and discards others rather than inventing new coordinates."
+        "explanation": "Mining often uses personal data and can reveal sensitive information, so privacy and social impact are major research issues."
+      },
+      {
+        "statement": "Multimedia, graph and web data lie outside the scope of data mining.",
+        "answer": false,
+        "explanation": "Mining applies to any data that is meaningful for an application, including these advanced kinds of data."
+      },
+      {
+        "statement": "Web search engines face mining problems such as handling huge and growing data and serving queries in real time.",
+        "answer": true,
+        "explanation": "They must crawl, index and rank enormous data, often using large computer clusters, and respond to users quickly."
+      },
+      {
+        "statement": "A mining method that works well on a small sample will normally work just as well unchanged on a huge database.",
+        "answer": false,
+        "explanation": "Efficiency and scalability are major issues. Running time must stay acceptable as data grows, which often needs new algorithms."
+      },
+      {
+        "statement": "In active learning, the program chooses its labels by itself and no human is involved.",
+        "answer": false,
+        "explanation": "Active learning asks a human expert to label selected examples, aiming to get good accuracy with few labels."
+      },
+      {
+        "statement": "A user can guide the mining process by supplying background knowledge, constraints and rules about the domain.",
+        "answer": true,
+        "explanation": "Interactive mining and domain knowledge help focus the search on patterns that matter to the user."
+      },
+      {
+        "statement": "A rule that holds in the training data should also be valid on new or test data before it is trusted.",
+        "answer": true,
+        "explanation": "Validity on unseen data, with some degree of certainty, is one of the conditions for a pattern to be interesting."
       }
     ],
     "2": [
       {
-        "statement": "A Cross-validation is rotating which fold is tested so each record is used for testing in exactly one round.",
-        "answer": true,
-        "explanation": "Each fold takes a turn as the test set, so every record is tested once and trained on the rest."
-      },
-      {
-        "statement": "A Precision is lift.",
+        "statement": "The supremum (Chebyshev) distance adds up the absolute differences over all attributes.",
         "answer": false,
-        "explanation": "Precision looks only at the predicted-positive set and asks how many of those predictions are right."
+        "explanation": "It takes only the largest absolute difference among the attributes. Adding them all gives the Manhattan distance."
       },
       {
-        "statement": "A Recall is the fraction of actual positive records that the model correctly labels positive.",
-        "answer": true,
-        "explanation": "Recall uses the actual positives as the denominator and counts how many of them were caught."
-      },
-      {
-        "statement": "A F1 score is the product of support and confidence for one rule.",
+        "statement": "The interquartile range is the difference between the largest and the smallest values.",
         "answer": false,
-        "explanation": "The harmonic mean stays high only when both precision and recall are high, so neither error is ignored."
+        "explanation": "That is the range. The interquartile range is Q3 − Q1 and covers the middle half of the data."
       },
       {
-        "statement": "A Support is the fraction of all transactions that contain a given itemset.",
-        "answer": true,
-        "explanation": "Support counts how often the itemset itself appears, divided by the number of transactions."
-      },
-      {
-        "statement": "A Confidence is support.",
+        "statement": "A scatter plot is mainly used to show the frequency of the categories of one nominal attribute.",
         "answer": false,
-        "explanation": "Confidence is a conditional share: it restricts attention to baskets that already contain the antecedent."
+        "explanation": "A scatter plot shows pairs of values of two numeric attributes, revealing clusters, correlations and outliers."
       },
       {
-        "statement": "A Lift is how many times more often the consequent occurs with the antecedent than it occurs by chance.",
+        "statement": "A data set can have more than one mode.",
         "answer": true,
-        "explanation": "Lift divides the rule's confidence by the consequent's overall frequency, so 1 means no association beyond chance."
+        "explanation": "If several values share the highest frequency, the data is bimodal, trimodal or, in general, multimodal."
       },
       {
-        "statement": "An Entropy is replication factor.",
+        "statement": "Cosine similarity changes if one of the two vectors is multiplied by a positive constant.",
         "answer": false,
-        "explanation": "Entropy uses class proportions and reaches zero only when one class occupies the whole node."
+        "explanation": "Cosine measures the angle between vectors, so scaling a vector's length by a positive number leaves it unchanged."
       },
       {
-        "statement": "An Information gain is the drop in entropy achieved by splitting a set of records on one chosen attribute.",
+        "statement": "With mixed attribute types, the per-attribute dissimilarities can be scaled to 0-1 and combined into one value.",
         "answer": true,
-        "explanation": "Gain subtracts the weighted child entropy from the parent entropy, so a useful split yields a positive drop."
+        "explanation": "This lets nominal, binary, ordinal and numeric attributes contribute to a single dissimilarity matrix on a common scale."
       },
       {
-        "statement": "A Naive Bayes is a tree that chooses every split by Gini impurity alone.",
+        "statement": "A standard deviation of zero means that all the observations have the same value.",
+        "answer": true,
+        "explanation": "The standard deviation measures spread around the mean, so it is zero only when there is no spread at all."
+      },
+      {
+        "statement": "A trimmed mean is computed after removing only the values that are equal to the median.",
         "answer": false,
-        "explanation": "Bayes' rule supplies the class probability, and the naive step factors the joint likelihood into per-feature terms."
+        "explanation": "A trimmed mean removes a chosen share of the highest and lowest values, to reduce the effect of extremes."
+      },
+      {
+        "statement": "Euclidean and Manhattan distance both satisfy the triangle inequality.",
+        "answer": true,
+        "explanation": "Both are metrics, so going directly from one object to another is never longer than going through a third object."
+      },
+      {
+        "statement": "A histogram shows how often values of a numeric attribute fall into consecutive subranges.",
+        "answer": true,
+        "explanation": "The height of each bar gives the frequency or count of values in that bucket."
+      },
+      {
+        "statement": "A continuous attribute is usually stored in a computer as a floating-point number with limited precision.",
+        "answer": true,
+        "explanation": "Continuous values are real numbers, but in practice they are represented with a finite number of digits."
+      },
+      {
+        "statement": "A tree-map displays hierarchical data as nested rectangles.",
+        "answer": true,
+        "explanation": "The screen is split recursively into rectangles, one for each node of the hierarchy, often sized and coloured by values."
+      },
+      {
+        "statement": "A dissimilarity matrix has one row per object and one column per attribute.",
+        "answer": false,
+        "explanation": "That describes a data matrix. A dissimilarity matrix is object-by-object and stores the distance for each pair."
+      },
+      {
+        "statement": "For an ordinal attribute, the difference between neighbouring values is known to be equal.",
+        "answer": false,
+        "explanation": "Ordinal values have a meaningful order, but the size of the gaps between them is unknown."
+      },
+      {
+        "statement": "In a symmetric binary attribute, both states are equally valuable and carry the same weight.",
+        "answer": true,
+        "explanation": "Neither state is preferred for coding as 1, so matches on 0 count as much as matches on 1."
       }
     ],
     "3": [
       {
-        "statement": "A Support vector machine is a classifier that separates classes using the decision boundary with the widest margin.",
+        "statement": "Regression and log-linear models reduce data by storing model parameters instead of the actual values.",
         "answer": true,
-        "explanation": "The optimal boundary maximizes the gap to the nearest points of each class, which are the support vectors."
+        "explanation": "This is parametric numerosity reduction. Outliers may still be stored separately."
       },
       {
-        "statement": "A k-nearest neighbors is k-means.",
-        "answer": false,
-        "explanation": "The prediction is a vote of nearby labeled points, and no explicit boundary is stored during training."
-      },
-      {
-        "statement": "A Hierarchical clustering is building a nested tree of clusters by repeatedly merging or splitting groups according to a linkage distance.",
+        "statement": "Noise is a random error or variance in a measured variable.",
         "answer": true,
-        "explanation": "Each merge or split is kept, so the result is a hierarchy rather than one flat partition."
+        "explanation": "Smoothing methods such as binning and regression are used to reduce it."
       },
       {
-        "statement": "A DBSCAN is apriori.",
-        "answer": false,
-        "explanation": "Membership follows density reachability from core points, so arbitrary shapes and noise points are allowed."
-      },
-      {
-        "statement": "A Silhouette coefficient is a score from -1 to 1 that is high when a point is much closer to its own cluster than to the next cluster.",
+        "statement": "Z-score normalisation is useful when the true minimum and maximum of an attribute are unknown.",
         "answer": true,
-        "explanation": "The score compares a point's average distance inside its cluster with its average distance to the nearest other cluster."
+        "explanation": "It uses the mean and standard deviation instead of the two extreme values."
       },
       {
-        "statement": "A Training set is the unlabeled batch scored after the model is deployed.",
+        "statement": "Data discrepancy detection and data transformation are each done once, and there is no need to repeat them.",
         "answer": false,
-        "explanation": "Fitting uses these records to set splits, weights, or probabilities before any final test."
+        "explanation": "Cleaning is usually iterative, because one transformation can reveal or create further discrepancies."
       },
       {
-        "statement": "A Test set is labeled records withheld from training and used to estimate performance on new data.",
+        "statement": "Merging data sources can produce a redundant attribute that can be derived from other attributes.",
         "answer": true,
-        "explanation": "Because the model never fit these labels, their errors estimate generalization."
+        "explanation": "For example, annual revenue may follow from monthly figures. Correlation analysis helps to detect such redundancy."
       },
       {
-        "statement": "A Holdout method is 5-fold cross-validation.",
-        "answer": false,
-        "explanation": "Holdout performs one partition into train and test rather than rotating several folds."
-      },
-      {
-        "statement": "A Min-max normalization is scaling a numeric attribute into a fixed range, often 0 to 1, using its minimum and maximum.",
+        "statement": "A data reduction is called lossy if the original data can be rebuilt only approximately.",
         "answer": true,
-        "explanation": "The minimum maps to the low end of the range and the maximum maps to the high end, with values scaled linearly between them."
+        "explanation": "In lossless compression the original is recovered exactly. Lossy methods give only an approximation."
       },
       {
-        "statement": "A Z-score standardization is one-hot encoding.",
+        "statement": "A chi-square test is used to measure the correlation between two continuous numeric attributes.",
         "answer": false,
-        "explanation": "Subtracting the mean centers the column at 0, and dividing by the standard deviation sets the spread to 1."
+        "explanation": "Chi-square applies to nominal attributes through counts. Numeric attributes use correlation coefficients or covariance."
+      },
+      {
+        "statement": "Every missing value in a database is the result of an error made during data entry.",
+        "answer": false,
+        "explanation": "Some values are legitimately empty, for example a driver's licence number for a person who does not drive."
+      },
+      {
+        "statement": "Whether data is of good quality depends partly on what it will be used for.",
+        "answer": true,
+        "explanation": "The same records can be adequate for one task, such as marketing by region, and too inaccurate for another."
+      },
+      {
+        "statement": "Min-max normalisation removes the influence of outliers on the transformed values.",
+        "answer": false,
+        "explanation": "The minimum and maximum set the scale, so one extreme value can squeeze all the others into a narrow band."
+      },
+      {
+        "statement": "Binning is a supervised discretisation method because it uses class labels to choose the intervals.",
+        "answer": false,
+        "explanation": "Binning ignores class information, so it is unsupervised. Decision tree-based discretisation uses class labels."
+      },
+      {
+        "statement": "In an equal-frequency histogram, every bucket covers a range of values with the same width.",
+        "answer": false,
+        "explanation": "Equal-frequency buckets hold roughly the same number of values. Equal-width buckets have the same range size."
+      },
+      {
+        "statement": "A positive covariance means that two numeric attributes tend to be above their means together.",
+        "answer": true,
+        "explanation": "Positive covariance shows that they tend to change in the same direction."
+      },
+      {
+        "statement": "A wavelet transform by itself shortens the data vector, even before any coefficients are dropped.",
+        "answer": false,
+        "explanation": "The transformed vector has the same length. Reduction comes from keeping only the strongest coefficients."
+      },
+      {
+        "statement": "ChiMerge discretises bottom-up by repeatedly merging neighbouring intervals with similar class distributions.",
+        "answer": true,
+        "explanation": "It applies a chi-square test to adjacent intervals and merges those that appear independent of the class."
       }
     ],
     "4": [
       {
-        "statement": "A Missing value imputation is filling absent entries with estimated values such as a mean, median, mode, or model prediction.",
+        "statement": "In the extraction, transformation and loading process, the refresh function propagates source updates to the warehouse.",
         "answer": true,
-        "explanation": "Imputation puts a substitute value into an empty cell so the row can remain in the analysis."
+        "explanation": "Refresh carries changes from the data sources into the warehouse after the initial load."
       },
       {
-        "statement": "An Outlier is a leaf that contains exactly one training record of the majority class.",
-        "answer": false,
-        "explanation": "The record is extreme relative to the rest of the sample, so means, distances, or splits can be pulled toward it."
-      },
-      {
-        "statement": "A Discretization is converting a continuous attribute into a small number of ordered bins or intervals.",
+        "statement": "A measure computed as sum() divided by count() is algebraic.",
         "answer": true,
-        "explanation": "Each numeric value is replaced by the interval that contains it, so the attribute becomes categorical and ordered."
+        "explanation": "It is obtained from a fixed number of distributive results, which is the definition of an algebraic measure."
       },
       {
-        "statement": "An One-hot encoding is integer rank coding.",
+        "statement": "For a cube with n dimensions and no hierarchies, the number of cuboids grows as n².",
         "answer": false,
-        "explanation": "Each category gets its own column, so the coding does not invent a false numeric order among categories."
+        "explanation": "There are 2ⁿ cuboids, so the number grows exponentially with the number of dimensions."
       },
       {
-        "statement": "A Dimensionality reduction is representing records with fewer attributes while keeping as much useful structure as possible.",
+        "statement": "A starnet model shows radial lines from a centre, one per dimension hierarchy, with points marking the abstraction levels.",
         "answer": true,
-        "explanation": "The transformed records use fewer coordinates, but the kept coordinates are chosen to preserve variation or class structure."
+        "explanation": "Each point is a footprint, a level of granularity available to OLAP operations."
       },
       {
-        "statement": "A Principal component analysis is lift filtering.",
-        "answer": false,
-        "explanation": "Each next component is orthogonal to the earlier ones and captures as much remaining variance as possible."
-      },
-      {
-        "statement": "An Underfitting is using a model too weak to capture the real pattern, so error stays high on both training and new data.",
+        "statement": "Partial materialisation precomputes a selected subset of cuboids to balance storage space against query time.",
         "answer": true,
-        "explanation": "The model class cannot represent the signal, so even the training error remains large."
+        "explanation": "It lies between computing nothing in advance and computing the whole cube."
       },
       {
-        "statement": "A Bias-variance tradeoff is the gap between support and confidence of one association rule.",
+        "statement": "The 0-D cuboid, called the apex cuboid, holds the most detailed level of data.",
         "answer": false,
-        "explanation": "Simpler models tend to have higher bias and lower variance, while more flexible models do the reverse."
+        "explanation": "The apex cuboid is the most summarised. The base cuboid holds the lowest level of summarisation."
       },
       {
-        "statement": "A ROC curve is a plot of true-positive rate against false-positive rate as the decision threshold changes.",
+        "statement": "A separate warehouse is kept mainly because operational databases are unable to store numeric values.",
+        "answer": false,
+        "explanation": "Separation protects the performance of both systems and supports the historical, consolidated data that analysis needs."
+      },
+      {
+        "statement": "Attribute-oriented induction merges identical generalised tuples and accumulates their counts.",
         "answer": true,
-        "explanation": "Each threshold gives one true-positive rate and one false-positive rate, and those pairs trace the curve."
+        "explanation": "This shrinks the working relation into a compact generalised relation with a count for each tuple."
       },
       {
-        "statement": "An AUC is accuracy at 0.5.",
+        "statement": "Data in a warehouse is updated record by record through everyday transactions, with concurrency control and recovery.",
         "answer": false,
-        "explanation": "Integrating the ROC curve rewards a model that ranks positives above negatives across thresholds, not at one cutoff."
+        "explanation": "A warehouse is nonvolatile. It mainly needs initial loading and access, not transaction processing and recovery."
+      },
+      {
+        "statement": "A pivot operation rotates the axes to give a different view of the same data.",
+        "answer": true,
+        "explanation": "Pivot, or rotate, changes the presentation without changing the aggregated values."
+      },
+      {
+        "statement": "A data warehouse usually holds historical data covering a much longer period than an operational database does.",
+        "answer": true,
+        "explanation": "It is time-variant, often keeping five to ten years of data for trend analysis."
+      },
+      {
+        "statement": "ROLAP servers generally scale to large data worse than MOLAP servers because they cannot handle sparse data.",
+        "answer": false,
+        "explanation": "ROLAP tends to be more scalable, building on relational technology. Dense arrays in MOLAP can waste space on sparse data."
+      },
+      {
+        "statement": "Drill-down can only move down a concept hierarchy and cannot add a new dimension to the cube.",
+        "answer": false,
+        "explanation": "Drill-down can step down a hierarchy or introduce additional dimensions to show more detail."
+      },
+      {
+        "statement": "Metadata in a warehouse is the set of actual sales records collected from the branches.",
+        "answer": false,
+        "explanation": "Metadata is data about data, such as schema definitions, mappings, data origin and summarisation rules."
+      },
+      {
+        "statement": "Normalising dimension tables in a snowflake schema saves some space but may require more joins to answer queries.",
+        "answer": true,
+        "explanation": "Splitting dimension tables reduces redundancy, at the cost of extra joins that can slow browsing."
       }
     ],
     "5": [
       {
-        "statement": "A True positive is an actual positive record that the classifier also predicts as positive.",
+        "statement": "A cell such as (*, phone, 2024) in a 3-dimensional cube is a 2-D cell.",
         "answer": true,
-        "explanation": "Both the true label and the predicted label are positive, so the prediction is a hit on a positive case."
+        "explanation": "The number of dimensions that have specific values, rather than \"*\", gives the dimensionality of the cell."
       },
       {
-        "statement": "A Supervised learning is principal component analysis.",
+        "statement": "MultiWay array aggregation is mainly designed to prune cells by using an iceberg condition.",
         "answer": false,
-        "explanation": "The training examples include the target, so the learner can compare predictions with known answers."
+        "explanation": "It computes the full cube. Because it aggregates from the base upwards, it cannot use Apriori pruning."
       },
       {
-        "statement": "An Unsupervised learning is finding structure such as clusters or dense regions when no target label is given.",
+        "statement": "With shell fragments, the number of precomputed cuboids grows exponentially with the total number of dimensions.",
+        "answer": false,
+        "explanation": "For a fixed fragment size it grows linearly with the number of dimensions."
+      },
+      {
+        "statement": "Full materialisation of a data cube means computing every cuboid in the lattice in advance.",
         "answer": true,
-        "explanation": "Without a target, the algorithm can only use similarities or densities among the inputs."
+        "explanation": "It gives fast queries but can need a very large amount of storage and time."
       },
       {
-        "statement": "An Apriori algorithm is a split rule that always chooses the attribute with the lowest Gini impurity.",
-        "answer": false,
-        "explanation": "If a subset is infrequent, every larger set containing it is infrequent, so those candidates are pruned."
-      },
-      {
-        "statement": "A Gini impurity is a split score that is zero for a pure node and higher when class proportions are more evenly mixed.",
+        "statement": "A closed cube can be used to recover the measure values of the cells that it leaves out.",
         "answer": true,
-        "explanation": "Gini impurity is computed from class proportions and vanishes only when a single class fills the node."
+        "explanation": "Each omitted cell has a closed descendant with the same measure, so it is a lossless compression."
       },
       {
-        "statement": "A Pruning is deepening the tree.",
-        "answer": false,
-        "explanation": "Branches that fit training noise are cut, which usually lowers error on data the tree did not fit."
-      },
-      {
-        "statement": "An Ensemble method is combining several models so their joint prediction is more stable than any one of the models.",
+        "statement": "A prediction cube stores in its cells a measure of a predictive model built on the corresponding data subset.",
         "answer": true,
-        "explanation": "Errors that differ across members can cancel when the members vote or average their predictions."
+        "explanation": "For example, a cell can show how accurately or how strongly a model predicts within that part of the data."
       },
       {
-        "statement": "A Random forest is dBSCAN.",
-        "answer": false,
-        "explanation": "Bootstrap samples and random attribute subsets make the trees differ, and their votes form the forest prediction."
-      },
-      {
-        "statement": "A Market basket analysis is mining retail transactions to find items that customers tend to purchase together.",
+        "statement": "BUC shares partitioning costs, but it does not reuse a parent group's aggregate to compute a child's aggregate.",
         "answer": true,
-        "explanation": "Each transaction is a basket, and the analysis looks for co-occurring items rather than a class label."
+        "explanation": "BUC benefits from shared sorting and partitioning, but finer groups are aggregated from their own tuples."
       },
       {
-        "statement": "A Data cleaning is drawing an ROC curve after the classifier has already been trained.",
+        "statement": "A multifeature cube can compute only one simple count for each group.",
         "answer": false,
-        "explanation": "Cleaning fixes what is wrong or duplicated in the records themselves, before transforms or models run."
+        "explanation": "It handles complex queries with several dependent aggregates, such as total sales of the items priced at each group's maximum."
+      },
+      {
+        "statement": "Star-Cubing explores the lattice in a purely top-down way and shares no computation between dimensions.",
+        "answer": false,
+        "explanation": "It combines top-down and bottom-up computation and shares dimensions while processing the star-tree."
+      },
+      {
+        "statement": "Exception indicators can be computed together with cube construction, then shown as visual cues on cells.",
+        "answer": true,
+        "explanation": "Cues such as background colour show the analyst which cells or drill-down paths are surprising."
+      },
+      {
+        "statement": "In an n-dimensional cube, a base cell has at least one dimension set to \"*\".",
+        "answer": false,
+        "explanation": "A base cell has a specific value in all n dimensions. Cells with \"*\" are aggregate cells."
+      },
+      {
+        "statement": "Shell fragments suit data with many dimensions when typical queries involve only a few of them.",
+        "answer": true,
+        "explanation": "Only small fragment cubes are precomputed, and other combinations are assembled from them on the fly."
+      },
+      {
+        "statement": "If a cell satisfies count ≥ min_sup, then each of its descendant cells must satisfy it too.",
+        "answer": false,
+        "explanation": "Descendants cover fewer or equal tuples, so their counts may fall below the threshold. Ancestors are the ones guaranteed to pass."
+      },
+      {
+        "statement": "Sorting, hashing and grouping operations help to cluster related tuples during cube computation.",
+        "answer": true,
+        "explanation": "Tuples with the same dimension values are brought together so that they can be aggregated in one pass."
+      },
+      {
+        "statement": "Sparse data cubes make iceberg cubes pointless, because nearly all cells have very large counts.",
+        "answer": false,
+        "explanation": "In a sparse cube many cells cover very few tuples, so keeping only cells above a threshold saves much space."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, scoring a finished model only on rows that were held out from fitting is called Data preprocessing.",
+        "statement": "A rule with high support and high confidence proves that its two sides are positively correlated.",
         "answer": false,
-        "explanation": "Models expect consistent, usable fields, so cleaning and transforming records is the preparation step before mining."
+        "explanation": "If the right side is very common on its own, such a rule can exist even when the correlation is negative."
       },
       {
-        "statement": "A mailbox assigns each incoming message to spam or not spam using messages labeled last year.",
+        "statement": "If an itemset's support count is unchanged after adding one more item, the smaller itemset is not closed.",
         "answer": true,
-        "explanation": "The target is a known class, and the model learns that class from labeled examples."
+        "explanation": "A closed itemset has no proper superset with the same support count."
       },
       {
-        "statement": "In standard textbooks, classification is called Clustering.",
+        "statement": "The rules A ⇒ B and B ⇒ A have the same confidence in every data set.",
         "answer": false,
-        "explanation": "No target label is supplied, so groups are formed from similarity alone."
+        "explanation": "They share the same support, but confidence divides by the support of the left side, which can differ."
       },
       {
-        "statement": "A grocer learns that baskets containing diapers also often contain baby wipes.",
+        "statement": "A lift value of exactly 1 indicates that the two itemsets are independent.",
         "answer": true,
-        "explanation": "The pattern links a condition itemset to a result itemset and is accepted only when support and confidence are high enough."
+        "explanation": "Then P(A and B) equals P(A) × P(B), so neither changes the probability of the other."
       },
       {
-        "statement": "In standard textbooks, principal component analysis is called Decision tree.",
+        "statement": "An association rule is called strong if it meets both the minimum support and the minimum confidence thresholds.",
+        "answer": true,
+        "explanation": "Both thresholds must be satisfied. Strong rules can still be uninteresting or misleading."
+      },
+      {
+        "statement": "The set of maximal frequent itemsets keeps the exact support of each frequent subset.",
         "answer": false,
-        "explanation": "Each internal test routes a record, and the leaf that is reached supplies the predicted class."
+        "explanation": "It shows which itemsets are frequent, but not the exact support counts of their subsets."
       },
       {
-        "statement": "A carrier splits 20000 subscribers into 4 groups by minutes, data use, and monthly bill.",
-        "answer": true,
-        "explanation": "The algorithm alternates nearest-center assignment and center updates, and k is chosen before the run."
-      },
-      {
-        "statement": "In standard textbooks, merging two frequent itemsets into a longer candidate itemset is called Model evaluation.",
+        "statement": "The all_confidence measure of two itemsets is the larger of their two rule confidences.",
         "answer": false,
-        "explanation": "Performance on unseen records estimates generalization, which is the point of evaluating a mined model."
+        "explanation": "All_confidence is the smaller of P(A|B) and P(B|A). The larger one is max_confidence."
       },
       {
-        "statement": "A deep tree labels every past student exam perfectly but misses many students in the next term.",
+        "statement": "From the closed frequent itemsets and their counts, the support of every frequent itemset can be derived.",
         "answer": true,
-        "explanation": "The model has memorized sample quirks, so the training fit does not carry over to new data."
+        "explanation": "Each frequent itemset has the support of its smallest closed superset, so no information is lost."
       },
       {
-        "statement": "In standard textbooks, an ROC curve is called Confusion matrix.",
+        "statement": "FP-growth needs no scan of the original database at all.",
         "answer": false,
-        "explanation": "Each cell records how often a particular true class received a particular predicted class."
+        "explanation": "It scans twice: once to count items and once to build the FP-tree."
       },
       {
-        "statement": "A gene study keeps 30 markers out of 20000 measurements before building a tumor classifier.",
+        "statement": "In the hash-based method, a bucket count above the minimum support proves that each itemset in it is frequent.",
+        "answer": false,
+        "explanation": "Several itemsets may share a bucket. Only a count below the threshold lets all of them be rejected."
+      },
+      {
+        "statement": "Apriori is a level-wise method that uses frequent k-itemsets to build candidate (k+1)-itemsets.",
         "answer": true,
-        "explanation": "Selection keeps some existing attributes and discards others rather than inventing new coordinates."
+        "explanation": "Each level needs candidate generation, pruning and a database scan to count support."
+      },
+      {
+        "statement": "Frequent pattern mining applies only to sets of items, not to sequences or structures.",
+        "answer": false,
+        "explanation": "Frequent patterns also include sequential patterns and structured patterns such as subgraphs and subtrees."
+      },
+      {
+        "statement": "The imbalance ratio helps describe how uneven the two directions of a relationship between itemsets are.",
+        "answer": true,
+        "explanation": "It is often reported with Kulczynski, so that a neutral average does not hide a skewed relationship."
+      },
+      {
+        "statement": "A frequent itemset of length 100 has 2¹⁰⁰ − 1 nonempty sub-itemsets, all of them frequent.",
+        "answer": true,
+        "explanation": "This explosion is why closed or maximal patterns are mined for long itemsets."
+      },
+      {
+        "statement": "Mining a sample of the database is faster but may miss some itemsets that are frequent in the whole database.",
+        "answer": true,
+        "explanation": "Sampling trades some completeness for speed. A lower threshold on the sample reduces the misses."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, random oversampling is called Cross-validation.",
+        "statement": "Constraint-based mining finds rules faster by giving up completeness among the rules that satisfy the constraints.",
         "answer": false,
-        "explanation": "Each fold takes a turn as the test set, so every record is tested once and trained on the rest."
+        "explanation": "Sound constraint pushing prunes only what cannot qualify, so all satisfying patterns are still found."
       },
       {
-        "statement": "A filter raises 20 spam alerts and 15 of them are truly spam, so precision is 15 out of 20.",
-        "answer": true,
-        "explanation": "Precision looks only at the predicted-positive set and asks how many of those predictions are right."
-      },
-      {
-        "statement": "In standard textbooks, the share of itemsets whose confidence exceeds 1 is called Recall.",
+        "statement": "Pattern-Fusion guarantees that the complete set of all frequent patterns is returned.",
         "answer": false,
-        "explanation": "Recall uses the actual positives as the denominator and counts how many of them were caught."
+        "explanation": "It returns an approximation to the colossal patterns and does not enumerate everything."
       },
       {
-        "statement": "A search team reports one number that falls if either relevant hits or found relevant pages become scarce.",
+        "statement": "A rare pattern is one whose support is below, or far below, a user-specified minimum support threshold.",
         "answer": true,
-        "explanation": "The harmonic mean stays high only when both precision and recall are high, so neither error is ignored."
+        "explanation": "Rare patterns can be valuable, for example sales of very expensive goods."
       },
       {
-        "statement": "In standard textbooks, confidence is called Support.",
+        "statement": "Frequent patterns found in software execution traces or source code can help to locate bugs.",
+        "answer": true,
+        "explanation": "Sequential patterns can reveal, for example, copy-and-paste errors in large programs."
+      },
+      {
+        "statement": "Frequent patterns can be compressed by clustering similar ones and keeping a representative for each cluster.",
+        "answer": true,
+        "explanation": "This gives a much smaller set that still covers the others within a chosen distance."
+      },
+      {
+        "statement": "Apriori-like level-wise search struggles when the data contain very long frequent patterns.",
+        "answer": true,
+        "explanation": "It must generate the huge number of mid-sized subpatterns before reaching the long ones."
+      },
+      {
+        "statement": "Quantitative attributes must be left as raw numbers, because discretising them makes mining impossible.",
         "answer": false,
-        "explanation": "Support counts how often the itemset itself appears, divided by the number of transactions."
+        "explanation": "Discretisation into intervals, using fixed ranges, data cubes or clusters, is a common way to mine them."
       },
       {
-        "statement": "Among receipts that include cereal, 7 in 10 also include milk.",
-        "answer": true,
-        "explanation": "Confidence is a conditional share: it restricts attention to baskets that already contain the antecedent."
-      },
-      {
-        "statement": "In standard textbooks, gini impurity is called Lift.",
+        "statement": "For gene data with many dimensions and few rows, the vertical data format offers no help in mining patterns.",
         "answer": false,
-        "explanation": "Lift divides the rule's confidence by the consequent's overall frequency, so 1 means no association beyond chance."
+        "explanation": "Pattern growth can be extended using the vertical format, which suits data with many items but few transactions."
       },
       {
-        "statement": "A node split half yes and half no is more mixed than a node that is entirely yes.",
+        "statement": "With uniform support, a threshold set too high can miss meaningful associations among low-level items.",
         "answer": true,
-        "explanation": "Entropy uses class proportions and reaches zero only when one class occupies the whole node."
+        "explanation": "Lower-level items are less frequent, and one threshold may be too high for them while suitable higher up."
       },
       {
-        "statement": "In standard textbooks, the ratio of test accuracy to training accuracy is called Information gain.",
+        "statement": "A hybrid-dimensional association rule repeats at least one predicate while also using other predicates.",
+        "answer": true,
+        "explanation": "For example, buys may appear on both sides together with age. Interdimensional rules repeat no predicate."
+      },
+      {
+        "statement": "Any infrequent pattern is also a negatively correlated pattern.",
         "answer": false,
-        "explanation": "Gain subtracts the weighted child entropy from the parent entropy, so a useful split yields a positive drop."
+        "explanation": "Rarity is about low support. Negative correlation means items occur together less than their individual frequencies suggest."
       },
       {
-        "statement": "A spam filter multiplies per-word probabilities and treats words as independent once the spam label is known.",
+        "statement": "Semantic annotation of a frequent pattern only reports its support count.",
+        "answer": false,
+        "explanation": "It adds context indicators, representative transactions and semantically similar patterns to explain the meaning."
+      },
+      {
+        "statement": "A user can constrain the kind of knowledge, the data, the dimensions and the thresholds of a mining task.",
         "answer": true,
-        "explanation": "Bayes' rule supplies the class probability, and the naive step factors the joint likelihood into per-feature terms."
+        "explanation": "These constraints, together with constraints on the form of rules, focus the search on what the user needs."
+      },
+      {
+        "statement": "A data-antimonotonic constraint lets the miner discard transactions that cannot help the current pattern.",
+        "answer": true,
+        "explanation": "If a transaction's remaining items cannot make any superpattern satisfy the constraint, it can be removed."
+      },
+      {
+        "statement": "A multilevel rule is redundant whenever it mentions a more specific item than another rule.",
+        "answer": false,
+        "explanation": "It is redundant only if its support and confidence are close to what its ancestor rule already predicts."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, a median imputer is called Support vector machine.",
-        "answer": false,
-        "explanation": "The optimal boundary maximizes the gap to the nearest points of each class, which are the support vectors."
-      },
-      {
-        "statement": "An unknown flower is labeled by the majority species among the three closest pressed samples.",
+        "statement": "RainForest helps decision tree induction on large data by keeping AVC-sets of class counts per attribute value.",
         "answer": true,
-        "explanation": "The prediction is a vote of nearby labeled points, and no explicit boundary is stored during training."
+        "explanation": "The counts are usually much smaller than the data and are enough to evaluate the splits."
       },
       {
-        "statement": "In standard textbooks, holdout evaluation is called Hierarchical clustering.",
+        "statement": "A classifier's accuracy should be estimated on the same tuples that were used to train it.",
         "answer": false,
-        "explanation": "Each merge or split is kept, so the result is a hierarchy rather than one flat partition."
+        "explanation": "That estimate is optimistic because of overfitting. An independent test set should be used."
       },
       {
-        "statement": "A city map of crashes forms dense street clusters and leaves isolated rural crashes marked as noise.",
-        "answer": true,
-        "explanation": "Membership follows density reachability from core points, so arbitrary shapes and noise points are allowed."
-      },
-      {
-        "statement": "In standard textbooks, the minimum support required to keep an itemset is called Silhouette coefficient.",
+        "statement": "A larger Gini index for a partition means that the partition is purer.",
         "answer": false,
-        "explanation": "The score compares a point's average distance inside its cluster with its average distance to the nearest other cluster."
+        "explanation": "A pure partition has Gini 0. The split with the lowest weighted Gini index is preferred."
       },
       {
-        "statement": "Eight thousand labeled product reviews are used to fit a sentiment classifier.",
+        "statement": "Random forests build many trees, choosing a random subset of attributes to consider at each split.",
         "answer": true,
-        "explanation": "Fitting uses these records to set splits, weights, or probabilities before any final test."
+        "explanation": "The trees then vote. The randomness lowers correlation between the trees."
       },
       {
-        "statement": "In standard textbooks, the training set is called Test set.",
+        "statement": "Rules extracted directly from an unpruned decision tree are mutually exclusive and exhaustive.",
+        "answer": true,
+        "explanation": "There is one rule per path to a leaf, so each tuple fires exactly one rule."
+      },
+      {
+        "statement": "The F1 score is the harmonic mean of precision and recall.",
+        "answer": true,
+        "explanation": "It gives the two equal weight and is low if either one is low."
+      },
+      {
+        "statement": "On a ROC curve, a model whose area under the curve is 0.5 is nearly perfect.",
         "answer": false,
-        "explanation": "Because the model never fit these labels, their errors estimate generalization."
+        "explanation": "An area of 0.5 is no better than random guessing. A perfect model has an area of 1.0."
       },
       {
-        "statement": "A class randomly assigns 70 percent of rows to training and 30 percent to testing one time.",
+        "statement": "A continuous attribute in naïve Bayes is often modelled with a Gaussian distribution for each class.",
         "answer": true,
-        "explanation": "Holdout performs one partition into train and test rather than rotating several folds."
+        "explanation": "The mean and standard deviation of the attribute in that class are used to compute the likelihood."
       },
       {
-        "statement": "In standard textbooks, equal-width binning is called Min-max normalization.",
+        "statement": "In prepruning, tree growth is stopped early, for example when the best split falls below a threshold.",
+        "answer": true,
+        "explanation": "The node becomes a leaf. Choosing a suitable threshold can be difficult."
+      },
+      {
+        "statement": "Postpruning removes subtrees while the tree is still being grown for the first time.",
         "answer": false,
-        "explanation": "The minimum maps to the low end of the range and the maximum maps to the high end, with values scaled linearly between them."
+        "explanation": "Postpruning works on a fully grown tree, replacing subtrees with leaves."
       },
       {
-        "statement": "Household incomes are recentered and rescaled until the column has mean 0 and standard deviation 1.",
+        "statement": "Decision tree induction is a greedy, top-down, recursive divide-and-conquer method.",
         "answer": true,
-        "explanation": "Subtracting the mean centers the column at 0, and dividing by the standard deviation sets the spread to 1."
+        "explanation": "It picks the best split at each node and does not backtrack to revise earlier choices."
+      },
+      {
+        "statement": "Bayes' theorem gives P(H|X) as P(X|H) × P(X) divided by P(H).",
+        "answer": false,
+        "explanation": "The correct form is P(H|X) = P(X|H) × P(H) / P(X)."
+      },
+      {
+        "statement": "Oversampling handles class imbalance by removing tuples from the majority class.",
+        "answer": false,
+        "explanation": "That is undersampling. Oversampling adds copies or synthetic tuples of the rare class."
+      },
+      {
+        "statement": "In the .632 bootstrap, about 63.2% of the original tuples are expected to appear in a large training sample.",
+        "answer": true,
+        "explanation": "Sampling d tuples with replacement leaves about 36.8% never chosen, and these form the test set."
+      },
+      {
+        "statement": "Specificity is the proportion of positive tuples that are correctly identified.",
+        "answer": false,
+        "explanation": "That is sensitivity, or recall. Specificity is the proportion of negative tuples correctly identified."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, assigning a random class label to rows that already have labels is called Missing value imputation.",
+        "statement": "Active learning picks tuples at random for labelling in order to reduce cost.",
         "answer": false,
-        "explanation": "Imputation puts a substitute value into an empty cell so the row can remain in the analysis."
+        "explanation": "It deliberately selects the most informative tuples, such as those the current model is least sure about."
       },
       {
-        "statement": "One invoice of 900000 dollars sits far above a column whose typical bill is near 40 dollars.",
-        "answer": true,
-        "explanation": "The record is extreme relative to the rest of the sample, so means, distances, or splits can be pulled toward it."
-      },
-      {
-        "statement": "In standard textbooks, z-score standardization is called Discretization.",
+        "statement": "Removing a training tuple that is not a support vector changes the trained SVM hyperplane.",
         "answer": false,
-        "explanation": "Each numeric value is replaced by the interval that contains it, so the attribute becomes categorical and ordered."
+        "explanation": "Only the support vectors define the maximum marginal hyperplane. Retraining without other tuples gives the same result."
       },
       {
-        "statement": "A color field with values red, green, and blue becomes three yes-or-no columns.",
+        "statement": "Frequent patterns can be used as additional combined features when building a classification model.",
         "answer": true,
-        "explanation": "Each category gets its own column, so the coding does not invent a false numeric order among categories."
+        "explanation": "Selected discriminative patterns capture attribute combinations that single attributes miss."
       },
       {
-        "statement": "In standard textbooks, interaction expansion is called Dimensionality reduction.",
+        "statement": "A Bayesian belief network is drawn as an undirected graph that may contain cycles.",
         "answer": false,
-        "explanation": "The transformed records use fewer coordinates, but the kept coordinates are chosen to preserve variation or class structure."
+        "explanation": "It is a directed acyclic graph. Arrows represent dependencies and no cycles are allowed."
       },
       {
-        "statement": "Answers to 40 correlated survey items are rotated into uncorrelated axes ordered by captured variance.",
+        "statement": "Error-correcting output codes represent each class by a bit string and train one classifier per bit position.",
         "answer": true,
-        "explanation": "Each next component is orthogonal to the earlier ones and captures as much remaining variance as possible."
+        "explanation": "The predicted bit string is matched to the closest class code, so some bit errors can be tolerated."
       },
       {
-        "statement": "In standard textbooks, building a tree whose every leaf contains only one class is called Underfitting.",
+        "statement": "In one-versus-all classification with m classes, only one binary classifier is trained.",
         "answer": false,
-        "explanation": "The model class cannot represent the signal, so even the training error remains large."
+        "explanation": "It trains m classifiers, each separating one class from all the others."
       },
       {
-        "statement": "A very deep tree changes wildly when the training sample changes, while a one-level stump stays stable but crude.",
+        "statement": "In self-training, a classifier adds its most confident predictions to its own training data.",
         "answer": true,
-        "explanation": "Simpler models tend to have higher bias and lower variance, while more flexible models do the reverse."
+        "explanation": "It then retrains. A drawback is that early mistakes can reinforce themselves."
       },
       {
-        "statement": "In standard textbooks, a learning curve is called ROC curve.",
+        "statement": "Fuzzy set approaches let a value belong to a category to a degree between 0 and 1.",
+        "answer": true,
+        "explanation": "For example, an income can be partly medium and partly high, which avoids sharp cut-offs."
+      },
+      {
+        "statement": "A lazy learner builds a general model as soon as the training tuples arrive.",
         "answer": false,
-        "explanation": "Each threshold gives one true-positive rate and one false-positive rate, and those pairs trace the curve."
+        "explanation": "It stores the tuples and does the work when a test tuple must be classified."
       },
       {
-        "statement": "Two churn models are compared by the area under their ROC curves rather than by one operating point.",
+        "statement": "When data are not linearly separable, an SVM can map them into a higher-dimensional space.",
         "answer": true,
-        "explanation": "Integrating the ROC curve rewards a model that ranks positives above negatives across thresholds, not at one cutoff."
+        "explanation": "A linear hyperplane in the new space corresponds to a nonlinear boundary in the original space."
+      },
+      {
+        "statement": "Every associative classification method decides the class from just the first matching rule.",
+        "answer": false,
+        "explanation": "Methods differ. Some, such as CMAR, combine several matching rules before deciding the class."
+      },
+      {
+        "statement": "In genetic algorithms, crossover means flipping randomly chosen bits within a single rule.",
+        "answer": false,
+        "explanation": "That is mutation. Crossover swaps substrings between a pair of rules."
+      },
+      {
+        "statement": "In a belief network, a variable is conditionally independent of its non-descendants, given its parents.",
+        "answer": true,
+        "explanation": "This property lets the joint probability be written as a product of local conditional probabilities."
+      },
+      {
+        "statement": "A neural network with many hidden layers is very easy to interpret from its weights alone.",
+        "answer": false,
+        "explanation": "Poor interpretability is a known weakness. Rule extraction and sensitivity analysis are used to help."
+      },
+      {
+        "statement": "Case-based reasoning solves a new problem by retrieving and adapting solutions of similar stored cases.",
+        "answer": true,
+        "explanation": "Cases may be complex symbolic descriptions, not just points in a numeric space."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, true negative is called True positive.",
+        "statement": "In a basic agglomerative method, a wrong merge can be undone at a later step.",
         "answer": false,
-        "explanation": "Both the true label and the predicted label are positive, so the prediction is a hit on a positive case."
+        "explanation": "Merge and split decisions are final, which is the rigidity of pure hierarchical methods."
       },
       {
-        "statement": "Sale prices already printed on past deeds are used to learn how features of a house relate to price.",
+        "statement": "The Hopkins statistic can be used to assess whether data is likely to contain non-random cluster structure.",
         "answer": true,
-        "explanation": "The training examples include the target, so the learner can compare predictions with known answers."
+        "explanation": "It compares the data with a uniform distribution. Clustering uniform data gives meaningless groups."
       },
       {
-        "statement": "In standard textbooks, estimating accuracy with a labeled holdout set is called Unsupervised learning.",
+        "statement": "k-means is guaranteed to find the globally optimal partition from any starting centres.",
         "answer": false,
-        "explanation": "Without a target, the algorithm can only use similarities or densities among the inputs."
+        "explanation": "It often stops at a local optimum, so it is commonly run several times with different initial centres."
       },
       {
-        "statement": "Candidate pairs are discarded as soon as either item alone falls below the minimum support.",
-        "answer": true,
-        "explanation": "If a subset is infrequent, every larger set containing it is infrequent, so those candidates are pruned."
-      },
-      {
-        "statement": "In standard textbooks, support is called Gini impurity.",
+        "statement": "In DBSCAN, density-reachability is a symmetric relation for every pair of objects.",
         "answer": false,
-        "explanation": "Gini impurity is computed from class proportions and vanishes only when a single class fills the node."
+        "explanation": "It is not symmetric when one object is a border point. Density-connectivity is the symmetric relation."
       },
       {
-        "statement": "Branches that fail to improve validation accuracy are cut from a fully grown admissions tree.",
-        "answer": true,
-        "explanation": "Branches that fit training noise are cut, which usually lowers error on data the tree did not fit."
-      },
-      {
-        "statement": "In standard textbooks, training to zero training error is called Ensemble method.",
+        "statement": "Extrinsic methods for measuring clustering quality need no ground truth.",
         "answer": false,
-        "explanation": "Errors that differ across members can cancel when the members vote or average their predictions."
+        "explanation": "Extrinsic methods compare against ground truth. Intrinsic methods, such as the silhouette, need none."
       },
       {
-        "statement": "One hundred trees each see a bootstrap of patients and a random handful of lab tests, then the trees vote.",
+        "statement": "A common rule of thumb sets the number of clusters near √(n/2) for a data set of n points.",
         "answer": true,
-        "explanation": "Bootstrap samples and random attribute subsets make the trees differ, and their votes form the forest prediction."
+        "explanation": "It is only a rough starting value, for example about 10 clusters for 200 points."
       },
       {
-        "statement": "In standard textbooks, grouping stores by floor area and number of employees is called Market basket analysis.",
+        "statement": "DBSCAN requires the user to specify the number of clusters in advance.",
         "answer": false,
-        "explanation": "Each transaction is a basket, and the analysis looks for co-occurring items rather than a class label."
+        "explanation": "It needs the radius ε and MinPts. The number of clusters follows from the density of the data."
       },
       {
-        "statement": "Duplicate patient identifiers are merged, and impossible ages such as 400 are corrected.",
+        "statement": "The k-means method tries to minimise the sum of squared distances from objects to their cluster centres.",
         "answer": true,
-        "explanation": "Cleaning fixes what is wrong or duplicated in the records themselves, before transforms or models run."
+        "explanation": "It alternates between assigning objects to the nearest centre and recomputing the means."
+      },
+      {
+        "statement": "Probabilistic hierarchical clustering uses probabilistic models to measure the distance between clusters.",
+        "answer": true,
+        "explanation": "This gives an interpretable objective and can handle partly observed data."
+      },
+      {
+        "statement": "The running time of grid-based methods is driven mainly by the number of objects, not the number of cells.",
+        "answer": false,
+        "explanation": "After the objects are mapped to cells, processing depends on the number of cells, which makes it fast."
+      },
+      {
+        "statement": "k-means is poorly suited to discovering clusters with non-convex shapes.",
+        "answer": true,
+        "explanation": "Assigning objects to the nearest mean favours compact, roughly spherical clusters of similar size."
+      },
+      {
+        "statement": "Density-based methods can find clusters of arbitrary shape and can label isolated points as noise.",
+        "answer": true,
+        "explanation": "Clusters are dense regions separated by sparse ones, so no spherical shape is assumed."
+      },
+      {
+        "statement": "BIRCH must keep all the original objects in memory in order to compute cluster centres and diameters.",
+        "answer": false,
+        "explanation": "The clustering features (n, LS, SS) are enough to compute them and can be added when clusters merge."
+      },
+      {
+        "statement": "A dendrogram shows the order in which objects are grouped, and cutting it at a level gives a clustering.",
+        "answer": true,
+        "explanation": "Cutting higher gives fewer, larger clusters and cutting lower gives more, smaller ones."
+      },
+      {
+        "statement": "A good clustering quality measure should reward clusters that each contain objects of only one true category.",
+        "answer": true,
+        "explanation": "This is cluster homogeneity, one of the criteria used with ground truth."
       }
     ],
     "11": [
       {
-        "statement": "When a loan file mixes date formats, duplicate customers, and blank incomes. Which step should happen before any model is fit, the correct result is plot an ROC curve.",
-        "answer": false,
-        "explanation": "Inconsistent and incomplete fields have to be repaired and standardized before training can be trusted."
-      },
-      {
-        "statement": "When a hospital must mark new lab panels as diabetic or not diabetic using past panels that already have diagnoses. Which task is this, the correct result is association mining.",
-        "answer": false,
-        "explanation": "The diagnosis is a discrete label already present on the training panels, so the task is classification."
-      },
-      {
-        "statement": "When a telecom has call records but no customer-segment labels and wants sets of similar subscribers. The task fits, the correct result is clustering.",
+        "statement": "Subspace clustering looks for clusters that exist in subsets of the original dimensions.",
         "answer": true,
-        "explanation": "Similar subscribers must be grouped without a supplied label, which is clustering."
+        "explanation": "Different clusters may be visible in different groups of attributes."
       },
       {
-        "statement": "When a supermarket wants rules of the form if cereal is bought then milk is bought. The pattern type is that, the correct result is an association rule.",
+        "statement": "In probabilistic model-based clustering, one object may belong to several clusters with different probabilities.",
         "answer": true,
-        "explanation": "The requested if-then link between items in a basket is an association rule."
+        "explanation": "This suits cases such as a product review that discusses two kinds of product."
       },
       {
-        "statement": "When a student builds a model that asks yes-or-no questions about attributes and ends at a class label. Which model is that, the correct result is apriori.",
+        "statement": "Finding the sparsest cut of a large graph is computationally hard.",
+        "answer": true,
+        "explanation": "The problem is NP-hard, so approximation and heuristic methods are used."
+      },
+      {
+        "statement": "SCAN places every vertex of a graph into some cluster and cannot report outliers or hubs.",
         "answer": false,
-        "explanation": "Sequential attribute tests that end in class leaves are the structure of a decision tree."
+        "explanation": "Vertices that belong to no cluster can be identified as hubs, which bridge clusters, or as outliers."
       },
       {
-        "statement": "When an analyst must form exactly 5 unlabeled customer groups by minimizing distance to group centers. Which algorithm applies, the correct result is apriori.",
+        "statement": "The EM algorithm is guaranteed to reach the global maximum of the likelihood.",
         "answer": false,
-        "explanation": "A chosen number of groups updated from nearest-center membership is k-means, not a labeled classifier."
+        "explanation": "It may converge to a local maximum, so it is often run with several initial parameter sets."
       },
       {
-        "statement": "When after fitting a donor model on last year's appeals, a charity checks predictions on this year's labeled appeals. What activity is that check, the correct result is model evaluation.",
-        "answer": true,
-        "explanation": "Comparing predictions with labels on data kept out of fitting is model evaluation."
-      },
-      {
-        "statement": "When a fraud tree is perfect on the training month and much worse on the next month. The problem occurred, the correct result is overfitting.",
-        "answer": true,
-        "explanation": "Excellent training accuracy that collapses on later data is the usual sign of overfitting."
-      },
-      {
-        "statement": "When a grader wants the counts of true spam, missed spam, false alarms, and correct ham in one table. Which display is that, the correct result is a support histogram.",
+        "statement": "A soft constraint must be satisfied by every valid clustering result.",
         "answer": false,
-        "explanation": "Those four counts are the cells of a two-class confusion matrix."
+        "explanation": "Soft constraints may be violated at a penalty. Hard constraints must be satisfied."
       },
       {
-        "statement": "When a text model starts with 100000 word counts and keeps only 2000 informative words. The step is that, the correct result is feature selection.",
+        "statement": "A Gaussian mixture component is described only by its mean, with no measure of spread.",
+        "answer": false,
+        "explanation": "A Gaussian needs both a mean and a variance, or a covariance matrix in several dimensions."
+      },
+      {
+        "statement": "Modularity compares the edges inside clusters with what would be expected by chance.",
         "answer": true,
-        "explanation": "Keeping a subset of existing word attributes and dropping the rest is feature selection."
+        "explanation": "A higher value indicates denser connections within clusters than a random arrangement would give."
+      },
+      {
+        "statement": "A δ-cluster allows some noise, so its elements need not fit the ideal coherent pattern exactly.",
+        "answer": true,
+        "explanation": "Real data are noisy, so a submatrix is accepted if its deviation from the pattern stays within δ."
+      },
+      {
+        "statement": "The k-means algorithm can be seen as a special case of EM with hard assignment of objects.",
+        "answer": true,
+        "explanation": "Assigning to the nearest centre is like an E-step, and recomputing centres is like an M-step."
+      },
+      {
+        "statement": "Enumeration methods for biclustering try to find all submatrices satisfying a tolerance threshold.",
+        "answer": true,
+        "explanation": "MaPle is an example. Optimisation methods instead search for one good bicluster at a time."
+      },
+      {
+        "statement": "Must-link constraints are transitive: if x and y, and y and z, must be linked, then so must x and z.",
+        "answer": true,
+        "explanation": "All three must share a cluster, so connected must-link objects can be handled as one group."
+      },
+      {
+        "statement": "In biclustering, each object and each attribute must belong to exactly one bicluster.",
+        "answer": false,
+        "explanation": "A row or column may take part in several biclusters or in none."
+      },
+      {
+        "statement": "Geodesic distance is the best similarity measure for every kind of graph application.",
+        "answer": false,
+        "explanation": "In social networks it may not reflect closeness well, so measures such as SimRank are also used."
+      },
+      {
+        "statement": "Dimensionality reduction methods for clustering only ever keep a subset of the original attributes.",
+        "answer": false,
+        "explanation": "They construct a new space, often by combining attributes, in which clusters are clearer."
       }
     ],
     "12": [
       {
-        "statement": "When a small medical set must be tested fully, with each patient used for testing once. Which protocol fits, the correct result is training-set resubstitution.",
-        "answer": false,
-        "explanation": "Rotating the test fold until every patient has been tested once is k-fold cross-validation."
-      },
-      {
-        "statement": "When of 25 fraud alerts, 20 are real fraud. Which metric is 20 divided by 25, the correct result is lift.",
-        "answer": false,
-        "explanation": "The denominator is the number of positive alerts, so the ratio is precision."
-      },
-      {
-        "statement": "When a screening test must find as many of the 80 true cases as possible. The metric tracks that catch rate, the correct result is recall.",
+        "statement": "The grid-based CELL method can decide the outlier status of whole groups of objects at once.",
         "answer": true,
-        "explanation": "Catching actual cases is recall, because the denominator is the set of true positives in the data."
+        "explanation": "Cell counts let it prune cells that are all outliers or contain none."
       },
       {
-        "statement": "When an editor needs a single score that is high only when precision and recall are both high. The score is appropriate, the correct result is f1 score.",
+        "statement": "In supervised outlier detection, the class imbalance between normal and outlier objects is a major challenge.",
         "answer": true,
-        "explanation": "The harmonic mean of precision and recall is the F1 score."
+        "explanation": "Outliers are rare, so techniques such as oversampling may be needed, and recall is often important."
       },
       {
-        "statement": "When milk and bread appear together on 200 of 1000 receipts. Which rule statistic is 200 divided by 1000, the correct result is information gain.",
+        "statement": "An object flagged by a statistical outlier test is certainly fraudulent.",
         "answer": false,
-        "explanation": "The share of all receipts that contain the itemset is support."
+        "explanation": "The test only shows that it deviates from the model. Further checking is needed to explain why."
       },
       {
-        "statement": "When whenever pasta is in a basket, sauce is also there 8 times out of 10. Which statistic is 8 out of 10, the correct result is support.",
+        "statement": "Clustering-based outlier detection requires labelled training data.",
         "answer": false,
-        "explanation": "The ratio is computed only among baskets that contain pasta, so it is confidence of the rule."
+        "explanation": "It can work fully unsupervised, although finding the clusters first can be costly."
       },
       {
-        "statement": "When a rule has confidence well above the overall rate of the consequent item. The statistic shows that extra association, the correct result is lift.",
+        "statement": "Proximity-based methods assume an outlier is far from its neighbours compared with most other objects.",
         "answer": true,
-        "explanation": "Comparing the conditional rate with the chance rate is what lift measures."
+        "explanation": "Distance-based and density-based methods both rely on this idea."
       },
       {
-        "statement": "When a leaf contains only the class no. The impurity measure should be zero for that leaf, the correct result is entropy.",
-        "answer": true,
-        "explanation": "A one-class node is pure, so its entropy is zero."
-      },
-      {
-        "statement": "When a tree builder compares candidate tests and keeps the one that reduces class impurity the most. Which quantity is being maximized, the correct result is lift.",
+        "statement": "Unsupervised methods assume that outliers form large, dense clusters like normal objects.",
         "answer": false,
-        "explanation": "The impurity drop from a split is information gain."
+        "explanation": "They usually assume normal objects follow some cluster structure while outliers lie away from it."
       },
       {
-        "statement": "When an email filter scores spam by a class prior times each word likelihood, assuming words are independent given the class. The classifier is that, the correct result is naive Bayes.",
+        "statement": "Global outliers are the hardest type of outlier to detect.",
+        "answer": false,
+        "explanation": "They are the simplest, since they differ from the rest of the data without needing any context."
+      },
+      {
+        "statement": "Parametric statistical methods are only as good as the assumed distribution fits the data.",
         "answer": true,
-        "explanation": "A prior times conditionally independent feature likelihoods is the naive Bayes calculation."
+        "explanation": "If the real data do not follow the assumed model, normal objects may be flagged and outliers missed."
+      },
+      {
+        "statement": "Fixed-width clustering can help detect outliers efficiently on large data.",
+        "answer": true,
+        "explanation": "Each point joins a nearby centre within a width threshold or starts a new cluster, in linear time."
+      },
+      {
+        "statement": "A single object can be an outlier of more than one type.",
+        "answer": true,
+        "explanation": "For example, a value may be extreme globally and also unusual in its particular context."
+      },
+      {
+        "statement": "A mixture of distributions can model normal data better than one Gaussian when the data have several groups.",
+        "answer": true,
+        "explanation": "A point between two groups may look central to a single Gaussian yet be unlikely under a mixture."
+      },
+      {
+        "statement": "The nested-loop method for distance-based outliers must compare every pair of objects in all cases.",
+        "answer": false,
+        "explanation": "It can stop scanning for an object once enough neighbours are found, which is common for normal objects."
+      },
+      {
+        "statement": "Collective outlier detection can ignore the relationships between data objects.",
+        "answer": false,
+        "explanation": "It depends on structure such as order, distance or graph links to find the unusual groups."
+      },
+      {
+        "statement": "Non-parametric methods assume no parameters of any kind, such as histogram bin width.",
+        "answer": false,
+        "explanation": "They do not fix a distribution in advance, but still need settings such as bin width or kernel bandwidth."
+      },
+      {
+        "statement": "As dimensionality grows, distances between objects can become dominated by noise.",
+        "answer": true,
+        "explanation": "Proximity and density then lose meaning, so conventional methods deteriorate."
       }
     ],
     "13": [
       {
-        "statement": "When two diagnosis classes are separable, and the chosen boundary maximizes the gap to the nearest cases. Which classifier is being used, the correct result is an ROC plot.",
-        "answer": false,
-        "explanation": "Maximizing the gap between classes is the maximum-margin idea of a support vector machine."
-      },
-      {
-        "statement": "When a new house is labeled by the majority sale outcome of the 5 closest labeled houses. Which method is that, the correct result is k-means.",
-        "answer": false,
-        "explanation": "A majority vote of the nearest labeled neighbors is k-nearest neighbors."
-      },
-      {
-        "statement": "When a taxonomist wants a dendrogram of species, merging the closest groups step by step. The clustering style is that, the correct result is hierarchical clustering.",
+        "statement": "Time-series similarity search looks for sequences that differ only slightly from a given query sequence.",
         "answer": true,
-        "explanation": "Successive merges recorded as a tree are hierarchical clustering."
+        "explanation": "Data are often normalised and reduced first, so that scale and offset differences do not hide matches."
       },
       {
-        "statement": "When accident points form irregular dense blobs, and isolated points should be called noise without choosing k. The clusterer fits, the correct result is dBSCAN.",
-        "answer": true,
-        "explanation": "Density reachability with noise points and no preset k is DBSCAN."
-      },
-      {
-        "statement": "When after clustering stores, an analyst wants a -1 to 1 score of how well each store sits in its own group. Which score is that, the correct result is accuracy.",
+        "statement": "Privacy-preserving data mining means that no personal data can ever be mined.",
         "answer": false,
-        "explanation": "A cohesion-versus-separation score on that range is the silhouette coefficient."
+        "explanation": "It aims to obtain useful results while limiting disclosure, using methods such as noise or anonymisation."
       },
       {
-        "statement": "When a model adjusts its splits using 7000 labeled tickets and does not use the other 3000 for fitting. What are the 7000 tickets called, the correct result is the item catalog.",
+        "statement": "There is already one agreed theoretical foundation that all data mining researchers accept.",
         "answer": false,
-        "explanation": "Records used to fit the model are the training set."
+        "explanation": "Several views exist, based on ideas such as data reduction, compression, probability and microeconomics."
       },
       {
-        "statement": "When a team freezes a model, then scores it once on 1500 labeled customers never seen in fitting. In this case that group of customers, the correct result is the test set.",
-        "answer": true,
-        "explanation": "Labeled rows withheld from fitting and used for a performance estimate form the test set."
-      },
-      {
-        "statement": "When students split a labeled file once into 80 percent for fitting and 20 percent for a final score. The protocol is that, the correct result is holdout.",
-        "answer": true,
-        "explanation": "One train-test cut, without rotating folds, is the holdout method."
-      },
-      {
-        "statement": "When income must be mapped onto 0 to 1 using the smallest and largest incomes in the column. Which scaling is that, the correct result is one-hot encoding.",
+        "statement": "In many real networks, the number of links per node is nearly the same for every node.",
         "answer": false,
-        "explanation": "Using the column minimum and maximum to reach a fixed range is min-max normalization."
+        "explanation": "Degrees usually follow a heavy-tailed distribution: a few nodes have very many links."
       },
       {
-        "statement": "When a distance model needs each numeric column to have mean 0 and standard deviation 1. The transform applies, the correct result is z-score standardization.",
+        "statement": "Visual data mining can display the data, the mining results or the mining process itself.",
         "answer": true,
-        "explanation": "Centering by the mean and scaling by the standard deviation produces z-scores."
-      }
-    ],
-    "14": [
+        "explanation": "Interactive views also let users steer the analysis as it runs."
+      },
       {
-        "statement": "When a census column is missing on some forms, and those cells are replaced by the column median. Which operation is that, the correct result is feature selection.",
+        "statement": "Graph pattern mining looks for frequent subgraphs in one large graph or in a set of graphs.",
+        "answer": true,
+        "explanation": "Such patterns help to characterise, index and classify structured data such as chemical compounds."
+      },
+      {
+        "statement": "Analysis of variance compares the means of a numeric response across groups defined by one or more factors.",
+        "answer": true,
+        "explanation": "A single-factor ANOVA compares k population or treatment means."
+      },
+      {
+        "statement": "Removing names alone may not protect privacy, because other attributes together can identify a person.",
+        "answer": true,
+        "explanation": "Combinations such as birth date, sex and postal code can be linked with other sources."
+      },
+      {
+        "statement": "Memory-based collaborative filtering must first train a probabilistic model before it can predict a rating.",
         "answer": false,
-        "explanation": "Substituting an estimate for an absent entry is imputation."
+        "explanation": "That is the model-based approach. Memory-based methods predict directly from the ratings of similar users or items."
       },
       {
-        "statement": "When among apartment rents clustered near 1200 dollars, one recorded rent is 25 million dollars. What is that record called, the correct result is a pure leaf.",
+        "statement": "Signature-based intrusion detection needs its signatures to be updated as new attacks appear.",
+        "answer": true,
+        "explanation": "It can only match what is in its signature set, so new attacks slip through until it is updated."
+      },
+      {
+        "statement": "Distributed privacy preservation lets several parties compute results without sharing their raw records.",
+        "answer": true,
+        "explanation": "Protocols such as secure multiparty computation reveal the agreed result but not each party's data."
+      },
+      {
+        "statement": "Text mining often turns unstructured text into structured features before looking for patterns.",
+        "answer": true,
+        "explanation": "Typical tasks include categorisation, clustering, summarisation and sentiment analysis."
+      },
+      {
+        "statement": "Symbolic sequences and time series are identical kinds of data with numeric values at equal time steps.",
         "answer": false,
-        "explanation": "A value that far from the bulk of the rents is an outlier."
+        "explanation": "Symbolic sequences consist of nominal events, while time series are numeric measurements over time."
       },
       {
-        "statement": "When a rule miner needs age as young, mid, or senior rather than as a raw number of years. The transform is required, the correct result is discretization.",
-        "answer": true,
-        "explanation": "Replacing a continuous age with ordered intervals is discretization."
-      },
-      {
-        "statement": "When city names must enter a distance model without implying that one city code is greater than another. The encoding avoids that false order, the correct result is one-hot encoding.",
-        "answer": true,
-        "explanation": "Separate binary columns do not place the cities on a numeric scale."
-      },
-      {
-        "statement": "When a spreadsheet of 500 correlated sensor channels must be analyzed with far fewer columns. Which goal is that, the correct result is tree deepening.",
+        "statement": "Data mining on scientific and engineering data needs no domain knowledge.",
         "answer": false,
-        "explanation": "Replacing many channels with a smaller set of informative coordinates reduces dimension."
+        "explanation": "Domain knowledge is important for choosing features, guiding the search and interpreting results."
       },
       {
-        "statement": "When a scientist wants new uncorrelated coordinates that successively capture the most variance, with no class label used. Which method applies, the correct result is lift filtering.",
+        "statement": "Survival analysis is mainly used to compress images for storage.",
         "answer": false,
-        "explanation": "Unsupervised variance-ordered orthogonal axes are principal components."
-      },
-      {
-        "statement": "When both training error and test error stay near the majority-class baseline for a very shallow model. The problem is present, the correct result is underfitting.",
-        "answer": true,
-        "explanation": "High error on the training data as well as on new data indicates underfitting."
-      },
-      {
-        "statement": "When making a model more flexible cuts systematic error but makes predictions jump when the training sample changes. The tradeoff is that, the correct result is bias versus variance.",
-        "answer": true,
-        "explanation": "Systematic error is bias and sample sensitivity is variance, so the described balance is that tradeoff."
-      },
-      {
-        "statement": "When a bank plots catch rate against false-alarm rate while sliding the fraud score cutoff. Which plot is produced, the correct result is a dendrogram.",
-        "answer": false,
-        "explanation": "True-positive rate versus false-positive rate across thresholds is an ROC curve."
-      },
-      {
-        "statement": "When a clinic wants one number for a score's ranking quality over every cutoff, not accuracy at a single cutoff. The number fits, the correct result is aUC.",
-        "answer": true,
-        "explanation": "Area under the ROC curve summarizes performance across all thresholds."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When a message is spam and the filter also labels it spam. Which confusion-matrix outcome is that, the correct result is false negative.",
-        "answer": false,
-        "explanation": "A real positive that is predicted positive is a true positive."
-      },
-      {
-        "statement": "When historic loans include a default flag, and a model learns to predict that flag for new applicants. Which learning style is this, the correct result is principal component analysis.",
-        "answer": false,
-        "explanation": "The default flag is a known target on the training loans, so learning is supervised."
-      },
-      {
-        "statement": "When web logs have no topic labels, and an analyst groups sessions by similarity. The learning style is that, the correct result is unsupervised learning.",
-        "answer": true,
-        "explanation": "Grouping inputs with no target label is unsupervised learning."
-      },
-      {
-        "statement": "When a retailer drops any pair whose individual items are already below minimum support, then builds longer sets only from frequent pieces. The algorithm is that, the correct result is apriori.",
-        "answer": true,
-        "explanation": "Pruning candidates by the frequent-subset property is the Apriori step."
-      },
-      {
-        "statement": "When a tree algorithm compares splits using an impurity that is zero in a pure node and based on squared class shares. Which impurity is that, the correct result is silhouette.",
-        "answer": false,
-        "explanation": "An impurity of zero for a pure node that uses class-share squares is Gini impurity."
-      },
-      {
-        "statement": "When a fully grown tree is perfect on training rows, so branches that hurt a validation set are removed. Which remedy is that, the correct result is deepening the tree.",
-        "answer": false,
-        "explanation": "Cutting branches that do not help unseen rows is pruning."
-      },
-      {
-        "statement": "When a team averages the class probabilities of several different models instead of trusting one model. The approach is that, the correct result is an ensemble.",
-        "answer": true,
-        "explanation": "Combining several models' predictions is an ensemble method."
-      },
-      {
-        "statement": "When many trees are grown on bootstrap samples with a random subset of features at each split, and they vote. The model is that, the correct result is a random forest.",
-        "answer": true,
-        "explanation": "Bootstrap trees plus random feature subsets and a vote define a random forest."
-      },
-      {
-        "statement": "When a grocer wants product pairs that show up in the same receipt so the pairs can share an endcap. Which analysis is that, the correct result is revenue forecasting.",
-        "answer": false,
-        "explanation": "Finding products bought in the same receipt is market basket analysis."
-      },
-      {
-        "statement": "When two rows share one student id, and a birth year of 3021 appears in the file. The task addresses both problems, the correct result is data cleaning.",
-        "answer": true,
-        "explanation": "Duplicate identifiers and impossible values are data errors, so the task is data cleaning."
+        "explanation": "It predicts the time until an event, such as a patient's survival or a machine failure."
       }
     ]
   }

@@ -1,1684 +1,1173 @@
 {
   "subjectId": "computer-organization-design",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "question": "What is an instruction set architecture?",
+        "question": "In a Turing machine, what acts as the memory that holds both the input and the results?",
         "options": [
-          "The gate-level design of the adder and the pipeline registers.",
-          "The physical pinout of the processor package.",
-          "The programmer-visible contract of instructions, registers, data types, and addressing, separate from the circuit that implements it.",
-          "The operating system's file format."
+          "A tape divided into squares, each holding a symbol",
+          "A random-access array addressed by the program counter",
+          "A small set of registers inside the control unit",
+          "A stack on which only the top symbol can be read"
         ],
-        "correctAnswer": "The programmer-visible contract of instructions, registers, data types, and addressing, separate from the circuit that implements it.",
-        "explanation": "Compilers and assembly programmers depend on the visible instructions and registers, not on the internal wiring."
+        "correctAnswer": "A tape divided into squares, each holding a symbol",
+        "explanation": "The Turing machine reads and writes symbols on a tape, moving one square at a time under the direction of its control unit."
       },
       {
-        "question": "What is a datapath?",
+        "question": "A problem is called unsolvable (undecidable) when which of these is true?",
         "options": [
-          "The processor hardware that stores operands and performs operations on them, including the ALU, registers, and multiplexers.",
-          "The page table that translates virtual addresses.",
-          "The logic that only generates control signals from the opcode.",
-          "The disk controller that moves blocks without the processor."
+          "Its input is too large for any memory that can be built today",
+          "Every known algorithm for it needs exponential time",
+          "No algorithm can exist that solves every instance of it",
+          "Mathematicians have not yet found an algorithm for it"
         ],
-        "correctAnswer": "The processor hardware that stores operands and performs operations on them, including the ALU, registers, and multiplexers.",
-        "explanation": "Operands move through registers, muxes, and the ALU, which together form the path data follows."
+        "correctAnswer": "No algorithm can exist that solves every instance of it",
+        "explanation": "Unsolvability is a proven limit: no Turing machine, however fast, can solve it. The halting problem is the classic example."
       },
       {
-        "question": "What is a control unit?",
+        "question": "An algorithm takes time proportional to n². A new computer is 100 times faster. In the same running time, the largest solvable problem size grows by what factor?",
         "options": [
-          "The processor block that decodes an instruction and generates the signals that steer the datapath.",
-          "The register that holds the address of the next instruction.",
-          "The cache that holds recent data blocks.",
-          "The block that adds and shifts the operand bits."
+          "50",
+          "100",
+          "10",
+          "10,000"
         ],
-        "correctAnswer": "The processor block that decodes an instruction and generates the signals that steer the datapath.",
-        "explanation": "The opcode must be turned into select, write-enable, and ALU-operation signals."
+        "correctAnswer": "10",
+        "explanation": "The work done can grow 100 times, so the new size m satisfies m² = 100n², which gives m = 10n."
       },
       {
-        "question": "What is an arithmetic logic unit?",
+        "question": "An algorithm takes time proportional to 2 to the power n. A computer 1024 times faster is used for the same running time. How does the largest solvable n change?",
         "options": [
-          "The datapath unit that performs arithmetic and logical operations such as add, subtract, AND, and compare.",
-          "The unit that transfers blocks between a device and memory.",
-          "The unit that translates virtual page numbers.",
-          "The unit that only fetches instructions from memory."
+          "It is multiplied by 1024",
+          "It increases by 32",
+          "It is multiplied by 10",
+          "It increases by 10"
         ],
-        "correctAnswer": "The datapath unit that performs arithmetic and logical operations such as add, subtract, AND, and compare.",
-        "explanation": "Arithmetic and logic instructions are implemented by this combinational unit inside the datapath."
+        "correctAnswer": "It increases by 10",
+        "explanation": "2^m = 1024 × 2^n = 2^(n+10), so only 10 is added to the problem size."
       },
       {
-        "question": "What is a program counter?",
+        "question": "A delivery company must visit 40 cities by the shortest route. Listing every possible tour would take far too long. What is the usual practical approach?",
         "options": [
-          "The register that holds the address of the next instruction to be fetched.",
-          "The register that holds the ALU flags.",
-          "The register that holds the instruction currently being decoded.",
-          "The register that holds a subroutine return address on a stack machine only."
+          "Use a heuristic that quickly finds a good, though maybe not best, route",
+          "Store the answers to all possible city maps in advance in main memory",
+          "Run the exhaustive search on a Turing machine instead of a real one",
+          "Declare the problem unsolvable, since no computer can ever answer it"
         ],
-        "correctAnswer": "The register that holds the address of the next instruction to be fetched.",
-        "explanation": "Instruction fetch uses this address, and it is then updated to the following instruction or to a branch target."
+        "correctAnswer": "Use a heuristic that quickly finds a good, though maybe not best, route",
+        "explanation": "The problem is solvable but intractable by brute force, so approximation or heuristic methods are used to get good answers in reasonable time."
       },
       {
-        "question": "What is an instruction register?",
+        "question": "Which mechanical machine was designed to be general-purpose, with a store for numbers, a mill for arithmetic and control by punched cards?",
         "options": [
-          "The register that holds a cache tag.",
-          "The register that holds the instruction that has just been fetched so it can be decoded.",
-          "The register that holds the address of the next instruction.",
-          "The register that holds a loaded data operand from memory."
+          "Leibniz's calculating machine",
+          "Babbage's Analytical Engine",
+          "Babbage's Difference Engine",
+          "Pascal's mechanical calculator"
         ],
-        "correctAnswer": "The register that holds the instruction that has just been fetched so it can be decoded.",
-        "explanation": "The fetched bit pattern must be saved while the control unit examines the opcode and operand fields."
+        "correctAnswer": "Babbage's Analytical Engine",
+        "explanation": "The Analytical Engine separated storage from processing and followed programs on punched cards. The Difference Engine only tabulated polynomials."
       },
       {
-        "question": "What is a register file?",
+        "question": "What is the main idea of the stored-program concept?",
         "options": [
-          "The large DRAM that holds programs and data.",
-          "A disk buffer outside the processor.",
-          "A cache of page-table translations.",
-          "A small, fast, multiported array of registers inside the processor that instructions read and write."
+          "Results are saved permanently before the next job starts",
+          "Instructions are held in the same memory as data",
+          "Programs are wired into the machine with plugs and switches",
+          "Each program has its own special-purpose processor"
         ],
-        "correctAnswer": "A small, fast, multiported array of registers inside the processor that instructions read and write.",
-        "explanation": "Most arithmetic instructions take operands from this array and write the result back into it in the same cycle structure."
+        "correctAnswer": "Instructions are held in the same memory as data",
+        "explanation": "With instructions in memory, a computer can change programs quickly and can even treat instructions as data."
       },
       {
-        "question": "What is a general-purpose register?",
+        "question": "In the IAS computer, one memory word is 40 bits and an instruction is 20 bits with an 8-bit opcode. How many bits remain for the address, and how many locations can it select?",
         "options": [
-          "A register that holds only condition flags.",
-          "A programmer-visible register that instructions may use to hold arbitrary operands and results.",
-          "A register that holds only the current instruction bits.",
-          "A register reserved only for the next instruction address."
+          "12 bits, 2048 locations",
+          "32 bits, about 4 billion locations",
+          "12 bits, 4096 locations",
+          "20 bits, 1,048,576 locations"
         ],
-        "correctAnswer": "A programmer-visible register that instructions may use to hold arbitrary operands and results.",
-        "explanation": "Unlike the program counter, these registers are named by arithmetic and load instructions as operand locations."
+        "correctAnswer": "12 bits, 4096 locations",
+        "explanation": "20 − 8 = 12 address bits, and 2^12 = 4096. Two such instructions fit in one 40-bit word."
       },
       {
-        "question": "What is an instruction cycle?",
+        "question": "The IAS fetches two instructions at once from memory. Where is the second instruction kept while the first one runs?",
         "options": [
-          "The repeated sequence of fetching an instruction, decoding it, executing it, and writing the result.",
-          "A cache miss that refills one block.",
-          "A pipeline bubble inserted to wait for memory.",
-          "An interrupt acknowledge sent to a device."
+          "In the multiplier-quotient register MQ",
+          "In the memory address register AR",
+          "In the accumulator AC",
+          "In the instruction buffer register IBR"
         ],
-        "correctAnswer": "The repeated sequence of fetching an instruction, decoding it, executing it, and writing the result.",
-        "explanation": "Every instruction, however implemented, is still obtained, interpreted, performed, and retired."
+        "correctAnswer": "In the instruction buffer register IBR",
+        "explanation": "IBR buffers the second instruction, so it can be executed later without another memory access."
       },
       {
-        "question": "What is an opcode?",
+        "question": "Which technology is mainly associated with second-generation electronic computers?",
         "options": [
-          "The instruction field that specifies the operation, such as add, load, or branch.",
-          "A constant stored inside the instruction as data.",
-          "The field that names a source register.",
-          "A comment ignored by the assembler."
+          "Integrated circuits",
+          "Very large scale integration",
+          "Discrete transistors",
+          "Vacuum tubes"
         ],
-        "correctAnswer": "The instruction field that specifies the operation, such as add, load, or branch.",
-        "explanation": "The control unit reads this field to decide which operation and which control signals to use."
+        "correctAnswer": "Discrete transistors",
+        "explanation": "The first generation used vacuum tubes, the second used transistors and the third used integrated circuits."
+      },
+      {
+        "question": "Compare one-address (accumulator) and zero-address (stack) instructions. Where does a stack machine find the operands of ADD?",
+        "options": [
+          "In the top two positions of the stack",
+          "In two general registers named in the instruction",
+          "In the two memory addresses written in the instruction",
+          "In the accumulator and one address written in the instruction"
+        ],
+        "correctAnswer": "In the top two positions of the stack",
+        "explanation": "A zero-address ADD takes its operands implicitly from the top of the stack and leaves the sum there."
+      },
+      {
+        "question": "A stack machine runs: PUSH 6, PUSH 2, PUSH 3, ADD, MULTIPLY. What is left on top of the stack?",
+        "options": [
+          "20",
+          "15",
+          "36",
+          "30"
+        ],
+        "correctAnswer": "30",
+        "explanation": "ADD replaces 2 and 3 with 5. MULTIPLY then computes 6 × 5 = 30."
+      },
+      {
+        "question": "Which feature is typical of a RISC processor?",
+        "options": [
+          "Complex instructions that take many clock cycles each",
+          "A large set of instruction formats of very different lengths",
+          "Many instructions combine arithmetic with memory access",
+          "Only load and store instructions access memory"
+        ],
+        "correctAnswer": "Only load and store instructions access memory",
+        "explanation": "RISCs keep instructions simple and use a load/store design, which makes pipelining easier."
+      },
+      {
+        "question": "What is the role of a cache memory in a computer?",
+        "options": [
+          "A read-only memory that holds the control unit's opcodes",
+          "A small fast memory between the CPU and main memory",
+          "A set of ports that connects input/output devices to the bus",
+          "A large slow memory that keeps files when power is off"
+        ],
+        "correctAnswer": "A small fast memory between the CPU and main memory",
+        "explanation": "The cache holds recently used instructions and data so the CPU can reach them faster than in main memory."
+      },
+      {
+        "question": "What is the key difference between a shared-memory and a distributed-memory machine?",
+        "options": [
+          "In the second, processors have private memory and pass messages",
+          "In the second, all processors reach one common memory by a fast bus",
+          "The first has one CPU, while the second has many separate CPUs",
+          "The first runs stored programs, while the second is wired by hand"
+        ],
+        "correctAnswer": "In the second, processors have private memory and pass messages",
+        "explanation": "Shared-memory processors communicate through common memory. Distributed-memory processors send messages over an interconnection or I/O system."
       }
     ],
     "2": [
       {
-        "question": "What is an operand?",
+        "question": "In design methodology, what does a purely structural description of a system tell you?",
         "options": [
-          "A value, or the location of a value, that an instruction reads or writes.",
-          "A comment in the source listing.",
-          "The field that only names the operation.",
-          "The clock that times the pipeline."
+          "Which output it produces for every possible input",
+          "Which components it has and how they are connected",
+          "How much it costs to manufacture in large numbers",
+          "How long each operation takes from start to finish"
         ],
-        "correctAnswer": "A value, or the location of a value, that an instruction reads or writes.",
-        "explanation": "An instruction specifies both what to do and which data to do it to."
+        "correctAnswer": "Which components it has and how they are connected",
+        "explanation": "Structure names the components and their connections, like a block diagram. Behavior describes the function from inputs to outputs."
       },
       {
-        "question": "What is immediate addressing?",
+        "question": "A designer views a computer at the gate, register and processor levels. What information unit does the register level mainly process?",
         "options": [
-          "A mode in which the operand address is the program counter plus an offset.",
-          "A mode in which the instruction holds the memory address of the operand.",
-          "An addressing mode in which the operand value is encoded directly in the instruction.",
-          "A mode in which the instruction holds the address of a pointer to the operand."
+          "Blocks of words",
+          "Words",
+          "Single bits",
+          "Analog voltages"
         ],
-        "correctAnswer": "An addressing mode in which the operand value is encoded directly in the instruction.",
-        "explanation": "No extra memory read is required for the operand because the constant travels inside the instruction."
+        "correctAnswer": "Words",
+        "explanation": "Gate-level parts process bits, register-level parts process words and processor-level parts handle blocks of words."
       },
       {
-        "question": "What is register addressing?",
+        "question": "In a top-down design of a complex system, what is done first?",
         "options": [
-          "A mode in which the instruction contains a memory address.",
-          "An addressing mode in which the operand is already in a register named by the instruction.",
-          "A mode that adds a displacement to the program counter.",
-          "A mode in which the operand is a constant in the instruction."
+          "Choose the individual logic gates and wire them together",
+          "Lay out the transistors of each flip-flop on the chip",
+          "Specify the system structure using high-level components",
+          "Minimize the Boolean expression for every output signal"
         ],
-        "correctAnswer": "An addressing mode in which the operand is already in a register named by the instruction.",
-        "explanation": "The register field selects an entry in the register file, and that entry is the operand."
+        "correctAnswer": "Specify the system structure using high-level components",
+        "explanation": "Top-down design starts at the processor level, then designs each component at the register level and finally at the gate level."
       },
       {
-        "question": "What is direct addressing?",
+        "question": "Which set of gate types is functionally complete on its own?",
         "options": [
-          "A mode in which the instruction contains the address of a word that holds the operand address.",
-          "A mode that forms the address by adding a register to a displacement.",
-          "A mode in which the operand value is a constant in the instruction.",
-          "An addressing mode in which the instruction itself contains the memory address of the operand."
+          "{NAND}",
+          "{AND, OR}",
+          "{AND}",
+          "{OR}"
         ],
-        "correctAnswer": "An addressing mode in which the instruction itself contains the memory address of the operand.",
-        "explanation": "The address field is used as the effective address with no further addition or pointer follow."
+        "correctAnswer": "{NAND}",
+        "explanation": "NAND gates alone can build NOT, AND and OR. AND and OR without NOT cannot produce complementation."
       },
       {
-        "question": "What is indirect addressing?",
+        "question": "The sum output of a full adder has inputs X, Y and carry-in C. Which expression is correct?",
         "options": [
-          "A mode in which the instruction field is itself the operand address.",
-          "An addressing mode in which the instruction gives a location whose contents are the address of the operand.",
-          "A mode in which the operand is a constant in the instruction.",
-          "A mode used only for branch targets relative to the program counter."
+          "XY + XC + YC",
+          "(X + Y) ⊕ C",
+          "X ⊕ Y + XC",
+          "X ⊕ Y ⊕ C"
         ],
-        "correctAnswer": "An addressing mode in which the instruction gives a location whose contents are the address of the operand.",
-        "explanation": "The processor must follow a pointer: the first location supplies the address used for the actual data access."
+        "correctAnswer": "X ⊕ Y ⊕ C",
+        "explanation": "The sum is 1 when an odd number of inputs are 1. XY + XC + YC is the carry output."
       },
       {
-        "question": "What is indexed addressing?",
+        "question": "A 4-bit ripple-carry adder is built from full adders, and each full adder needs 2 ns to produce its carry. About how long can it take for the final carry to be ready?",
         "options": [
-          "An addressing mode in which the operand address is the sum of a register and a displacement.",
-          "A mode in which the operand is the register itself.",
-          "A mode in which the address is only a constant in the instruction.",
-          "A mode that uses the program counter plus a branch offset only."
+          "16 ns",
+          "4 ns",
+          "2 ns",
+          "8 ns"
         ],
-        "correctAnswer": "An addressing mode in which the operand address is the sum of a register and a displacement.",
-        "explanation": "The register can walk through an array while the displacement selects the array's base or a field."
+        "correctAnswer": "8 ns",
+        "explanation": "In the worst case the carry passes through all four stages one after another: 4 × 2 ns."
       },
       {
-        "question": "What is PC-relative addressing?",
+        "question": "How many select lines does a multiplexer need to choose one of 16 data sources?",
         "options": [
-          "An addressing mode in which the target address is the program counter plus a signed offset from the instruction.",
-          "A mode that follows a pointer in memory.",
-          "A mode that encodes the operand as an immediate constant.",
-          "A mode that uses an absolute address stored in the instruction."
+          "8",
+          "16",
+          "4",
+          "3"
         ],
-        "correctAnswer": "An addressing mode in which the target address is the program counter plus a signed offset from the instruction.",
-        "explanation": "Branches and position-independent code can refer to nearby instructions without an absolute address."
+        "correctAnswer": "4",
+        "explanation": "k select lines can name 2^k sources, and 2^4 = 16."
       },
       {
-        "question": "What is RISC?",
+        "question": "A decoder receives a 3-bit input code and is enabled. How many of its output lines are active at one time?",
         "options": [
-          "A style that executes one very long instruction word of many operations.",
-          "An instruction-set style of complex, often variable-length instructions that can operate on memory operands.",
-          "A style that has no registers and uses only a stack.",
-          "An instruction-set style of simple, usually fixed-length instructions in which only explicit loads and stores access memory."
+          "All 8 together",
+          "Exactly 3 of 8",
+          "Exactly 1 of 8",
+          "Exactly 1 of 3"
         ],
-        "correctAnswer": "An instruction-set style of simple, usually fixed-length instructions in which only explicit loads and stores access memory.",
-        "explanation": "Simple fixed encodings and a load-store model make pipelining and compiler scheduling easier."
+        "correctAnswer": "Exactly 1 of 8",
+        "explanation": "A 1-out-of-2^n decoder activates the single output selected by the input code, which suits address decoding."
       },
       {
-        "question": "What is CISC?",
+        "question": "An edge-triggered D flip-flop requires a setup time. What does this mean?",
         "options": [
-          "A load-store style with simple fixed-length instructions.",
-          "An instruction-set style of complex, often variable-length instructions that may operate directly on memory operands.",
-          "A style whose only operations are single-cycle register adds.",
-          "A style with separate instruction and data buses by definition."
+          "The clock must stay high for a long time before D is read",
+          "D must stay at 0 for a short time after each reset signal",
+          "Q must be stable for a short time before D may be changed",
+          "D must be stable for a short time before the clock edge"
         ],
-        "correctAnswer": "An instruction-set style of complex, often variable-length instructions that may operate directly on memory operands.",
-        "explanation": "A single complex instruction can encode an operation that a load-store machine would split into several instructions."
+        "correctAnswer": "D must be stable for a short time before the clock edge",
+        "explanation": "Data must be steady just before the triggering edge, otherwise the stored value may be wrong."
       },
       {
-        "question": "What is a fixed-length instruction?",
+        "question": "How does a PLA differ from a ROM of the same number of inputs?",
         "options": [
-          "An encoding in which instructions may occupy different numbers of bytes.",
-          "An encoding in which every instruction occupies the same number of bits.",
-          "A Huffman encoding of opcodes.",
-          "A Gray encoding of counters."
+          "A PLA can realize one output function; a ROM can realize several at once",
+          "A PLA generates chosen product terms; a ROM decodes every input combination",
+          "A PLA has a fixed OR plane; a ROM lets both planes be programmed freely",
+          "A PLA holds a state in flip-flops; a ROM loses its data after every read"
         ],
-        "correctAnswer": "An encoding in which every instruction occupies the same number of bits.",
-        "explanation": "The next instruction address is a constant stride away, which simplifies fetch and decode."
+        "correctAnswer": "A PLA generates chosen product terms; a ROM decodes every input combination",
+        "explanation": "A ROM stores the full truth table, while a PLA stores a minimized set of product terms feeding an OR plane."
+      },
+      {
+        "question": "A ROM is used to build a full adder with inputs X, Y and carry-in, and outputs sum and carry-out. What size ROM is needed?",
+        "options": [
+          "4 words of 2 bits",
+          "8 words of 2 bits",
+          "3 words of 8 bits",
+          "8 words of 3 bits"
+        ],
+        "correctAnswer": "8 words of 2 bits",
+        "explanation": "Three inputs give 2^3 = 8 addresses, and each stored word holds the two output bits."
+      },
+      {
+        "question": "In a simple shift-and-add binary multiplier, what happens when the current multiplier bit is 0?",
+        "options": [
+          "Nothing is added and the partial product is shifted",
+          "The multiplicand is added and no shift takes place",
+          "The multiplicand is subtracted and the result is shifted",
+          "The partial product is cleared before the next step"
+        ],
+        "correctAnswer": "Nothing is added and the partial product is shifted",
+        "explanation": "A 0 bit contributes zero to the product, so only the shift is needed to line up the next partial product."
+      },
+      {
+        "question": "A program executes 2 × 10^9 instructions with an average CPI of 1.5 on a 1 GHz processor. What is its execution time?",
+        "options": [
+          "3 s",
+          "30 s",
+          "1.33 s",
+          "0.75 s"
+        ],
+        "correctAnswer": "3 s",
+        "explanation": "Time = N × CPI / f = 2×10^9 × 1.5 / 10^9 = 3 s."
+      },
+      {
+        "question": "A server receives 8 tasks per second and can serve 10 per second, following the M/M/1 model. What is the mean time a task spends in the system (waiting plus service)?",
+        "options": [
+          "0.5 s",
+          "0.4 s",
+          "4 s",
+          "0.1 s"
+        ],
+        "correctAnswer": "0.5 s",
+        "explanation": "For M/M/1, the time in the system is 1/(μ − λ) = 1/(10 − 8) = 0.5 s."
+      },
+      {
+        "question": "Processor-level design usually starts in which way?",
+        "options": [
+          "Derive the whole system from one Boolean expression",
+          "Build every possible structure and test each one fully",
+          "Minimize the number of gates with an exact algorithm",
+          "Take a prototype of known performance and modify it"
+        ],
+        "correctAnswer": "Take a prototype of known performance and modify it",
+        "explanation": "There is little formal theory at this level, so designers adapt an existing design and evaluate it by simulation or measurement."
       }
     ],
     "3": [
       {
-        "question": "What is an instruction pipeline?",
+        "question": "What is the 8-bit twos-complement representation of −20?",
         "options": [
-          "A microprogram stored in a control ROM.",
-          "An organization that overlaps the stages of several instructions, such as fetch, decode, execute, memory, and write-back.",
-          "A design in which one instruction finishes completely before the next fetch starts.",
-          "A transfer of a disk block by a device controller."
+          "11101011",
+          "11101000",
+          "10010100",
+          "11101100"
         ],
-        "correctAnswer": "An organization that overlaps the stages of several instructions, such as fetch, decode, execute, memory, and write-back.",
-        "explanation": "Different instructions occupy different stages at the same time, increasing throughput."
+        "correctAnswer": "11101100",
+        "explanation": "+20 is 00010100. Inverting gives 11101011 and adding 1 gives 11101100."
       },
       {
-        "question": "What is a structural hazard?",
+        "question": "What range of integers can an 8-bit twos-complement number hold?",
         "options": [
-          "A conflict in which the next address is unknown until a branch resolves.",
-          "A conflict in which an instruction needs a result that has not been written yet.",
-          "A miss that requires a block to be fetched from the next memory level.",
-          "A pipeline conflict in which two instructions need the same hardware resource in the same cycle."
+          "−128 to +128",
+          "−128 to +127",
+          "0 to 255",
+          "−127 to +127"
         ],
-        "correctAnswer": "A pipeline conflict in which two instructions need the same hardware resource in the same cycle.",
-        "explanation": "If there is only one memory port, instruction fetch and a data access cannot both use it in the same cycle."
+        "correctAnswer": "−128 to +127",
+        "explanation": "An n-bit twos-complement word covers −2^(n−1) to 2^(n−1) − 1."
       },
       {
-        "question": "What is a data hazard?",
+        "question": "Two 8-bit twos-complement numbers 01100100 (100) and 00110010 (50) are added. What happens?",
         "options": [
-          "A pipeline dependence in which an instruction needs a value that an earlier instruction has not yet written.",
-          "A conflict over a shared hardware resource.",
-          "A delay caused only by an unresolved branch.",
-          "A translation failure in the page table."
+          "A carry leaves the word, and the result reads as 22",
+          "Overflow occurs, and the result reads as the value −22",
+          "Overflow occurs, and the 8-bit result reads as −106",
+          "No overflow occurs, and the result reads correctly as 150"
         ],
-        "correctAnswer": "A pipeline dependence in which an instruction needs a value that an earlier instruction has not yet written.",
-        "explanation": "The classic read-after-write dependence makes a later instruction read a register too early."
+        "correctAnswer": "Overflow occurs, and the 8-bit result reads as −106",
+        "explanation": "The sum is 10010110. Two positive operands gave a negative sign bit, and 150 − 256 = −106."
       },
       {
-        "question": "What is a control hazard?",
+        "question": "Which fields make up the 32-bit IEEE 754 single-precision format?",
         "options": [
-          "A pipeline delay that occurs because the next instruction address is not known until a branch is resolved.",
-          "A dependence on a register result that is not ready.",
-          "A dirty cache line waiting to be written back.",
-          "A collision on a single memory port."
+          "1 sign, 8 exponent and 23 fraction bits",
+          "1 sign, 7 exponent and 24 fraction bits",
+          "8 sign, 8 exponent and 16 fraction bits",
+          "1 sign, 11 exponent and 20 fraction bits"
         ],
-        "correctAnswer": "A pipeline delay that occurs because the next instruction address is not known until a branch is resolved.",
-        "explanation": "The fetch stage does not know which instruction follows until the branch decision and target are known."
+        "correctAnswer": "1 sign, 8 exponent and 23 fraction bits",
+        "explanation": "Single precision uses a sign bit, an 8-bit biased exponent and a 23-bit fraction with a hidden leading 1."
       },
       {
-        "question": "What is forwarding?",
+        "question": "An IEEE 754 single-precision number has sign 0, stored exponent 10000001 and fraction 100...0. What is its value?",
         "options": [
-          "Bypassing a result from a later pipeline stage directly to an earlier stage that needs it, without waiting for the register write.",
-          "Guessing whether a branch will be taken.",
-          "Freezing the pipeline until the register write completes.",
-          "Writing both the cache and main memory on every store."
+          "12.0",
+          "6.0",
+          "5.0",
+          "3.0"
         ],
-        "correctAnswer": "Bypassing a result from a later pipeline stage directly to an earlier stage that needs it, without waiting for the register write.",
-        "explanation": "The ALU result exists in a pipeline register before write-back, so a later instruction can use that copy."
+        "correctAnswer": "6.0",
+        "explanation": "The exponent is 129 − 127 = 2 and the significand is 1.1 in binary (1.5), so the value is 1.5 × 4 = 6."
       },
       {
-        "question": "What is a pipeline stall?",
+        "question": "Which 8-bit word (7 data bits followed by a parity bit) has correct even parity?",
         "options": [
-          "A flush that discards instructions after a taken branch.",
-          "A bypass that supplies a result before the register write.",
-          "A deliberate delay that freezes earlier stages and inserts a bubble until a hazard clears.",
-          "A guess about a branch direction."
+          "10110010",
+          "11100000",
+          "01111100",
+          "10110011"
         ],
-        "correctAnswer": "A deliberate delay that freezes earlier stages and inserts a bubble until a hazard clears.",
-        "explanation": "When bypassing cannot supply the needed value in time, the pipeline must wait."
+        "correctAnswer": "10110010",
+        "explanation": "Even parity needs an even total number of 1s. 10110010 has four, while the others have five or three."
       },
       {
-        "question": "What is branch prediction?",
+        "question": "A 32-bit word 0A0B0C0D (hex) is stored at address 100 on a big-endian machine. What byte is at address 100?",
         "options": [
-          "A technique that guesses whether a branch will be taken, and often its target, so fetch can continue.",
-          "A bypass of an ALU result to the next instruction.",
-          "A table that maps virtual pages to frames.",
-          "A write policy that updates main memory only when a line is evicted."
+          "A0",
+          "0A",
+          "0B",
+          "0D"
         ],
-        "correctAnswer": "A technique that guesses whether a branch will be taken, and often its target, so fetch can continue.",
-        "explanation": "A correct guess keeps the pipeline full, and a wrong guess requires fetched instructions to be discarded."
+        "correctAnswer": "0A",
+        "explanation": "Big-endian order puts the most significant byte at the lowest address."
       },
       {
-        "question": "What is the memory hierarchy?",
+        "question": "In base-plus-offset addressing, a base register holds 2000 and the instruction's offset field holds 36. What is the effective address?",
         "options": [
-          "The arrangement of registers, cache, main memory, and secondary storage from fastest and smallest to slower and larger.",
-          "The microinstructions in a control store.",
-          "The address, data, and control lines of one bus.",
-          "The five stages of an instruction pipeline."
+          "2000",
+          "2036",
+          "The contents of location 2036",
+          "36"
         ],
-        "correctAnswer": "The arrangement of registers, cache, main memory, and secondary storage from fastest and smallest to slower and larger.",
-        "explanation": "Faster technologies are too costly for large capacity, so recently used data is kept in the smaller faster levels."
+        "correctAnswer": "2036",
+        "explanation": "The effective address is the register contents plus the offset, 2000 + 36."
       },
       {
-        "question": "What is cache memory?",
+        "question": "Which addressing mode places the operand value itself inside the instruction?",
         "options": [
-          "A control ROM of microinstructions.",
-          "A small, fast memory that holds copies of recently used blocks from a larger, slower memory.",
-          "A disk that backs virtual pages.",
-          "The register file of programmer-visible registers."
+          "Immediate",
+          "Direct",
+          "Register indirect",
+          "Indexed"
         ],
-        "correctAnswer": "A small, fast memory that holds copies of recently used blocks from a larger, slower memory.",
-        "explanation": "Because of locality, many accesses hit this copy and avoid the full delay of main memory."
+        "correctAnswer": "Immediate",
+        "explanation": "With immediate addressing no memory or register lookup is needed to obtain the operand."
       },
       {
-        "question": "What is a cache hit?",
+        "question": "A fixed 32-bit instruction has an 8-bit opcode and three register fields of 4 bits each. How many bits remain, and how many registers can each field name?",
         "options": [
-          "The outcome in which the block is absent and must be fetched from the next level.",
-          "A write that marks a line dirty.",
-          "A failure to find a page translation.",
-          "The outcome in which the addressed block is found in the cache and can be supplied without a lower-level fetch."
+          "8 bits remain; 32 registers",
+          "20 bits remain; 16 registers",
+          "12 bits remain; 16 registers",
+          "12 bits remain; 4 registers"
         ],
-        "correctAnswer": "The outcome in which the addressed block is found in the cache and can be supplied without a lower-level fetch.",
-        "explanation": "The tag comparison succeeds, so the requested word is already in a cache line."
+        "correctAnswer": "12 bits remain; 16 registers",
+        "explanation": "32 − 8 − 12 = 12 bits remain, and a 4-bit field names 2^4 = 16 registers."
+      },
+      {
+        "question": "How many distinct opcodes can a 6-bit opcode field encode?",
+        "options": [
+          "32",
+          "6",
+          "128",
+          "64"
+        ],
+        "correctAnswer": "64",
+        "explanation": "Six bits give 2^6 = 64 different patterns."
+      },
+      {
+        "question": "Which three-address sequence computes X := (A + B) × C, using T as a temporary?",
+        "options": [
+          "MULTIPLY T,B,C then ADD X,A,T",
+          "ADD T,A,C then MULTIPLY X,T,B",
+          "ADD X,A,B then MULTIPLY T,X,C",
+          "ADD T,A,B then MULTIPLY X,T,C"
+        ],
+        "correctAnswer": "ADD T,A,B then MULTIPLY X,T,C",
+        "explanation": "With the destination written first, T gets A + B, and then X gets T × C."
+      },
+      {
+        "question": "What do CPU status flags such as zero and carry mainly allow a program to do?",
+        "options": [
+          "Detect which input/output device has the fastest data rate",
+          "Increase the number of general registers the program can name",
+          "Keep the program counter unchanged during a subroutine call",
+          "Make decisions based on the result of an earlier operation"
+        ],
+        "correctAnswer": "Make decisions based on the result of an earlier operation",
+        "explanation": "Conditional branches (and on ARM, conditional execution) test the flags set by previous instructions."
+      },
+      {
+        "question": "When a CPU calls a subroutine, why is the return address often saved on a stack?",
+        "options": [
+          "Nested calls then return in the reverse order of calling",
+          "It removes the need for a program counter in the CPU",
+          "The stack is stored faster than any CPU register can be",
+          "It lets all subroutines share a single return location"
+        ],
+        "correctAnswer": "Nested calls then return in the reverse order of calling",
+        "explanation": "A last-in, first-out store naturally matches nested and recursive calls."
+      },
+      {
+        "question": "What is the \"semantic gap\"?",
+        "options": [
+          "The difference in speed between the CPU registers and the main memory",
+          "The range of numbers that fall between two floating-point values",
+          "The difference between high-level language operations and machine instructions",
+          "The delay between fetching an instruction and fetching its data from memory"
+        ],
+        "correctAnswer": "The difference between high-level language operations and machine instructions",
+        "explanation": "Compilers and assemblers bridge the gap between problem-oriented languages and the instruction set."
       }
     ],
     "4": [
       {
-        "question": "What is a cache miss?",
+        "question": "How can one parallel adder also subtract Y from X in twos-complement code?",
         "options": [
-          "A register write that completes on time.",
-          "The outcome in which the block is found in the cache.",
-          "The outcome in which the addressed block is not in the cache and must be fetched from the next memory level.",
-          "A correct branch prediction."
+          "Invert each bit of Y and set the input carry to 1",
+          "Keep Y unchanged and invert every bit of the sum",
+          "Invert each bit of X and set the input carry to 0",
+          "Set the sign bit of Y to 1 and set the input carry to 0"
         ],
-        "correctAnswer": "The outcome in which the addressed block is not in the cache and must be fetched from the next memory level.",
-        "explanation": "The tag comparison fails, so the cache allocates a line and fills it from the lower level."
+        "correctAnswer": "Invert each bit of Y and set the input carry to 1",
+        "explanation": "X − Y = X + (NOT Y) + 1. A row of XOR gates can invert Y, and the same control line supplies the carry."
       },
       {
-        "question": "What is temporal locality?",
+        "question": "In a twos-complement adder, which condition signals overflow?",
         "options": [
-          "The requirement that writes become visible in program order.",
-          "The sharing of one cache line by unrelated variables.",
-          "The tendency to use items stored near a recently used address.",
-          "The tendency of a program to use again, soon, an item that it has used recently."
+          "The sum has a 1 in its least significant bit position",
+          "Both operands have different signs before the addition",
+          "There is any carry out of the most significant position",
+          "Carry into the sign position differs from carry out of it"
         ],
-        "correctAnswer": "The tendency of a program to use again, soon, an item that it has used recently.",
-        "explanation": "Loops and reused variables make a recent item a good choice to keep in cache or in a register."
+        "correctAnswer": "Carry into the sign position differs from carry out of it",
+        "explanation": "Overflow is the XOR of the two carries at the sign stage. A carry out alone is not overflow."
       },
       {
-        "question": "What is spatial locality?",
+        "question": "In a carry-lookahead adder, when does bit position i generate a carry by itself?",
         "options": [
-          "The tendency to reuse the exact same item again soon.",
-          "The mapping of one block to a single cache line.",
-          "The use of a write-back dirty bit.",
-          "The tendency of a program to use items at addresses near one that it has just used."
+          "When at least one of x and y is 1",
+          "When the incoming carry to the stage is 1",
+          "When both input bits x and y are 1",
+          "When exactly one of x and y is 1"
         ],
-        "correctAnswer": "The tendency of a program to use items at addresses near one that it has just used.",
-        "explanation": "Sequential code and array scans make nearby addresses likely, which is why caches move whole blocks."
+        "correctAnswer": "When both input bits x and y are 1",
+        "explanation": "Generate is g = x·y. The propagate signal tells whether an incoming carry is passed on."
       },
       {
-        "question": "What is a direct-mapped cache?",
+        "question": "A lookahead stage has g0 = 0, p0 = 1 and input carry c0 = 1. What is the carry c1?",
         "options": [
-          "A cache in which a block may occupy any line in the whole cache.",
-          "A cache in which each memory block maps to exactly one line, selected by index bits.",
-          "A cache that stores only virtual addresses.",
-          "A cache in which a block may occupy any line in a set of several ways."
+          "0, because g0 and c0 have different values",
+          "1, because the incoming carry is propagated",
+          "It cannot be known until the sum bit is formed",
+          "0, because this stage did not generate a carry"
         ],
-        "correctAnswer": "A cache in which each memory block maps to exactly one line, selected by index bits.",
-        "explanation": "The index picks a single candidate line, and only that line's tag is compared."
+        "correctAnswer": "1, because the incoming carry is propagated",
+        "explanation": "c1 = g0 + p0·c0 = 0 + 1·1 = 1."
       },
       {
-        "question": "What is a set-associative cache?",
+        "question": "Booth's algorithm scans the multiplier 00111100 from the right, with an extra 0 at the start. How many additions or subtractions of the multiplicand does it perform?",
         "options": [
-          "A cache in which each block maps to exactly one line.",
-          "A cache in which each block may be placed in any line of the entire cache.",
-          "A cache with no tags.",
-          "A cache in which each block maps to a set and may be placed in any way of that set."
+          "2",
+          "8",
+          "4",
+          "6"
         ],
-        "correctAnswer": "A cache in which each block maps to a set and may be placed in any way of that set.",
-        "explanation": "The index selects a set, and the tags of the ways in that set are compared in parallel."
+        "correctAnswer": "2",
+        "explanation": "The run of 1s becomes one subtraction at its start and one addition just past its end, since 60 = 64 − 4."
       },
       {
-        "question": "What is a write-through policy?",
+        "question": "In Booth's algorithm, what is done when the current multiplier bit is 1 and the bit to its right is 0?",
         "options": [
-          "A cache write policy that updates the cache and the next lower memory level on every store.",
-          "A policy that writes the lower level only and never the cache.",
-          "A policy that discards all stores.",
-          "A policy that updates only the cache and writes the lower level when the line is evicted."
+          "Subtract the multiplicand, then shift",
+          "Shift without adding or subtracting",
+          "Add the multiplicand, then shift",
+          "Clear the accumulator, then shift"
         ],
-        "correctAnswer": "A cache write policy that updates the cache and the next lower memory level on every store.",
-        "explanation": "The lower level stays up to date, at the cost of more write traffic, often buffered by a write buffer."
+        "correctAnswer": "Subtract the multiplicand, then shift",
+        "explanation": "The pair 10 marks the start of a run of 1s, which calls for subtraction. The pair 01 calls for addition."
       },
       {
-        "question": "What is a write-back policy?",
+        "question": "In restoring division, what happens after a trial subtraction gives a negative result?",
         "options": [
-          "A policy that never marks a line dirty.",
-          "A policy that updates the cache and lower memory on every store.",
-          "A policy used only for instruction caches that reject stores.",
-          "A cache write policy that updates only the cache on a store and writes the line to lower memory when it is evicted if dirty."
+          "The divisor is added back and the quotient bit is 0",
+          "The result is kept and the quotient bit is set to 0",
+          "The division stops and reports an overflow condition",
+          "The divisor is added back and the quotient bit is 1"
         ],
-        "correctAnswer": "A cache write policy that updates only the cache on a store and writes the line to lower memory when it is evicted if dirty.",
-        "explanation": "A dirty bit records that the line differs from lower memory, so only modified lines are written back on replacement."
+        "correctAnswer": "The divisor is added back and the quotient bit is 0",
+        "explanation": "A negative result means the divisor did not fit, so the old partial remainder is restored."
       },
       {
-        "question": "What is virtual memory?",
+        "question": "How does nonrestoring division differ from restoring division?",
         "options": [
-          "A small fast copy of recent physical blocks with no address translation.",
-          "A technique that gives each process its own virtual addresses, translated to physical memory and often backed by secondary storage.",
-          "Renaming of architectural registers to hide false dependences.",
-          "A device transfer that bypasses the processor."
+          "It works only when the divisor is an exact power of two",
+          "After a negative remainder it adds the divisor in the next step",
+          "It restores the remainder twice after every negative result",
+          "It produces two quotient bits without using any subtraction"
         ],
-        "correctAnswer": "A technique that gives each process its own virtual addresses, translated to physical memory and often backed by secondary storage.",
-        "explanation": "Translation and paging let processes use large private address spaces and stay isolated from each other."
+        "correctAnswer": "After a negative remainder it adds the divisor in the next step",
+        "explanation": "Instead of undoing the subtraction at once, nonrestoring division compensates by adding in the following step."
       },
       {
-        "question": "What is a page table?",
+        "question": "What is the main advantage of a combinational array multiplier over a sequential shift-and-add multiplier?",
         "options": [
-          "A structure that maps virtual page numbers to physical frame numbers and stores bits such as valid and dirty.",
-          "The tag array of a data cache.",
-          "A small cache of recent address translations.",
-          "The register file."
+          "Exact results for numbers of unlimited word length",
+          "No need for any adder circuits inside the structure",
+          "Higher speed, at the cost of much more hardware",
+          "Less hardware, at the cost of many more clock cycles"
         ],
-        "correctAnswer": "A structure that maps virtual page numbers to physical frame numbers and stores bits such as valid and dirty.",
-        "explanation": "The operating system maintains this map, and a translation walks it when a recent translation is not cached."
+        "correctAnswer": "Higher speed, at the cost of much more hardware",
+        "explanation": "An array forms and adds the partial products in one pass through many cells instead of over many clock cycles."
       },
       {
-        "question": "What is a translation lookaside buffer?",
+        "question": "In floating-point addition, what must be done before the two mantissas are added?",
         "options": [
-          "A small cache of recent virtual-to-physical page translations that avoids a full page-table walk.",
-          "A branch-target buffer.",
-          "A level-2 data cache of ordinary words.",
-          "The full page table kept in memory."
+          "Multiply both mantissas by the value of the base",
+          "Make the mantissas equal by changing one exponent",
+          "Add the two exponents and subtract the bias value",
+          "Make the exponents equal by shifting one mantissa"
         ],
-        "correctAnswer": "A small cache of recent virtual-to-physical page translations that avoids a full page-table walk.",
-        "explanation": "Address translation is frequent, so recent page mappings are kept in a fast associative store."
+        "correctAnswer": "Make the exponents equal by shifting one mantissa",
+        "explanation": "The number with the smaller exponent has its mantissa shifted right until the exponents match."
+      },
+      {
+        "question": "An add of two normalized binary floating-point numbers gives the mantissa 10.110 (binary) with exponent 5. What is the normalized result?",
+        "options": [
+          "0.10110 × 2^5",
+          "10.110 × 2^5",
+          "1.0110 × 2^6",
+          "1.0110 × 2^4"
+        ],
+        "correctAnswer": "1.0110 × 2^6",
+        "explanation": "Shift the point one place left and add 1 to the exponent."
+      },
+      {
+        "question": "A 4-stage pipeline with a 10 ns stage time processes 100 operand sets. How long does it take in total?",
+        "options": [
+          "1000 ns",
+          "4000 ns",
+          "1040 ns",
+          "1030 ns"
+        ],
+        "correctAnswer": "1030 ns",
+        "explanation": "The first result needs 4 cycles and the other 99 need one each: 103 × 10 = 1030 ns."
+      },
+      {
+        "question": "An ideal m-stage pipeline processes a very large number of tasks. What value does its speedup over a nonpipelined unit approach?",
+        "options": [
+          "2m",
+          "m",
+          "m²",
+          "1"
+        ],
+        "correctAnswer": "m",
+        "explanation": "Speedup is nm/(m + n − 1), which tends to m as n grows."
+      },
+      {
+        "question": "A 16-bit ALU is built from bit-sliced 4-bit chips. How many chips are needed, and how are they usually joined?",
+        "options": [
+          "Two, linked through a common data register",
+          "Four, linked through their carry signals",
+          "Sixteen, linked through a shared multiplexer",
+          "Four, each handling a different operation"
+        ],
+        "correctAnswer": "Four, linked through their carry signals",
+        "explanation": "Each slice processes 4 bits of the same operation, and carries (and shift bits) pass between slices."
+      },
+      {
+        "question": "What best describes a systolic array?",
+        "options": [
+          "Many CPUs that each run a different program on shared memory",
+          "One large ALU that is shared by all the registers in turn",
+          "A single bus that connects every cell to one control memory",
+          "Uniform cells that pass data rhythmically between neighbours"
+        ],
+        "correctAnswer": "Uniform cells that pass data rhythmically between neighbours",
+        "explanation": "Data flow in step through identical cells, and partial results are completed by the time they leave the array."
       }
     ],
     "5": [
       {
-        "question": "What is hardwired control?",
+        "question": "What is the main job of a control unit?",
         "options": [
-          "A control implementation that produces signals with fixed logic and state machines rather than a control memory.",
-          "An interrupt controller.",
-          "A control implementation that reads microinstructions from a control store.",
-          "A pipeline bypass network."
+          "To convert high-level language statements into machine code",
+          "To issue signals that select and sequence datapath operations",
+          "To perform the arithmetic on the operands held in registers",
+          "To store programs and data until the CPU asks for them"
         ],
-        "correctAnswer": "A control implementation that produces signals with fixed logic and state machines rather than a control memory.",
-        "explanation": "The next-state and output logic is built from gates and flip-flops designed for that instruction set."
+        "correctAnswer": "To issue signals that select and sequence datapath operations",
+        "explanation": "The datapath processes data. The control unit tells it which operation to perform and when."
       },
       {
-        "question": "What is microprogrammed control?",
+        "question": "A hardwired controller has 12 states. How many flip-flops are needed by the classical (minimum) method and by the one-hot method?",
         "options": [
-          "A control implementation built only from fixed gates and flip-flops.",
-          "A DMA controller on the system bus.",
-          "A control implementation in which each machine instruction starts a sequence of microinstructions stored in a control memory.",
-          "A single-cycle datapath with no control sequence."
+          "3 classical, 12 one-hot",
+          "4 classical, 24 one-hot",
+          "4 classical, 12 one-hot",
+          "12 classical, 4 one-hot"
         ],
-        "correctAnswer": "A control implementation in which each machine instruction starts a sequence of microinstructions stored in a control memory.",
-        "explanation": "Each microinstruction is a control word, and changing the firmware can change complex instruction behavior."
+        "correctAnswer": "4 classical, 12 one-hot",
+        "explanation": "The classical method needs ⌈log2 12⌉ = 4 flip-flops. One-hot uses one per state."
       },
       {
-        "question": "What is a single-cycle datapath?",
+        "question": "What is a main benefit of the one-hot method?",
         "options": [
-          "An implementation in which every instruction starts and finishes in one long clock cycle.",
-          "An implementation that overlaps many instructions in a pipeline.",
-          "An implementation that issues several instructions per cycle to multiple ALUs.",
-          "An implementation that splits one instruction across several shorter cycles."
+          "It stores the control signals in a memory that can be rewritten",
+          "It uses the smallest possible number of flip-flops for the states",
+          "The next-state logic is simple and mirrors the state behavior",
+          "It removes the need for a clock signal in the control circuit"
         ],
-        "correctAnswer": "An implementation in which every instruction starts and finishes in one long clock cycle.",
-        "explanation": "The clock period must fit the slowest instruction, because every instruction is allowed the same one cycle."
+        "correctAnswer": "The next-state logic is simple and mirrors the state behavior",
+        "explanation": "Each state has its own flip-flop, so the equations follow directly from the state transitions."
       },
       {
-        "question": "What is a multi-cycle datapath?",
+        "question": "In a microprogrammed control unit, where are the control signals to be activated stored?",
         "options": [
-          "An implementation that finishes every instruction in one long cycle.",
-          "An implementation that splits each instruction into several shorter clock cycles, with different instructions taking different numbers of cycles.",
-          "An asynchronous design with no clock.",
-          "An implementation that only overlaps five instructions in a pipeline."
+          "In fixed gates that are wired between the flip-flops",
+          "In microinstructions held in a control memory",
+          "In the flag bits of the processor status register",
+          "In the fields of the program's machine instructions"
         ],
-        "correctAnswer": "An implementation that splits each instruction into several shorter clock cycles, with different instructions taking different numbers of cycles.",
-        "explanation": "Functional units can be reused across cycles, and a simple instruction need not last as long as a load."
+        "correctAnswer": "In microinstructions held in a control memory",
+        "explanation": "A sequence of microinstructions, a microprogram, is read from control memory to carry out each instruction."
       },
       {
-        "question": "What is an interrupt?",
+        "question": "Which is typical of a horizontal microinstruction format?",
         "options": [
-          "A synchronous trap caused by an illegal opcode.",
-          "A programmed loop that repeatedly tests a device status bit.",
-          "A block transfer performed by a device controller.",
-          "An asynchronous signal from a device that makes the processor suspend the current program and run a handler."
+          "Short words with heavy encoding and little parallelism",
+          "Short words that each control many parallel operations",
+          "Long words with little encoding and much parallelism",
+          "Long words that specify exactly one microoperation each"
         ],
-        "correctAnswer": "An asynchronous signal from a device that makes the processor suspend the current program and run a handler.",
-        "explanation": "The device requests service when it is ready, so the processor need not poll continuously."
+        "correctAnswer": "Long words with little encoding and much parallelism",
+        "explanation": "Horizontal microinstructions give nearly direct control of many points at once. Vertical ones are short and encoded."
       },
       {
-        "question": "What is direct memory access?",
+        "question": "Seven control signals are mutually exclusive, and \"no signal\" must also be possible. What is the smallest encoded field?",
         "options": [
-          "A method that translates virtual pages.",
-          "A method that handles one byte only after an interrupt for that byte.",
-          "A transfer method in which a device controller moves a block between the device and memory with little processor involvement.",
-          "A method in which the processor executes a load or store for every word."
+          "7 bits",
+          "3 bits",
+          "8 bits",
+          "2 bits"
         ],
-        "correctAnswer": "A transfer method in which a device controller moves a block between the device and memory with little processor involvement.",
-        "explanation": "The processor gives the controller a start address and a count, and the controller then manages the bus transfers."
+        "correctAnswer": "3 bits",
+        "explanation": "There are 8 cases to code (7 signals plus none), and 2^3 = 8."
       },
       {
-        "question": "What is endianness?",
+        "question": "A control memory has 512 words. How many address bits does its address register need?",
         "options": [
-          "The number of bits in an instruction opcode.",
-          "The convention that decides which end of a multi-byte value is stored at the lowest address.",
-          "The associativity of a cache.",
-          "The depth of a pipeline."
+          "9",
+          "10",
+          "8",
+          "512"
         ],
-        "correctAnswer": "The convention that decides which end of a multi-byte value is stored at the lowest address.",
-        "explanation": "Little-endian machines store the least significant byte at the lowest address, and big-endian machines store the most significant byte there."
+        "correctAnswer": "9",
+        "explanation": "Nine address bits can select 2^9 = 512 different words."
       },
       {
-        "question": "What is a load-use hazard?",
+        "question": "What does it mean for a computer to emulate another instruction set?",
         "options": [
-          "A hazard caused by two instructions needing one memory port.",
-          "A data hazard in which an instruction uses a register loaded by the immediately previous load, before that load can forward the data.",
-          "A hazard caused by two writes to the same register with no read in between.",
-          "A hazard caused only by an unresolved branch."
+          "Its operating system runs two programs at the same moment",
+          "Its compiler translates source code into two machine languages",
+          "Its hardwired gates are rebuilt each time a program is loaded",
+          "Its microprograms interpret that other set of instructions"
         ],
-        "correctAnswer": "A data hazard in which an instruction uses a register loaded by the immediately previous load, before that load can forward the data.",
-        "explanation": "In a classic five-stage pipeline, load data becomes available at the end of the memory stage, one cycle too late for the next instruction's ALU input."
+        "correctAnswer": "Its microprograms interpret that other set of instructions",
+        "explanation": "Placing an emulator in control memory lets the machine execute programs written for a different instruction set."
       },
       {
-        "question": "What is Harvard architecture?",
+        "question": "A classic instruction pipeline is used mainly to increase which of these?",
         "options": [
-          "A design that uses only microcode and no datapath.",
-          "An organization that stores instructions and data in one memory on one bus.",
-          "A cluster of many complete computers.",
-          "An organization with separate memories and buses for instructions and for data, so both can be accessed at once."
+          "The number of instructions completed per unit time",
+          "The number of registers an instruction can address",
+          "The time available to execute each single instruction",
+          "The amount of data stored in the instruction cache"
         ],
-        "correctAnswer": "An organization with separate memories and buses for instructions and for data, so both can be accessed at once.",
-        "explanation": "Separate instruction and data ports remove the structural conflict between fetch and a data access."
+        "correctAnswer": "The number of instructions completed per unit time",
+        "explanation": "Stages work on different instructions at once, which raises throughput."
       },
       {
-        "question": "What is a system bus?",
+        "question": "A pipelined CPU has a base CPI of 1. Branches are 20% of instructions and each branch adds 2 stall cycles. What is the CPI?",
         "options": [
-          "The virtual-address translation path inside the memory-management unit.",
-          "A single interrupt wire with no address or data lines.",
-          "The shared address, data, and control lines that connect the processor, memory, and input/output devices.",
-          "The internal pipeline registers between CPU stages."
+          "1.4",
+          "3.0",
+          "2.4",
+          "1.2"
         ],
-        "correctAnswer": "The shared address, data, and control lines that connect the processor, memory, and input/output devices.",
-        "explanation": "A transaction places an address on the address lines, transfers bits on the data lines, and uses control lines for read or write."
+        "correctAnswer": "1.4",
+        "explanation": "CPI = 1 + 0.2 × 2 = 1.4."
+      },
+      {
+        "question": "LOAD R1 is followed at once by ADD R2,R1. In a simple pipeline, why may the ADD have to wait?",
+        "options": [
+          "Arithmetic instructions are not allowed to follow loads",
+          "The ADD and the LOAD use different operation codes",
+          "The program counter cannot be increased during a LOAD",
+          "R1 has not yet received its value from memory"
+        ],
+        "correctAnswer": "R1 has not yet received its value from memory",
+        "explanation": "This is a data dependency: the ADD needs a result that the LOAD has not yet delivered."
+      },
+      {
+        "question": "What is a delayed branch?",
+        "options": [
+          "The branch target is computed by software while the CPU is halted",
+          "The branch is held until every other instruction has completed",
+          "The CPU discards each instruction that follows a branch statement",
+          "The instruction after the branch runs before the jump takes effect"
+        ],
+        "correctAnswer": "The instruction after the branch runs before the jump takes effect",
+        "explanation": "The compiler places a useful instruction, or a NOP, in the delay slot."
+      },
+      {
+        "question": "A pipeline stage is needed by two instructions in the same clock cycle. What is this situation called?",
+        "options": [
+          "An arithmetic overflow",
+          "A page fault",
+          "A nonmaskable interrupt",
+          "A collision (resource conflict)"
+        ],
+        "correctAnswer": "A collision (resource conflict)",
+        "explanation": "Two tasks competing for one stage conflict, so one must be delayed."
+      },
+      {
+        "question": "Which feature lets a processor achieve a CPI below 1?",
+        "options": [
+          "Replacing its hardwired controller with microprograms",
+          "Issuing several instructions per cycle to several units",
+          "Using one long pipeline that issues one instruction a cycle",
+          "Storing its control signals in a larger control memory"
+        ],
+        "correctAnswer": "Issuing several instructions per cycle to several units",
+        "explanation": "A superscalar processor fetches, decodes and executes more than one instruction at once."
+      },
+      {
+        "question": "Why do processors keep a branch history table?",
+        "options": [
+          "To predict the direction of branches from past behavior",
+          "To record which cache blocks were replaced most lately",
+          "To hold the microprogram that implements each branch",
+          "To save the return addresses of all active subroutines"
+        ],
+        "correctAnswer": "To predict the direction of branches from past behavior",
+        "explanation": "Good prediction lets the pipeline keep fetching along the likely path and waste fewer cycles."
       }
     ],
     "6": [
       {
-        "question": "Which situation illustrates an instruction set architecture?",
+        "question": "Which list orders memory levels from fastest access to slowest?",
         "options": [
-          "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag.",
-          "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
-          "A compiler writer chooses ADD and LW encodings from a manual and never needs the ALU's transistor schematic.",
-          "For a store, the decoder asserts the memory-write signal and chooses the register file's read ports."
+          "Magnetic disk, main memory, cache, CPU registers",
+          "CPU registers, main memory, cache, magnetic disk",
+          "CPU registers, cache, main memory, magnetic disk",
+          "Cache, CPU registers, main memory, magnetic disk"
         ],
-        "correctAnswer": "A compiler writer chooses ADD and LW encodings from a manual and never needs the ALU's transistor schematic.",
-        "explanation": "Compilers and assembly programmers depend on the visible instructions and registers, not on the internal wiring."
+        "correctAnswer": "CPU registers, cache, main memory, magnetic disk",
+        "explanation": "Speed and cost per bit fall, and capacity grows, as we move away from the CPU."
       },
       {
-        "question": "Which situation illustrates a datapath?",
+        "question": "Why must a dynamic RAM be refreshed?",
         "options": [
-          "For a store, the decoder asserts the memory-write signal and chooses the register file's read ports.",
-          "After a 4-byte instruction at address 200 is fetched, the next-address register becomes 204 unless a branch is taken.",
-          "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
-          "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag."
+          "Each read permanently changes the row address decoder",
+          "The data must be moved regularly to secondary memory",
+          "The cells are flip-flops that lose power between clocks",
+          "The charge that stores each bit leaks away over time"
         ],
-        "correctAnswer": "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
-        "explanation": "Operands move through registers, muxes, and the ALU, which together form the path data follows."
+        "correctAnswer": "The charge that stores each bit leaks away over time",
+        "explanation": "A DRAM cell holds a bit as charge on a capacitor, which must be restored periodically."
       },
       {
-        "question": "Which situation illustrates a control unit?",
+        "question": "A disk rotates at 6000 revolutions per minute. What is its average rotational latency?",
         "options": [
-          "After a 4-byte instruction at address 200 is fetched, the next-address register becomes 204 unless a branch is taken.",
-          "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag.",
-          "For a store, the decoder asserts the memory-write signal and chooses the register file's read ports.",
-          "A load word arrives from instruction memory and is latched so its opcode and register fields can be read."
+          "50 ms",
+          "5 ms",
+          "2.5 ms",
+          "10 ms"
         ],
-        "correctAnswer": "For a store, the decoder asserts the memory-write signal and chooses the register file's read ports.",
-        "explanation": "The opcode must be turned into select, write-enable, and ALU-operation signals."
+        "correctAnswer": "5 ms",
+        "explanation": "6000 rpm is 100 revolutions per second, so one turn takes 10 ms and the average wait is half a turn."
       },
       {
-        "question": "Which situation illustrates an arithmetic logic unit?",
+        "question": "What is the purpose of interleaving main memory across several banks?",
         "options": [
-          "A load word arrives from instruction memory and is latched so its opcode and register fields can be read.",
-          "After a 4-byte instruction at address 200 is fetched, the next-address register becomes 204 unless a branch is taken.",
-          "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag.",
-          "A MIPS-style core has 32 registers that an ADD can read two of, and write a third, through separate ports."
+          "To give each program a separate and protected address space",
+          "To remove the need to refresh the dynamic memory cells used",
+          "To let consecutive addresses be accessed in overlapping cycles",
+          "To keep a duplicate copy of each word in case one bank fails"
         ],
-        "correctAnswer": "An ADD instruction sends two register operands into a unit that outputs their sum and a zero flag.",
-        "explanation": "Arithmetic and logic instructions are implemented by this combinational unit inside the datapath."
+        "correctAnswer": "To let consecutive addresses be accessed in overlapping cycles",
+        "explanation": "Consecutive addresses fall in different banks, so their accesses can overlap and raise bandwidth."
       },
       {
-        "question": "Which situation illustrates a program counter?",
+        "question": "A two-level memory has a cache access time of 10 ns and a main memory access time of 100 ns. With hit ratio 0.9, what is the average access time, using t = H·t1 + (1 − H)·t2?",
         "options": [
-          "A compiler keeps a loop index in one named register and a running total in another.",
-          "A load word arrives from instruction memory and is latched so its opcode and register fields can be read.",
-          "A MIPS-style core has 32 registers that an ADD can read two of, and write a third, through separate ports.",
-          "After a 4-byte instruction at address 200 is fetched, the next-address register becomes 204 unless a branch is taken."
+          "55 ns",
+          "91 ns",
+          "11 ns",
+          "19 ns"
         ],
-        "correctAnswer": "After a 4-byte instruction at address 200 is fetched, the next-address register becomes 204 unless a branch is taken.",
-        "explanation": "Instruction fetch uses this address, and it is then updated to the following instruction or to a branch target."
+        "correctAnswer": "19 ns",
+        "explanation": "0.9 × 10 + 0.1 × 100 = 19 ns."
       },
       {
-        "question": "Which situation illustrates an instruction register?",
+        "question": "In virtual memory, what does address translation do?",
         "options": [
-          "A load word arrives from instruction memory and is latched so its opcode and register fields can be read.",
-          "A MIPS-style core has 32 registers that an ADD can read two of, and write a third, through separate ports.",
-          "A simple CPU repeats fetch, decode, execute, and write-back once for each instruction in a counting loop.",
-          "A compiler keeps a loop index in one named register and a running total in another."
+          "It changes a decimal number into its binary equivalent",
+          "It converts a symbolic label into a machine instruction",
+          "It moves the program counter to the next subroutine call",
+          "It maps a program's logical address to a physical address"
         ],
-        "correctAnswer": "A load word arrives from instruction memory and is latched so its opcode and register fields can be read.",
-        "explanation": "The fetched bit pattern must be saved while the control unit examines the opcode and operand fields."
+        "correctAnswer": "It maps a program's logical address to a physical address",
+        "explanation": "Programs use virtual addresses, and the MMU translates them using tables kept by the system."
       },
       {
-        "question": "Which situation illustrates a register file?",
+        "question": "Pages are 4 KB. Virtual address 3A7F (hex) lies in virtual page 3, which the page table maps to frame 9. What is the physical address?",
         "options": [
-          "A compiler keeps a loop index in one named register and a running total in another.",
-          "A simple CPU repeats fetch, decode, execute, and write-back once for each instruction in a counting loop.",
-          "A MIPS-style core has 32 registers that an ADD can read two of, and write a third, through separate ports.",
-          "In an instruction word, a group of bits selects addition rather than subtraction or a load."
+          "9A7F",
+          "A97F",
+          "3A79",
+          "397F"
         ],
-        "correctAnswer": "A MIPS-style core has 32 registers that an ADD can read two of, and write a third, through separate ports.",
-        "explanation": "Most arithmetic instructions take operands from this array and write the result back into it in the same cycle structure."
+        "correctAnswer": "9A7F",
+        "explanation": "The 12-bit offset A7F is unchanged, and the page number 3 is replaced by frame number 9."
       },
       {
-        "question": "Which situation illustrates a general-purpose register?",
+        "question": "What is the main role of a translation look-aside buffer (TLB)?",
         "options": [
-          "In an instruction word, a group of bits selects addition rather than subtraction or a load.",
-          "A compiler keeps a loop index in one named register and a running total in another.",
-          "An ADD reads the contents of two registers and writes their sum into a third register.",
-          "A simple CPU repeats fetch, decode, execute, and write-back once for each instruction in a counting loop."
+          "To store whole pages that were removed from main memory",
+          "To hold recently used address translations in fast memory",
+          "To queue disk requests until the read-write head arrives",
+          "To hold the most recently executed machine instructions"
         ],
-        "correctAnswer": "A compiler keeps a loop index in one named register and a running total in another.",
-        "explanation": "Unlike the program counter, these registers are named by arithmetic and load instructions as operand locations."
+        "correctAnswer": "To hold recently used address translations in fast memory",
+        "explanation": "A TLB hit avoids an extra main memory access to read the page table."
       },
       {
-        "question": "Which situation illustrates an instruction cycle?",
+        "question": "Which problem of pure segmentation does paging help to remove?",
         "options": [
-          "A simple CPU repeats fetch, decode, execute, and write-back once for each instruction in a counting loop.",
-          "In an instruction word, a group of bits selects addition rather than subtraction or a load.",
-          "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register.",
-          "An ADD reads the contents of two registers and writes their sum into a third register."
+          "Each segment needs one large contiguous region of memory",
+          "Segments cannot reflect the logical structure of a program",
+          "Segments cannot be given different access protection rights",
+          "Each segment must have exactly the same length as the rest"
         ],
-        "correctAnswer": "A simple CPU repeats fetch, decode, execute, and write-back once for each instruction in a counting loop.",
-        "explanation": "Every instruction, however implemented, is still obtained, interpreted, performed, and retired."
+        "correctAnswer": "Each segment needs one large contiguous region of memory",
+        "explanation": "A paged segment can be placed in any free page frames, which need not be next to each other."
       },
       {
-        "question": "Which situation illustrates an opcode?",
+        "question": "A memory has three page frames, all empty. The page references are 1, 2, 3, 1, 4, 1. How many page faults occur with LRU replacement?",
         "options": [
-          "In an instruction word, a group of bits selects addition rather than subtraction or a load.",
-          "An ADD reads the contents of two registers and writes their sum into a third register.",
-          "An ADD names two source registers, and both values are read from the register file with no data-memory access.",
-          "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register."
+          "5",
+          "3",
+          "4",
+          "6"
         ],
-        "correctAnswer": "In an instruction word, a group of bits selects addition rather than subtraction or a load.",
-        "explanation": "The control unit reads this field to decide which operation and which control signals to use."
+        "correctAnswer": "4",
+        "explanation": "Pages 1, 2 and 3 fault. Reference 1 hits, 4 replaces page 2 (least recently used), and the last 1 hits."
+      },
+      {
+        "question": "A direct-mapped cache holds 1 KB with 16-byte lines, and addresses are 16 bits. How are the address bits divided into tag, index and offset?",
+        "options": [
+          "8, 4 and 4",
+          "6, 6 and 4",
+          "6, 4 and 6",
+          "4, 8 and 4"
+        ],
+        "correctAnswer": "6, 6 and 4",
+        "explanation": "The offset needs 4 bits, there are 1024 / 16 = 64 lines (6 index bits), and the tag is 16 − 10 = 6 bits."
+      },
+      {
+        "question": "In a fully associative cache, where may a block from main memory be placed?",
+        "options": [
+          "In the first line, after shifting the others down",
+          "In any line of one set chosen by its address",
+          "In one fixed line chosen by its address",
+          "In any line of the cache"
+        ],
+        "correctAnswer": "In any line of the cache",
+        "explanation": "Associative mapping allows any position, so all tags must be compared."
+      },
+      {
+        "question": "In a four-way set-associative cache, how many tags are compared to find a block?",
+        "options": [
+          "4",
+          "16",
+          "1",
+          "One for every line in the cache"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The index picks one set, and the four tags in that set are compared in parallel."
+      },
+      {
+        "question": "What does a write-back cache do when the CPU writes to a cached word?",
+        "options": [
+          "It updates the cache and main memory in the same cycle",
+          "It updates the cache and writes the line to memory later",
+          "It updates main memory and leaves the cache unchanged",
+          "It updates main memory and removes the line from cache"
+        ],
+        "correctAnswer": "It updates the cache and writes the line to memory later",
+        "explanation": "The modified line is marked and copied to main memory when it is replaced."
+      },
+      {
+        "question": "A cache has separate parts for instructions and for data. What is one benefit?",
+        "options": [
+          "Every memory reference is then guaranteed to be a hit",
+          "The two parts remove the need for address translation",
+          "An instruction fetch and a data access can occur together",
+          "A program no longer needs any space in the main memory"
+        ],
+        "correctAnswer": "An instruction fetch and a data access can occur together",
+        "explanation": "A split cache provides two independent paths, which suits pipelined processors."
       }
     ],
     "7": [
       {
-        "question": "Which situation illustrates an operand?",
+        "question": "Why is serial transmission preferred over parallel transmission for long distances?",
         "options": [
-          "An ADD reads the contents of two registers and writes their sum into a third register.",
-          "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register.",
-          "An ADD names two source registers, and both values are read from the register file with no data-memory access.",
-          "A load instruction includes the address 4096, and the operand is read from memory location 4096."
+          "Serial links allow any number of bus masters to drive them at once",
+          "Serial links need no agreement on timing between the two ends",
+          "Serial links cost less, are more reliable and are easier to control",
+          "Serial links send a whole word on separate wires at the same time"
         ],
-        "correctAnswer": "An ADD reads the contents of two registers and writes their sum into a third register.",
-        "explanation": "An instruction specifies both what to do and which data to do it to."
+        "correctAnswer": "Serial links cost less, are more reliable and are easier to control",
+        "explanation": "One bit path avoids the cost and timing skew of many long parallel wires."
       },
       {
-        "question": "Which situation illustrates immediate addressing?",
+        "question": "In asynchronous bus transfer with handshaking, what does the acknowledge signal do?",
         "options": [
-          "An ADD names two source registers, and both values are read from the register file with no data-memory access.",
-          "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register.",
-          "An instruction names memory cell 1000, cell 1000 contains 2500, and the operand is read from address 2500.",
-          "A load instruction includes the address 4096, and the operand is read from memory location 4096."
+          "It selects which unit will be the next bus master in turn",
+          "It tells the CPU that a page is missing from main memory",
+          "It gives all units a common clock that times each transfer",
+          "It tells the sender that the receiver has taken the data"
         ],
-        "correctAnswer": "An add-immediate instruction contains the constant 12 in its bit fields and adds that constant to a register.",
-        "explanation": "No extra memory read is required for the operand because the constant travels inside the instruction."
+        "correctAnswer": "It tells the sender that the receiver has taken the data",
+        "explanation": "The reply line lets the source wait for a slow destination, so data is not lost."
       },
       {
-        "question": "Which situation illustrates register addressing?",
+        "question": "In daisy-chain bus arbitration, which requesting unit wins?",
         "options": [
-          "An instruction names memory cell 1000, cell 1000 contains 2500, and the operand is read from address 2500.",
-          "A load instruction includes the address 4096, and the operand is read from memory location 4096.",
-          "An ADD names two source registers, and both values are read from the register file with no data-memory access.",
-          "A load adds the contents of an index register to a constant base to reach the next array element."
+          "The one chosen at random by the bus controller",
+          "The one that has been waiting for the longest time",
+          "The one that receives the bus grant signal first",
+          "The one with the largest block of data to transfer"
         ],
-        "correctAnswer": "An ADD names two source registers, and both values are read from the register file with no data-memory access.",
-        "explanation": "The register field selects an entry in the register file, and that entry is the operand."
+        "correctAnswer": "The one that receives the bus grant signal first",
+        "explanation": "The grant passes serially from unit to unit, and the first requester blocks it from going further."
       },
       {
-        "question": "Which situation illustrates direct addressing?",
+        "question": "A bus uses independent requesting for 8 devices. How many request and grant lines are needed in total for arbitration?",
         "options": [
-          "A load adds the contents of an index register to a constant base to reach the next array element.",
-          "A branch adds a signed offset to the program counter so the next fetch comes from a nearby label.",
-          "A load instruction includes the address 4096, and the operand is read from memory location 4096.",
-          "An instruction names memory cell 1000, cell 1000 contains 2500, and the operand is read from address 2500."
+          "8",
+          "2",
+          "16",
+          "3"
         ],
-        "correctAnswer": "A load instruction includes the address 4096, and the operand is read from memory location 4096.",
-        "explanation": "The address field is used as the effective address with no further addition or pointer follow."
+        "correctAnswer": "16",
+        "explanation": "Each device has its own request line and its own grant line: 2 × 8 = 16."
       },
       {
-        "question": "Which situation illustrates indirect addressing?",
+        "question": "In programmed IO, who controls the transfer of each word?",
         "options": [
-          "An instruction names memory cell 1000, cell 1000 contains 2500, and the operand is read from address 2500.",
-          "A load adds the contents of an index register to a constant base to reach the next array element.",
-          "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-          "A branch adds a signed offset to the program counter so the next fetch comes from a nearby label."
+          "The CPU, by executing instructions",
+          "An IO processor with its own program",
+          "The IO device, by writing to the cache",
+          "A DMA controller, without the CPU"
         ],
-        "correctAnswer": "An instruction names memory cell 1000, cell 1000 contains 2500, and the operand is read from address 2500.",
-        "explanation": "The processor must follow a pointer: the first location supplies the address used for the actual data access."
+        "correctAnswer": "The CPU, by executing instructions",
+        "explanation": "The CPU runs a program that checks status and moves the data itself."
       },
       {
-        "question": "Which situation illustrates indexed addressing?",
+        "question": "A DMA controller takes the system bus for one word transfer at a time, between CPU uses. What is this called?",
         "options": [
-          "A load adds the contents of an index register to a constant base to reach the next array element.",
-          "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-          "A branch adds a signed offset to the program counter so the next fetch comes from a nearby label.",
-          "One variable-length instruction reads a memory operand, adds it to a register, and writes the memory location back."
+          "Daisy chaining",
+          "Burst (block) transfer",
+          "Programmed polling",
+          "Cycle stealing"
         ],
-        "correctAnswer": "A load adds the contents of an index register to a constant base to reach the next array element.",
-        "explanation": "The register can walk through an array while the displacement selects the array's base or a field."
+        "correctAnswer": "Cycle stealing",
+        "explanation": "Cycle stealing spreads the transfer out so the CPU is delayed only briefly each time."
       },
       {
-        "question": "Which situation illustrates PC-relative addressing?",
+        "question": "What is the main benefit of interrupt-driven IO over repeated status checking?",
         "options": [
-          "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-          "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004.",
-          "One variable-length instruction reads a memory operand, adds it to a register, and writes the memory location back.",
-          "A branch adds a signed offset to the program counter so the next fetch comes from a nearby label."
+          "No processor state has to be saved when service is needed",
+          "Data moves to memory without any instruction being executed",
+          "The CPU can do other work until the device needs service",
+          "The device can be connected without any interface circuits"
         ],
-        "correctAnswer": "A branch adds a signed offset to the program counter so the next fetch comes from a nearby label.",
-        "explanation": "Branches and position-independent code can refer to nearby instructions without an absolute address."
+        "correctAnswer": "The CPU can do other work until the device needs service",
+        "explanation": "The device signals when it is ready, so the CPU does not waste time in a waiting loop."
       },
       {
-        "question": "Which situation illustrates RISC?",
+        "question": "In a vectored interrupt system, what does the interrupting source supply?",
         "options": [
-          "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-          "One variable-length instruction reads a memory operand, adds it to a register, and writes the memory location back.",
-          "While one instruction uses the ALU, the next is being decoded and a third is being fetched.",
-          "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004."
+          "A new set of general registers for the CPU to use",
+          "Information that identifies where its handler starts",
+          "The number of clock cycles that the transfer will need",
+          "A complete copy of the program that was interrupted"
         ],
-        "correctAnswer": "Adding two memory variables requires a load, a register add, and a store, each a short fixed-length instruction.",
-        "explanation": "Simple fixed encodings and a load-store model make pipelining and compiler scheduling easier."
+        "correctAnswer": "Information that identifies where its handler starts",
+        "explanation": "The vector leads the CPU directly to the right service routine, without polling every device."
       },
       {
-        "question": "Which situation illustrates CISC?",
+        "question": "What does a nonmaskable interrupt mean?",
         "options": [
-          "While one instruction uses the ALU, the next is being decoded and a third is being fetched.",
-          "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004.",
-          "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle.",
-          "One variable-length instruction reads a memory operand, adds it to a register, and writes the memory location back."
+          "One that does not need any handler routine",
+          "One that is raised by arithmetic instructions",
+          "One that is served after all other requests",
+          "One that the CPU cannot be set to ignore"
         ],
-        "correctAnswer": "One variable-length instruction reads a memory operand, adds it to a register, and writes the memory location back.",
-        "explanation": "A single complex instruction can encode an operation that a load-store machine would split into several instructions."
+        "correctAnswer": "One that the CPU cannot be set to ignore",
+        "explanation": "It is used for urgent events such as power failure."
       },
       {
-        "question": "Which situation illustrates a fixed-length instruction?",
+        "question": "Why is an indivisible test-and-set instruction useful?",
         "options": [
-          "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle.",
-          "While one instruction uses the ALU, the next is being decoded and a third is being fetched.",
-          "An ADD writes register 1 in write-back, but the next instruction wants register 1 during its execute stage.",
-          "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004."
+          "It gives the highest priority to the fastest input device",
+          "It stops two processors from both claiming a free resource",
+          "It checks each memory word for parity errors while reading",
+          "It moves a whole block of data without using the system bus"
         ],
-        "correctAnswer": "Every instruction is 32 bits, so after a fetch at address 1000 the next sequential address is 1004.",
-        "explanation": "The next instruction address is a constant stride away, which simplifies fetch and decode."
-      }
-    ],
-    "8": [
-      {
-        "question": "Which situation illustrates an instruction pipeline?",
-        "options": [
-          "An ADD writes register 1 in write-back, but the next instruction wants register 1 during its execute stage.",
-          "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next.",
-          "While one instruction uses the ALU, the next is being decoded and a third is being fetched.",
-          "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle."
-        ],
-        "correctAnswer": "While one instruction uses the ALU, the next is being decoded and a third is being fetched.",
-        "explanation": "Different instructions occupy different stages at the same time, increasing throughput."
-      },
-      {
-        "question": "Which situation illustrates a structural hazard?",
-        "options": [
-          "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next.",
-          "An ADD writes register 1 in write-back, but the next instruction wants register 1 during its execute stage.",
-          "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle.",
-          "The sum from the execute stage is routed back to an ALU input so the next instruction adds it immediately."
-        ],
-        "correctAnswer": "In a pipeline with one memory, a data load in the memory stage collides with an instruction fetch in the same cycle.",
-        "explanation": "If there is only one memory port, instruction fetch and a data access cannot both use it in the same cycle."
-      },
-      {
-        "question": "Which situation illustrates a data hazard?",
-        "options": [
-          "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted.",
-          "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next.",
-          "The sum from the execute stage is routed back to an ALU input so the next instruction adds it immediately.",
-          "An ADD writes register 1 in write-back, but the next instruction wants register 1 during its execute stage."
-        ],
-        "correctAnswer": "An ADD writes register 1 in write-back, but the next instruction wants register 1 during its execute stage.",
-        "explanation": "The classic read-after-write dependence makes a later instruction read a register too early."
-      },
-      {
-        "question": "Which situation illustrates a control hazard?",
-        "options": [
-          "The sum from the execute stage is routed back to an ALU input so the next instruction adds it immediately.",
-          "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted.",
-          "A predictor assumes a backward branch at the end of a loop is taken and keeps fetching the loop body.",
-          "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next."
-        ],
-        "correctAnswer": "A conditional branch is in the decode stage, so the fetch stage is not yet sure which instruction to load next.",
-        "explanation": "The fetch stage does not know which instruction follows until the branch decision and target are known."
-      },
-      {
-        "question": "Which situation illustrates forwarding?",
-        "options": [
-          "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-          "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted.",
-          "The sum from the execute stage is routed back to an ALU input so the next instruction adds it immediately.",
-          "A predictor assumes a backward branch at the end of a loop is taken and keeps fetching the loop body."
-        ],
-        "correctAnswer": "The sum from the execute stage is routed back to an ALU input so the next instruction adds it immediately.",
-        "explanation": "The ALU result exists in a pipeline register before write-back, so a later instruction can use that copy."
-      },
-      {
-        "question": "Which situation illustrates a pipeline stall?",
-        "options": [
-          "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-          "A 32 KB store next to the CPU keeps the current loop's instructions and data after the first miss.",
-          "A predictor assumes a backward branch at the end of a loop is taken and keeps fetching the loop body.",
-          "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted."
-        ],
-        "correctAnswer": "A load is followed immediately by an instruction that uses the loaded register, so one bubble is inserted.",
-        "explanation": "When bypassing cannot supply the needed value in time, the pipeline must wait."
-      },
-      {
-        "question": "Which situation illustrates branch prediction?",
-        "options": [
-          "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-          "A predictor assumes a backward branch at the end of a loop is taken and keeps fetching the loop body.",
-          "A 32 KB store next to the CPU keeps the current loop's instructions and data after the first miss.",
-          "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs."
-        ],
-        "correctAnswer": "A predictor assumes a backward branch at the end of a loop is taken and keeps fetching the loop body.",
-        "explanation": "A correct guess keeps the pipeline full, and a wrong guess requires fetched instructions to be discarded."
-      },
-      {
-        "question": "Which situation illustrates the memory hierarchy?",
-        "options": [
-          "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs.",
-          "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-          "The first reference to a new array block is absent from the cache, so a line is filled from DRAM.",
-          "A 32 KB store next to the CPU keeps the current loop's instructions and data after the first miss."
-        ],
-        "correctAnswer": "A value moves from disk to DRAM, then into a cache line, and finally into a register when the CPU uses it.",
-        "explanation": "Faster technologies are too costly for large capacity, so recently used data is kept in the smaller faster levels."
-      },
-      {
-        "question": "Which situation illustrates cache memory?",
-        "options": [
-          "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs.",
-          "A 32 KB store next to the CPU keeps the current loop's instructions and data after the first miss.",
-          "The first reference to a new array block is absent from the cache, so a line is filled from DRAM.",
-          "A loop counter is read and written on every iteration, so the same variable is needed again immediately."
-        ],
-        "correctAnswer": "A 32 KB store next to the CPU keeps the current loop's instructions and data after the first miss.",
-        "explanation": "Because of locality, many accesses hit this copy and avoid the full delay of main memory."
-      },
-      {
-        "question": "Which situation illustrates a cache hit?",
-        "options": [
-          "A loop counter is read and written on every iteration, so the same variable is needed again immediately.",
-          "The first reference to a new array block is absent from the cache, so a line is filled from DRAM.",
-          "After reading array element 1000, the program reads element 1004, which arrived in the same cache block.",
-          "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs."
-        ],
-        "correctAnswer": "The second iteration of a loop reads an address whose block is already in the cache, and no DRAM access occurs.",
-        "explanation": "The tag comparison succeeds, so the requested word is already in a cache line."
-      }
-    ],
-    "9": [
-      {
-        "question": "Which situation illustrates a cache miss?",
-        "options": [
-          "A loop counter is read and written on every iteration, so the same variable is needed again immediately.",
-          "After reading array element 1000, the program reads element 1004, which arrived in the same cache block.",
-          "The first reference to a new array block is absent from the cache, so a line is filled from DRAM.",
-          "Two blocks that share the same index cannot both stay in the cache, because each index has only one line."
-        ],
-        "correctAnswer": "The first reference to a new array block is absent from the cache, so a line is filled from DRAM.",
-        "explanation": "The tag comparison fails, so the cache allocates a line and fills it from the lower level."
-      },
-      {
-        "question": "Which situation illustrates temporal locality?",
-        "options": [
-          "A block may sit in any of four lines that share one index, and a miss replaces one of those four.",
-          "Two blocks that share the same index cannot both stay in the cache, because each index has only one line.",
-          "A loop counter is read and written on every iteration, so the same variable is needed again immediately.",
-          "After reading array element 1000, the program reads element 1004, which arrived in the same cache block."
-        ],
-        "correctAnswer": "A loop counter is read and written on every iteration, so the same variable is needed again immediately.",
-        "explanation": "Loops and reused variables make a recent item a good choice to keep in cache or in a register."
-      },
-      {
-        "question": "Which situation illustrates spatial locality?",
-        "options": [
-          "After reading array element 1000, the program reads element 1004, which arrived in the same cache block.",
-          "A block may sit in any of four lines that share one index, and a miss replaces one of those four.",
-          "Two blocks that share the same index cannot both stay in the cache, because each index has only one line.",
-          "Every store of a loop index updates the cache line and also sends the new word toward main memory."
-        ],
-        "correctAnswer": "After reading array element 1000, the program reads element 1004, which arrived in the same cache block.",
-        "explanation": "Sequential code and array scans make nearby addresses likely, which is why caches move whole blocks."
-      },
-      {
-        "question": "Which situation illustrates a direct-mapped cache?",
-        "options": [
-          "A block may sit in any of four lines that share one index, and a miss replaces one of those four.",
-          "Two blocks that share the same index cannot both stay in the cache, because each index has only one line.",
-          "Every store of a loop index updates the cache line and also sends the new word toward main memory.",
-          "A store changes a cache line and sets its dirty bit, and DRAM is updated only when that line is later replaced."
-        ],
-        "correctAnswer": "Two blocks that share the same index cannot both stay in the cache, because each index has only one line.",
-        "explanation": "The index picks a single candidate line, and only that line's tag is compared."
-      },
-      {
-        "question": "Which situation illustrates a set-associative cache?",
-        "options": [
-          "A block may sit in any of four lines that share one index, and a miss replaces one of those four.",
-          "A store changes a cache line and sets its dirty bit, and DRAM is updated only when that line is later replaced.",
-          "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-          "Every store of a loop index updates the cache line and also sends the new word toward main memory."
-        ],
-        "correctAnswer": "A block may sit in any of four lines that share one index, and a miss replaces one of those four.",
-        "explanation": "The index selects a set, and the tags of the ways in that set are compared in parallel."
-      },
-      {
-        "question": "Which situation illustrates a write-through policy?",
-        "options": [
-          "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-          "Every store of a loop index updates the cache line and also sends the new word toward main memory.",
-          "A store changes a cache line and sets its dirty bit, and DRAM is updated only when that line is later replaced.",
-          "Virtual page 12 is recorded as present in physical frame 90, with a dirty bit of 0."
-        ],
-        "correctAnswer": "Every store of a loop index updates the cache line and also sends the new word toward main memory.",
-        "explanation": "The lower level stays up to date, at the cost of more write traffic, often buffered by a write buffer."
-      },
-      {
-        "question": "Which situation illustrates a write-back policy?",
-        "options": [
-          "A store changes a cache line and sets its dirty bit, and DRAM is updated only when that line is later replaced.",
-          "Virtual page 12 is recorded as present in physical frame 90, with a dirty bit of 0.",
-          "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-          "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache."
-        ],
-        "correctAnswer": "A store changes a cache line and sets its dirty bit, and DRAM is updated only when that line is later replaced.",
-        "explanation": "A dirty bit records that the line differs from lower memory, so only modified lines are written back on replacement."
-      },
-      {
-        "question": "Which situation illustrates virtual memory?",
-        "options": [
-          "A finite-state machine of gates steps through fetch and execute and directly drives the ALU select lines.",
-          "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-          "Virtual page 12 is recorded as present in physical frame 90, with a dirty bit of 0.",
-          "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache."
-        ],
-        "correctAnswer": "Two programs both use address 0x4000, but those virtual addresses are translated to different physical frames.",
-        "explanation": "Translation and paging let processes use large private address spaces and stay isolated from each other."
-      },
-      {
-        "question": "Which situation illustrates a page table?",
-        "options": [
-          "A finite-state machine of gates steps through fetch and execute and directly drives the ALU select lines.",
-          "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache.",
-          "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals.",
-          "Virtual page 12 is recorded as present in physical frame 90, with a dirty bit of 0."
-        ],
-        "correctAnswer": "Virtual page 12 is recorded as present in physical frame 90, with a dirty bit of 0.",
-        "explanation": "The operating system maintains this map, and a translation walks it when a recent translation is not cached."
-      },
-      {
-        "question": "Which situation illustrates a translation lookaside buffer?",
-        "options": [
-          "A load uses instruction fetch, register read, address add, data memory, and register write all within one long cycle.",
-          "A finite-state machine of gates steps through fetch and execute and directly drives the ALU select lines.",
-          "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache.",
-          "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals."
-        ],
-        "correctAnswer": "A load reuses a page translated moments ago, and the frame number comes from a small on-chip translation cache.",
-        "explanation": "Address translation is frequent, so recent page mappings are kept in a fast associative store."
-      }
-    ],
-    "10": [
-      {
-        "question": "Which situation illustrates hardwired control?",
-        "options": [
-          "A finite-state machine of gates steps through fetch and execute and directly drives the ALU select lines.",
-          "A load uses instruction fetch, register read, address add, data memory, and register write all within one long cycle.",
-          "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles.",
-          "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals."
-        ],
-        "correctAnswer": "A finite-state machine of gates steps through fetch and execute and directly drives the ALU select lines.",
-        "explanation": "The next-state and output logic is built from gates and flip-flops designed for that instruction set."
-      },
-      {
-        "question": "Which situation illustrates microprogrammed control?",
-        "options": [
-          "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles.",
-          "A load uses instruction fetch, register read, address add, data memory, and register write all within one long cycle.",
-          "A disk controller asserts a line, the CPU saves its place, and a handler reads the status register.",
-          "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals."
-        ],
-        "correctAnswer": "A complex string instruction starts a routine in a control ROM, and each microinstruction asserts a set of datapath signals.",
-        "explanation": "Each microinstruction is a control word, and changing the firmware can change complex instruction behavior."
-      },
-      {
-        "question": "Which situation illustrates a single-cycle datapath?",
-        "options": [
-          "A load uses instruction fetch, register read, address add, data memory, and register write all within one long cycle.",
-          "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles.",
-          "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions.",
-          "A disk controller asserts a line, the CPU saves its place, and a handler reads the status register."
-        ],
-        "correctAnswer": "A load uses instruction fetch, register read, address add, data memory, and register write all within one long cycle.",
-        "explanation": "The clock period must fit the slowest instruction, because every instruction is allowed the same one cycle."
-      },
-      {
-        "question": "Which situation illustrates a multi-cycle datapath?",
-        "options": [
-          "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions.",
-          "The 32-bit value with least significant byte 0x78 is stored so that byte 0x78 occupies the smallest address on a little-endian machine.",
-          "A disk controller asserts a line, the CPU saves its place, and a handler reads the status register.",
-          "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles."
-        ],
-        "correctAnswer": "A store takes four shorter cycles, while a branch takes three, and the same ALU is reused in different cycles.",
-        "explanation": "Functional units can be reused across cycles, and a simple instruction need not last as long as a load."
-      },
-      {
-        "question": "Which situation illustrates an interrupt?",
-        "options": [
-          "A disk controller asserts a line, the CPU saves its place, and a handler reads the status register.",
-          "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding.",
-          "The 32-bit value with least significant byte 0x78 is stored so that byte 0x78 occupies the smallest address on a little-endian machine.",
-          "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions."
-        ],
-        "correctAnswer": "A disk controller asserts a line, the CPU saves its place, and a handler reads the status register.",
-        "explanation": "The device requests service when it is ready, so the processor need not poll continuously."
-      },
-      {
-        "question": "Which situation illustrates direct memory access?",
-        "options": [
-          "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding.",
-          "The 32-bit value with least significant byte 0x78 is stored so that byte 0x78 occupies the smallest address on a little-endian machine.",
-          "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions.",
-          "A processor fetches an instruction from one memory while a load reads data from a different memory in the same cycle."
-        ],
-        "correctAnswer": "A disk controller writes a 4 KB block into memory while the CPU continues executing unrelated instructions.",
-        "explanation": "The processor gives the controller a start address and a count, and the controller then manages the bus transfers."
-      },
-      {
-        "question": "Which situation illustrates endianness?",
-        "options": [
-          "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-          "A processor fetches an instruction from one memory while a load reads data from a different memory in the same cycle.",
-          "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding.",
-          "The 32-bit value with least significant byte 0x78 is stored so that byte 0x78 occupies the smallest address on a little-endian machine."
-        ],
-        "correctAnswer": "The 32-bit value with least significant byte 0x78 is stored so that byte 0x78 occupies the smallest address on a little-endian machine.",
-        "explanation": "Little-endian machines store the least significant byte at the lowest address, and big-endian machines store the most significant byte there."
-      },
-      {
-        "question": "Which situation illustrates a load-use hazard?",
-        "options": [
-          "A processor fetches an instruction from one memory while a load reads data from a different memory in the same cycle.",
-          "A compiler writer chooses ADD and LW encodings from a manual and never needs the ALU's transistor schematic.",
-          "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-          "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding."
-        ],
-        "correctAnswer": "A load into register 1 is followed immediately by an add that reads register 1, and one bubble is required even with forwarding.",
-        "explanation": "In a classic five-stage pipeline, load data becomes available at the end of the memory stage, one cycle too late for the next instruction's ALU input."
-      },
-      {
-        "question": "Which situation illustrates Harvard architecture?",
-        "options": [
-          "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
-          "A processor fetches an instruction from one memory while a load reads data from a different memory in the same cycle.",
-          "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-          "A compiler writer chooses ADD and LW encodings from a manual and never needs the ALU's transistor schematic."
-        ],
-        "correctAnswer": "A processor fetches an instruction from one memory while a load reads data from a different memory in the same cycle.",
-        "explanation": "Separate instruction and data ports remove the structural conflict between fetch and a data access."
-      },
-      {
-        "question": "Which situation illustrates a system bus?",
-        "options": [
-          "For a store, the decoder asserts the memory-write signal and chooses the register file's read ports.",
-          "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-          "During an add, two register values pass through multiplexers into the ALU, and the sum returns to the register file.",
-          "A compiler writer chooses ADD and LW encodings from a manual and never needs the ALU's transistor schematic."
-        ],
-        "correctAnswer": "A load drives a memory address on the address lines, asserts read, and receives the word on the data lines.",
-        "explanation": "A transaction places an address on the address lines, transfers bits on the data lines, and uses control lines for read or write."
-      }
-    ],
-    "11": [
-      {
-        "question": "A compiler needs the registers, instruction formats, and addressing rules, but not the gate-level adder. Which description is that contract?",
-        "options": [
-          "The package pinout",
-          "The gate-level adder design",
-          "The programmer-visible instruction contract",
-          "A file-system layout"
-        ],
-        "correctAnswer": "The programmer-visible instruction contract",
-        "explanation": "Registers, formats, and addressing visible to software form the instruction set architecture."
-      },
-      {
-        "question": "Register values pass through multiplexers into the ALU, and the result is written back. Which CPU part moves and operates on those values?",
-        "options": [
-          "A disk-block mover",
-          "The opcode-to-signal logic alone",
-          "A virtual-address table",
-          "The operand-processing hardware"
-        ],
-        "correctAnswer": "The operand-processing hardware",
-        "explanation": "Hardware that carries operands through the ALU and registers is the datapath."
-      },
-      {
-        "question": "An instruction must open the correct multiplexers and tell the ALU which operation to perform. Which block creates those signals?",
-        "options": [
-          "The next-address register",
-          "The bit-adding block",
-          "The instruction decoder and signal generator",
-          "A recent-data cache"
-        ],
-        "correctAnswer": "The instruction decoder and signal generator",
-        "explanation": "Generating the signals that steer the datapath is the job of the control unit."
-      },
-      {
-        "question": "An ADD must produce the sum of two register values. Which unit performs that operation?",
-        "options": [
-          "The instruction-fetch memory",
-          "A device-to-memory transfer unit",
-          "The arithmetic and logic unit",
-          "The page translator"
-        ],
-        "correctAnswer": "The arithmetic and logic unit",
-        "explanation": "Adding two operands is done by the arithmetic and logic unit."
-      },
-      {
-        "question": "After an instruction is fetched, which register normally supplies the address of the following instruction?",
-        "options": [
-          "The next-instruction address register",
-          "The memory data register",
-          "The condition-flag register",
-          "The current-instruction register"
-        ],
-        "correctAnswer": "The next-instruction address register",
-        "explanation": "The address of the next instruction is kept in the program counter."
-      },
-      {
-        "question": "The bit pattern just fetched from instruction memory is held while its opcode is examined. Which register holds that pattern?",
-        "options": [
-          "A data-operand register",
-          "The next-address register",
-          "The fetched-instruction register",
-          "A cache-tag register"
-        ],
-        "correctAnswer": "The fetched-instruction register",
-        "explanation": "The instruction currently being decoded is held in the instruction register."
-      },
-      {
-        "question": "An ADD reads two named registers and writes a third through separate ports in a small array inside the CPU. Name that array.",
-        "options": [
-          "A page-translation cache",
-          "The processor's multiported register array",
-          "A disk buffer",
-          "Main DRAM"
-        ],
-        "correctAnswer": "The processor's multiported register array",
-        "explanation": "A small multiported array of programmer-visible registers is the register file."
-      },
-      {
-        "question": "A compiler stores a loop index in a named register that ADD and LOAD may use freely. Which class of register is that?",
-        "options": [
-          "The next-instruction address register",
-          "The flag register",
-          "A programmer operand register",
-          "The current-instruction register"
-        ],
-        "correctAnswer": "A programmer operand register",
-        "explanation": "A register the program uses for ordinary operands is a general-purpose register."
-      },
-      {
-        "question": "A simple CPU repeats fetch, decode, execute, and write-back for every instruction in a loop. Name that sequence.",
-        "options": [
-          "Fetch, decode, execute, and write-back",
-          "A one-block cache refill",
-          "A device acknowledge",
-          "A wait bubble"
-        ],
-        "correctAnswer": "Fetch, decode, execute, and write-back",
-        "explanation": "Repeating fetch, decode, execute, and write-back is the instruction cycle."
-      },
-      {
-        "question": "One field in an instruction word selects addition rather than a load. Name that field.",
-        "options": [
-          "The operation field",
-          "An embedded constant",
-          "An assembler comment",
-          "A source-register name"
-        ],
-        "correctAnswer": "The operation field",
-        "explanation": "The field that selects the operation is the opcode."
-      }
-    ],
-    "12": [
-      {
-        "question": "An ADD uses the contents of register 1 as a value to be added. What role does register 1 play?",
-        "options": [
-          "A data value used by the instruction",
-          "The operation name",
-          "A source comment",
-          "The pipeline clock"
-        ],
-        "correctAnswer": "A data value used by the instruction",
-        "explanation": "A value the instruction reads or writes is an operand."
-      },
-      {
-        "question": "The constant 12 is encoded inside an add instruction and is not fetched from a data address. Name that addressing mode.",
-        "options": [
-          "The value is inside the instruction",
-          "The instruction holds a pointer's address",
-          "The address is the program counter plus an offset",
-          "The instruction holds the operand's memory address"
-        ],
-        "correctAnswer": "The value is inside the instruction",
-        "explanation": "A constant encoded in the instruction is immediate addressing."
-      },
-      {
-        "question": "Both source values of an ADD already sit in named registers, and no data memory is read. Name that addressing mode.",
-        "options": [
-          "The operand is in a named register",
-          "The operand is a constant in the instruction",
-          "The address is the program counter plus an offset",
-          "The instruction contains a memory address"
-        ],
-        "correctAnswer": "The operand is in a named register",
-        "explanation": "Taking the operand from a register named by the instruction is register addressing."
-      },
-      {
-        "question": "A load instruction contains the address 4096, and the operand is taken from that memory location itself. Name that mode.",
-        "options": [
-          "The instruction holds the operand address",
-          "The instruction holds a pointer to the address",
-          "A register is added to a displacement",
-          "The operand is a constant in the instruction"
-        ],
-        "correctAnswer": "The instruction holds the operand address",
-        "explanation": "When the instruction field is the operand's memory address, the mode is direct addressing."
-      },
-      {
-        "question": "An instruction names cell 1000, that cell contains 2500, and the operand is read from 2500. Name that mode.",
-        "options": [
-          "Follow a pointer to the operand",
-          "Use a constant inside the instruction",
-          "Add an offset to the program counter",
-          "Use the instruction field as the operand address"
-        ],
-        "correctAnswer": "Follow a pointer to the operand",
-        "explanation": "Using a memory word as a pointer to the operand is indirect addressing."
-      },
-      {
-        "question": "A load forms the address by adding an index register to a constant displacement. Name that mode.",
-        "options": [
-          "A constant address only",
-          "Register plus displacement",
-          "The register value itself",
-          "Program counter plus a branch offset"
-        ],
-        "correctAnswer": "Register plus displacement",
-        "explanation": "Adding a register to a displacement to form the address is indexed addressing."
-      },
-      {
-        "question": "A branch adds a signed offset to the program counter to form its target. Name that addressing mode.",
-        "options": [
-          "An absolute address in the instruction",
-          "Program counter plus offset",
-          "An immediate constant operand",
-          "A pointer followed in memory"
-        ],
-        "correctAnswer": "Program counter plus offset",
-        "explanation": "Forming the target as the program counter plus a signed offset is PC-relative addressing."
-      },
-      {
-        "question": "A processor uses fixed-length instructions, and only loads and stores touch memory. Which instruction-set style is that?",
-        "options": [
-          "Complex memory-operand instructions",
-          "Simple load-store instructions",
-          "A pure stack machine",
-          "One very long instruction word"
-        ],
-        "correctAnswer": "Simple load-store instructions",
-        "explanation": "Simple fixed-length load-store instructions characterize RISC."
-      },
-      {
-        "question": "One variable-length instruction both reads a memory operand and performs arithmetic on it. Which instruction-set style is that?",
-        "options": [
-          "Only single-cycle register adds",
-          "Simple load-store instructions",
-          "Separate instruction and data buses",
-          "Complex memory-operand instructions"
-        ],
-        "correctAnswer": "Complex memory-operand instructions",
-        "explanation": "Complex variable-length instructions that use memory operands characterize CISC."
-      },
-      {
-        "question": "Every instruction is 32 bits wide, so a sequential fetch always advances the address by 4 bytes. Name that length choice.",
-        "options": [
-          "Huffman-coded opcodes",
-          "Gray-coded counters",
-          "Every instruction has the same width",
-          "Instructions may have different widths"
-        ],
-        "correctAnswer": "Every instruction has the same width",
-        "explanation": "A constant 32-bit size means the instruction length is fixed."
-      }
-    ],
-    "13": [
-      {
-        "question": "Five instructions occupy fetch, decode, execute, memory, and write-back at the same time. Name that organization.",
-        "options": [
-          "A control ROM sequence",
-          "A device moving a disk block",
-          "Overlapped instruction stages",
-          "One instruction finished before the next starts"
-        ],
-        "correctAnswer": "Overlapped instruction stages",
-        "explanation": "Overlapping the stages of several instructions is pipelining."
-      },
-      {
-        "question": "A data access and an instruction fetch both need the single memory port in the same cycle. Name that conflict.",
-        "options": [
-          "A block is absent from the cache",
-          "Two instructions need one resource",
-          "A branch target is unknown",
-          "A result is not written yet"
-        ],
-        "correctAnswer": "Two instructions need one resource",
-        "explanation": "Needing the same hardware resource in one cycle is a structural hazard."
-      },
-      {
-        "question": "The next instruction reads a register that an earlier ADD has not yet written back. Name that dependence.",
-        "options": [
-          "A needed result is not ready",
-          "A page translation failed",
-          "A branch target is unknown",
-          "A shared resource is busy"
-        ],
-        "correctAnswer": "A needed result is not ready",
-        "explanation": "Needing a value that an earlier instruction has not written is a data hazard."
-      },
-      {
-        "question": "Fetch cannot choose the next instruction until a conditional branch decides taken or not taken. Name that delay.",
-        "options": [
-          "One memory port is shared",
-          "A dirty line awaits write-back",
-          "The next address depends on a branch",
-          "A register result is not ready"
-        ],
-        "correctAnswer": "The next address depends on a branch",
-        "explanation": "Uncertainty about the next instruction address after a branch is a control hazard."
-      },
-      {
-        "question": "An ALU result is sent straight to the next instruction's ALU input before the register file is written. Name that bypass.",
-        "options": [
-          "Freeze until the register write",
-          "Use the result before register write",
-          "Update memory on every store",
-          "Guess a branch outcome"
-        ],
-        "correctAnswer": "Use the result before register write",
-        "explanation": "Sending a result to a dependent instruction before write-back is forwarding."
-      },
-      {
-        "question": "The pipeline inserts a bubble so a value can be produced before the next instruction uses it. Name that delay.",
-        "options": [
-          "A guessed branch direction",
-          "A waiting bubble",
-          "A bypass around the register file",
-          "Discarding instructions after a taken branch"
-        ],
-        "correctAnswer": "A waiting bubble",
-        "explanation": "Inserting a bubble and freezing progress until the hazard clears is a stall."
-      },
-      {
-        "question": "The processor guesses that a loop branch will be taken and keeps fetching the loop body. Name that technique.",
-        "options": [
-          "Bypassing an ALU result",
-          "Mapping pages to frames",
-          "Updating memory only on eviction",
-          "Guessing the branch outcome"
-        ],
-        "correctAnswer": "Guessing the branch outcome",
-        "explanation": "Guessing a branch outcome so fetch can continue is branch prediction."
-      },
-      {
-        "question": "Registers, cache, main memory, and disk are ordered from fastest and smallest to slower and larger. Name that arrangement.",
-        "options": [
-          "Five overlapped instruction stages",
-          "A control-store sequence",
-          "Faster smaller stores above slower larger ones",
-          "Address, data, and control lines"
-        ],
-        "correctAnswer": "Faster smaller stores above slower larger ones",
-        "explanation": "Ordering stores by speed and size is the memory hierarchy."
-      },
-      {
-        "question": "A 32 KB store beside the CPU keeps copies of recent main-memory blocks from a loop. Name that store.",
-        "options": [
-          "A fast copy of recent blocks",
-          "Disk backing for virtual pages",
-          "The programmer-visible register array",
-          "A microinstruction ROM"
-        ],
-        "correctAnswer": "A fast copy of recent blocks",
-        "explanation": "A small fast copy of recent main-memory blocks is a cache."
-      },
-      {
-        "question": "The CPU finds the needed block already in the cache and does not access DRAM. Name that outcome.",
-        "options": [
-          "A line is marked dirty",
-          "The block must be fetched from below",
-          "The block is already present",
-          "A page translation is missing"
-        ],
-        "correctAnswer": "The block is already present",
-        "explanation": "Finding the block already in the cache is a hit."
-      }
-    ],
-    "14": [
-      {
-        "question": "The needed block is absent from the cache, so a line is filled from DRAM. Name that outcome.",
-        "options": [
-          "A register write finished on time",
-          "The block must be fetched from below",
-          "The block is already present",
-          "A branch guess was correct"
-        ],
-        "correctAnswer": "The block must be fetched from below",
-        "explanation": "Failing to find the block in the cache is a miss."
-      },
-      {
-        "question": "A loop counter is read again a few instructions after it was last used. Which locality is that?",
-        "options": [
-          "Unrelated variables sharing a line",
-          "Use of a nearby address",
-          "Writes visible in program order",
-          "Reuse of a recent item"
-        ],
-        "correctAnswer": "Reuse of a recent item",
-        "explanation": "Using the same item again soon is temporal locality."
-      },
-      {
-        "question": "After reading address 1000, the program soon reads address 1004. Which locality is that?",
-        "options": [
-          "Use of a nearby address",
-          "A dirty bit on a write",
-          "One block mapped to one line",
-          "Reuse of the same item"
-        ],
-        "correctAnswer": "Use of a nearby address",
-        "explanation": "Using an address near a recent access is spatial locality."
-      },
-      {
-        "question": "Each memory block is allowed in only one cache line, chosen by the index bits. Name that mapping.",
-        "options": [
-          "Virtual addresses only",
-          "Exactly one candidate line",
-          "Any line in a multi-line set",
-          "Any line in the whole cache"
-        ],
-        "correctAnswer": "Exactly one candidate line",
-        "explanation": "Mapping each block to exactly one line is direct mapping."
-      },
-      {
-        "question": "A block may occupy any of four lines that share one index. Name that mapping.",
-        "options": [
-          "Any way inside one set",
-          "Exactly one candidate line",
-          "A cache without tags",
-          "Any line in the entire cache"
-        ],
-        "correctAnswer": "Any way inside one set",
-        "explanation": "Allowing a block to occupy any way of one set is set-associative mapping."
-      },
-      {
-        "question": "Every store updates the cache line and main memory at the same time. Name that write policy.",
-        "options": [
-          "Update memory and skip the cache",
-          "Discard stores",
-          "Update cache and memory together",
-          "Update memory only when the line is evicted"
-        ],
-        "correctAnswer": "Update cache and memory together",
-        "explanation": "Writing both the cache and the next level on every store is write-through."
-      },
-      {
-        "question": "A store updates only the cache line and marks it dirty, and memory is updated when the line is replaced. Name that policy.",
-        "options": [
-          "Update memory when a dirty line is evicted",
-          "Update cache and memory on every store",
-          "Reject every store",
-          "Never record that a line changed"
-        ],
-        "correctAnswer": "Update memory when a dirty line is evicted",
-        "explanation": "Delaying the memory update until a dirty line is evicted is write-back."
-      },
-      {
-        "question": "Two processes both use address 0x4000, yet those addresses map to different physical frames. Name that memory system.",
-        "options": [
-          "A cache of physical blocks with no translation",
-          "Private addresses translated to physical memory",
-          "A device transfer that bypasses the CPU",
-          "Renaming registers"
-        ],
-        "correctAnswer": "Private addresses translated to physical memory",
-        "explanation": "Translating each process's addresses to physical frames is virtual memory."
-      },
-      {
-        "question": "Virtual page 12 is recorded as residing in physical frame 90. Which structure stores that mapping?",
-        "options": [
-          "The register file",
-          "A cache of recent translations",
-          "A data-cache tag array",
-          "The virtual-to-physical page map"
-        ],
-        "correctAnswer": "The virtual-to-physical page map",
-        "explanation": "The structure that maps virtual pages to physical frames is the page table."
-      },
-      {
-        "question": "A recent page mapping is found in a small on-chip cache, so no full page-table walk occurs. Name that cache.",
-        "options": [
-          "The full page table in memory",
-          "A branch-target buffer",
-          "A level-2 data cache",
-          "A cache of recent translations"
-        ],
-        "correctAnswer": "A cache of recent translations",
-        "explanation": "A small cache of recent page translations is a translation lookaside buffer."
-      }
-    ],
-    "15": [
-      {
-        "question": "Control signals come from a fixed state machine of gates, not from a control ROM. Name that control style.",
-        "options": [
-          "A result-bypass network",
-          "Fixed logic generates the signals",
-          "Microinstructions in a control store",
-          "An interrupt controller"
-        ],
-        "correctAnswer": "Fixed logic generates the signals",
-        "explanation": "Generating control signals with fixed logic is hardwired control."
-      },
-      {
-        "question": "A machine instruction starts a sequence of control words stored in a control ROM. Name that control style.",
-        "options": [
-          "One cycle with no control sequence",
-          "A device controller on the bus",
-          "Control words from a control memory",
-          "Fixed gates with no control memory"
-        ],
-        "correctAnswer": "Control words from a control memory",
-        "explanation": "Stepping through microinstructions in a control memory is microprogrammed control."
-      },
-      {
-        "question": "Every instruction, including a slow load, finishes in one clock cycle whose period fits that slowest instruction. Name that implementation.",
-        "options": [
-          "Several instructions issued each cycle",
-          "Several shorter cycles per instruction",
-          "One long cycle per instruction",
-          "Overlapped stages of many instructions"
-        ],
-        "correctAnswer": "One long cycle per instruction",
-        "explanation": "Completing every instruction in one clock cycle is a single-cycle datapath."
-      },
-      {
-        "question": "A store uses four short clock cycles and a branch uses three, reusing one ALU in different cycles. Name that implementation.",
-        "options": [
-          "One long cycle for every instruction",
-          "Several shorter cycles per instruction",
-          "Five overlapped instructions",
-          "No clock at all"
-        ],
-        "correctAnswer": "Several shorter cycles per instruction",
-        "explanation": "Splitting instructions into several shorter cycles is a multi-cycle datapath."
-      },
-      {
-        "question": "A disk controller asserts a line that makes the CPU save its place and run a handler. Name that event.",
-        "options": [
-          "A controller moving a whole block",
-          "A loop that polls a status bit",
-          "A device request that runs a handler",
-          "A trap from an illegal opcode"
-        ],
-        "correctAnswer": "A device request that runs a handler",
-        "explanation": "An external device signal that invokes a handler is an interrupt."
+        "correctAnswer": "It stops two processors from both claiming a free resource",
+        "explanation": "Testing and setting a flag in one uninterruptible step gives mutual exclusion."
       },
       {
-        "question": "A disk controller writes a 4 KB block into memory while the CPU runs other instructions. Name that transfer method.",
+        "question": "In Flynn's classification, what is a typical multiprocessor?",
         "options": [
-          "The device moves the block itself",
-          "Page-table translation",
-          "The CPU loads or stores every word",
-          "One interrupt per byte"
+          "SISD",
+          "MIMD",
+          "SIMD",
+          "MISD"
         ],
-        "correctAnswer": "The device moves the block itself",
-        "explanation": "A controller transferring a block without the CPU moving each word is direct memory access."
+        "correctAnswer": "MIMD",
+        "explanation": "Several CPUs each execute their own instruction stream on their own data."
       },
       {
-        "question": "On a little-endian machine, which byte of a multi-byte integer is stored at the lowest address?",
+        "question": "In a hypercube of 64 processors, what is the largest number of links on a shortest path between two nodes?",
         "options": [
-          "The least significant byte",
-          "The most significant byte",
-          "A parity byte",
-          "The sign bit alone"
+          "6",
+          "32",
+          "63",
+          "8"
         ],
-        "correctAnswer": "The least significant byte",
-        "explanation": "Little-endian order places the least significant byte at the lowest address."
+        "correctAnswer": "6",
+        "explanation": "64 = 2^6, so node addresses have 6 bits and each link changes one bit."
       },
       {
-        "question": "A load into a register is immediately followed by an add that reads that register. In a classic five-stage pipeline with forwarding, what is still required?",
+        "question": "What is a main weakness of a single shared bus in a multiprocessor?",
         "options": [
-          "A full pipeline flush of all stages",
-          "One stall",
-          "A page-table walk",
-          "No stall"
+          "Processors contend for it, which limits how many can be added",
+          "It forces each processor to run exactly the same instruction",
+          "It needs a number of switches that grows with the square of size",
+          "It prevents the processors from using a common main memory"
         ],
-        "correctAnswer": "One stall",
-        "explanation": "Forwarding cannot hide a load whose result is needed by the very next instruction, so one stall remains."
+        "correctAnswer": "Processors contend for it, which limits how many can be added",
+        "explanation": "A bus carries one transfer at a time and becomes a bottleneck."
       },
       {
-        "question": "Instruction fetch uses one memory bus while a data load uses a different memory bus in the same cycle. Name that organization.",
+        "question": "In a triple modular redundancy system, when is the output still correct?",
         "options": [
-          "A cluster of computers",
-          "Separate instruction and data memories",
-          "Microcode with no datapath",
-          "One shared memory and bus"
+          "When at least two of the three modules give the right result",
+          "When all three modules fail at the same time in the same way",
+          "When the voter fails but the three modules still work properly",
+          "When at least one of the three modules gives the right result"
         ],
-        "correctAnswer": "Separate instruction and data memories",
-        "explanation": "Separate memories and buses for instructions and data form a Harvard organization."
+        "correctAnswer": "When at least two of the three modules give the right result",
+        "explanation": "A majority voter masks one faulty module."
       },
       {
-        "question": "Address lines, data lines, and read/write controls link the CPU, memory, and devices. Name that shared pathway.",
+        "question": "In a TMR system each module works with probability 0.9, independently, and the voter is perfect. What is the system reliability?",
         "options": [
-          "One interrupt wire",
-          "The page-translation path",
-          "Pipeline registers between stages",
-          "Shared address, data, and control lines"
+          "0.729",
+          "0.900",
+          "0.999",
+          "0.972"
         ],
-        "correctAnswer": "Shared address, data, and control lines",
-        "explanation": "The shared address, data, and control pathway among CPU, memory, and devices is the system bus."
+        "correctAnswer": "0.972",
+        "explanation": "With p = 0.9, system reliability is 3p² − 2p³ = 2.43 − 1.458 = 0.972."
       }
     ]
   }

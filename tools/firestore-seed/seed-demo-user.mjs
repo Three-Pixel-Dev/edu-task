@@ -54,7 +54,7 @@ const SUBJECTS = {
   circuit: { id: 'engineering-circuit-analysis', code: 'CEIT-3020', name: 'Engineering Circuit Analysis' },
 };
 
-/** Multiple choice: [subjectKey, level, correctAnswers, daysAgo] — newest first in the UI. */
+/** Multiple choice: [subjectKey, chapter, score out of 10 (scaled to the chapter), daysAgo] — newest first in the UI. */
 const ATTEMPTS = [
   ['dbms', 4, 8, 7],
   ['dbms', 3, 9, 9],
@@ -77,8 +77,8 @@ const ATTEMPTS = [
 ];
 
 /**
- * Quiz (True / False) attempts: [subjectKey, level, correctAnswers, daysAgo].
- * The levels used here have real statements in data/true-false/ (run the
+ * Quiz (True / False) attempts: [subjectKey, chapter, score out of 10, daysAgo].
+ * The chapters used here have real statements in data/true-false/ (run the
  * content seed first); otherwise placeholder statements are used.
  */
 const TRUE_FALSE_ATTEMPTS = [
@@ -108,9 +108,9 @@ function shuffle(list) {
   return copy;
 }
 
-function pickQuestions(pool, count = 10, trueFalse = false) {
+function pickQuestions(pool, count = pool.length || 10, trueFalse = false) {
   if (pool.length >= count) return shuffle(pool).slice(0, count);
-  // Fallback placeholders if a level isn't fully seeded yet.
+  // Fallback placeholders if a chapter isn't fully seeded yet.
   return Array.from({ length: count }, (_, i) => {
     const existing = pool[i % Math.max(pool.length, 1)];
     if (existing) return existing;
@@ -168,12 +168,13 @@ async function ensureAuthUser(auth) {
   }
 }
 
-async function loadQuestionsBySubjectLevel(db, collectionName = 'questions') {
+async function loadQuestionsByChapter(db, collectionName = 'questions') {
   const snap = await db.collection(collectionName).where('isActive', '==', true).get();
   const map = new Map();
   for (const doc of snap.docs) {
     const data = doc.data();
-    const key = `${data.subjectId}::${data.level}`;
+    if (data.chapter === undefined) continue; // level question
+    const key = `${data.subjectId}::${data.chapter}`;
     const list = map.get(key) ?? [];
     list.push({
       id: doc.id,
@@ -187,7 +188,7 @@ async function loadQuestionsBySubjectLevel(db, collectionName = 'questions') {
 }
 
 /** Quiz (True / False) pools from local data/true-false/*.json (not Firestore). */
-async function loadTrueFalseBySubjectLevel() {
+async function loadTrueFalseByChapter() {
   const map = new Map();
   let files;
   try {
@@ -198,13 +199,13 @@ async function loadTrueFalseBySubjectLevel() {
   for (const file of files) {
     const raw = JSON.parse(await readFile(path.join(TRUE_FALSE_DIR, file), 'utf8'));
     const subjectId = raw.subjectId ?? file.replace(/\.json$/, '');
-    for (const [levelKey, list] of Object.entries(raw.levels ?? {})) {
-      const level = Number(levelKey);
-      const key = `${subjectId}::${level}`;
+    for (const [chapterKey, list] of Object.entries(raw.chapters ?? {})) {
+      const chapter = Number(chapterKey);
+      const key = `${subjectId}::${chapter}`;
       const pool = (Array.isArray(list) ? list : [])
         .filter((item) => item && item.isActive !== false)
         .map((item, i) => ({
-          id: `${subjectId}__tf__l${level}__q${String(i + 1).padStart(2, '0')}`,
+          id: `${subjectId}__tf__c${chapter}__q${String(i + 1).padStart(2, '0')}`,
           question: String(item.statement ?? '').trim(),
           options: ['True', 'False'],
           correctAnswer: item.answer ? 'True' : 'False',
@@ -362,18 +363,20 @@ async function main() {
 
   await clearPreviousDemoData(db, uid);
 
-  const questionMap = await loadQuestionsBySubjectLevel(db);
-  const trueFalseMap = await loadTrueFalseBySubjectLevel();
-  console.log(`Loaded question pools for ${questionMap.size} multiple choice and ${trueFalseMap.size} quiz (local true/false) subject/level pairs`);
+  const questionMap = await loadQuestionsByChapter(db);
+  const trueFalseMap = await loadTrueFalseByChapter();
+  console.log(`Loaded question pools for ${questionMap.size} multiple choice and ${trueFalseMap.size} quiz (local true/false) subject/chapter pairs`);
 
   // Quiz results
   const resultBatch = db.batch();
-  ATTEMPTS.forEach(([key, level, correct, daysAgo], index) => {
+  ATTEMPTS.forEach(([key, chapter, outOfTen, daysAgo], index) => {
     const subject = SUBJECTS[key];
-    const pool = questionMap.get(`${subject.id}::${level}`) ?? [];
-    const questions = pickQuestions(pool, 10);
+    const pool = questionMap.get(`${subject.id}::${chapter}`) ?? [];
+    const questions = pickQuestions(pool);
+    const total = questions.length;
+    const correct = Math.round((outOfTen / 10) * total);
     const answers = buildAnswers(questions, correct);
-    const completedAt = Timestamp.fromDate(daysFromNow(-daysAgo, 14 + (level % 6), (level * 11) % 60));
+    const completedAt = Timestamp.fromDate(daysFromNow(-daysAgo, 14 + (chapter % 6), (chapter * 11) % 60));
     const ref = db.collection('quizResults').doc(`demo_result_${String(index + 1).padStart(2, '0')}`);
     resultBatch.set(ref, {
       userId: uid,
@@ -381,36 +384,40 @@ async function main() {
       subjectId: subject.id,
       subjectName: subject.name,
       subjectCode: subject.code,
-      level,
-      totalQuestions: 10,
+      unit: 'chapter',
+      level: chapter,
+      totalQuestions: total,
       correctAnswers: correct,
-      incorrectAnswers: 10 - correct,
+      incorrectAnswers: total - correct,
       score: correct,
-      percentage: correct * 10,
-      durationSeconds: 380 + ((level * 47 + daysAgo * 13) % 180),
+      percentage: Math.round((correct / total) * 100),
+      durationSeconds: total * 35 + ((chapter * 47 + daysAgo * 13) % 120),
       answers,
       completedAt,
     });
   });
-  TRUE_FALSE_ATTEMPTS.forEach(([key, level, correct, daysAgo], index) => {
+  TRUE_FALSE_ATTEMPTS.forEach(([key, chapter, outOfTen, daysAgo], index) => {
     const subject = SUBJECTS[key];
-    const pool = trueFalseMap.get(`${subject.id}::${level}`) ?? [];
-    const questions = pickQuestions(pool, 10, true);
+    const pool = trueFalseMap.get(`${subject.id}::${chapter}`) ?? [];
+    const questions = pickQuestions(pool, undefined, true);
+    const total = questions.length;
+    const correct = Math.round((outOfTen / 10) * total);
     const answers = buildAnswers(questions, correct);
-    const completedAt = Timestamp.fromDate(daysFromNow(-daysAgo, 11 + (level % 7), (level * 17 + index * 7) % 60));
+    const completedAt = Timestamp.fromDate(daysFromNow(-daysAgo, 11 + (chapter % 7), (chapter * 17 + index * 7) % 60));
     resultBatch.set(db.collection('quizResults').doc(`demo_tf_result_${String(index + 1).padStart(2, '0')}`), {
       userId: uid,
       quizType: 'trueFalse',
       subjectId: subject.id,
       subjectName: subject.name,
       subjectCode: subject.code,
-      level,
-      totalQuestions: 10,
+      unit: 'chapter',
+      level: chapter,
+      totalQuestions: total,
       correctAnswers: correct,
-      incorrectAnswers: 10 - correct,
+      incorrectAnswers: total - correct,
       score: correct,
-      percentage: correct * 10,
-      durationSeconds: 140 + ((level * 31 + daysAgo * 19) % 120),
+      percentage: Math.round((correct / total) * 100),
+      durationSeconds: total * 14 + ((chapter * 31 + daysAgo * 19) % 60),
       answers,
       completedAt,
     });
@@ -418,9 +425,9 @@ async function main() {
   await resultBatch.commit();
   console.log(`Wrote ${ATTEMPTS.length} multiple choice + ${TRUE_FALSE_ATTEMPTS.length} quiz (true/false) quizResults`);
 
-  // Continue-quiz session: DBMS level 4, paused on question 4 (index 3)
+  // Continue-quiz session: DBMS chapter 4, paused on question 4 (index 3)
   const sessionSubject = SUBJECTS.dbms;
-  const sessionQuestions = pickQuestions(questionMap.get(`${sessionSubject.id}::4`) ?? [], 10);
+  const sessionQuestions = pickQuestions(questionMap.get(`${sessionSubject.id}::4`) ?? []);
   const answered = sessionQuestions.slice(0, 3);
   const sessionAnswers = {};
   const checked = [];
@@ -429,23 +436,24 @@ async function main() {
     sessionAnswers[q.id] = i === 2 ? wrong : q.correctAnswer;
     checked.push(q.id);
   });
-  // Same id format the app uses (sessionIdFor): {subjectId}__L{level}
-  await db.collection('users').doc(uid).collection('quizSessions').doc(`${sessionSubject.id}__L4`).set({
+  // Same id format the app uses (sessionIdFor): {subjectId}__C{chapter}
+  await db.collection('users').doc(uid).collection('quizSessions').doc(`${sessionSubject.id}__C4`).set({
     quizType: 'multipleChoice',
     subjectId: sessionSubject.id,
     subjectName: sessionSubject.name,
     subjectCode: sessionSubject.code,
+    unit: 'chapter',
     level: 4,
     questionIds: sessionQuestions.map((q) => q.id),
     answers: sessionAnswers,
     checked,
     currentIndex: 3,
     remainingSeconds: 512,
-    resultId: 'demo_result_pending_dbms_l4',
+    resultId: 'demo_result_pending_dbms_c4',
     startedAt: Timestamp.fromDate(daysFromNow(0, 9, 10)),
     updatedAt: FieldValue.serverTimestamp(),
   });
-  console.log('Wrote continue-quiz session (DBMS · Level 4 · Question 4/10)');
+  console.log(`Wrote continue-quiz session (DBMS · Chapter 4 · Question 4/${sessionQuestions.length})`);
 
   // Tasks
   const taskBatch = db.batch();
@@ -487,11 +495,10 @@ async function main() {
       id: 'quizCompleted:demo_result_01',
       type: 'quizCompleted',
       title: 'Quiz completed',
-      body: `${SUBJECTS.dbms.name} (${SUBJECTS.dbms.code}) · Level 4 · 80%`,
+      body: `${SUBJECTS.dbms.name} (${SUBJECTS.dbms.code}) · Chapter 4 · 80%`,
       dedupeKey: 'quizCompleted:demo_result_01',
       resultId: 'demo_result_01',
       subjectId: SUBJECTS.dbms.id,
-      level: 4,
       quizType: 'multipleChoice',
       read: false,
       createdAt: Timestamp.fromDate(daysFromNow(-7, 14, 20)),
@@ -500,11 +507,10 @@ async function main() {
       id: 'quizCompleted:demo_tf_result_01',
       type: 'quizCompleted',
       title: 'Quiz completed',
-      body: `${SUBJECTS.dbms.name} (${SUBJECTS.dbms.code}) · Level 3 · 90%`,
+      body: `${SUBJECTS.dbms.name} (${SUBJECTS.dbms.code}) · Chapter 3 · 90%`,
       dedupeKey: 'quizCompleted:demo_tf_result_01',
       resultId: 'demo_tf_result_01',
       subjectId: SUBJECTS.dbms.id,
-      level: 3,
       quizType: 'trueFalse',
       read: true,
       createdAt: Timestamp.fromDate(daysFromNow(-1, 11, 5)),

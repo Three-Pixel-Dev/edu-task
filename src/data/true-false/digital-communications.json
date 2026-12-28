@@ -1,784 +1,1221 @@
 {
   "subjectId": "digital-communications",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Sampling is measuring the amplitude of a continuous-time signal at discrete instants of time.",
+        "statement": "Thermal noise generated in the receiver's electronic parts is a common source of additive noise.",
         "answer": true,
-        "explanation": "Sampling keeps the amplitude at chosen instants and discards the waveform between those instants."
+        "explanation": "It comes from the random motion of electrons and is usually modelled as a Gaussian process."
       },
       {
-        "statement": "A Sampling Theorem is the rule that a noisy channel's capacity equals bandwidth times the SNR in decibels.",
-        "answer": false,
-        "explanation": "If sampling is at least twice the highest frequency, the original band-limited signal is determined by its samples."
-      },
-      {
-        "statement": "A Nyquist Rate is the minimum sampling frequency for a band-limited signal, equal to twice its highest frequency.",
+        "statement": "A wireline channel such as a telephone line can distort both the amplitude and the phase of a transmitted signal.",
         "answer": true,
-        "explanation": "Sampling slower than twice the highest frequency is not sufficient for reconstruction, so that product is the minimum rate."
+        "explanation": "Its frequency response is not ideal, and it may also have crosstalk and additive noise."
       },
       {
-        "statement": "A Folding Frequency is 8 kHz.",
-        "answer": false,
-        "explanation": "Frequencies above half the sampling rate cannot be represented uniquely and alias about that folding frequency."
-      },
-      {
-        "statement": "An Aliasing is the effect in which frequencies above half the sampling rate appear as lower frequencies in the samples.",
+        "statement": "A magnetic or optical storage system can be modelled as a communication channel.",
         "answer": true,
-        "explanation": "Under-sampling folds high frequencies about half the sampling rate, so they masquerade as lower frequencies."
+        "explanation": "Writing is like transmitting and reading is like receiving, with noise and interference between stored symbols."
       },
       {
-        "statement": "A Quantization is multiplexing.",
+        "statement": "A digital communication system can be used only when the original source is digital.",
         "answer": false,
-        "explanation": "After sampling, quantization replaces a continuous amplitude with the nearest allowed representation level."
+        "explanation": "Analog outputs such as audio and video can be sampled, quantized and encoded into binary digits."
       },
       {
-        "statement": "A Quantization Error is the difference between a sample's true amplitude and the discrete level chosen for it.",
+        "statement": "Morse code assigns the same number of symbols to every letter of the alphabet.",
+        "answer": false,
+        "explanation": "It is a variable-length code. Frequent letters such as E get short codewords."
+      },
+      {
+        "statement": "At millimetre-wave frequencies, rain has almost no effect on the attenuation of a radio link.",
+        "answer": false,
+        "explanation": "Above about 10 GHz rain can cause large losses, even enough to stop the service."
+      },
+      {
+        "statement": "Increasing transmitter power removes every limit on reliable data rate that the channel bandwidth creates, at no other cost.",
+        "answer": false,
+        "explanation": "Power and bandwidth are both limited resources. Capacity grows only logarithmically with power, and practical power is bounded."
+      },
+      {
+        "statement": "In a digital system, the signal rebuilt at the destination from an analog source is only an approximation of the original.",
         "answer": true,
-        "explanation": "The level is only an approximation, so the original amplitude and the chosen level differ by the quantization error."
+        "explanation": "Source coding distortion and any channel decoding errors make the output differ from the original signal."
       },
       {
-        "statement": "A PCM is a passband method that switches a carrier among four phases.",
+        "statement": "In a linear filter channel, the filter is used to model the random additive noise.",
         "answer": false,
-        "explanation": "Pulse code modulation is the chain of sampling, quantization, and binary encoding of the quantized levels."
+        "explanation": "The filter models bandwidth limits and dispersion of the signal. Noise is added separately."
       },
       {
-        "statement": "A Companding is compressing a signal's amplitude range before uniform quantization and expanding it at the receiver.",
+        "statement": "Multipath propagation can cause both time dispersion of the signal and fading of its amplitude.",
         "answer": true,
-        "explanation": "Compression gives small signals more of the quantizer's resolution, and expansion restores the original range."
+        "explanation": "Copies arrive with different delays and phases, spreading the signal and adding constructively or destructively."
       },
       {
-        "statement": "A Delta Modulation is 8-bit PCM.",
+        "statement": "Nyquist studied the largest signalling rate that can be used over a band-limited channel without intersymbol interference.",
+        "answer": true,
+        "explanation": "For bandwidth W, he showed that up to 2W pulses per second can be sent free of intersymbol interference."
+      },
+      {
+        "statement": "The demodulator's task is to remove the redundancy that the source encoder added to the data.",
         "answer": false,
-        "explanation": "Each sample interval carries a single bit, the sign of the difference from the staircase approximation."
+        "explanation": "The demodulator turns the received waveform into symbol estimates. The source encoder removes redundancy rather than adding it."
       }
     ],
     "2": [
       {
-        "statement": "A DPCM is encoding the difference between a sample and a predicted value, using more than a sign bit.",
+        "statement": "Jointly Gaussian random variables that are uncorrelated are also independent.",
         "answer": true,
-        "explanation": "Differential PCM quantizes a prediction error, which is smaller than the sample and can use several bits."
+        "explanation": "Their joint density factors into the product of the marginals when the covariance matrix is diagonal."
       },
       {
-        "statement": "A Modulation is parity checking.",
+        "statement": "The number of basis functions needed for M signal waveforms always equals M.",
         "answer": false,
-        "explanation": "The message changes a chosen parameter of the carrier so the information can occupy a desired frequency band."
+        "explanation": "The dimension is at most M. It is smaller when the waveforms are linearly dependent."
       },
       {
-        "statement": "An ASK is digital modulation that represents symbols by discrete amplitudes of a carrier at one frequency.",
+        "statement": "A white noise process with constant PSD at all frequencies would have infinite power.",
         "answer": true,
-        "explanation": "The information is carried in the carrier amplitude, while the carrier frequency stays the same."
+        "explanation": "It cannot exist physically, but it is a useful model for thermal noise over the band of interest."
       },
       {
-        "statement": "A FSK is digital modulation that encodes symbols as points with both amplitude and phase.",
-        "answer": false,
-        "explanation": "Each symbol selects a frequency, so the receiver distinguishes symbols by which tone arrived."
-      },
-      {
-        "statement": "A PSK is digital modulation that represents symbols by discrete phases of a constant-amplitude carrier.",
+        "statement": "A real signal is orthogonal to its own Hilbert transform.",
         "answer": true,
-        "explanation": "The receiver recovers the symbol from the phase shift, while the carrier amplitude stays constant."
+        "explanation": "The inner product of x(t) and x̂(t) is zero for finite-energy signals without a DC part."
       },
       {
-        "statement": "A QPSK is bPSK.",
-        "answer": false,
-        "explanation": "Four phases give four symbols, and four symbols can represent two bits each."
-      },
-      {
-        "statement": "A QAM is modulation that encodes symbols by changing both the amplitude and the phase of a carrier.",
+        "statement": "The autocorrelation function of a real WSS process reaches its largest absolute value at zero lag.",
         "answer": true,
-        "explanation": "Each symbol is a pair of amplitude and phase, plotted as a point in the in-phase and quadrature plane."
+        "explanation": "|RX(τ)| ≤ RX(0), and RX(0) equals the average power."
       },
       {
-        "statement": "A Constellation Diagram is a Smith chart.",
+        "statement": "A wide-sense stationary process can have a mean that changes periodically with time.",
         "answer": false,
-        "explanation": "The horizontal and vertical axes are the two carrier components, so each legal symbol is one point."
+        "explanation": "WSS requires a constant mean. A periodic mean and autocorrelation describe a cyclostationary process."
       },
       {
-        "statement": "A Carrier is a high-frequency wave whose amplitude, frequency, or phase is varied to carry a message.",
+        "statement": "The lowpass equivalent of a bandpass signal is in general a complex-valued signal.",
         "answer": true,
-        "explanation": "The carrier itself is a sinusoid chosen so the modulated signal occupies the channel's passband."
+        "explanation": "Its real and imaginary parts are the in-phase and quadrature components."
       },
       {
-        "statement": "A Baseband Transmission is combining many optical wavelengths on one fiber.",
+        "statement": "A proper complex random vector has zero pseudocovariance.",
+        "answer": true,
+        "explanation": "Proper means the pseudocovariance E[(Z − mZ)(Z − mZ)^t] vanishes."
+      },
+      {
+        "statement": "A real signal and its Hilbert transform have different energies in general.",
         "answer": false,
-        "explanation": "The pulses or the message spectrum stay around zero frequency instead of being moved to a carrier."
+        "explanation": "The Hilbert transformer has unit magnitude response (apart from DC), so the energy is the same."
+      },
+      {
+        "statement": "A wide-sense stationary process must have all of its joint distributions unchanged by a time shift.",
+        "answer": false,
+        "explanation": "That is strict-sense stationarity. WSS requires only a constant mean and an autocorrelation that depends on the time difference."
+      },
+      {
+        "statement": "For large x, Q(x) is well approximated by e^(−x²/2) / (x·sqrt(2π)).",
+        "answer": true,
+        "explanation": "The upper and lower bounds on Q(x) both approach this expression as x grows."
+      },
+      {
+        "statement": "Two uncorrelated random variables are independent, whatever their joint distribution.",
+        "answer": false,
+        "explanation": "Independence implies zero correlation, but the reverse holds only in special cases such as jointly Gaussian variables."
+      },
+      {
+        "statement": "For a WSS zero-mean bandpass noise process, the in-phase and quadrature components have the same power spectral density.",
+        "answer": true,
+        "explanation": "They are jointly WSS, zero mean and share one autocorrelation function."
+      },
+      {
+        "statement": "The sum of squares of n independent zero-mean unit Gaussians is Gaussian for every n.",
+        "answer": false,
+        "explanation": "It is chi-square with n degrees of freedom. It only looks approximately Gaussian when n is large."
+      },
+      {
+        "statement": "The Chernoff bound can be used only for nonnegative random variables.",
+        "answer": false,
+        "explanation": "It applies Markov's inequality to the positive variable e^(νX), so X itself may take any real value."
       }
     ],
     "3": [
       {
-        "statement": "A Passband Transmission is sending information by modulating it onto a carrier so the spectrum is centered away from zero.",
+        "statement": "Correlation between successive transmitted symbols can be used to shape the power spectrum.",
         "answer": true,
-        "explanation": "Modulation translates the message spectrum so it is centered on the carrier frequency."
+        "explanation": "The PSD includes the Fourier transform of the symbol autocorrelation, which changes the spectral shape."
       },
       {
-        "statement": "A Symbol Rate is bit rate.",
-        "answer": false,
-        "explanation": "Each symbol is one signaling interval, so the symbol rate is how many of those intervals occur each second."
-      },
-      {
-        "statement": "A Bit Rate is the number of information bits transmitted per second.",
+        "statement": "For M = 4, rectangular QAM with levels ±1 on each axis is the same constellation as QPSK.",
         "answer": true,
-        "explanation": "Bit rate multiplies the symbol rate by the number of information bits carried in each symbol."
+        "explanation": "The four points have equal energy and are separated in phase by 90°."
       },
       {
-        "statement": "A Noise is a sampling clock.",
-        "answer": false,
-        "explanation": "Noise is not part of the transmitted message; it disturbs the received waveform and can flip decisions."
-      },
-      {
-        "statement": "An AWGN is a channel model that adds noise with a Gaussian amplitude distribution and a flat spectrum.",
+        "statement": "In continuous-phase FSK, the signal in one symbol interval depends on earlier symbols through the accumulated phase.",
         "answer": true,
-        "explanation": "The noise is additive, its samples are Gaussian, and white means its power spectral density is constant."
+        "explanation": "The phase continuity gives the modulation memory."
       },
       {
-        "statement": "A SNR is the number of symbols sent per second.",
+        "statement": "In square QAM, the average energy needed for a given minimum distance stays constant as M grows.",
         "answer": false,
-        "explanation": "Comparing signal power with noise power, often as 10 log10 of that ratio in decibels, gives the SNR."
+        "explanation": "It grows roughly in proportion to M − 1."
       },
       {
-        "statement": "A Bandwidth is the width of the frequency band a signal occupies or a channel passes, measured in hertz.",
+        "statement": "Using a smoother CPM frequency pulse such as raised cosine widens the spectral side lobes compared with a rectangular pulse.",
+        "answer": false,
+        "explanation": "Smoother pulses give faster spectral fall-off and lower side lobes."
+      },
+      {
+        "statement": "An antipodal binary pair has a smaller distance than an orthogonal pair of the same energy.",
+        "answer": false,
+        "explanation": "Antipodal distance is 2·sqrt(E), larger than the orthogonal distance sqrt(2E)."
+      },
+      {
+        "statement": "Increasing the number of orthogonal FSK tones improves bandwidth efficiency.",
+        "answer": false,
+        "explanation": "The bandwidth grows roughly in proportion to M while bits per symbol grow only as log2 M."
+      },
+      {
+        "statement": "A CPM signal has a strongly varying envelope, which makes it unsuitable for nonlinear amplifiers.",
+        "answer": false,
+        "explanation": "CPM signals have a constant envelope. Only the phase carries information."
+      },
+      {
+        "statement": "Full-response CPM uses a frequency pulse that lasts no longer than one symbol interval.",
         "answer": true,
-        "explanation": "Bandwidth is an interval of frequency, the highest passed frequency minus the lowest, not a bit rate."
+        "explanation": "If the pulse extends over several intervals the scheme is called partial-response."
       },
       {
-        "statement": "A Shannon Capacity is 3 kbit/s.",
-        "answer": false,
-        "explanation": "Shannon's formula uses bandwidth and the linear signal-to-noise ratio to bound reliable communication."
-      },
-      {
-        "statement": "A Nyquist Bit Rate is the maximum bit rate of a noiseless channel, twice the bandwidth times log2 of the number of signal levels.",
+        "statement": "Reducing the CPM modulation index generally makes the signal spectrum more compact.",
         "answer": true,
-        "explanation": "With no noise, a channel of bandwidth B can carry 2B symbols per second, and each symbol can hold log2(M) bits."
+        "explanation": "A smaller h means smaller phase changes per symbol and less occupied bandwidth."
       },
       {
-        "statement": "An Attenuation is 100 dB.",
+        "statement": "For fixed energy per bit, increasing M in PSK increases the minimum distance between points.",
         "answer": false,
-        "explanation": "The medium absorbs or spreads energy, so received power is lower than transmitted power."
+        "explanation": "The points crowd closer on the circle, so more SNR is needed for the same error rate."
+      },
+      {
+        "statement": "MSK can be viewed as a form of offset QPSK with half-sinusoidal pulses.",
+        "answer": true,
+        "explanation": "Both I and Q components use half-sine pulses offset by one bit interval."
+      },
+      {
+        "statement": "A digitally modulated signal can have discrete spectral lines only if the pulse shape is rectangular.",
+        "answer": false,
+        "explanation": "Lines appear when the mean of the transmitted waveform is nonzero, whatever the pulse shape, unless the pulse spectrum vanishes at those points."
+      },
+      {
+        "statement": "A state diagram and a trellis describe the same memory of a modulation code, but the trellis also shows time.",
+        "answer": true,
+        "explanation": "The trellis repeats the states at each symbol interval and draws the allowed transitions."
+      },
+      {
+        "statement": "PAM signals with a single pulse shape form a one-dimensional signal space.",
+        "answer": true,
+        "explanation": "Every signal is a scalar multiple of the same basis function."
       }
     ],
     "4": [
       {
-        "statement": "A Bit Error Rate is the fraction of received bits that are decoded incorrectly.",
+        "statement": "Lattice constellations with denser packing can save energy for a given minimum distance.",
         "answer": true,
-        "explanation": "Bit error rate counts wrong bits and divides by the number of bits received in the same interval."
+        "explanation": "This saving is measured as coding gain, and shaping the boundary gives a further shaping gain."
       },
       {
-        "statement": "An Error Detection is modulating a carrier's phase to represent the data.",
+        "statement": "With optimum detection, QPSK has about twice the bit error probability of BPSK at the same Eb/N0.",
         "answer": false,
-        "explanation": "Detection only flags a damaged block; correction or a retransmission request is a further step."
+        "explanation": "QPSK is two independent BPSK streams on I and Q, so the bit error probability is the same."
       },
       {
-        "statement": "A Parity Bit is an extra bit set so the count of 1s in a block is even or odd, used to notice bit errors.",
+        "statement": "For signals with memory, symbol-by-symbol detection is always as good as sequence detection.",
+        "answer": false,
+        "explanation": "Memory links neighbouring intervals, so using the whole sequence generally lowers the error rate."
+      },
+      {
+        "statement": "For M-ary QAM, moving from M to 4M points costs roughly 6 dB more SNR per symbol at the same error rate.",
         "answer": true,
-        "explanation": "The sender chooses the extra bit to force the agreed parity, and the receiver checks that the parity still holds."
+        "explanation": "Average energy at fixed minimum distance grows about fourfold, which is about 6 dB."
       },
       {
-        "statement": "An Even Parity is 1.",
-        "answer": false,
-        "explanation": "The parity bit is 0 when the data already has an even number of 1s, and 1 when it has an odd number."
-      },
-      {
-        "statement": "A Checksum is a detection value formed by summing data words and appending that sum for the receiver to recompute.",
+        "statement": "At high SNR, DPSK needs less than 1 dB more Eb/N0 than coherent BPSK at an error probability of 10^−5.",
         "answer": true,
-        "explanation": "The receiver adds the same words, including the appended sum, and a mismatch indicates a detected error."
+        "explanation": "The difference is under 1 dB, and DPSK avoids carrier phase estimation."
       },
       {
-        "statement": "A CRC is manchester coding.",
+        "statement": "In a free-space radio link, doubling the distance reduces the received power by half.",
         "answer": false,
-        "explanation": "Polynomial division by the generator produces a remainder that is appended and recomputed at the receiver."
+        "explanation": "Received power follows the inverse square law, so it drops to one quarter."
       },
       {
-        "statement": "A Hamming Distance is the number of bit positions in which two equal-length binary words differ.",
+        "statement": "A noncoherent detector for orthogonal signals can use the envelope of each correlator output.",
         "answer": true,
-        "explanation": "Comparing the words position by position and counting mismatches gives their Hamming distance."
+        "explanation": "With equal-energy signals, it picks the output with the largest envelope."
       },
       {
-        "statement": "A Hamming Code is a single parity bit that can notice an odd number of errors but cannot correct one.",
-        "answer": false,
-        "explanation": "Parity checks at chosen positions form a syndrome that identifies which single bit to flip."
-      },
-      {
-        "statement": "A Minimum Distance is the smallest Hamming distance between any two different valid codewords of a code.",
+        "statement": "Translating a constellation so that its centroid is at the origin minimises its average energy.",
         "answer": true,
-        "explanation": "Detection and correction limits are set by this smallest separation: it corrects t errors when the distance is at least 2t+1."
+        "explanation": "Distances stay the same while the average squared length is smallest about the mean."
       },
       {
-        "statement": "A FEC is aRQ.",
+        "statement": "The error probability in AWGN changes if the whole signal constellation is rotated about the origin.",
         "answer": false,
-        "explanation": "The redundancy is enough for the receiver to reconstruct the message without a return channel."
+        "explanation": "Circularly symmetric noise and unchanged distances mean rotation has no effect. Translation changes average energy but not error rate."
+      },
+      {
+        "statement": "A CPM receiver can use a trellis whose states include the accumulated phase.",
+        "answer": true,
+        "explanation": "For rational modulation index the number of phase states is finite, so Viterbi decoding applies."
+      },
+      {
+        "statement": "A matched filter is designed to reproduce the shape of the input signal at its output without distortion.",
+        "answer": false,
+        "explanation": "Its aim is to maximise the SNR at the sampling instant. The output resembles the signal autocorrelation, not the signal."
+      },
+      {
+        "statement": "The optimum decision regions for minimum-distance detection are separated by perpendicular bisectors between signal points.",
+        "answer": true,
+        "explanation": "A boundary is the set of points equally far from two neighbouring signals."
+      },
+      {
+        "statement": "A correlation receiver and a matched filter receiver give different decision values at the sampling instant.",
+        "answer": false,
+        "explanation": "At t = T they produce the same output. They are two ways to build the same operation."
+      },
+      {
+        "statement": "Orthogonal signalling is usually chosen when bandwidth is very scarce and power is plentiful.",
+        "answer": false,
+        "explanation": "Orthogonal signalling is power-efficient but uses much bandwidth. QAM or PSK suit bandwidth-limited links."
+      },
+      {
+        "statement": "In an AWGN channel, noise components outside the signal space carry no information useful for detection.",
+        "answer": true,
+        "explanation": "They are independent of both the signal and the in-space noise, so they can be ignored."
       }
     ],
     "5": [
       {
-        "statement": "An ARQ is an error-control strategy that detects a bad block and asks the sender to transmit it again.",
+        "statement": "A pilot carrier can be transmitted so the receiver can recover phase with a simple PLL.",
         "answer": true,
-        "explanation": "Automatic repeat request depends on detection plus a feedback path that triggers retransmission."
+        "explanation": "The drawback is that part of the transmitted power goes to the pilot instead of the data."
       },
       {
-        "statement": "A Multiplexing is attenuation.",
-        "answer": false,
-        "explanation": "Multiplexing divides the link by frequency, time, wavelength, or code so more than one signal can use it."
-      },
-      {
-        "statement": "A FDM is multiplexing that gives each signal its own frequency band at the same time.",
+        "statement": "A receiver using phase-coherent detection must estimate the carrier phase.",
         "answer": true,
-        "explanation": "The signals occupy the link simultaneously, separated by non-overlapping frequency bands and often guard bands."
+        "explanation": "Coherent demodulation needs a local reference in phase with the received carrier."
       },
       {
-        "statement": "A TDM is multiplexing that separates users only by spreading codes.",
+        "statement": "Non-decision-directed timing estimation cannot be derived from the likelihood function.",
         "answer": false,
-        "explanation": "Only one signal uses the channel in a given slot, and the slots repeat in a fixed frame."
+        "explanation": "It is obtained by averaging the likelihood function over the data symbols and then maximising."
       },
       {
-        "statement": "A Statistical TDM is time multiplexing that assigns slots on demand to sources that currently have data to send.",
+        "statement": "A non-decision-directed estimator assumes the transmitted symbols are known exactly.",
+        "answer": false,
+        "explanation": "It treats the data as random and averages the likelihood over their statistics."
+      },
+      {
+        "statement": "Decision errors can degrade the performance of a decision-directed phase tracker.",
         "answer": true,
-        "explanation": "Idle sources do not consume slots, so the link is shared according to actual traffic rather than a fixed roster."
+        "explanation": "Wrong symbol decisions give a wrong error signal. At low error rates the effect is small."
       },
       {
-        "statement": "A WDM is tDM.",
-        "answer": false,
-        "explanation": "Each optical carrier has its own wavelength, so many lightwave channels share one fiber."
-      },
-      {
-        "statement": "A CDMA is multiple access in which users share time and frequency but are separated by distinct spreading codes.",
+        "statement": "A spectral line at the symbol rate can be produced by passing the signal through a suitable nonlinearity.",
         "answer": true,
-        "explanation": "Each transmitter multiplies its data by a code, and a receiver that uses the matching code extracts that user."
+        "explanation": "Spectral-line methods, such as squaring, create periodic components that a filter or PLL can lock onto."
       },
       {
-        "statement": "A Line Coding is companding.",
+        "statement": "In a PLL, the loop filter has no effect on the response to noise.",
         "answer": false,
-        "explanation": "Line coding chooses the pulse shape and the rules, such as NRZ or Manchester, used on a baseband line."
+        "explanation": "The loop filter sets the closed-loop bandwidth, which controls both noise and tracking behaviour."
       },
       {
-        "statement": "A Manchester Encoding is a line code that places a transition in the middle of every bit period so the receiver can recover the clock.",
+        "statement": "An unbiased estimator has an expected value equal to the true parameter value.",
         "answer": true,
-        "explanation": "The guaranteed mid-bit transition removes long constant levels and provides a timing reference."
+        "explanation": "Bias is the difference between the expected estimate and the true value."
       },
       {
-        "statement": "An Intersymbol Interference is the rounding error between a sample and its quantization level.",
+        "statement": "The variance of a PLL phase estimate is inversely proportional to the loop signal-to-noise ratio, when that ratio is large.",
+        "answer": true,
+        "explanation": "In the linear model the phase error variance is 1/γL."
+      },
+      {
+        "statement": "A Costas loop cannot produce any phase ambiguity when used with binary PSK.",
         "answer": false,
-        "explanation": "Band limiting spreads each pulse, so the receiver can sample a mix of the current symbol and its neighbors."
+        "explanation": "Like the squaring loop, it can lock at 180° from the true phase."
+      },
+      {
+        "statement": "A consistent estimator is one whose variance stays the same however long the observation lasts.",
+        "answer": false,
+        "explanation": "A consistent estimator converges to the true value, so its error shrinks as more data are observed."
+      },
+      {
+        "statement": "Timing errors reduce the sampled signal value and can introduce intersymbol interference.",
+        "answer": true,
+        "explanation": "Sampling away from the peak lowers the useful signal and lets neighbouring pulses contribute."
+      },
+      {
+        "statement": "The symbol clock can be recovered only from a separately transmitted tone.",
+        "answer": false,
+        "explanation": "It can be derived from the received data signal, for example with early-late or ML tracking loops."
+      },
+      {
+        "statement": "Differential encoding lets a receiver work correctly despite a constant phase ambiguity in the carrier estimate.",
+        "answer": true,
+        "explanation": "Information is carried in phase changes, which a fixed offset does not alter."
+      },
+      {
+        "statement": "Knowing the propagation delay exactly is always enough to know the carrier phase in practice.",
+        "answer": false,
+        "explanation": "Oscillator drift and the high carrier frequency mean the phase must be estimated separately."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, shifting a message onto a high-frequency carrier for radio transmission is called Sampling.",
+        "statement": "A Huffman code for a given source is unique, with only one possible set of codewords.",
         "answer": false,
-        "explanation": "Sampling keeps the amplitude at chosen instants and discards the waveform between those instants."
+        "explanation": "Swapping 0 and 1 or breaking ties differently gives other codes with the same average length."
       },
       {
-        "statement": "A recording whose highest frequency is 5 kHz is kept reconstructable by sampling at 10 kHz or faster.",
-        "answer": true,
-        "explanation": "If sampling is at least twice the highest frequency, the original band-limited signal is determined by its samples."
-      },
-      {
-        "statement": "In standard textbooks, 3.4 kHz is called Nyquist Rate.",
+        "statement": "Hard-decision demodulation gives a higher channel capacity than soft unquantized outputs.",
         "answer": false,
-        "explanation": "Sampling slower than twice the highest frequency is not sufficient for reconstruction, so that product is the minimum rate."
+        "explanation": "Quantizing to hard decisions discards information, so capacity can only stay the same or drop."
       },
       {
-        "statement": "An 8 kHz sampler has a folding frequency of 4 kHz, so a 5 kHz tone will not stay at 5 kHz.",
+        "statement": "For a discrete memoryless source, a Huffman code has average length less than H + 1 bits per symbol.",
         "answer": true,
-        "explanation": "Frequencies above half the sampling rate cannot be represented uniquely and alias about that folding frequency."
+        "explanation": "It satisfies H ≤ average length < H + 1. Coding blocks of symbols brings it closer to H."
       },
       {
-        "statement": "In standard textbooks, 14 kHz is called Aliasing.",
+        "statement": "Reliable communication is possible at any rate below channel capacity with long enough codes.",
+        "answer": true,
+        "explanation": "This is the noisy channel coding theorem. Above capacity the error probability cannot be made arbitrarily small."
+      },
+      {
+        "statement": "For an AWGN channel, reliable communication requires Eb/N0 above about −1.59 dB.",
+        "answer": true,
+        "explanation": "This Shannon limit, ln 2, is approached only as spectral efficiency tends to zero."
+      },
+      {
+        "statement": "The mutual information between X and Y is larger than the entropy of X in some cases.",
         "answer": false,
-        "explanation": "Under-sampling folds high frequencies about half the sampling rate, so they masquerade as lower frequencies."
+        "explanation": "I(X; Y) = H(X) − H(X|Y) ≤ H(X) for discrete variables."
       },
       {
-        "statement": "Each temperature sample is forced to the nearest of 256 evenly spaced voltage levels.",
+        "statement": "A binary symmetric channel with crossover probability 0.5 has zero capacity.",
         "answer": true,
-        "explanation": "After sampling, quantization replaces a continuous amplitude with the nearest allowed representation level."
+        "explanation": "The output is then independent of the input, so nothing can be learned from it."
       },
       {
-        "statement": "In standard textbooks, the number of bits used to number a PCM code word is called Quantization Error.",
+        "statement": "The entropy of a discrete random variable can be negative.",
         "answer": false,
-        "explanation": "The level is only an approximation, so the original amplitude and the chosen level differ by the quantization error."
+        "explanation": "Discrete entropy is never negative. Differential entropy of a continuous variable can be negative."
       },
       {
-        "statement": "Telephone voice is sampled 8000 times a second and each sample is sent as an 8-bit code word.",
+        "statement": "Coding long blocks of source symbols together can bring the average rate per symbol arbitrarily close to the entropy.",
         "answer": true,
-        "explanation": "Pulse code modulation is the chain of sampling, quantization, and binary encoding of the quantized levels."
+        "explanation": "The overhead of at most one bit is shared among all symbols in the block."
       },
       {
-        "statement": "In standard textbooks, delta modulation is called Companding.",
+        "statement": "The source coding theorem allows lossless coding with an average rate below the source entropy.",
         "answer": false,
-        "explanation": "Compression gives small signals more of the quantizer's resolution, and expansion restores the original range."
+        "explanation": "Rates below the entropy cannot be lossless. Rates above it are achievable."
       },
       {
-        "statement": "A modem sends a 1 to raise the staircase by one step and a 0 to lower it by one step.",
+        "statement": "The entropy of a source with a given alphabet is largest when all symbols are equally likely.",
         "answer": true,
-        "explanation": "Each sample interval carries a single bit, the sign of the difference from the staircase approximation."
+        "explanation": "A uniform distribution gives H = log2 M, the maximum uncertainty."
+      },
+      {
+        "statement": "Conditioning on another random variable cannot increase entropy on average.",
+        "answer": true,
+        "explanation": "H(X|Y) ≤ H(X), with equality when X and Y are independent."
+      },
+      {
+        "statement": "For a Gaussian source with squared-error distortion, R(D) = (1/2) log2(σ²/D) for D ≤ σ².",
+        "answer": true,
+        "explanation": "When D ≥ σ², no bits are needed because the mean already achieves that distortion."
+      },
+      {
+        "statement": "The noisy channel coding theorem shows how to construct practical codes that reach capacity.",
+        "answer": false,
+        "explanation": "Shannon's proof uses random coding and is not constructive."
+      },
+      {
+        "statement": "For a fixed mean and variance, the uniform density has the largest differential entropy of all densities.",
+        "answer": false,
+        "explanation": "The Gaussian density has the largest differential entropy for a given variance."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, tDM is called DPCM.",
-        "answer": false,
-        "explanation": "Differential PCM quantizes a prediction error, which is smaller than the sample and can use several bits."
-      },
-      {
-        "statement": "A microphone waveform changes the amplitude of a 100 kHz sinusoid before it is sent to an antenna.",
+        "statement": "The rows of the parity-check matrix of a code generate its dual code.",
         "answer": true,
-        "explanation": "The message changes a chosen parameter of the carrier so the information can occupy a desired frequency band."
+        "explanation": "The dual code consists of all words orthogonal to the code."
       },
       {
-        "statement": "In standard textbooks, digital modulation that keeps amplitude fixed and changes only the carrier phase is called ASK.",
-        "answer": false,
-        "explanation": "The information is carried in the carrier amplitude, while the carrier frequency stays the same."
-      },
-      {
-        "statement": "A modem sends 1200 Hz for binary 0 and 2200 Hz for binary 1 at constant amplitude.",
+        "statement": "For a given length, raising the number of parity bits lowers the code rate.",
         "answer": true,
-        "explanation": "Each symbol selects a frequency, so the receiver distinguishes symbols by which tone arrived."
+        "explanation": "The rate is k/n, so fewer information bits per block means a lower rate."
       },
       {
-        "statement": "In standard textbooks, aSK is called PSK.",
+        "statement": "Binary BCH codes can correct only one error per codeword.",
         "answer": false,
-        "explanation": "The receiver recovers the symbol from the phase shift, while the carrier amplitude stays constant."
+        "explanation": "BCH codes can be designed to correct any chosen number t of errors."
       },
       {
-        "statement": "A satellite link maps 00, 01, 11, and 10 onto four phases spaced 90 degrees apart.",
-        "answer": true,
-        "explanation": "Four phases give four symbols, and four symbols can represent two bits each."
-      },
-      {
-        "statement": "In standard textbooks, aSK is called QAM.",
+        "statement": "A concatenated code uses two codes placed in parallel on separate channels with no connection.",
         "answer": false,
-        "explanation": "Each symbol is a pair of amplitude and phase, plotted as a point in the in-phase and quadrature plane."
+        "explanation": "It uses an outer code followed by an inner code in series, often with an interleaver between."
       },
       {
-        "statement": "An engineer plots 16-QAM as a 4-by-4 grid of dots and watches noise clouds around each dot.",
+        "statement": "Every cyclic shift of a codeword in a cyclic code is also a codeword.",
         "answer": true,
-        "explanation": "The horizontal and vertical axes are the two carrier components, so each legal symbol is one point."
+        "explanation": "That is the defining property of cyclic codes, in addition to linearity."
       },
       {
-        "statement": "In standard textbooks, the extra parity bit appended to a data block is called Carrier.",
+        "statement": "A binary Hamming code corrects all single errors.",
+        "answer": true,
+        "explanation": "Its columns of H are all distinct nonzero vectors, so each single error has a unique syndrome."
+      },
+      {
+        "statement": "Table lookup syndrome decoding becomes impractical when the number of parity bits is large.",
+        "answer": true,
+        "explanation": "The table has 2^(n−k) entries, which grows exponentially."
+      },
+      {
+        "statement": "GF(q) exists for every positive integer q.",
         "answer": false,
-        "explanation": "The carrier itself is a sinusoid chosen so the modulated signal occupies the channel's passband."
+        "explanation": "A finite field exists only when q is a power of a prime."
       },
       {
-        "statement": "An Ethernet pair carries Manchester pulses whose energy is near zero frequency rather than on a radio carrier.",
+        "statement": "In a linear code, the sum of any two codewords is again a codeword.",
         "answer": true,
-        "explanation": "The pulses or the message spectrum stay around zero frequency instead of being moved to a carrier."
+        "explanation": "The code is a subspace over the underlying field, so it is closed under addition."
+      },
+      {
+        "statement": "A single-error-correcting code requires a minimum distance of exactly 2.",
+        "answer": false,
+        "explanation": "Correcting one error needs dmin ≥ 3. With dmin = 2 you can only detect one error."
+      },
+      {
+        "statement": "A linear block code may contain no all-zero codeword.",
+        "answer": false,
+        "explanation": "A subspace must contain the zero vector, so the all-zero word is always a codeword."
+      },
+      {
+        "statement": "Any binary field element can be added to itself to give 1.",
+        "answer": false,
+        "explanation": "In binary arithmetic x + x = 0 for every element."
+      },
+      {
+        "statement": "A code with minimum distance d can detect every pattern of up to d − 1 errors.",
+        "answer": true,
+        "explanation": "Fewer than d errors cannot turn one codeword into another."
+      },
+      {
+        "statement": "A product code arranges information in a two-dimensional array and encodes both rows and columns.",
+        "answer": true,
+        "explanation": "Its minimum distance is the product of the two component minimum distances."
+      },
+      {
+        "statement": "A larger bound on minimum distance means a particular code must reach that value.",
+        "answer": false,
+        "explanation": "Bounds only limit what is possible. A given code may have a smaller minimum distance."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, baseband transmission is called Passband Transmission.",
+        "statement": "LDPC codes are decoded only by algebraic methods like those for BCH codes.",
         "answer": false,
-        "explanation": "Modulation translates the message spectrum so it is centered on the carrier frequency."
+        "explanation": "They are usually decoded by iterative belief propagation on the graph."
       },
       {
-        "statement": "A modem emits 2400 distinct symbols each second, regardless of how many bits each symbol holds.",
-        "answer": true,
-        "explanation": "Each symbol is one signaling interval, so the symbol rate is how many of those intervals occur each second."
-      },
-      {
-        "statement": "In standard textbooks, 500 bit/s is called Bit Rate.",
+        "statement": "A larger free distance generally makes a convolutional code weaker.",
         "answer": false,
-        "explanation": "Bit rate multiplies the symbol rate by the number of information bits carried in each symbol."
+        "explanation": "A larger free distance means sequences are farther apart and errors less likely."
       },
       {
-        "statement": "Thermal agitation in a receiver front end adds a random voltage to a weak incoming radio signal.",
+        "statement": "The transfer function of a convolutional code can be used to bound its error probability.",
         "answer": true,
-        "explanation": "Noise is not part of the transmitted message; it disturbs the received waveform and can flip decisions."
+        "explanation": "It counts paths by their weight, which enters the union bound."
       },
       {
-        "statement": "In standard textbooks, a code that corrects errors by polynomial division is called AWGN.",
+        "statement": "A tail-biting convolutional code makes the starting and ending states the same, avoiding the rate loss of tail bits.",
+        "answer": true,
+        "explanation": "The trellis is circular, so no extra known zeros are needed."
+      },
+      {
+        "statement": "EXIT charts help to predict the convergence behaviour of iterative decoding.",
+        "answer": true,
+        "explanation": "They plot the extrinsic information output against the a priori input for each decoder."
+      },
+      {
+        "statement": "Trellis-coded modulation achieves its coding gain by greatly widening the signal bandwidth.",
         "answer": false,
-        "explanation": "The noise is additive, its samples are Gaussian, and white means its power spectral density is constant."
+        "explanation": "It gains by using a larger constellation at the same symbol rate, so bandwidth does not grow."
       },
       {
-        "statement": "A receiver measures signal power 100 times the noise power and reports an SNR of 20 dB.",
+        "statement": "A convolutional code output depends on the current input bits and on earlier input bits held in the memory.",
         "answer": true,
-        "explanation": "Comparing signal power with noise power, often as 10 log10 of that ratio in decibels, gives the SNR."
+        "explanation": "The shift register gives the encoder memory."
       },
       {
-        "statement": "In standard textbooks, 3300 Hz is called Bandwidth.",
+        "statement": "In TCM, parallel transitions between two states limit the minimum distance of the code.",
+        "answer": true,
+        "explanation": "Sequences can differ in only one symbol, so those points must be far apart in the subset."
+      },
+      {
+        "statement": "Recursive systematic convolutional encoders use feedback.",
+        "answer": true,
+        "explanation": "The feedback makes a single input 1 produce a long output, which helps turbo codes."
+      },
+      {
+        "statement": "Punctured codes are often used to give rate-compatible families of codes.",
+        "answer": true,
+        "explanation": "One encoder and decoder can then serve several rates, which helps adaptive protection."
+      },
+      {
+        "statement": "In hard-decision decoding, the decoder receives unquantized matched filter outputs.",
         "answer": false,
-        "explanation": "Bandwidth is an interval of frequency, the highest passed frequency minus the lowest, not a bit rate."
+        "explanation": "Hard-decision decoding receives binary decisions. Unquantized values are used in soft decoding."
       },
       {
-        "statement": "A 3 kHz channel with SNR power ratio 1023 has a Shannon capacity of 30 kbit/s.",
-        "answer": true,
-        "explanation": "Shannon's formula uses bandwidth and the linear signal-to-noise ratio to bound reliable communication."
-      },
-      {
-        "statement": "In standard textbooks, 2000 bit/s is called Nyquist Bit Rate.",
+        "statement": "Iterative turbo decoding is exactly equivalent to maximum-likelihood decoding.",
         "answer": false,
-        "explanation": "With no noise, a channel of bandwidth B can carry 2B symbols per second, and each symbol can hold log2(M) bits."
+        "explanation": "It is suboptimal, although in practice it performs close to capacity."
       },
       {
-        "statement": "A coaxial run delivers only 1/100 of the transmitted power, a loss of 20 dB.",
+        "statement": "The complexity of Viterbi decoding grows exponentially with the constraint length.",
         "answer": true,
-        "explanation": "The medium absorbs or spreads energy, so received power is lower than transmitted power."
+        "explanation": "The number of states is 2^(k(K−1))."
+      },
+      {
+        "statement": "The Viterbi algorithm's storage grows exponentially with the length of the received sequence.",
+        "answer": false,
+        "explanation": "The number of survivors depends on the constraint length, while memory grows only linearly with sequence length."
+      },
+      {
+        "statement": "With a very long code, sequential decoding needs exactly the same effort for every received block.",
+        "answer": false,
+        "explanation": "Its computation depends on the noise level and varies from block to block."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, the ratio of signal power to noise power is called Bit Error Rate.",
-        "answer": false,
-        "explanation": "Bit error rate counts wrong bits and divides by the number of bits received in the same interval."
-      },
-      {
-        "statement": "A receiver recomputes a frame check, finds it does not match, and discards the frame.",
+        "statement": "With ideal channel response, the best design splits the raised cosine spectrum between transmit and receive filters.",
         "answer": true,
-        "explanation": "Detection only flags a damaged block; correction or a retransmission request is a further step."
+        "explanation": "Each uses its square root, so the receive filter is matched and the overall pulse has zero ISI."
       },
       {
-        "statement": "In standard textbooks, start bit is called Parity Bit.",
+        "statement": "The noise at the output of a matched filter sampled at the symbol rate is always white when the channel has ISI.",
         "answer": false,
-        "explanation": "The sender chooses the extra bit to force the agreed parity, and the receiver checks that the parity still holds."
+        "explanation": "It is generally coloured, so a noise-whitening filter is used to obtain white noise."
       },
       {
-        "statement": "Data 1011001 already has four 1s, so the even-parity bit appended to it is 0.",
+        "statement": "An eye diagram shows the effect of ISI as a closing of the eye opening.",
         "answer": true,
-        "explanation": "The parity bit is 0 when the data already has an even number of 1s, and 1 when it has an odd number."
+        "explanation": "ISI reduces the margin against noise and timing errors."
       },
       {
-        "statement": "In standard textbooks, even parity on one byte is called Checksum.",
+        "statement": "Modified duobinary signalling has a spectral null at zero frequency.",
+        "answer": true,
+        "explanation": "This suits channels that cannot pass DC."
+      },
+      {
+        "statement": "Group delay distortion occurs when the channel phase is exactly linear in frequency.",
         "answer": false,
-        "explanation": "The receiver adds the same words, including the appended sum, and a mismatch indicates a detected error."
+        "explanation": "A linear phase gives constant group delay. Distortion arises when the delay varies with frequency."
       },
       {
-        "statement": "A frame check is the remainder after division by the generator x^16 + x^12 + x^5 + 1.",
-        "answer": true,
-        "explanation": "Polynomial division by the generator produces a remainder that is appended and recomputed at the receiver."
-      },
-      {
-        "statement": "In standard textbooks, the physical length of the cable between two modems is called Hamming Distance.",
+        "statement": "A linear equalizer uses past symbol decisions to cancel interference.",
         "answer": false,
-        "explanation": "Comparing the words position by position and counting mismatches gives their Hamming distance."
+        "explanation": "That is the decision-feedback equalizer. A linear equalizer filters only the received samples."
       },
       {
-        "statement": "A (7,4) Hamming code sends 4 data bits and 3 parity bits and repairs one flipped bit.",
-        "answer": true,
-        "explanation": "Parity checks at chosen positions form a syndrome that identifies which single bit to flip."
-      },
-      {
-        "statement": "In standard textbooks, 2 is called Minimum Distance.",
+        "statement": "The peak distortion measure is the mean square value of the noise at the equalizer output.",
         "answer": false,
-        "explanation": "Detection and correction limits are set by this smallest separation: it corrects t errors when the distance is at least 2t+1."
+        "explanation": "It is the worst-case sum of absolute ISI terms at the output."
       },
       {
-        "statement": "A deep-space probe uses a correcting code because a retransmission would take too long.",
+        "statement": "A finite-length zero-forcing equalizer can remove ISI completely for any channel.",
+        "answer": false,
+        "explanation": "With a finite number of taps some residual ISI usually remains."
+      },
+      {
+        "statement": "A whitened matched filter output can be modelled as a discrete-time FIR channel plus white noise.",
         "answer": true,
-        "explanation": "The redundancy is enough for the receiver to reconstruct the message without a return channel."
+        "explanation": "This equivalent model is the basis for MLSE and equalizer analysis."
+      },
+      {
+        "statement": "Symbols can be sent without ISI at a rate above 2W over a channel of bandwidth W.",
+        "answer": false,
+        "explanation": "The Nyquist criterion cannot be met when 1/T exceeds 2W."
+      },
+      {
+        "statement": "A decision-feedback equalizer generally performs worse than a linear equalizer on channels with spectral nulls.",
+        "answer": false,
+        "explanation": "The DFE is usually much better there, as it cancels postcursor ISI without enhancing noise."
+      },
+      {
+        "statement": "Reduced-state sequence estimation lowers MLSE complexity while keeping most of its performance.",
+        "answer": true,
+        "explanation": "It merges states and uses decision feedback for the less significant channel terms."
+      },
+      {
+        "statement": "A raised cosine spectrum with nonzero roll-off uses more bandwidth than the minimum Nyquist bandwidth.",
+        "answer": true,
+        "explanation": "The excess bandwidth is the roll-off factor times 1/(2T)."
+      },
+      {
+        "statement": "The MLSE performance depends on the minimum distance between possible noise-free received sequences.",
+        "answer": true,
+        "explanation": "At high SNR the most likely error events are those with the smallest distance."
+      },
+      {
+        "statement": "A wrong decision in a decision-feedback equalizer can cause further errors.",
+        "answer": true,
+        "explanation": "The wrong value is fed back, adding interference instead of cancelling it."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, wDM is called ARQ.",
-        "answer": false,
-        "explanation": "Automatic repeat request depends on detection plus a feedback path that triggers retransmission."
-      },
-      {
-        "statement": "Four phone calls share one trunk instead of four separate copper pairs.",
+        "statement": "The zero-forcing algorithm adjusts taps using correlations between the error and the desired symbols.",
         "answer": true,
-        "explanation": "Multiplexing divides the link by frequency, time, wavelength, or code so more than one signal can use it."
+        "explanation": "It drives these cross-correlations to zero to reduce the peak distortion."
       },
       {
-        "statement": "In standard textbooks, multiplexing that separates users by orthogonal spreading codes is called FDM.",
+        "statement": "An adaptive equalizer can track any channel change, however fast, with no error.",
         "answer": false,
-        "explanation": "The signals occupy the link simultaneously, separated by non-overlapping frequency bands and often guard bands."
+        "explanation": "If the channel changes faster than the algorithm converges, tracking error becomes large."
       },
       {
-        "statement": "Each of 24 phone calls is given the line in turn inside an 8000-frame-per-second PCM frame.",
-        "answer": true,
-        "explanation": "Only one signal uses the channel in a given slot, and the slots repeat in a fixed frame."
-      },
-      {
-        "statement": "In standard textbooks, synchronous TDM is called Statistical TDM.",
+        "statement": "The LMS algorithm requires exact knowledge of the channel correlation matrix.",
         "answer": false,
-        "explanation": "Idle sources do not consume slots, so the link is shared according to actual traffic rather than a fixed roster."
+        "explanation": "It uses instantaneous estimates of the gradient from the data."
       },
       {
-        "statement": "One fiber carries traffic at 1550.12 nm and at 1550.92 nm at the same time.",
-        "answer": true,
-        "explanation": "Each optical carrier has its own wavelength, so many lightwave channels share one fiber."
-      },
-      {
-        "statement": "In standard textbooks, wDMA is called CDMA.",
+        "statement": "Blind equalizers usually converge faster than equalizers trained with known data.",
         "answer": false,
-        "explanation": "Each transmitter multiplies its data by a code, and a receiver that uses the matching code extracts that user."
+        "explanation": "Without training they typically need many more symbols to converge."
       },
       {
-        "statement": "A serial link turns the bits 1011 into a sequence of +V and -V pulses before they enter the cable.",
+        "statement": "The mean-square error of a linear equalizer is a quadratic function of the tap weights.",
         "answer": true,
-        "explanation": "Line coding chooses the pulse shape and the rules, such as NRZ or Manchester, used on a baseband line."
+        "explanation": "The surface has a single minimum, so gradient methods do not get stuck in local minima."
       },
       {
-        "statement": "In standard textbooks, a bipolar code that uses a pulse only for 1s and sends zero voltage for 0s is called Manchester Encoding.",
+        "statement": "Fixed-point rounding has no effect on the stability of recursive least-squares algorithms.",
         "answer": false,
-        "explanation": "The guaranteed mid-bit transition removes long constant levels and provides a timing reference."
+        "explanation": "Round-off errors can accumulate and make some fast RLS forms unstable."
       },
       {
-        "statement": "After a narrow channel, the sampler reads leftover voltage from the previous pulse added to the current one.",
+        "statement": "The RLS algorithm minimises a sum of weighted squared errors over past data.",
         "answer": true,
-        "explanation": "Band limiting spreads each pulse, so the receiver can sample a mix of the current symbol and its neighbors."
+        "explanation": "Unlike LMS, it works directly on time averages of the received data."
+      },
+      {
+        "statement": "Decision-directed adaptation can fail if the initial error rate is very high.",
+        "answer": true,
+        "explanation": "Wrong decisions give wrong error signals, so convergence may not occur."
+      },
+      {
+        "statement": "A blind algorithm often uses a nonlinear function of the equalizer output to form its error.",
+        "answer": true,
+        "explanation": "Sato, Godard and related methods differ mainly in this nonlinearity."
+      },
+      {
+        "statement": "A fractionally spaced equalizer can show coefficient drift unless a small leakage term is used.",
+        "answer": true,
+        "explanation": "Its correlation matrix can be nearly singular, so tap leakage keeps the weights bounded."
+      },
+      {
+        "statement": "Increasing the number of equalizer taps always speeds up LMS convergence and lowers its excess error.",
+        "answer": false,
+        "explanation": "More taps add gradient noise and usually require a smaller step, though they can lower the minimum error."
+      },
+      {
+        "statement": "The steepest-descent method moves the weights in the direction of the gradient to reduce error.",
+        "answer": false,
+        "explanation": "It moves opposite to the gradient, downhill on the error surface."
+      },
+      {
+        "statement": "Some fast RLS algorithms have complexity that grows linearly with the number of taps.",
+        "answer": true,
+        "explanation": "They exploit the shifting structure of the input, at some risk of numerical instability."
+      },
+      {
+        "statement": "A periodic training sequence can be used to speed up initial adjustment.",
+        "answer": true,
+        "explanation": "Its structure lets the coefficients be computed efficiently, for example with transforms."
+      },
+      {
+        "statement": "RLS convergence speed depends heavily on the eigenvalue spread, just like LMS.",
+        "answer": false,
+        "explanation": "RLS is largely insensitive to the spread because it uses the inverse correlation matrix."
       }
     ],
     "11": [
       {
-        "statement": "When a thermometer voltage is read every 1 ms and the values between those instants are not kept. Which operation is this, the correct result is quantization.",
+        "statement": "For the same number of branches, noncoherent square-law combining performs better than coherent combining.",
         "answer": false,
-        "explanation": "Reading a continuous signal at discrete instants is sampling."
+        "explanation": "Coherent combining uses phase knowledge and is better."
       },
       {
-        "statement": "When the highest frequency in a recording is 5 kHz. Which minimum sampling rate does the sampling theorem require, the correct result is 2.5 kHz.",
+        "statement": "With L independent channels, the chance that all of them are in a deep fade is lower than for one channel.",
+        "answer": true,
+        "explanation": "That is the basic reason diversity improves reliability."
+      },
+      {
+        "statement": "Dividing a wide channel into narrow subchannels allows each to be treated as nearly ideal.",
+        "answer": true,
+        "explanation": "Gain and noise are roughly constant over a narrow enough band."
+      },
+      {
+        "statement": "Water-filling gives the most power to the noisiest subchannels to equalise the received SNR.",
         "answer": false,
-        "explanation": "The theorem requires a sampling rate of at least twice 5 kHz, which is 10 kHz."
+        "explanation": "It gives more power to better subchannels and may give none to very bad ones."
       },
       {
-        "statement": "When a baseband signal contains no energy above 3.4 kHz. The sampling frequency is its Nyquist rate, the correct result is 6.8 kHz.",
+        "statement": "Coding across subcarriers helps when some subcarriers are strongly attenuated.",
         "answer": true,
-        "explanation": "The Nyquist rate is twice the highest frequency, so 2 times 3.4 kHz is 6.8 kHz."
+        "explanation": "Errors on weak subcarriers can be corrected using information from stronger ones."
       },
       {
-        "statement": "When samples are taken at 8000 samples per second. The frequency is the folding frequency, the correct result is 4 kHz.",
-        "answer": true,
-        "explanation": "The folding frequency is half the sampling frequency, and half of 8 kHz is 4 kHz."
-      },
-      {
-        "statement": "When a 6 kHz sine wave is sampled at 8 kHz with no anti-alias filter. Which frequency appears in the sample sequence, the correct result is 8 kHz.",
+        "statement": "The inverse FFT is used at the OFDM receiver to recover the subcarrier symbols.",
         "answer": false,
-        "explanation": "The tone folds about 4 kHz, and the distance from 6 kHz to 8 kHz is 2 kHz."
+        "explanation": "The transmitter uses the IFFT and the receiver uses the FFT."
       },
       {
-        "statement": "When every sample of a speech waveform is replaced by the nearest of 256 allowed amplitudes. Which step is that, the correct result is multiplexing.",
+        "statement": "In a multicarrier system, all subcarriers must use the same constellation size.",
         "answer": false,
-        "explanation": "Choosing one of a finite set of amplitudes for each sample is quantization."
+        "explanation": "Each can use its own size, chosen according to its SNR."
       },
       {
-        "statement": "When a sample is 1.37 V and the nearest reconstruction level is 1.25 V. The value is the magnitude of the quantization error, the correct result is 0.12 V.",
-        "answer": true,
-        "explanation": "The error magnitude is the absolute difference, 1.37 minus 1.25, which is 0.12 V."
-      },
-      {
-        "statement": "When a voice line is sampled, each sample is assigned a level, and each level is transmitted as 8 bits. The method is this, the correct result is pCM.",
-        "answer": true,
-        "explanation": "Sampling, quantizing, and binary encoding together are pulse code modulation."
-      },
-      {
-        "statement": "When quiet speech is stretched before a uniform quantizer and compressed back after decoding. Which technique is this, the correct result is fDM.",
+        "statement": "The cyclic prefix carries new information bits that increase throughput.",
         "answer": false,
-        "explanation": "Compressing before quantization and expanding afterward is companding."
+        "explanation": "It repeats the end of the block and is overhead."
       },
       {
-        "statement": "When the transmitter sends one bit per sample interval meaning step up or step down from the staircase. The scheme is this, the correct result is delta modulation.",
+        "statement": "Clipping an OFDM signal lowers its peaks but adds distortion and out-of-band radiation.",
         "answer": true,
-        "explanation": "A single up-or-down bit each interval is delta modulation."
+        "explanation": "It is a simple method with a performance and spectrum cost."
+      },
+      {
+        "statement": "Using more subcarriers always reduces sensitivity to Doppler spread.",
+        "answer": false,
+        "explanation": "More subcarriers mean narrower spacing and longer symbols, which increase sensitivity to Doppler."
+      },
+      {
+        "statement": "In OFDM, each subcarrier symbol lasts much longer than in a single-carrier system of the same total rate.",
+        "answer": true,
+        "explanation": "The data is split among N parallel streams, so each symbol can be about N times longer."
+      },
+      {
+        "statement": "OFDM removes all need for synchronization of carrier frequency.",
+        "answer": false,
+        "explanation": "OFDM is quite sensitive to carrier frequency offset."
+      },
+      {
+        "statement": "A multicarrier system can use filters with sharp cutoffs to reduce intercarrier interference.",
+        "answer": true,
+        "explanation": "Filter bank implementations confine each subcarrier spectrum more tightly."
+      },
+      {
+        "statement": "OFDM spectra of adjacent subcarriers overlap, yet they can be separated.",
+        "answer": true,
+        "explanation": "Orthogonality means each subcarrier's peak falls at the zeros of the others."
+      },
+      {
+        "statement": "For an ideal flat channel, the worst-case Gaussian noise spectrum for capacity is white.",
+        "answer": true,
+        "explanation": "With fixed total noise power, spreading it evenly minimises the achievable capacity."
       }
     ],
     "12": [
       {
-        "statement": "When the encoder transmits a 4-bit code for the gap between a new sample and its prediction. Which scheme is this, the correct result is manchester coding.",
-        "answer": false,
-        "explanation": "A multi-bit encoding of the prediction error is differential PCM, not one-bit delta modulation."
-      },
-      {
-        "statement": "When a 100 kHz sinusoid has its amplitude varied so a microphone waveform can cross a radio channel. Which operation is applied to the sinusoid, the correct result is parity checking.",
-        "answer": false,
-        "explanation": "Changing a carrier parameter in step with a message is modulation."
-      },
-      {
-        "statement": "When bits are sent on one frequency as either full carrier amplitude or zero amplitude. The scheme is this, the correct result is aSK.",
+        "statement": "Walsh-Hadamard codes are orthogonal when they are perfectly time aligned.",
         "answer": true,
-        "explanation": "Changing only the carrier amplitude to represent bits is amplitude shift keying."
+        "explanation": "Their cross-correlation is zero at zero shift but can be large at other shifts."
       },
       {
-        "statement": "When a modem uses 1200 Hz for 0 and 2200 Hz for 1, with amplitude held constant. The scheme is this, the correct result is fSK.",
-        "answer": true,
-        "explanation": "Switching between discrete carrier frequencies is frequency shift keying."
-      },
-      {
-        "statement": "When amplitude stays fixed, 0 degrees means bit 0, and 180 degrees means bit 1. Which scheme is this, the correct result is pAM.",
+        "statement": "Slow frequency hopping requires at least two hops during every transmitted symbol.",
         "answer": false,
-        "explanation": "Encoding bits as discrete carrier phases is phase shift keying."
+        "explanation": "In slow hopping, one or more symbols are sent in each hop."
       },
       {
-        "statement": "When a link uses four phases spaced 90 degrees apart, and each transmitted symbol stands for two bits. Which scheme is this, the correct result is bPSK.",
+        "statement": "The capacity of a CDMA system is limited mainly by interference from other users.",
+        "answer": true,
+        "explanation": "Reducing interference, for instance with voice activity detection, raises the number of users."
+      },
+      {
+        "statement": "A jamming margin is the ratio of the information rate to the bandwidth.",
         "answer": false,
-        "explanation": "Four phases carrying two bits per symbol is quadrature phase shift keying."
+        "explanation": "It is how much interference power relative to signal power can be tolerated while meeting performance."
       },
       {
-        "statement": "When a 16-point scheme changes both amplitude and phase so each symbol carries four bits. The family is this, the correct result is qAM.",
+        "statement": "In a DS system, the chip duration Tc is much shorter than the bit duration Tb.",
         "answer": true,
-        "explanation": "Symbols that differ in both amplitude and phase belong to quadrature amplitude modulation."
+        "explanation": "The ratio Tb/Tc is the processing gain for BPSK spreading."
       },
       {
-        "statement": "When received symbols are drawn as dots on the I and Q axes to see The decision region they fall in. Which display is this, the correct result is a constellation diagram.",
-        "answer": true,
-        "explanation": "Symbol points in the I-Q plane form a constellation diagram."
-      },
-      {
-        "statement": "When the data are recovered from a 2.4 GHz wave that served only as the vehicle for the symbols. Which wave is the 2.4 GHz signal, the correct result is the baseband message.",
+        "statement": "A linear feedback shift register m-sequence is secure against an observer who sees enough of it.",
         "answer": false,
-        "explanation": "The high-frequency wave that is modulated by the message is the carrier."
+        "explanation": "From about 2m consecutive bits, the feedback connections can be solved."
       },
       {
-        "statement": "When a copper link sends voltage pulses with the spectrum sitting near 0 Hz and no radio-frequency shift. The form of transmission is this, the correct result is baseband transmission.",
+        "statement": "A CW jammer at the carrier frequency has no effect on a direct-sequence system.",
+        "answer": false,
+        "explanation": "It is spread by the despreader and still adds interference, reduced by about the processing gain."
+      },
+      {
+        "statement": "Spread spectrum can be used for ranging because wideband signals allow precise delay measurement.",
         "answer": true,
-        "explanation": "A spectrum concentrated near zero, with no carrier shift, is baseband transmission."
+        "explanation": "Sharp autocorrelation peaks make time of arrival easy to measure accurately."
+      },
+      {
+        "statement": "Spread spectrum can hide a signal by sending it at a low power spectral density.",
+        "answer": true,
+        "explanation": "Spread over a wide band, the signal can lie below the background noise."
+      },
+      {
+        "statement": "A RAKE-like receiver can use multipath components separated by more than a chip time.",
+        "answer": true,
+        "explanation": "A wide bandwidth resolves the paths, which can then be combined."
+      },
+      {
+        "statement": "Spreading the spectrum improves the error performance against white Gaussian noise alone.",
+        "answer": false,
+        "explanation": "In pure AWGN, spreading gives no benefit. Performance depends on Eb/N0 only."
+      },
+      {
+        "statement": "In frequency hopping, the signal occupies the whole hop band at every instant.",
+        "answer": false,
+        "explanation": "At any instant it occupies only a narrow part. It covers the wide band over time."
+      },
+      {
+        "statement": "A narrowband interferer can be suppressed in DS receivers only by increasing transmitter power.",
+        "answer": false,
+        "explanation": "Excision filtering, for example by estimating and removing the narrowband component, can also help."
+      },
+      {
+        "statement": "In a frequency-hopped system, the hopping pattern is known to both the transmitter and the intended receiver.",
+        "answer": true,
+        "explanation": "Both use the same pseudorandom generator and must be synchronized."
+      },
+      {
+        "statement": "Coding and interleaving are very important for spread spectrum systems facing jamming.",
+        "answer": true,
+        "explanation": "They recover much of the loss caused by pulsed or partial-band interference."
       }
     ],
     "13": [
       {
-        "statement": "When wi-Fi shifts the data onto a 5 GHz carrier so the spectrum is centered on that carrier. Which form of transmission is this, the correct result is pCM.",
-        "answer": false,
-        "explanation": "A spectrum centered on a high-frequency carrier is passband transmission."
-      },
-      {
-        "statement": "When a link emits 2000 symbols each second, and each symbol may represent more than one bit. Which quantity is 2000 per second, the correct result is bit rate.",
-        "answer": false,
-        "explanation": "Symbols per second is the symbol rate, even when a symbol holds several bits."
-      },
-      {
-        "statement": "When qPSK sends 1000 symbols per second. The information bit rate results, the correct result is 2000 bit/s.",
+        "statement": "Doppler spread arises from time variations of the channel, such as motion.",
         "answer": true,
-        "explanation": "QPSK carries two bits per symbol, so 1000 symbols per second is 2000 bit/s."
+        "explanation": "Moving transmitters, receivers or scatterers change path lengths and phases."
       },
       {
-        "statement": "When a random electrical disturbance on the cable flips a receiver's bit decision. The impairment is that disturbance, the correct result is noise.",
-        "answer": true,
-        "explanation": "Unwanted random energy that corrupts decisions is noise."
-      },
-      {
-        "statement": "When the design adds noise that is Gaussian, spectrally flat, and simply summed with the signal. Which model is this, the correct result is a noiseless Nyquist channel.",
+        "statement": "A fading channel is \"slow\" when the symbol duration is much longer than the coherence time.",
         "answer": false,
-        "explanation": "Additive, white, and Gaussian noise is the AWGN model."
+        "explanation": "It is slow when the symbol duration is much shorter than the coherence time."
       },
       {
-        "statement": "When signal power is 100 times the noise power. Which SNR in decibels is that, the correct result is 2 dB.",
+        "statement": "The spaced-frequency correlation function is the Fourier transform of the multipath intensity profile, under WSS uncorrelated scattering.",
+        "answer": true,
+        "explanation": "This is why delay spread and coherence bandwidth are inversely related."
+      },
+      {
+        "statement": "Noncoherent FSK in Rayleigh fading has an error rate falling exponentially with SNR.",
         "answer": false,
-        "explanation": "Ten times the base-10 log of 100 is 20, so the SNR is 20 dB."
+        "explanation": "It falls only as about 1/γ, like other methods without diversity."
       },
       {
-        "statement": "When a channel passes 300 Hz through 3300 Hz and rejects everything else. The bandwidth does it have, the correct result is 3000 Hz.",
-        "answer": true,
-        "explanation": "Bandwidth is the difference of the band edges, 3300 minus 300, which is 3000 Hz."
-      },
-      {
-        "statement": "When bandwidth is 3000 Hz and the SNR power ratio is 1023. The capacity does Shannon's formula give, the correct result is 30 kbit/s.",
-        "answer": true,
-        "explanation": "Capacity is 3000 times log2 of 1024, and log2 of 1024 is 10, so the result is 30 kbit/s."
-      },
-      {
-        "statement": "When a noiseless channel has bandwidth 4000 Hz and 2 signal levels. Which maximum bit rate does the Nyquist formula give, the correct result is 16000 bit/s.",
+        "statement": "In OFDM, a long symbol makes the system less sensitive to time variation of the channel.",
         "answer": false,
-        "explanation": "The noiseless rate is 2 times 4000 times log2 of 2, which is 8000 bit/s."
+        "explanation": "Longer symbols are more affected by changes within a symbol, which cause intercarrier interference."
       },
       {
-        "statement": "When received power is 1/100 of the transmitted power. The attenuation in decibels is that, the correct result is 20 dB.",
+        "statement": "In Rayleigh fading, the instantaneous received SNR is exponentially distributed.",
         "answer": true,
-        "explanation": "Attenuation is 10 log10 of 100, which is 20 dB."
+        "explanation": "It is proportional to the squared Rayleigh envelope."
+      },
+      {
+        "statement": "Time diversity sends the same information in slots separated by at least the coherence time.",
+        "answer": true,
+        "explanation": "The slots then fade approximately independently."
+      },
+      {
+        "statement": "A frequency-nonselective channel causes severe intersymbol interference.",
+        "answer": false,
+        "explanation": "It acts as a single multiplicative gain over the signal band, so it causes little ISI."
+      },
+      {
+        "statement": "Increasing transmit power is the only way to lower the error rate in a Rayleigh channel.",
+        "answer": false,
+        "explanation": "Diversity and coding can reduce error rates far more effectively."
+      },
+      {
+        "statement": "A Nakagami distribution cannot describe fading more severe than Rayleigh.",
+        "answer": false,
+        "explanation": "With parameter m below 1 it describes more severe fading. m = 1 gives Rayleigh."
+      },
+      {
+        "statement": "A channel is called underspread when the product Tm·Bd is much less than 1.",
+        "answer": true,
+        "explanation": "Such channels change slowly compared with their delay spread, which makes them easier to use."
+      },
+      {
+        "statement": "A wideband signal can provide diversity by resolving separate multipath components.",
+        "answer": true,
+        "explanation": "This is sometimes called implicit or multipath diversity."
+      },
+      {
+        "statement": "In OFDM, each subcarrier can experience nearly flat fading even if the whole band is frequency-selective.",
+        "answer": true,
+        "explanation": "This holds when the subcarrier spacing is small compared with the coherence bandwidth."
+      },
+      {
+        "statement": "Selection combining gives a higher output SNR than maximal ratio combining on average.",
+        "answer": false,
+        "explanation": "MRC is optimal and uses all branches. Selection uses only the best one."
+      },
+      {
+        "statement": "Antenna diversity needs receive antennas spaced far enough apart for the signals to fade independently.",
+        "answer": true,
+        "explanation": "Spacing of several wavelengths is often needed, depending on the scattering."
       }
     ],
     "14": [
       {
-        "statement": "When eight bits are wrong in 4000 received bits. Which bit error rate is that, the correct result is 0.02.",
+        "statement": "On a fading channel, the code with the largest Euclidean distance always performs best.",
         "answer": false,
-        "explanation": "Eight errors divided by 4000 bits is 0.002."
+        "explanation": "Diversity order from the Hamming distance in symbols matters more at high SNR."
       },
       {
-        "statement": "When the receiver can tell a frame is damaged but cannot repair the bits, so it drops the frame. Which capability is it using, the correct result is modulation.",
+        "statement": "Reducing the rate of a code always reduces its diversity order.",
         "answer": false,
-        "explanation": "Recognizing a damaged block without fixing the bits is error detection."
+        "explanation": "Lower rates usually allow larger minimum distance and therefore more diversity."
       },
       {
-        "statement": "When one extra bit is appended so a single flipped bit in the block can be noticed. The added bit is this in the simplest scheme, the correct result is parity bit.",
-        "answer": true,
-        "explanation": "An extra bit that forces even or odd parity is a parity bit."
-      },
-      {
-        "statement": "When data bits are 1011001, The contain four 1s. Which even-parity bit should be appended, the correct result is 0.",
-        "answer": true,
-        "explanation": "Four 1s is already even, so the even-parity bit is 0."
-      },
-      {
-        "statement": "When the sender adds the 16-bit words and appends the sum; the receiver adds them again and compares. Which method is this, the correct result is hamming code.",
+        "statement": "The ergodic capacity is the right measure when each codeword is very short and the channel changes very slowly.",
         "answer": false,
-        "explanation": "Detection by summing data words is a checksum, not polynomial division."
+        "explanation": "That case calls for outage analysis, because one codeword sees one state."
       },
       {
-        "statement": "When the frame check is the remainder after dividing the data by a generator polynomial. Which code is this, the correct result is manchester coding.",
+        "statement": "Transmitter channel knowledge lowers ergodic capacity compared with receiver knowledge only.",
         "answer": false,
-        "explanation": "A remainder from generator-polynomial division is a cyclic redundancy check."
+        "explanation": "It cannot lower capacity, since the transmitter could ignore it."
       },
       {
-        "statement": "When the words 10110 and 10011 differ in two bit positions. The Hamming distance is that, the correct result is 2.",
+        "statement": "A code of low rate such as repetition can give diversity at the cost of bandwidth.",
         "answer": true,
-        "explanation": "Two differing positions give a Hamming distance of 2."
+        "explanation": "Repeating over independent fades gives order equal to the repetitions."
       },
       {
-        "statement": "When a (7,4) code corrects one flipped bit using parity checks at power-of-two positions. The code family is this, the correct result is hamming code.",
+        "statement": "Knowing the channel gain at the receiver helps the decoder compute better metrics.",
         "answer": true,
-        "explanation": "Overlapping parity bits that correct one error identify a Hamming code."
+        "explanation": "Each symbol can be weighted by its reliability."
       },
       {
-        "statement": "When a code's closest distinct codewords differ in 3 positions, and no pair is closer. How many errors can the code correct, the correct result is 0.",
+        "statement": "Interleaving adds delay to the system.",
+        "answer": true,
+        "explanation": "The receiver must wait for a whole interleaver block before deinterleaving."
+      },
+      {
+        "statement": "Iterative decoding of BICM can benefit from labellings other than Gray.",
+        "answer": true,
+        "explanation": "With feedback between demapper and decoder, set-partition type labels can perform well."
+      },
+      {
+        "statement": "Truncated channel inversion transmits with more power the better the channel is.",
         "answer": false,
-        "explanation": "A minimum distance of 3 satisfies 2t+1 = 3, so the code corrects t = 1 error."
+        "explanation": "Inversion uses less power for good states, and truncation stops sending in very deep fades."
       },
       {
-        "statement": "When a satellite link has a huge delay, so the receiver fixes single-bit errors locally and does not ask for a resend. The strategy is this, the correct result is fEC.",
+        "statement": "At high SNR, the capacity of a Rayleigh channel with receiver knowledge grows like log2 of the average SNR, minus a constant offset.",
         "answer": true,
-        "explanation": "Local correction without a retransmission request is forward error correction."
+        "explanation": "Fading costs a fixed SNR shift of about 2.5 dB, not a change in slope."
+      },
+      {
+        "statement": "On a fading channel, a longer interleaver than the channel coherence time gives no benefit over no interleaving.",
+        "answer": false,
+        "explanation": "Spanning several coherence times is what lets code symbols see different fades and gain diversity."
+      },
+      {
+        "statement": "Outage probability rises as the target rate rises, for a fixed average SNR.",
+        "answer": true,
+        "explanation": "More channel states are unable to support a higher rate."
+      },
+      {
+        "statement": "BICM is superior to coded modulation on the AWGN channel.",
+        "answer": false,
+        "explanation": "Coded modulation is better on AWGN. BICM's advantage is on fading channels."
+      },
+      {
+        "statement": "The channel cutoff rate is lower than or equal to capacity.",
+        "answer": true,
+        "explanation": "It is a more pessimistic measure of achievable reliable rates."
+      },
+      {
+        "statement": "In slow Rayleigh fading with no transmitter knowledge, the zero-outage capacity is zero.",
+        "answer": true,
+        "explanation": "A fade can be arbitrarily deep, so no positive rate is guaranteed."
       }
     ],
     "15": [
       {
-        "statement": "When a bad frame is detected and the sender is told to transmit that frame again. Which strategy is this, the correct result is companding.",
+        "statement": "The capacity of a MIMO channel is unaffected by correlation among antenna paths.",
         "answer": false,
-        "explanation": "Asking for the damaged block to be sent again is automatic repeat request."
+        "explanation": "Strong correlation reduces the effective rank and usually lowers capacity."
       },
       {
-        "statement": "When four independent calls share one trunk instead of four separate cables. Which general technique allows the sharing, the correct result is attenuation.",
+        "statement": "Alamouti decoding assumes the channel is about constant over two consecutive symbol periods.",
+        "answer": true,
+        "explanation": "Changes between the slots break the orthogonality."
+      },
+      {
+        "statement": "The Alamouti code gives a higher data rate than a single-antenna system using the same modulation.",
         "answer": false,
-        "explanation": "Combining independent signals onto one shared link is multiplexing."
+        "explanation": "Its rate is one symbol per channel use. Its benefit is diversity."
       },
       {
-        "statement": "When four calls use 0-4 kHz, 4-8 kHz, 8-12 kHz, and 12-16 kHz simultaneously on one pair. The method is this, the correct result is fDM.",
-        "answer": true,
-        "explanation": "Simultaneous signals kept in separate frequency bands use frequency-division multiplexing."
-      },
-      {
-        "statement": "When each call gets the whole cable for a fixed slot in rotation, with a frame every 125 microseconds. The method is this, the correct result is tDM.",
-        "answer": true,
-        "explanation": "Fixed repeating time slots that each get the full bandwidth are time-division multiplexing."
-      },
-      {
-        "statement": "When slots go only to terminals that have bytes waiting, not to silent terminals in a fixed order. Which method is this, the correct result is wDM.",
+        "statement": "The maximum likelihood MIMO detector has complexity that is constant in the number of streams.",
         "answer": false,
-        "explanation": "On-demand slots for active sources are statistical time-division multiplexing."
+        "explanation": "An exhaustive search grows exponentially, as M^NT. Sphere decoding reduces it."
       },
       {
-        "statement": "When one fiber carries simultaneous channels at 1550.12 nm and 1550.92 nm. Which multiplexing method is this, the correct result is tDM.",
+        "statement": "Receive antenna diversity does not require extra bandwidth.",
+        "answer": true,
+        "explanation": "The antennas sample the same transmission at different positions."
+      },
+      {
+        "statement": "Antennas placed very close together always give independent fading paths.",
         "answer": false,
-        "explanation": "Separate wavelengths on one fiber are wavelength-division multiplexing."
+        "explanation": "Close antennas tend to see correlated fading, which reduces diversity and capacity."
       },
       {
-        "statement": "When users transmit together in the same band, and each receiver separates them with a unique code. The method is this, the correct result is cDMA.",
+        "statement": "With transmitter channel knowledge, water-filling across the singular values can raise MIMO capacity.",
         "answer": true,
-        "explanation": "Separation by spreading codes, while sharing time and frequency, is CDMA."
+        "explanation": "Stronger eigen-channels receive more power."
       },
       {
-        "statement": "When bits are turned into voltage pulses on copper before any radio carrier is applied. The mapping is this, the correct result is line coding.",
-        "answer": true,
-        "explanation": "Mapping bits to a baseband pulse waveform is line coding."
-      },
-      {
-        "statement": "When every bit period contains a mid-bit transition, and the receiver uses it to stay in sync. Which line code is this, the correct result is nRZ-L.",
+        "statement": "A SISO channel is a system with two transmit antennas and one receive antenna.",
         "answer": false,
-        "explanation": "A transition in the middle of every bit period is Manchester encoding."
+        "explanation": "SISO has one of each. Two transmit and one receive is MISO."
       },
       {
-        "statement": "When at the decision instant the receiver sees leftover voltage from the previous pulse added to the current pulse. The impairment is this, the correct result is intersymbol interference.",
+        "statement": "A zero-forcing MIMO detector can enhance noise when the channel matrix is nearly singular.",
         "answer": true,
-        "explanation": "Symbol energy spilling into neighboring symbol intervals is intersymbol interference."
+        "explanation": "Inverting the matrix amplifies noise along weak directions."
+      },
+      {
+        "statement": "Multiple transmit antennas cannot provide diversity when there is only one receive antenna.",
+        "answer": false,
+        "explanation": "Schemes such as the Alamouti code give second-order diversity with one receive antenna."
+      },
+      {
+        "statement": "Spatial multiplexing needs a channel matrix with enough rank, which rich scattering helps provide.",
+        "answer": true,
+        "explanation": "A rank-one channel supports only a single stream."
+      },
+      {
+        "statement": "There is a trade-off between diversity gain and multiplexing gain in MIMO systems.",
+        "answer": true,
+        "explanation": "Using antennas for more streams leaves fewer degrees of freedom for protection."
+      },
+      {
+        "statement": "Space-time trellis codes can provide both diversity and coding gain.",
+        "answer": true,
+        "explanation": "They add memory across time and antennas, at higher decoding complexity."
+      },
+      {
+        "statement": "Full diversity orthogonal designs with rate 1 exist for complex symbols with any number of antennas.",
+        "answer": false,
+        "explanation": "For complex constellations, rate-1 orthogonal designs exist only for two transmit antennas."
+      },
+      {
+        "statement": "The channel between NT transmit and NR receive antennas in flat fading can be described by an NR × NT matrix.",
+        "answer": true,
+        "explanation": "Entry hij is the gain from transmit antenna j to receive antenna i."
+      }
+    ],
+    "16": [
+      {
+        "statement": "Successive cancellation is free from error propagation.",
+        "answer": false,
+        "explanation": "A wrong decision is subtracted wrongly and adds interference for later users."
+      },
+      {
+        "statement": "A CSMA/CD network is more efficient when the propagation delay is large relative to the packet time.",
+        "answer": false,
+        "explanation": "A larger delay-to-packet ratio lowers efficiency, as collisions take longer to detect."
+      },
+      {
+        "statement": "CSMA eliminates all collisions.",
+        "answer": false,
+        "explanation": "Propagation delay means two stations may both sense an idle channel and then collide."
+      },
+      {
+        "statement": "The decorrelating detector requires knowledge of the received power of every user to remove interference.",
+        "answer": false,
+        "explanation": "It needs the codes and timing, not the amplitudes, so it resists the near-far problem."
+      },
+      {
+        "statement": "A downlink broadcast system with a multi-antenna base station needs transmit channel knowledge for precoding.",
+        "answer": true,
+        "explanation": "Precoding depends on the channel matrix to the users."
+      },
+      {
+        "statement": "ALOHA throughput falls when the offered load becomes very large.",
+        "answer": true,
+        "explanation": "Collisions become so frequent that few packets succeed."
+      },
+      {
+        "statement": "In the two-user multiple access channel, the achievable rates form a region, not a single number.",
+        "answer": true,
+        "explanation": "Individual rate limits and a sum rate limit bound the region."
+      },
+      {
+        "statement": "Under ideal conditions, TDMA gives a lower sum capacity than FDMA with the same average power.",
+        "answer": false,
+        "explanation": "With the same average power, the optimal time and frequency shares give the same sum capacity."
+      },
+      {
+        "statement": "Carrier sensing means a station listens to the channel before transmitting.",
+        "answer": true,
+        "explanation": "It avoids starting when another transmission is already heard."
+      },
+      {
+        "statement": "In asynchronous CDMA, users' symbol boundaries are not aligned.",
+        "answer": true,
+        "explanation": "Each user has its own delay, so each symbol overlaps two symbols of other users."
+      },
+      {
+        "statement": "In synchronous CDMA with orthogonal codes, users still interfere at each correlator output.",
+        "answer": false,
+        "explanation": "With perfect orthogonality and alignment, the cross-correlations are zero, so there is no interference."
+      },
+      {
+        "statement": "As noise variance goes to zero, the MMSE multiuser detector approaches the decorrelating detector.",
+        "answer": true,
+        "explanation": "The noise term in its matrix vanishes, leaving the inverse of the correlation matrix."
+      },
+      {
+        "statement": "Each user in a broadcast MIMO system can jointly process the signals received by all users.",
+        "answer": false,
+        "explanation": "Users are separate and cannot cooperate, so processing must be done at the transmitter."
+      },
+      {
+        "statement": "TDMA assigns users different time slots in a repeating frame.",
+        "answer": true,
+        "explanation": "Each user may use the full band during its own slot."
+      },
+      {
+        "statement": "Lattice reduction can improve the performance of precoding in multiuser MIMO broadcast systems.",
+        "answer": true,
+        "explanation": "It makes the channel basis more nearly orthogonal, which lowers the power penalty."
       }
     ]
   }

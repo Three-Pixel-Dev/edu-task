@@ -1,6 +1,6 @@
 # EduTask
 
-A mobile learning and task app for CEIT students: level-based IT quizzes, an assignment manager and a student profile.
+A mobile learning and task app for CEIT students: chapter-based IT quizzes, an assignment manager and a student profile.
 
 **Stack:** React Native · Expo SDK 58 · TypeScript (strict) · Expo Router · Firebase Authentication · Cloud Firestore (Firebase JS SDK). There's no backend server and no mock data; everything is stored in your Firebase project. It runs in **Expo Go**.
 
@@ -43,10 +43,12 @@ EduTask is configured for static hosting on Netlify via [`netlify.toml`](netlify
 - **Two practice types**, each with its own tab (mobile) / sidebar item (web):
   - **Multiple choice** — the original A–D questions (`questions` collection).
   - **Quiz** — True / False statements bundled from `tools/firestore-seed/data/true-false/` (`npm run sync:true-false`). Plan: [`docs/true-false-question-plan.md`](docs/true-false-question-plan.md).
-- **Practice flow (both types):** Field → Subject → Level 1–15 → 10 questions → Result. Fields, subjects and Multiple choice come from Firestore; Quiz (True / False) loads from the local JSON bank.
-  - Each attempt picks 10 unique questions in random order. With fewer than 10 the app shows *"Not enough questions are available for this level yet"* plus the current count.
+- **Practice flow (both types):** Field → Subject → Chapter → 5–15 questions → Result. Fields, subjects and Multiple choice come from Firestore; Quiz (True / False) loads from the local JSON bank.
+  - The chapter list is `tools/firestore-seed/data/chapters.json`. An attempt uses every question of the chapter, in random order.
+  - Subjects without a chapter list (Project Management & Practice, Computer Forensics) keep levels 1–15 with 10 questions each.
+  - With too few questions the app shows *"Not enough questions are available for this chapter yet"* plus the current count.
   - Answering works as: check answer → feedback (correct or incorrect, with an explanation) → next.
-  - There's a 10-minute timer, and progress autosaves so **Continue** works (per type).
+  - The timer allows one minute per question, and progress autosaves so **Continue** works (per type).
   - Submission is idempotent: double taps or retries can't create duplicate results.
   - The result is saved to `quizResults` with the review answers, and history updates in real time. History can be filtered by All / Multiple choice / Quiz.
 - **Tasks:** create, list, details, edit, complete (with Undo) and delete, all in Firestore.
@@ -61,7 +63,7 @@ EduTask is configured for static hosting on Netlify via [`netlify.toml`](netlify
 app/                         Expo Router routes (thin: each re-exports a screen)
   _layout.tsx                fonts, providers, splash, config check, auth-guarded Stack
   (auth)/ login, register     (tabs)/ index, quiz, tasks, profile
-  quiz/ fields, subjects, levels, questions, result, history
+  quiz/ fields, subjects, levels (chapter or level picker), questions, result, history
   tasks/ create, [id], edit
 src/
   services/                  ALL Firebase access lives here

@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useContext, useMemo } from 'react';
-import { HIDE_TRUE_FALSE, QUIZ } from '@/constants/app';
+import { HIDE_TRUE_FALSE } from '@/constants/app';
+import { unitOf, unitsOf } from '@/data/chapters';
 import { QuizContext } from '@/providers/QuizProvider';
 import type { QuizResult, QuizSession, QuizType } from '@/types';
 import { levelProgressFor, ofType } from '@/utils/quiz';
@@ -43,12 +44,12 @@ export function useActiveSession(quizType?: QuizType) {
 export function statsOf(results: readonly QuizResult[]) {
   const attempts = results.length;
   const average = attempts ? Math.round(results.reduce((sum, r) => sum + r.percentage, 0) / attempts) : 0;
-  const levelsCompleted = new Set(results.map((r) => `${r.quizType}:${r.subjectId}:${r.level}`)).size;
+  const levelsCompleted = new Set(results.map((r) => `${r.quizType}:${r.subjectId}:${r.unit}:${r.level}`)).size;
   const best = attempts ? Math.max(...results.map((r) => r.percentage)) : 0;
   return { attempts, average, levelsCompleted, best };
 }
 
-/** Attempts, average, levels done and best score — for one quiz type, or all of them. */
+/** Attempts, average, chapters (or levels) done and best score — for one quiz type, or all of them. */
 export function useQuizStats(quizType?: QuizType) {
   const { results } = useQuizHistoryFor(quizType);
   return useMemo(() => statsOf(results), [results]);
@@ -64,9 +65,8 @@ export interface RecentSubject {
   subjectId: string;
   subjectName: string;
   subjectCode: string;
-  /** Highest level touched (completed or in progress). */
-  level: number;
-  levelsCompleted: number;
+  /** e.g. "2 of 9 chapters done" */
+  status: string;
   progress: number;
   lastActivity: string;
 }
@@ -83,14 +83,12 @@ export function useRecentSubjects(limit = 3, quizType?: QuizType) {
         subjectId: item.subjectId,
         subjectName: item.subjectName,
         subjectCode: item.subjectCode,
-        level: item.level,
-        levelsCompleted: 0,
+        status: '',
         progress: 0,
         lastActivity: at,
         completed: new Set<number>(),
       };
-      entry.level = Math.max(entry.level, item.level);
-      if (completed) entry.completed.add(item.level);
+      if (completed && item.unit === unitOf(item.subjectId)) entry.completed.add(item.level);
       if (at > entry.lastActivity) entry.lastActivity = at;
       map.set(key, entry);
     };
@@ -99,10 +97,9 @@ export function useRecentSubjects(limit = 3, quizType?: QuizType) {
     return [...map.values()]
       .sort((a, b) => b.lastActivity.localeCompare(a.lastActivity))
       .slice(0, limit)
-      .map(({ completed, ...rest }) => ({
-        ...rest,
-        levelsCompleted: completed.size,
-        progress: completed.size / QUIZ.levelCount,
-      }));
+      .map(({ completed, ...rest }) => {
+        const total = unitsOf(rest.subjectId).length;
+        return { ...rest, status: `${completed.size} of ${total} ${unitOf(rest.subjectId)}s done`, progress: completed.size / total };
+      });
   }, [results, sessions, limit]);
 }

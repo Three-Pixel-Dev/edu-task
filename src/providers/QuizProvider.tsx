@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 import { HIDE_TRUE_FALSE } from '@/constants/app';
+import { unitOf } from '@/data/chapters';
 import { subscribeToQuizHistory } from '@/services/quizResults';
 import { subscribeToQuizSessions } from '@/services/quizzes';
 import type { AsyncStatus, QuizResult, QuizSession } from '@/types';
@@ -54,7 +55,8 @@ export function QuizProvider({ children }: PropsWithChildren) {
     const s = sessions?.key === key ? sessions : null;
     const error = r?.error ?? s?.error ?? null;
     const allResults = r?.items ?? [];
-    const allSessions = s?.items ?? [];
+    // A quiz left unfinished before its subject moved from levels to chapters can't be continued.
+    const allSessions = (s?.items ?? []).filter((item) => item.unit === unitOf(item.subjectId));
     return {
       results: HIDE_TRUE_FALSE ? allResults.filter((item) => item.quizType !== 'trueFalse') : allResults,
       sessions: HIDE_TRUE_FALSE ? allSessions.filter((item) => item.quizType !== 'trueFalse') : allSessions,

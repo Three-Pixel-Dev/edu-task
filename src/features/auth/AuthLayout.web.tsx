@@ -18,13 +18,13 @@ export function AuthLayout({ children }: PropsWithChildren<{ compactHero?: boole
         <View style={styles.pitch}>
           <AppText style={styles.pitchTitle}>Practise CEIT subjects. Stay on top of every deadline.</AppText>
           <AppText style={styles.pitchBody}>
-            EduTask brings level-based IT quizzes and your assignment list into one place — on the web and on your phone.
+            EduTask brings chapter-based IT quizzes and your assignment list into one place — on the web and on your phone.
           </AppText>
         </View>
         <View style={styles.previewStack} accessibilityElementsHidden>
           <View style={styles.quizPreview}>
             <View style={styles.previewMeta}>
-              <AppText variant="code" color="textSecondary">CEIT-4031 · Level 4</AppText>
+              <AppText variant="code" color="textSecondary">CEIT-4031 · Chapter 4</AppText>
               <AppText variant="caption" color="textSecondary">Question 4 of 10</AppText>
             </View>
             <View style={styles.previewTrack}><View style={styles.previewFill} /></View>
@@ -48,8 +48,8 @@ export function AuthLayout({ children }: PropsWithChildren<{ compactHero?: boole
         </View>
         <View style={styles.facts}>
           <Fact value="7" label="CEIT fields" />
-          <Fact value="15" label="levels per subject" />
-          <Fact value="10" label="questions per quiz" />
+          <Fact value="35" label="subjects" />
+          <Fact value="5–15" label="questions per chapter" />
         </View>
       </View>
       <View style={styles.formPane}>

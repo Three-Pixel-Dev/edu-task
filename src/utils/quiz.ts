@@ -1,5 +1,6 @@
 import { QUIZ } from '@/constants/app';
-import type { LevelProgress, Question, QuizAnswer, QuizResult, QuizSession, QuizType } from '@/types';
+import { unitOf, unitsOf } from '@/data/chapters';
+import type { LevelProgress, Question, QuizAnswer, QuizResult, QuizSession, QuizType, QuizUnit } from '@/types';
 
 /** Returns why a question can't be used, or null if it's valid. */
 export function validateQuestion(q: Pick<Question, 'question' | 'options' | 'correctAnswer' | 'level'>): string | null {
@@ -7,9 +8,12 @@ export function validateQuestion(q: Pick<Question, 'question' | 'options' | 'cor
   if (q.options.length < 2) return 'needs at least 2 options';
   if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== q.options.length) return 'options contain duplicates';
   if (!q.options.includes(q.correctAnswer)) return 'correctAnswer is not one of the options';
-  if (!Number.isInteger(q.level) || q.level < 1 || q.level > QUIZ.levelCount) return `level must be 1–${QUIZ.levelCount}`;
+  if (!Number.isInteger(q.level) || q.level < 1) return 'chapter or level must be a whole number from 1';
   return null;
 }
+
+/** Time limit for a quiz with this many questions. */
+export const durationFor = (questionCount: number) => questionCount * QUIZ.secondsPerQuestion;
 
 /** Fisher–Yates shuffle on a copy — never mutates the input. */
 export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
@@ -69,11 +73,12 @@ export function summarise(answers: readonly QuizAnswer[]) {
 }
 
 /**
- * Level status (deliberately simple — the client only defines levels 1–15,
- * with no unlocking):
- *  - current: there is an unfinished session for the level
- *  - completed: the student has at least one result for the level
+ * Status of every chapter (or level) of a subject, with no unlocking:
+ *  - current: there is an unfinished session for it
+ *  - completed: the student has at least one result for it
  *  - available: everything else
+ * Only attempts of the subject's own unit count, so results from when the
+ * subject still had levels don't tick off chapters.
  */
 export function levelProgressFor(
   subjectId: string,
@@ -81,17 +86,17 @@ export function levelProgressFor(
   sessions: readonly QuizSession[],
   quizType: QuizType = 'multipleChoice',
 ): LevelProgress[] {
+  const unit = unitOf(subjectId);
   const best = new Map<number, number>();
   for (const r of results) {
-    if (r.subjectId === subjectId && r.quizType === quizType) best.set(r.level, Math.max(best.get(r.level) ?? 0, r.score));
+    if (r.subjectId === subjectId && r.quizType === quizType && r.unit === unit) best.set(r.level, Math.max(best.get(r.level) ?? 0, r.score));
   }
-  const active = new Map(sessions.filter((s) => s.subjectId === subjectId && s.quizType === quizType).map((s) => [s.level, s]));
-  return Array.from({ length: QUIZ.levelCount }, (_, i) => {
-    const level = i + 1;
+  const active = new Map(sessions.filter((s) => s.subjectId === subjectId && s.quizType === quizType && s.unit === unit).map((s) => [s.level, s]));
+  return unitsOf(subjectId).map(({ number: level, title, questions }) => {
+    const base = { level, title, questions, bestScore: best.get(level) };
     const session = active.get(level);
-    if (session) return { level, status: 'current', currentQuestion: session.currentIndex + 1, bestScore: best.get(level) };
-    if (best.has(level)) return { level, status: 'completed', bestScore: best.get(level) };
-    return { level, status: 'available' };
+    if (session) return { ...base, status: 'current', currentQuestion: session.currentIndex + 1 };
+    return { ...base, status: best.has(level) ? 'completed' : 'available' };
   });
 }
 
@@ -102,9 +107,9 @@ export function formatClock(totalSeconds: number) {
   return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
 }
 
-export function scoreMessage(percentage: number, firstName: string) {
-  if (percentage >= 90) return { title: `Outstanding, ${firstName}!`, body: 'You have mastered this level.' };
-  if (percentage >= 70) return { title: `Great work, ${firstName}!`, body: 'You passed this level. The next one is ready when you are.' };
+export function scoreMessage(percentage: number, firstName: string, unit: QuizUnit) {
+  if (percentage >= 90) return { title: `Outstanding, ${firstName}!`, body: `You have mastered this ${unit}.` };
+  if (percentage >= 70) return { title: `Great work, ${firstName}!`, body: `You passed this ${unit}. The next one is ready when you are.` };
   if (percentage >= 50) return { title: 'Nice effort', body: 'Review the questions you missed, then try again.' };
   return { title: 'Keep practising', body: 'Every attempt helps. Review the answers and try once more.' };
 }

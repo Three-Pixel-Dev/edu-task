@@ -1,5 +1,7 @@
 # Plan: 5,250 Quiz (True / False) statements
 
+> **Superseded for subjects with chapters.** Subjects listed in `tools/firestore-seed/data/chapters.json` now have their statements per chapter (`"chapters"` instead of `"levels"`, ids `<subjectId>__tf__c<chapter>__q<nn>`), written from the course books. This plan still describes the subjects that keep levels. The writing rules in section 3 apply to both.
+
 The app already supports the **Quiz** type end to end: tab, flow, scoring, results, history, rules, indexes and seed tool. This plan covers the content only: **5,250 true-or-false statements**, the same size as the Multiple choice bank.
 
 | | |

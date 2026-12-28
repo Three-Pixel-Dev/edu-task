@@ -12,7 +12,7 @@ import {
   Screen,
   SectionHeader,
 } from '@/components';
-import { QUIZ, QUIZ_TYPES } from '@/constants/app';
+import { QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
 import { useActiveSession, useQuizHistoryFor } from '@/hooks';
 import { colors, spacing } from '@/theme';
@@ -51,7 +51,7 @@ export function QuizHomeScreen({ type = 'multipleChoice' }: { type?: QuizType })
                 <View>
                   <AppText variant="overline" color="primaryDark">Ready when you are</AppText>
                   <AppText variant="heading" style={styles.emptyTitle}>{isQuiz ? 'Start your next quiz' : 'Start your next set'}</AppText>
-                  <AppText color="textSecondary">Choose a subject and level to begin.</AppText>
+                  <AppText color="textSecondary">Choose a subject and chapter to begin.</AppText>
                 </View>
                 <Button title={isQuiz ? 'Start a quiz' : 'Start a set'} rightIcon="arrow-right" onPress={browse} />
               </Card>
@@ -60,11 +60,11 @@ export function QuizHomeScreen({ type = 'multipleChoice' }: { type?: QuizType })
               <SectionHeader title="Browse subjects" />
               <AppText variant="body" color="textSecondary">
                 {isQuiz
-                  ? `Start a new quiz in three steps. Every quiz has ${QUIZ.questionsPerQuiz} true-or-false statements.`
-                  : `Start a new set in three steps. Every set has ${QUIZ.questionsPerQuiz} multiple-choice questions (A–D).`}
+                  ? 'Start a new quiz in three steps: true-or-false statements, chapter by chapter.'
+                  : 'Start a new set in three steps: multiple-choice questions (A–D), chapter by chapter.'}
               </AppText>
               <View style={styles.steps}>
-                {['Choose one of 7 fields', 'Pick a subject', `Select a level from 1 to ${QUIZ.levelCount}`].map((label, i) => (
+                {['Choose one of 7 fields', 'Pick a subject', 'Select a chapter'].map((label, i) => (
                   <View key={label} style={styles.step}>
                     <View style={styles.stepNumber}>
                       <AppText variant="tiny" color="primaryDark">

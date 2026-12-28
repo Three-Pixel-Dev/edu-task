@@ -61,9 +61,25 @@ export interface Subject {
   isActive: boolean;
 }
 
+/**
+ * How a subject is divided. Subjects with a chapter list use chapters; the
+ * others still use levels 1–15. Attempts saved before chapters existed have no
+ * unit and count as levels, so old "Level 3" results never mark Chapter 3 done.
+ */
+export type QuizUnit = 'level' | 'chapter';
+
+export interface Chapter {
+  /** Number in the subject's own list — may skip (1, 2, 3, 7 …). */
+  number: number;
+  title: string;
+  /** Questions of each quiz type in this chapter. */
+  questions: number;
+}
+
 export interface Question {
   id: string;
   subjectId: string;
+  /** Chapter or level number (see QuizUnit). */
   level: number;
   question: string;
   options: string[];
@@ -91,6 +107,8 @@ export interface QuizResult {
   subjectId: string;
   subjectName: string;
   subjectCode: string;
+  unit: QuizUnit;
+  /** Chapter or level number, depending on `unit`. */
   level: number;
   totalQuestions: number;
   correctAnswers: number;
@@ -109,6 +127,8 @@ export interface QuizSession {
   subjectId: string;
   subjectName: string;
   subjectCode: string;
+  unit: QuizUnit;
+  /** Chapter or level number, depending on `unit`. */
   level: number;
   questionIds: string[];
   /** questionId → selected option text */
@@ -125,8 +145,13 @@ export interface QuizSession {
 
 export type LevelStatus = 'completed' | 'current' | 'available';
 
+/** Progress on one chapter or level. */
 export interface LevelProgress {
   level: number;
+  /** Chapter title; levels have none. */
+  title?: string;
+  /** Questions in one attempt. */
+  questions: number;
   status: LevelStatus;
   bestScore?: number;
   /** 1-based question number when status is "current". */

@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { QUIZ, QUIZ_TYPES } from '@/constants/app';
+import { QUIZ_TYPES } from '@/constants/app';
+import { unitName } from '@/data/chapters';
 import { colors, spacing } from '@/theme';
 import type { QuizSession } from '@/types';
 import { AppText, Badge, Button, Card, CodeChip, Icon, ProgressBar } from '../ui';
@@ -14,7 +15,7 @@ interface ContinueQuizCardProps {
 export function ContinueQuizCard({ session, onContinue, variant = 'brand' }: ContinueQuizCardProps) {
   const brand = variant === 'brand';
   const questionNumber = session.currentIndex + 1;
-  const total = session.questionIds.length || QUIZ.questionsPerQuiz;
+  const total = Math.max(session.questionIds.length, questionNumber);
   const progress = questionNumber / total;
   const typeLabel = QUIZ_TYPES[session.quizType].label;
 
@@ -29,7 +30,7 @@ export function ContinueQuizCard({ session, onContinue, variant = 'brand' }: Con
         <AppText variant="overline" color={brand ? 'onPrimaryMuted' : 'primaryDark'} style={styles.flex}>
           {`Continue · ${typeLabel}`}
         </AppText>
-        <Badge label={`Level ${session.level}`} tone={brand ? 'onBrand' : 'primary'} />
+        <Badge label={unitName(session.unit, session.level)} tone={brand ? 'onBrand' : 'primary'} />
       </View>
 
       <View style={styles.titleBlock}>
@@ -63,7 +64,7 @@ export function ContinueQuizCard({ session, onContinue, variant = 'brand' }: Con
         variant={brand ? 'inverse' : 'primary'}
         size="md"
         onPress={onContinue}
-        accessibilityLabel={`Continue ${typeLabel}, ${session.subjectName}, level ${session.level}, question ${questionNumber}`}
+        accessibilityLabel={`Continue ${typeLabel}, ${session.subjectName}, ${unitName(session.unit, session.level).toLowerCase()}, question ${questionNumber}`}
       />
     </Card>
   );

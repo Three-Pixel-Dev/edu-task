@@ -2,6 +2,7 @@ export { AnswerFeedback } from './AnswerFeedback';
 export { AttemptRow, scoreTone } from './AttemptRow';
 export { ContinueQuizCard } from './ContinueQuizCard';
 export { FieldCard } from './FieldCard';
+export { ChapterRow } from './ChapterRow';
 export { LevelCard } from './LevelCard';
 export { QuizOption } from './QuizOption';
 export type { OptionState } from './QuizOption';

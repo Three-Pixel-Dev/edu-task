@@ -1,4 +1,5 @@
-import type { QuizType, Task } from '@/types';
+import { unitName } from '@/data/chapters';
+import type { QuizType, QuizUnit, Task } from '@/types';
 import { createNotification } from './notifications';
 import { cancelTaskDueNotification, presentLocalNotification, scheduleTaskDueNotification } from './push';
 
@@ -10,13 +11,14 @@ export async function notifyQuizCompleted(
     subjectId: string;
     subjectName: string;
     subjectCode: string;
+    unit: QuizUnit;
     level: number;
     quizType: QuizType;
     percentage: number;
   },
 ): Promise<void> {
   const title = 'Quiz completed';
-  const body = `${input.subjectName} (${input.subjectCode}) · Level ${input.level} · ${input.percentage}%`;
+  const body = `${input.subjectName} (${input.subjectCode}) · ${unitName(input.unit, input.level)} · ${input.percentage}%`;
   const created = await createNotification(uid, {
     type: 'quizCompleted',
     title,
@@ -24,7 +26,8 @@ export async function notifyQuizCompleted(
     dedupeKey: `quizCompleted:${input.resultId}`,
     resultId: input.resultId,
     subjectId: input.subjectId,
-    level: input.level,
+    // The stored number means a level; a chapter is named in the body.
+    ...(input.unit === 'level' ? { level: input.level } : {}),
     quizType: input.quizType,
   });
   if (created) {

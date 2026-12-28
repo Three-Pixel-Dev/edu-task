@@ -1,784 +1,1329 @@
 {
   "subjectId": "database-management-system",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "A Relation is a table of tuples that all have the same attributes.",
-        "answer": true,
-        "explanation": "In the relational model, a relation is the set of tuples that share one schema."
-      },
-      {
-        "statement": "A Tuple is the name and column list of a table, without the current rows.",
+        "statement": "Because it is document-oriented, MongoDB cannot group and summarize data on the server.",
         "answer": false,
-        "explanation": "Each tuple is one instance stored in the relation."
+        "explanation": "It provides server-side aggregation, such as the aggregation pipeline."
       },
       {
-        "statement": "An Attribute is a named column of a relation that describes one property of each tuple.",
-        "answer": true,
-        "explanation": "The schema lists attributes, and every tuple provides one value for each of them."
-      },
-      {
-        "statement": "A Domain is its foreign key.",
+        "statement": "MongoDB supports only an index on the primary key and cannot index other fields.",
         "answer": false,
-        "explanation": "A domain constrains storage, for example integers for credits or strings for names."
+        "explanation": "It supports secondary indexes, including unique, compound, geospatial and full-text indexes."
       },
       {
-        "statement": "A Relational schema is the name, attributes, and constraints of a relation, separate from the rows stored at the moment.",
+        "statement": "When machines are added to a sharded MongoDB cluster, MongoDB can redistribute existing data across them.",
         "answer": true,
-        "explanation": "The schema is the design, while an instance is the data at a particular time."
+        "explanation": "The cluster balances data and load automatically and routes requests to the correct machine."
       },
       {
-        "statement": "A Primary key is a view.",
+        "statement": "MongoDB was designed so that as much processing and logic as possible runs inside the database server.",
         "answer": false,
-        "explanation": "One candidate key is selected as the primary key so every row has a unique, non-null identity."
+        "explanation": "The design tends to push processing and logic to the client side, in drivers or the application, to keep the server fast."
       },
       {
-        "statement": "A Candidate key is a minimal set of attributes that uniquely identifies each tuple.",
+        "statement": "In MongoDB, a single record can represent a hierarchy by using embedded documents and arrays.",
         "answer": true,
-        "explanation": "Removing any attribute from a candidate key would leave some tuples indistinguishable."
-      },
-      {
-        "statement": "A Superkey is a non-unique column that only describes a property.",
-        "answer": false,
-        "explanation": "Every candidate key is a superkey, but a superkey may contain attributes that uniqueness does not need."
-      },
-      {
-        "statement": "A Foreign key is an attribute set in one relation that must match a candidate key in another relation.",
-        "answer": true,
-        "explanation": "Foreign keys are how rows in one table refer to rows in another."
-      },
-      {
-        "statement": "A Composite key is a surrogate key of one column.",
-        "answer": false,
-        "explanation": "No single attribute of the key is unique, but the combination is."
+        "explanation": "Nesting lets related data live in one document instead of being spread across several tables."
       }
     ],
     "2": [
       {
-        "statement": "An Entity is a distinguishable real-world thing represented in a conceptual database design.",
+        "statement": "MongoDB treats the number 3 and the string \"3\" as different values.",
         "answer": true,
-        "explanation": "Entity sets group instances of the same kind, and those sets are later mapped to relations."
+        "explanation": "MongoDB is type-sensitive, so documents holding these two values do not match each other."
       },
       {
-        "statement": "A Relationship is a latch.",
+        "statement": "The database names admin, local and config are ordinary names with no special role.",
         "answer": false,
-        "explanation": "Relationships record how entity instances are connected and may carry attributes of their own."
+        "explanation": "These are reserved: admin holds authentication data, local is never replicated, and config stores sharding metadata."
       },
       {
-        "statement": "A Cardinality is the number of entity instances allowed on each side of a relationship.",
+        "statement": "An embedded document cannot itself contain another embedded document.",
+        "answer": false,
+        "explanation": "Documents can be nested to several levels, which lets data keep a natural structure."
+      },
+      {
+        "statement": "A MongoDB key may freely contain the null character.",
+        "answer": false,
+        "explanation": "The null character is not allowed in keys, because it marks the end of a key."
+      },
+      {
+        "statement": "All documents in one MongoDB collection must contain the same set of keys.",
+        "answer": false,
+        "explanation": "Collections have dynamic schemas, so documents in the same collection may have completely different shapes."
+      },
+      {
+        "statement": "Key order matters when MongoDB compares documents, so {\"x\" : 1, \"y\" : 2} differs from {\"y\" : 2, \"x\" : 1}.",
         "answer": true,
-        "explanation": "Ratios such as one-to-many state how many instances on each side may participate."
+        "explanation": "A MongoDB document is an ordered set of key and value pairs."
       },
       {
-        "statement": "A Weak entity is a multivalued attribute drawn as a double oval.",
+        "statement": "The mongo shell can only send database commands and cannot run general JavaScript.",
         "answer": false,
-        "explanation": "Its primary key combines a partial key with the owner entity's key."
+        "explanation": "The shell is a full JavaScript interpreter, so it can do arithmetic, define functions and use libraries."
       },
       {
-        "statement": "An ER diagram is a drawing of entities, attributes, and relationships used to design a database conceptually.",
+        "statement": "In the MongoDB 2.4 shell, a plain number such as 7 is stored by default as a 64-bit floating-point value.",
         "answer": true,
-        "explanation": "The diagram communicates the conceptual schema before it is turned into tables."
+        "explanation": "To store a true integer you use NumberInt or NumberLong."
       },
       {
-        "statement": "A SQL is hTML.",
-        "answer": false,
-        "explanation": "SQL includes statements for schema definition, queries, updates, and access control."
-      },
-      {
-        "statement": "A Relational selection is an operation that keeps only the tuples that satisfy a condition.",
+        "statement": "A MongoDB array can hold values of different data types in the same array.",
         "answer": true,
-        "explanation": "Selection filters rows and corresponds to a WHERE condition in SQL."
+        "explanation": "For example, an array may contain both a string and a number."
       },
       {
-        "statement": "A Projection is division.",
-        "answer": false,
-        "explanation": "Projection chooses columns, and in the formal algebra it also removes duplicate result tuples."
-      },
-      {
-        "statement": "An Inner join is a join that returns only tuples whose join attributes match on both sides.",
+        "statement": "A single MongoDB server instance can host several independent databases.",
         "answer": true,
-        "explanation": "Tuples that fail the match condition are left out of the result."
+        "explanation": "Each database has its own collections and permissions, and is stored in separate files."
       },
       {
-        "statement": "A Left outer join is a join that keeps unmatched tuples from both relations.",
+        "statement": "Keys that start with the $ character are recommended for ordinary application data.",
         "answer": false,
-        "explanation": "Unmatched left tuples remain visible so missing related data shows up as nulls."
+        "explanation": "The $ and . characters have special meanings and should be treated as reserved."
+      },
+      {
+        "statement": "Data placed in the local database is not replicated to other members of a replica set.",
+        "answer": true,
+        "explanation": "The local database is for data that belongs to one server only."
+      },
+      {
+        "statement": "An ObjectId value is stored as a 24-byte string.",
+        "answer": false,
+        "explanation": "It is stored as 12 bytes. The 24-character hexadecimal string is only how it is often displayed."
+      },
+      {
+        "statement": "When you press Enter on an unfinished JavaScript statement, the mongo shell lets you continue on the next line.",
+        "answer": true,
+        "explanation": "The shell detects incomplete statements, which allows multiline commands."
       }
     ],
     "3": [
       {
-        "statement": "A Full outer join is a join that keeps unmatched tuples from both relations and fills the missing side with nulls.",
+        "statement": "In the classic storage engine, the padding factor gives documents extra room if documents in the collection keep growing.",
         "answer": true,
-        "explanation": "Both left-only and right-only tuples survive, which an inner join would drop."
+        "explanation": "Padding reduces later moves, and MongoDB adjusts it according to how often documents have had to move."
       },
       {
-        "statement": "A GROUP BY is oRDER BY.",
-        "answer": false,
-        "explanation": "Each distinct combination of grouping columns produces one group for functions such as COUNT."
-      },
-      {
-        "statement": "A HAVING clause is a clause that keeps or drops groups after aggregation, using a condition on each group.",
+        "statement": "The $each modifier lets one $push or $addToSet add several values to an array.",
         "answer": true,
-        "explanation": "WHERE filters input rows, while this clause filters the groups produced by GROUP BY."
+        "explanation": "$each takes a list of values that are added one by one."
       },
       {
-        "statement": "A View is a sequence.",
-        "answer": false,
-        "explanation": "Reading a view usually runs its defining query rather than fetching separately stored rows."
-      },
-      {
-        "statement": "An Index is an auxiliary structure that locates rows matching a search key without a full table scan.",
+        "statement": "A remove operation in MongoDB cannot simply be undone by the database.",
         "answer": true,
-        "explanation": "The structure maps key values to row locations so the engine can read fewer pages."
+        "explanation": "Removed documents are permanently deleted unless you restore them from a backup."
       },
       {
-        "statement": "A B+ tree index is a bitmap used only for low-cardinality columns in a data warehouse.",
+        "statement": "$inc can be used to add a number to a field that holds a string.",
         "answer": false,
-        "explanation": "Leaf pages keep keys in order, so a range is a short walk along those leaves."
+        "explanation": "$inc works only on numeric values and fails on other types."
       },
       {
-        "statement": "A Clustered index is an index whose key order matches the physical order of the table's rows.",
+        "statement": "The $setOnInsert modifier changes its field every time an upsert matches an existing document.",
+        "answer": false,
+        "explanation": "$setOnInsert sets the field only when the upsert inserts a new document."
+      },
+      {
+        "statement": "The positional operator $ updates only the first array element that matched the query.",
         "answer": true,
-        "explanation": "Range scans on the clustering key read nearby rows together, and a table has only one such order."
+        "explanation": "For example, \"comments.$.votes\" refers to the first matching comment."
       },
       {
-        "statement": "A First normal form is second normal form.",
+        "statement": "Replacing a document with update() is safe even if the criteria match several documents with different \"_id\" values.",
         "answer": false,
-        "explanation": "A cell may not hold a list of values or a repeating group of the same fact."
+        "explanation": "Without the multi flag only one match is replaced, and it may not be the intended one; a clashing \"_id\" raises an error. Match on a unique key."
       },
       {
-        "statement": "A Second normal form is the rule that every non-key attribute depends on the whole candidate key, not on part of it.",
+        "statement": "The update modifier $set creates a field if it does not already exist.",
         "answer": true,
-        "explanation": "Partial dependencies appear when a composite key determines a column through only some of its attributes."
+        "explanation": "$set changes the value of a field, or adds the field when it is missing."
       },
       {
-        "statement": "A Third normal form is fourth normal form.",
+        "statement": "Every insert is limited to documents of at most 4 kilobytes.",
         "answer": false,
-        "explanation": "Third normal form removes transitive dependencies in which a non-key column determines another column."
+        "explanation": "The maximum document size in MongoDB 2.4 and later is 16 megabytes."
+      },
+      {
+        "statement": "The $unset modifier sets a field to null but keeps the field in the document.",
+        "answer": false,
+        "explanation": "$unset removes the field from the document."
+      },
+      {
+        "statement": "In current official drivers and shells, writes are unacknowledged by default.",
+        "answer": false,
+        "explanation": "Acknowledged writes have been the default since late 2012."
+      },
+      {
+        "statement": "In the MongoDB 2.4 shell, the save helper inserts a document if it has no \"_id\" and otherwise upserts it by \"_id\".",
+        "answer": true,
+        "explanation": "save is a shortcut that chooses between insert and upsert based on the \"_id\" key."
+      },
+      {
+        "statement": "An update that uses $set may also be used to change the \"_id\" of an existing document.",
+        "answer": false,
+        "explanation": "The \"_id\" value cannot be modified by update operators. To change it, the document must be replaced by a new one."
+      },
+      {
+        "statement": "An update to a single document is atomic, so two concurrent $inc updates on it are both applied.",
+        "answer": true,
+        "explanation": "Updates to one document happen one after another, so no increment is lost."
       }
     ],
     "4": [
       {
-        "statement": "A Boyce-Codd normal form is a normal form in which every determinant of a functional dependency is a candidate key.",
+        "statement": "A cursor returns results from the server in batches rather than all at once.",
         "answer": true,
-        "explanation": "It catches some dependencies that third normal form still allows when a determinant is not a candidate key."
+        "explanation": "Later batches are fetched with further requests as the client iterates."
       },
       {
-        "statement": "A Functional dependency is a rule that a foreign key matches a parent row.",
-        "answer": false,
-        "explanation": "X determines Y when no two tuples agree on X and disagree on Y."
-      },
-      {
-        "statement": "A Transitive dependency is a dependency in which a key determines an attribute through some intermediate non-key attribute.",
+        "statement": "A prefix regular expression such as /^joe/ can use an index on the field efficiently.",
         "answer": true,
-        "explanation": "If A determines B and B determines C, with B not a key, then C depends on A transitively."
+        "explanation": "The anchored prefix limits the range of index keys to scan."
       },
       {
-        "statement": "A Normalization is denormalization.",
-        "answer": false,
-        "explanation": "Higher normal forms split tables so a change to one fact does not have to be repeated on many rows."
-      },
-      {
-        "statement": "A Transaction is a unit of database work that is applied completely or not at all.",
+        "statement": "When values of different types are sorted, MongoDB uses a fixed order of types.",
         "answer": true,
-        "explanation": "Its changes become visible together at commit, or they disappear if the transaction aborts."
+        "explanation": "For example, numbers sort before strings."
       },
       {
-        "statement": "An Atomicity is consistency.",
-        "answer": false,
-        "explanation": "If any step fails, recovery undoes the transaction so a partial update does not remain."
-      },
-      {
-        "statement": "A Consistency is the guarantee that a committed transaction leaves the database in a valid state.",
+        "statement": "An exact match on an embedded document depends on the whole subdocument, including key order.",
         "answer": true,
-        "explanation": "Integrity constraints that hold before the transaction still hold after it commits."
+        "explanation": "Use dot notation to match individual fields."
       },
       {
-        "statement": "An Isolation is the guarantee that a commit survives a crash.",
-        "answer": false,
-        "explanation": "Isolation levels specify which anomalies, such as dirty reads, concurrent transactions may allow."
-      },
-      {
-        "statement": "A Durability is the guarantee that changes from a committed transaction survive crashes and can be recovered.",
+        "statement": "The $not operator can be applied on top of another condition such as $mod.",
         "answer": true,
-        "explanation": "After commit, the log can redo the changes even if memory contents are lost."
+        "explanation": "It negates the condition it wraps."
       },
       {
-        "statement": "A Commit is rOLLBACK.",
+        "statement": "The query {\"fruit\" : \"apple\"} cannot match a document where fruit is an array.",
         "answer": false,
-        "explanation": "Once it succeeds, the DBMS must be able to recover those changes and other transactions may see them."
+        "explanation": "It matches if any element of the array equals \"apple\"."
+      },
+      {
+        "statement": "The $or operator takes an array of conditions, any one of which may be satisfied.",
+        "answer": true,
+        "explanation": "A document matches if at least one clause is true."
+      },
+      {
+        "statement": "The $exists operator can separate a field that is missing from a field that is set to null.",
+        "answer": true,
+        "explanation": "Combining a null condition with $exists : true selects only real null values."
+      },
+      {
+        "statement": "The \"_id\" field is left out of query results unless it is asked for.",
+        "answer": false,
+        "explanation": "It is returned by default and must be excluded explicitly."
+      },
+      {
+        "statement": "Listing several keys in one query document combines the conditions with AND.",
+        "answer": true,
+        "explanation": "A document must satisfy all of the key conditions to match."
+      },
+      {
+        "statement": "A regular expression cannot be used as a query value in MongoDB.",
+        "answer": false,
+        "explanation": "Regular expressions are supported for flexible string matching."
+      },
+      {
+        "statement": "With sort and limit on one query, the limit is applied before the documents are sorted.",
+        "answer": false,
+        "explanation": "The server sorts first and then limits, whatever order the methods are called in."
+      },
+      {
+        "statement": "In a query, the key \"name.first\" refers to a top-level key that contains a dot.",
+        "answer": false,
+        "explanation": "Dot notation reaches into the embedded document name and reads its field first."
+      },
+      {
+        "statement": "In MongoDB 2.4, a document that grows while a long cursor is running can never be returned twice.",
+        "answer": false,
+        "explanation": "A moved document may be met again. Snapshot or iterating on \"_id\" helps avoid this in that era."
+      },
+      {
+        "statement": "The query {\"x\" : {\"$ne\" : 3}} matches only documents that have a field x.",
+        "answer": false,
+        "explanation": "$ne also matches documents where x is missing."
       }
     ],
     "5": [
       {
-        "statement": "A Rollback is the undoing of a transaction's uncommitted changes so they do not become permanent.",
-        "answer": true,
-        "explanation": "The log is used to restore the state from the start of the transaction or from a savepoint."
-      },
-      {
-        "statement": "A Two-phase locking is checkpointing.",
+        "statement": "A query with a covering index must still load every matching document from disk.",
         "answer": false,
-        "explanation": "A growing phase followed by a shrinking phase keeps the schedule conflict serializable."
+        "explanation": "The needed values come from the index itself."
       },
       {
-        "statement": "A Database deadlock is a cycle in which each transaction waits for a lock held by the next transaction.",
+        "statement": "$ne and $nin queries often make poor use of an index.",
         "answer": true,
-        "explanation": "None of the transactions can proceed, so the system detects the cycle and aborts one of them."
+        "explanation": "They match most values, so many index entries must be examined."
       },
       {
-        "statement": "A Dirty read is two transactions writing the same item so one update disappears.",
+        "statement": "An index on an embedded document as a whole speeds up queries on any one of its subfields.",
         "answer": false,
-        "explanation": "If the writer later rolls back, the reader has used a value that never became permanent."
+        "explanation": "It helps only matches on the whole subdocument. Index the subfield for queries on it."
       },
       {
-        "statement": "A Phantom read is a repeated query that returns a different set of rows because another transaction inserted or deleted matching rows.",
+        "statement": "The \"_id\" field is indexed automatically with a unique index in normal collections.",
         "answer": true,
-        "explanation": "The new or missing rows are phantoms; the first query did not lock the whole predicate."
+        "explanation": "This is why duplicate \"_id\" values are rejected."
       },
       {
-        "statement": "A Referential integrity is entity integrity.",
+        "statement": "In MongoDB 2.4, \"scanAndOrder\" : true in explain() means the index returned data already sorted.",
         "answer": false,
-        "explanation": "The DBMS rejects a child row that would point at a missing parent, and it controls deletes of parent rows."
+        "explanation": "It means the server had to sort the results in memory."
       },
       {
-        "statement": "A Trigger is a procedure the database runs automatically when a specified insert, update, or delete occurs.",
+        "statement": "A collection can have an unlimited number of indexes.",
+        "answer": false,
+        "explanation": "MongoDB allows at most 64 indexes per collection."
+      },
+      {
+        "statement": "A multikey index is usually smaller than an index on a single-value field of the same collection.",
+        "answer": false,
+        "explanation": "It has an entry per array element, so it tends to be larger."
+      },
+      {
+        "statement": "A compound index may contain two array fields from the same documents.",
+        "answer": false,
+        "explanation": "At most one indexed field in a compound index can be an array."
+      },
+      {
+        "statement": "For a single-key index, MongoDB can traverse it in either direction to support a sort.",
         "answer": true,
-        "explanation": "The procedure can enforce a rule or write an audit row without a separate statement from the application."
+        "explanation": "So separate ascending and descending indexes on one key are not needed."
       },
       {
-        "statement": "A Stored procedure is an index.",
-        "answer": false,
-        "explanation": "The program runs on the server, close to the data, and many applications can call it."
-      },
-      {
-        "statement": "A Query optimizer is the component that chooses an efficient execution plan for a SQL statement.",
+        "statement": "Indexes can be created on fields inside embedded documents using dot notation.",
         "answer": true,
-        "explanation": "It estimates the cost of scans, joins, and indexes, then picks a plan expected to be cheap."
+        "explanation": "For example, an index on \"loc.city\"."
       },
       {
-        "statement": "A Concurrency control is the redo of committed work after a crash.",
+        "statement": "Each index on a collection adds work to inserts, updates and removes.",
+        "answer": true,
+        "explanation": "The indexes must be kept up to date when data changes."
+      },
+      {
+        "statement": "Index key direction never matters, even in compound indexes used for multi-key sorts.",
         "answer": false,
-        "explanation": "Locks, timestamps, or multiple versions coordinate conflicting reads and writes."
+        "explanation": "For sorting on several keys, the relative directions must match the sort or its exact reverse."
+      },
+      {
+        "statement": "An equality match on a key in a compound index usually works well when placed before a range key.",
+        "answer": true,
+        "explanation": "It narrows the scan to one section of the index before the range is applied."
+      },
+      {
+        "statement": "An index build on a large collection can take noticeable time and resources.",
+        "answer": true,
+        "explanation": "That is why it is planned carefully, for example run in the background."
+      },
+      {
+        "statement": "A unique index can fail to build if the collection already contains duplicate values.",
+        "answer": true,
+        "explanation": "The duplicates must be resolved first."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a drawing of entities and diamonds used before tables exist is called Relation.",
+        "statement": "A full-text index adds almost no cost to writes.",
         "answer": false,
-        "explanation": "In the relational model, a relation is the set of tuples that share one schema."
+        "explanation": "Text indexes are expensive because each string is split into many terms."
       },
       {
-        "statement": "The student row (102, Ada, CS) is one complete record in the student table.",
+        "statement": "A capped collection must be created explicitly with a size before it is used.",
         "answer": true,
-        "explanation": "Each tuple is one instance stored in the relation."
+        "explanation": "Unlike normal collections, it is created in advance with a fixed size."
       },
       {
-        "statement": "In standard textbooks, a tuple is called Attribute.",
+        "statement": "A MongoDB collection can have only one full-text index.",
+        "answer": true,
+        "explanation": "That one index may cover several fields."
+      },
+      {
+        "statement": "A 2d index is intended for flat surfaces, not for spherical geometry.",
+        "answer": true,
+        "explanation": "Use 2dsphere for points on the Earth."
+      },
+      {
+        "statement": "Tailable cursors can be used on any normal collection.",
         "answer": false,
-        "explanation": "The schema lists attributes, and every tuple provides one value for each of them."
+        "explanation": "They work only on capped collections, which keep insertion order."
       },
       {
-        "statement": "The credits column accepts only integers from 1 to 6 and rejects other values.",
+        "statement": "The mongofiles tool can upload, list and download files stored in GridFS.",
         "answer": true,
-        "explanation": "A domain constrains storage, for example integers for credits or strings for names."
+        "explanation": "It is a command-line client for GridFS."
       },
       {
-        "statement": "In standard textbooks, a dirty read is called Relational schema.",
+        "statement": "GridFS is the best choice for files that are changed in small pieces very often.",
         "answer": false,
-        "explanation": "The schema is the design, while an instance is the data at a particular time."
+        "explanation": "It suits large files that are read in order and rarely change."
       },
       {
-        "statement": "student_id identifies each student row, and the table rejects a second row with the same id.",
-        "answer": true,
-        "explanation": "One candidate key is selected as the primary key so every row has a unique, non-null identity."
-      },
-      {
-        "statement": "In standard textbooks, a column that references another relation is called Candidate key.",
+        "statement": "A TTL index removes a document at the exact millisecond it expires.",
         "answer": false,
-        "explanation": "Removing any attribute from a candidate key would leave some tuples indistinguishable."
+        "explanation": "A background task runs periodically, about once a minute, so removal can be later."
       },
       {
-        "statement": "The pair student_id and name still identifies each student because student_id alone is already unique.",
+        "statement": "A geospatial index can be combined with other fields in a compound index.",
         "answer": true,
-        "explanation": "Every candidate key is a superkey, but a superkey may contain attributes that uniqueness does not need."
+        "explanation": "This lets a query filter by location and another attribute together."
       },
       {
-        "statement": "In standard textbooks, a check constraint on a number is called Foreign key.",
+        "statement": "In MongoDB 2.4, documents can be removed one at a time from a capped collection with remove().",
         "answer": false,
-        "explanation": "Foreign keys are how rows in one table refer to rows in another."
+        "explanation": "Single removes are not allowed. Drop the collection to clear it."
       },
       {
-        "statement": "An enrolment table uses the pair student_id and course_id because one student takes many courses.",
+        "statement": "Writes to a capped collection can be fast because data is written sequentially.",
         "answer": true,
-        "explanation": "No single attribute of the key is unique, but the combination is."
+        "explanation": "No free list is needed and space is reused in order."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, transactions is called Entity.",
-        "answer": false,
-        "explanation": "Entity sets group instances of the same kind, and those sets are later mapped to relations."
-      },
-      {
-        "statement": "An enrols association links a student to a course and stores the term of that enrolment.",
+        "statement": "The $avg operator computes the average of the input values within each group.",
         "answer": true,
-        "explanation": "Relationships record how entity instances are connected and may carry attributes of their own."
+        "explanation": "It is used inside $group, for example to get the average revenue per country."
       },
       {
-        "statement": "In standard textbooks, the number of indexes defined on one column is called Cardinality.",
-        "answer": false,
-        "explanation": "Ratios such as one-to-many state how many instances on each side may participate."
-      },
-      {
-        "statement": "A dependent's name is unique only within one employee, so the dependent depends on the employee key.",
+        "statement": "In an aggregation pipeline, a $match stage can come before or after $group, and it can appear more than once.",
         "answer": true,
-        "explanation": "Its primary key combines a partial key with the owner entity's key."
+        "explanation": "A pipeline may, for example, filter, group, and then filter the grouped results again."
       },
       {
-        "statement": "In standard textbooks, a sequence diagram is called ER diagram.",
+        "statement": "In MongoDB 2.4, the aggregation framework can change the source documents while it summarizes them.",
         "answer": false,
-        "explanation": "The diagram communicates the conceptual schema before it is turned into tables."
+        "explanation": "The pipeline reads documents and produces new results. It does not update the input documents."
       },
       {
-        "statement": "A lab uses statements in this language to create a student table and then read students in one major.",
-        "answer": true,
-        "explanation": "SQL includes statements for schema definition, queries, updates, and access control."
-      },
-      {
-        "statement": "In standard textbooks, rename is called Relational selection.",
+        "statement": "Map-reduce in MongoDB is the recommended tool for fast, real-time queries behind each web page.",
         "answer": false,
-        "explanation": "Selection filters rows and corresponds to a WHERE condition in SQL."
+        "explanation": "It tends to be slow and is better for batch processing. Use indexes or the aggregation framework for real time."
       },
       {
-        "statement": "Asking only for name and major from a student table drops the id column from the result.",
+        "statement": "Map-reduce work can be split across several servers and the partial results merged afterwards.",
         "answer": true,
-        "explanation": "Projection chooses columns, and in the formal algebra it also removes duplicate result tuples."
+        "explanation": "This makes the method easy to run in parallel, for example on shards."
       },
       {
-        "statement": "In standard textbooks, a join that keeps unmatched tuples from both sides is called Inner join.",
+        "statement": "In MongoDB 2.4, an aggregation $sort that cannot use an index must hold its data in memory, which limits how much it can sort.",
+        "answer": true,
+        "explanation": "Large in-memory sorts can exceed the memory limit, so filter or use an index first."
+      },
+      {
+        "statement": "The expression {\"copy\" : \"$name\"} in $project outputs the value of name under the new key copy.",
+        "answer": true,
+        "explanation": "A string beginning with $ refers to the value of a field."
+      },
+      {
+        "statement": "In the MongoDB 2.4 group command, documents cannot be filtered before they are grouped.",
         "answer": false,
-        "explanation": "Tuples that fail the match condition are left out of the result."
+        "explanation": "The group command accepts a condition that selects which documents are processed."
       },
       {
-        "statement": "Listing students together with enrolments still shows a student who has not enrolled in any course.",
+        "statement": "A $project stage permanently removes the excluded fields from the stored documents.",
+        "answer": false,
+        "explanation": "It only reshapes the documents flowing through the pipeline. The stored data is unchanged."
+      },
+      {
+        "statement": "A $limit stage passes on only the first given number of documents it receives.",
         "answer": true,
-        "explanation": "Unmatched left tuples remain visible so missing related data shows up as nulls."
+        "explanation": "It is often placed after $sort to get a top-N result."
+      },
+      {
+        "statement": "A $group stage can give results as soon as the first matching document arrives, on a sharded cluster or a single server.",
+        "answer": false,
+        "explanation": "$group must receive all its input before it can finish any group."
+      },
+      {
+        "statement": "In $project, string expressions such as $concat and $toUpper can build new text values from fields.",
+        "answer": true,
+        "explanation": "The framework has expressions for math, dates, strings and logic, and they can be nested."
+      },
+      {
+        "statement": "Using $skip with a very large number is cheap because the skipped documents are never processed.",
+        "answer": false,
+        "explanation": "The server must still find and pass over the skipped documents, so large skips are slow."
+      },
+      {
+        "statement": "A map function must call emit exactly once for every document it processes.",
+        "answer": false,
+        "explanation": "It may call emit zero, one or many times for a document."
+      },
+      {
+        "statement": "The count command can count only the documents that match a given query.",
+        "answer": true,
+        "explanation": "count accepts a query document, and without one counts the whole collection."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, an inner join is called Full outer join.",
+        "statement": "In a follower system, storing all followers inside the followed user's document has no limit problems for very popular users.",
         "answer": false,
-        "explanation": "Both left-only and right-only tuples survive, which an inner join would drop."
+        "explanation": "A very popular user can approach the 16 MB limit, so followers may need a separate or overflow structure."
       },
       {
-        "statement": "Counting students while grouping by major returns one count for each major.",
-        "answer": true,
-        "explanation": "Each distinct combination of grouping columns produces one group for functions such as COUNT."
-      },
-      {
-        "statement": "In standard textbooks, lIMIT is called HAVING clause.",
+        "statement": "A design that is best for fast reads is automatically best for fast writes as well.",
         "answer": false,
-        "explanation": "WHERE filters input rows, while this clause filters the groups produced by GROUP BY."
+        "explanation": "There is often a trade-off, for example between extra indexes or copies and write cost."
       },
       {
-        "statement": "Analysts query a saved name that always means students whose status is active.",
-        "answer": true,
-        "explanation": "Reading a view usually runs its defining query rather than fetching separately stored rows."
-      },
-      {
-        "statement": "In standard textbooks, a constraint that rejects a missing parent key is called Index.",
+        "statement": "MongoDB enforces that every reference stored in a document points to an existing document.",
         "answer": false,
-        "explanation": "The structure maps key values to row locations so the engine can read fewer pages."
+        "explanation": "There are no foreign key constraints. The application must keep references consistent."
       },
       {
-        "statement": "An index on order date finds every invoice dated between two days by scanning a sorted leaf range.",
+        "statement": "Documents with similar structure that are queried together are good candidates for the same collection.",
         "answer": true,
-        "explanation": "Leaf pages keep keys in order, so a range is a short walk along those leaves."
+        "explanation": "Keeping them together makes querying, indexing and aggregating simpler."
       },
       {
-        "statement": "In standard textbooks, a nonclustered index is called Clustered index.",
+        "statement": "Small pieces of data that rarely change are good candidates for embedding.",
+        "answer": true,
+        "explanation": "Duplicating them costs little, and reads become simpler."
+      },
+      {
+        "statement": "An embedded array is a safe place for a list that can grow to millions of entries.",
         "answer": false,
-        "explanation": "Range scans on the clustering key read nearby rows together, and a table has only one such order."
+        "explanation": "A document is limited to 16 MB, and large growing documents are costly. Use references instead."
       },
       {
-        "statement": "Storing each phone number in its own row, instead of a comma-separated list in one cell, meets this rule.",
+        "statement": "For good read performance, an application should use suitable indexes and try to get needed data in few documents.",
         "answer": true,
-        "explanation": "A cell may not hold a list of values or a repeating group of the same fact."
+        "explanation": "Fewer queries and index use both reduce read work."
       },
       {
-        "statement": "In standard textbooks, fourth normal form is called Second normal form.",
+        "statement": "One way to migrate a schema is to store a version number in each document and handle each version in code.",
+        "answer": true,
+        "explanation": "Old documents can then be read correctly and upgraded gradually."
+      },
+      {
+        "statement": "In general, normalizing data favors write speed, while denormalizing favors read speed.",
+        "answer": true,
+        "explanation": "One copy is cheap to update. Embedded copies can be read with fewer queries."
+      },
+      {
+        "statement": "Because MongoDB has no fixed schema, an application never needs to plan for old document formats.",
         "answer": false,
-        "explanation": "Partial dependencies appear when a composite key determines a column through only some of its attributes."
-      },
-      {
-        "statement": "If a student row stores both department id and department name, the name depends on the department id.",
-        "answer": true,
-        "explanation": "Third normal form removes transitive dependencies in which a non-key column determines another column."
+        "explanation": "Old documents keep their old shape, so the application must handle or migrate them."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a form that only removes partial dependencies on a composite key is called Boyce-Codd normal form.",
+        "statement": "Each member entry in a replica set configuration needs only a host name, with no identifier.",
         "answer": false,
-        "explanation": "It catches some dependencies that third normal form still allows when a determinant is not a candidate key."
+        "explanation": "Each member needs a unique integer \"_id\" as well as a host."
       },
       {
-        "statement": "Each student id is stored with only one major, never with two different majors.",
+        "statement": "A replica set can be read-only for a while when no majority of members is available.",
         "answer": true,
-        "explanation": "X determines Y when no two tuples agree on X and disagree on Y."
+        "explanation": "Without a majority no primary exists, so writes cannot be accepted."
       },
       {
-        "statement": "In standard textbooks, a partial dependency is called Transitive dependency.",
+        "statement": "An arbiter takes part in elections but does not keep a copy of the data.",
+        "answer": true,
+        "explanation": "It is a lightweight way to get a majority when a third data copy is not affordable."
+      },
+      {
+        "statement": "A localhost-based replica set with several mongod processes is useful for testing but not for production.",
+        "answer": true,
+        "explanation": "All members would share one machine, so its failure would stop the whole set."
+      },
+      {
+        "statement": "Adding more arbiters to a replica set makes elections faster and the data safer.",
         "answer": false,
-        "explanation": "If A determines B and B determines C, with B not a key, then C depends on A transitively."
+        "explanation": "Arbiters hold no data, and extra ones can raise the number of members needed or add ties."
       },
       {
-        "statement": "Moving a department phone out of every student row and into a department table stops repeating that phone.",
+        "statement": "Replication keeps identical copies of data on several servers and is recommended for production.",
         "answer": true,
-        "explanation": "Higher normal forms split tables so a change to one fact does not have to be repeated on many rows."
+        "explanation": "It protects the data and keeps the application available if a server fails."
       },
       {
-        "statement": "In standard textbooks, a trigger is called Transaction.",
+        "statement": "If one server's data is damaged, a fresh copy can be made from another member of the set.",
+        "answer": true,
+        "explanation": "The other members hold the same data, so the member can be resynced."
+      },
+      {
+        "statement": "The rs helper functions are separate from server commands and work without any connected server.",
         "answer": false,
-        "explanation": "Its changes become visible together at commit, or they disappear if the transaction aborts."
+        "explanation": "They are shell wrappers that send database commands to the connected member."
       },
       {
-        "statement": "If crediting the destination account fails, the debit of the source account is undone as well.",
-        "answer": true,
-        "explanation": "If any step fails, recovery undoes the transaction so a partial update does not remain."
-      },
-      {
-        "statement": "In standard textbooks, the guarantee that committed writes survive a power failure is called Consistency.",
+        "statement": "A write sent directly to a secondary is stored there and later copied to the primary.",
         "answer": false,
-        "explanation": "Integrity constraints that hold before the transaction still hold after it commits."
+        "explanation": "Secondaries reject client writes with a \"not master\" error. Data flows from the primary only."
       },
       {
-        "statement": "Two transfers on one account each behave as if one finished before the other started.",
+        "statement": "A network partition can make a primary step down even though its server is still running.",
         "answer": true,
-        "explanation": "Isolation levels specify which anomalies, such as dirty reads, concurrent transactions may allow."
+        "explanation": "A primary that can no longer see a majority becomes a secondary."
       },
       {
-        "statement": "In standard textbooks, atomicity is called Durability.",
+        "statement": "In a two-member replica set, the surviving member can always elect itself after the other fails.",
         "answer": false,
-        "explanation": "After commit, the log can redo the changes even if memory contents are lost."
+        "explanation": "One of two is not a majority, so no primary can be elected."
       },
       {
-        "statement": "Ending an order insertion successfully makes that order durable and visible to later queries.",
-        "answer": true,
-        "explanation": "Once it succeeds, the DBMS must be able to recover those changes and other transactions may see them."
+        "statement": "An existing server that already holds data cannot be turned into a member of a new replica set.",
+        "answer": false,
+        "explanation": "It can be restarted with --replSet and the set initiated on it. The other new members then copy its data."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, gRANT is called Rollback.",
-        "answer": false,
-        "explanation": "The log is used to restore the state from the start of the transaction or from a savepoint."
-      },
-      {
-        "statement": "A transfer locks both accounts, updates them, and only afterward releases those locks.",
+        "statement": "Applying the same oplog operation more than once gives the same result as applying it once.",
         "answer": true,
-        "explanation": "A growing phase followed by a shrinking phase keeps the schedule conflict serializable."
+        "explanation": "Oplog operations are designed to be replayed safely, which matters when a secondary restarts."
       },
       {
-        "statement": "In standard textbooks, a repeated query that sees a newly inserted matching row is called Database deadlock.",
-        "answer": false,
-        "explanation": "None of the transactions can proceed, so the system detects the cycle and aborts one of them."
-      },
-      {
-        "statement": "A report reads a new balance, and the transaction that wrote it then undoes that balance.",
+        "statement": "A longer oplog gives a secondary more time to be offline before it becomes stale.",
         "answer": true,
-        "explanation": "If the writer later rolls back, the reader has used a value that never became permanent."
+        "explanation": "The oplog covers a longer time span, so missed operations are still available."
       },
       {
-        "statement": "In standard textbooks, a dirty read is called Phantom read.",
-        "answer": false,
-        "explanation": "The new or missing rows are phantoms; the first query did not lock the whole predicate."
-      },
-      {
-        "statement": "Inserting an enrolment whose student id is not in the student table is rejected.",
+        "statement": "A secondary can sync from another secondary, not only from the primary.",
         "answer": true,
-        "explanation": "The DBMS rejects a child row that would point at a missing parent, and it controls deletes of parent rows."
+        "explanation": "Each member keeps its own oplog, so any up-to-date member can be a source."
       },
       {
-        "statement": "In standard textbooks, a sequence is called Trigger.",
-        "answer": false,
-        "explanation": "The procedure can enforce a rule or write an audit row without a separate statement from the application."
-      },
-      {
-        "statement": "Applications call one server routine that debits one account and credits another.",
+        "statement": "In MongoDB 2.4, an election can be blocked when a member vetoes a candidate, for example one that is behind.",
         "answer": true,
-        "explanation": "The program runs on the server, close to the data, and many applications can call it."
+        "explanation": "A veto stops the candidate from being elected in that round."
       },
       {
-        "statement": "In standard textbooks, the component that writes log records for recovery is called Query optimizer.",
-        "answer": false,
-        "explanation": "It estimates the cost of scans, joins, and indexes, then picks a plan expected to be cheap."
-      },
-      {
-        "statement": "Row locks stop two transfers from updating the same account balance at the same moment.",
+        "statement": "Operations that affect many documents are recorded in the oplog as several single-document operations.",
         "answer": true,
-        "explanation": "Locks, timestamps, or multiple versions coordinate conflicting reads and writes."
+        "explanation": "So one large remove can create many oplog entries and use up oplog space quickly."
+      },
+      {
+        "statement": "A primary remains primary even after it can no longer reach a majority of the members.",
+        "answer": false,
+        "explanation": "It steps down, because another side of the network may be able to elect a primary."
+      },
+      {
+        "statement": "Because the oplog is capped, it grows without limit as more writes arrive.",
+        "answer": false,
+        "explanation": "A capped collection has a fixed size, so old operations are overwritten by new ones."
+      },
+      {
+        "statement": "A member that needs more than half of the votes becomes primary with only one third of them.",
+        "answer": false,
+        "explanation": "A candidate must receive votes from a majority of the set."
+      },
+      {
+        "statement": "Secondaries receive new data because the primary copies its changed data files to them.",
+        "answer": false,
+        "explanation": "Secondaries fetch operations from the oplog of their sync source and apply them."
       }
     ],
     "11": [
       {
-        "statement": "When a designer stores students as rows that all use the same columns, rather than as nested lists. What is that table in the relational model, the correct result is a trigger.",
+        "statement": "Data read from a secondary is guaranteed to be as current as data on the primary.",
         "answer": false,
-        "explanation": "A relation is the table structure of tuples that share one set of attributes."
+        "explanation": "Replication is asynchronous, so a secondary may lag behind."
       },
       {
-        "statement": "When an import adds one student row containing an id, a name, and a major. What is that row called, the correct result is a schema.",
+        "statement": "While a new primary is being elected, writes continue normally on the old primary's secondaries.",
         "answer": false,
-        "explanation": "A tuple is a single row that supplies one value for every attribute of the relation."
+        "explanation": "Without a reachable primary, no writes are accepted."
       },
       {
-        "statement": "When a course table has columns named code, title, and credits. In this case the credits column called, the correct result is an attribute.",
+        "statement": "The nearest read preference can be useful when low latency matters more than freshness.",
         "answer": true,
-        "explanation": "An attribute is a column, so credits names one property of each course tuple."
+        "explanation": "It chooses a member with a short network delay, which may be a lagging secondary."
       },
       {
-        "statement": "When a column must accept only integers from 1 to 6 and must reject the text six. What limits those legal values, the correct result is its domain.",
+        "statement": "Using w with a timeout prevents an application from waiting forever for replication.",
         "answer": true,
-        "explanation": "The domain is the set of legal atomic values for that attribute."
+        "explanation": "wtimeout returns an error when the limit is reached."
       },
       {
-        "statement": "When a catalog design lists table names and columns before any student has enrolled. What is that design called, the correct result is a deadlock.",
+        "statement": "Waiting for replication periodically during a bulk load can stop the secondaries from falling far behind.",
+        "answer": true,
+        "explanation": "It slows the writer to the speed at which the secondaries can keep up."
+      },
+      {
+        "statement": "Rolled-back writes are automatically applied again to the new primary by MongoDB.",
         "answer": false,
-        "explanation": "The schema describes structure and constraints, whether or not any rows have been inserted yet."
+        "explanation": "They are saved to files for an administrator, because they may conflict with newer writes."
       },
       {
-        "statement": "When every student row needs one unique, non-null identifier that other tables will reference. Which key should be designated, the correct result is a view.",
+        "statement": "If a primary fails, the driver looks for the new primary and sends requests to it after the election.",
+        "answer": true,
+        "explanation": "Failover handling is built into replica set aware drivers."
+      },
+      {
+        "statement": "An application can keep connecting even if the seed list names only some members of the set.",
+        "answer": true,
+        "explanation": "The driver discovers the other members from any seed it can reach."
+      },
+      {
+        "statement": "A custom replication guarantee can be defined only by giving a fixed number of members.",
         "answer": false,
-        "explanation": "The primary key is the unique, non-null identifier chosen for the table."
-      },
-      {
-        "statement": "When both national_id and email uniquely identify a person, and neither set has a spare column. In this case each of those sets, the correct result is a candidate key.",
-        "answer": true,
-        "explanation": "Each set is minimal and unique, so each one is a candidate key."
-      },
-      {
-        "statement": "When student_id plus major still identifies each student, but major is unnecessary for uniqueness. What kind of key is that larger set, the correct result is a superkey.",
-        "answer": true,
-        "explanation": "The set is unique, but it is not minimal, so it is a superkey rather than a candidate key."
-      },
-      {
-        "statement": "When an enrolment row must point at a student row that already exists. Which key column expresses that link, the correct result is a savepoint.",
-        "answer": false,
-        "explanation": "A foreign key requires the enrolment's student id to match an existing student key."
-      },
-      {
-        "statement": "When in an enrolment table, neither student_id nor course_id is unique alone, but the pair is unique. In this case that key, the correct result is a composite key.",
-        "answer": true,
-        "explanation": "The key needs both columns together, so it is composite."
+        "explanation": "Tags and getLastErrorModes allow rules such as one member in each data center."
       }
     ],
     "12": [
       {
-        "statement": "When a university model must remember students, courses, and departments as the things of interest. What are those things called, the correct result is domains.",
-        "answer": false,
-        "explanation": "Students, courses, and departments are the entity sets in the conceptual model."
-      },
-      {
-        "statement": "When the design must record which students take which courses, not only the students and the courses. What should connect those sets, the correct result is a latch.",
-        "answer": false,
-        "explanation": "A relationship associates student instances with the course instances they take."
-      },
-      {
-        "statement": "When each department has many students, and each student belongs to exactly one department. The cardinality describes the department-to-student relationship, the correct result is one-to-many.",
+        "statement": "A higher priority member that is up to date will tend to become primary.",
         "answer": true,
-        "explanation": "One department relates to many students, so the department-to-student cardinality is one-to-many."
+        "explanation": "Elections favor higher priority among members that have current data."
       },
       {
-        "statement": "When a dependent cannot be identified by name alone and also needs the employee's id. What kind of entity is the dependent, the correct result is a weak entity.",
-        "answer": true,
-        "explanation": "The dependent has no identity of its own and borrows the owner employee's key."
-      },
-      {
-        "statement": "When before creating tables, a team sketches rectangles for students and a diamond for enrolment. What kind of diagram is that, the correct result is a use-case diagram.",
+        "statement": "An arbiter can later be changed into a data-holding member with one reconfiguration.",
         "answer": false,
-        "explanation": "Rectangles for entities and diamonds for relationships are the notation of an ER diagram."
+        "explanation": "It must be removed and then added again as a normal member."
       },
       {
-        "statement": "When an application must create tables and query rows in PostgreSQL using the standard relational language. Which language is that, the correct result is hTML.",
+        "statement": "In MongoDB 2.4, an existing master-slave deployment can be converted to a replica set.",
+        "answer": true,
+        "explanation": "The master becomes the first member of the set and the former slaves are then added."
+      },
+      {
+        "statement": "A secondary normally chooses a sync source that it can reach quickly and that is ahead of it.",
+        "answer": true,
+        "explanation": "Sync source choice is based on ping time and how current the other member is."
+      },
+      {
+        "statement": "A delayed secondary is the best member to promote to primary after a failure.",
         "answer": false,
-        "explanation": "SQL is the language relational systems use both to define tables and to query them."
+        "explanation": "Its data is old on purpose, so it should have priority 0."
       },
       {
-        "statement": "When a query must return only courses whose credits are greater than 3. The relational-algebra operation filters those rows, the correct result is selection.",
+        "statement": "A replica set may have at most seven voting members.",
         "answer": true,
-        "explanation": "Selection keeps tuples that meet a predicate and drops the rest."
+        "explanation": "Larger sets must give the extra members zero votes."
       },
       {
-        "statement": "When a query should return name and major, not every column of the student table. The relational operation drops the other columns, the correct result is projection.",
+        "statement": "rs.syncFrom() can be used to change which member a secondary replicates from.",
         "answer": true,
-        "explanation": "Projection retains the named attributes and discards the columns that were not requested."
+        "explanation": "It lets an administrator adjust the replication chain."
       },
       {
-        "statement": "When a report must list enrolments only when the course id exists in the course table. Which join keeps only those matches, the correct result is a left outer join.",
+        "statement": "A member running in standalone mode can be written to directly, even if it was a secondary.",
+        "answer": true,
+        "explanation": "It no longer acts as part of the set, so it accepts writes. This is used for maintenance."
+      },
+      {
+        "statement": "In classic MongoDB, changing the size of the oplog takes a maintenance procedure, not a simple live setting.",
+        "answer": true,
+        "explanation": "The member is restarted as standalone and the oplog is recreated with the new size."
+      },
+      {
+        "statement": "A member with priority 0 cannot vote in any election.",
         "answer": false,
-        "explanation": "An inner join drops enrolments that have no matching course row."
+        "explanation": "Priority controls whether it can be primary. Voting is controlled by the votes setting."
       },
       {
-        "statement": "When a student list must include students who have no enrolment, with nulls in the course columns. The join does that, the correct result is a left outer join.",
-        "answer": true,
-        "explanation": "A left outer join preserves every student and fills missing enrolment columns with null."
+        "statement": "Replication lag means the difference in data size between the primary and a secondary.",
+        "answer": false,
+        "explanation": "It is the time difference between the latest operation on the primary and the latest applied on the secondary."
+      },
+      {
+        "statement": "A sync loop, where two members sync only from each other, is a helpful way to share load.",
+        "answer": false,
+        "explanation": "Neither would get new data, so automatic source selection prevents loops."
+      },
+      {
+        "statement": "A forced reconfiguration lets you apply a configuration document that is not valid.",
+        "answer": false,
+        "explanation": "It only allows a non-primary to accept a reconfig. The configuration must still be valid."
       }
     ],
     "13": [
       {
-        "statement": "When one result must show departments with no employees and employees with no department. Which join does that, the correct result is a semi-join.",
-        "answer": false,
-        "explanation": "A full outer join retains unmatched rows from both the department side and the employee side."
-      },
-      {
-        "statement": "When a registrar needs the number of students in each major, with one result row per major. Which clause forms those groups, the correct result is oRDER BY.",
-        "answer": false,
-        "explanation": "GROUP BY major builds one group per major so COUNT can be computed for each group."
-      },
-      {
-        "statement": "When after counting students per major, the query must drop groups whose count is 30 or less. The clause filters the groups, the correct result is hAVING.",
+        "statement": "In a cluster, clients should connect to mongos rather than directly to the individual shards.",
         "answer": true,
-        "explanation": "HAVING applies the count condition after groups exist, which is later than WHERE."
+        "explanation": "Only the router knows how data is spread over the shards."
       },
       {
-        "statement": "When analysts often need only active students, and the administrator wants them to query a saved name instead of repeating the filter. In this case be created, the correct result is a view.",
+        "statement": "A shard can be a replica set, so that each part of the data also has copies.",
         "answer": true,
-        "explanation": "A view stores the active-student query under a name that can be selected like a table."
+        "explanation": "Sharding divides data and replication protects each division."
       },
       {
-        "statement": "When finding a user by email currently reads every row and is too slow. What should be added on the email column, the correct result is a view.",
+        "statement": "MongoDB automatically moves chunks between shards to keep them balanced.",
+        "answer": true,
+        "explanation": "This is called autosharding with balancing. It also makes adding capacity easier."
+      },
+      {
+        "statement": "Sharding lets a system handle more data and load by adding more, less powerful machines.",
+        "answer": true,
+        "explanation": "Each machine holds only part of the data, which is scaling out."
+      },
+      {
+        "statement": "A sharded cluster is simpler to operate than a single server, so beginners should start with it.",
         "answer": false,
-        "explanation": "An index on email can point at the matching row without scanning the whole table."
+        "explanation": "Sharding is the most complex setup. It is wise to understand standalone servers and replica sets first."
       },
       {
-        "statement": "When queries often ask for invoices whose dates fall between two days, and the index should stay balanced. Which index structure fits, the correct result is an unordered heap.",
+        "statement": "After enabling sharding on a database, every collection in it is split automatically.",
         "answer": false,
-        "explanation": "A B+ tree keeps keys ordered in its leaves, so a date range is a contiguous leaf scan."
+        "explanation": "Each collection to be split must be sharded separately, with its own shard key."
       },
       {
-        "statement": "When range scans on student_id should read nearby rows in key order, and the table can be stored in only one order. What kind of index matches that storage, the correct result is a clustered index.",
-        "answer": true,
-        "explanation": "A clustered index is the one order in which the rows themselves are stored."
-      },
-      {
-        "statement": "When one student cell contains two phone numbers separated by a comma. The normal form requires that cell to hold a single atomic value, the correct result is first normal form.",
-        "answer": true,
-        "explanation": "A comma-separated list is not an atomic value, so the table is not in first normal form."
-      },
-      {
-        "statement": "When a table keyed by student_id and course_id stores student_name, which depends only on student_id. Which normal form removes that partial dependency, the correct result is third normal form.",
+        "statement": "A query that does not include the shard key is rejected by mongos.",
         "answer": false,
-        "explanation": "student_name depends on part of the composite key, which is a partial dependency forbidden by second normal form."
-      },
-      {
-        "statement": "When student stores dept_id and dept_name, and the name is determined by dept_id rather than by the student id. The normal form removes that pattern, the correct result is third normal form.",
-        "answer": true,
-        "explanation": "dept_name depends on the non-key dept_id, a transitive dependency removed to reach third normal form."
+        "explanation": "It is accepted, but mongos must send it to all relevant shards and merge the results."
       }
     ],
     "14": [
       {
-        "statement": "When in a timetable, room determines course and room is not a candidate key. Which normal form does that determinant violate, the correct result is first normal form.",
-        "answer": false,
-        "explanation": "Boyce-Codd normal form requires every determinant, including room, to be a candidate key."
-      },
-      {
-        "statement": "When each student id always appears with the same major. Which constraint describes that, the correct result is a join dependency.",
-        "answer": false,
-        "explanation": "student_id determines major because one id never pairs with two majors."
-      },
-      {
-        "statement": "When student id determines department id, and department id determines the department phone. What kind of dependency reaches that phone, the correct result is a transitive dependency.",
+        "statement": "In the MongoDB 2.4 design, mongos processes that restart very often might delay chunk splits.",
         "answer": true,
-        "explanation": "The phone depends on the student id only by way of the department id, so the dependency is transitive."
+        "explanation": "Each mongos counts its own writes, and the count is lost on restart."
       },
       {
-        "statement": "When a department phone is copied onto every student row, so one phone change needs many updates. What process moves that fact into its own table, the correct result is normalization.",
+        "statement": "Two chunks of the same sharded collection cannot have overlapping shard key ranges.",
         "answer": true,
-        "explanation": "Normalization decomposes the table so the phone is stored once, with the department."
+        "explanation": "Each key value must belong to exactly one chunk, or routing would be ambiguous."
       },
       {
-        "statement": "When a transfer must debit one account and credit another so both changes persist together or neither does. What should enclose those statements, the correct result is an index.",
+        "statement": "Production shards should be single standalone servers, since replica sets cannot be shards.",
         "answer": false,
-        "explanation": "A transaction groups the debit and the credit into one success or one failure."
+        "explanation": "Replica set shards are recommended, so that each shard has copies of its data."
       },
       {
-        "statement": "When a transfer debits an account and crashes before the credit. After recovery the debit is gone too. Which ACID property produced that outcome, the correct result is consistency.",
+        "statement": "Config servers need the largest and fastest machines in the cluster because they hold all the data.",
         "answer": false,
-        "explanation": "Atomicity rolls the whole transfer back when it cannot complete every step."
+        "explanation": "They hold only metadata, so their resource needs are small."
       },
       {
-        "statement": "When after a transfer commits, the sum of all account balances is the same as before. The ACID property is that outcome, the correct result is consistency.",
+        "statement": "It is hard to shard a system that is already overloaded without affecting the application.",
         "answer": true,
-        "explanation": "Consistency means the committed transfer preserves the database's integrity rules."
+        "explanation": "Migration adds load, so capacity planning should lead to sharding before that point."
       },
       {
-        "statement": "When two clerks update the same account, and neither should see the other's uncommitted balance. The ACID property requires that, the correct result is isolation.",
-        "answer": true,
-        "explanation": "Isolation hides uncommitted work so concurrent clerks do not read each other's intermediate balances."
-      },
-      {
-        "statement": "When a booking commits, then the server loses power, and after restart the booking is still stored. Which ACID property explains that, the correct result is consistency.",
+        "statement": "A mongos process stores the permanent copy of the documents it routes.",
         "answer": false,
-        "explanation": "Durability requires a committed booking to remain available after a crash."
+        "explanation": "mongos holds no application data. It reads metadata from config servers and data from shards."
       },
       {
-        "statement": "When checkout has inserted the order and payment rows and now wants those changes to become permanent. The command ends the transaction successfully, the correct result is cOMMIT.",
+        "statement": "Losing all config server data is very serious, because the cluster no longer knows where data is.",
         "answer": true,
-        "explanation": "COMMIT makes the inserted rows durable and ends the transaction successfully."
+        "explanation": "Without the metadata, the mapping of chunks to shards must be reconstructed by hand."
+      },
+      {
+        "statement": "When a shard is added, the existing data is instantly spread evenly over all shards.",
+        "answer": false,
+        "explanation": "The balancer migrates chunks gradually, which can take a long time."
+      },
+      {
+        "statement": "Several mongos processes can serve the same sharded cluster.",
+        "answer": true,
+        "explanation": "Routers are stateless apart from cached metadata, so more can be run near the application."
+      },
+      {
+        "statement": "Sharding should be set up as early as possible, even for a very small application.",
+        "answer": false,
+        "explanation": "Early sharding adds complexity and forces design decisions that are hard to change."
       }
     ],
     "15": [
       {
-        "statement": "When a clerk notices a mistaken debit before finishing the transaction and wants the prior committed state back. Which command does that, the correct result is tRUNCATE.",
+        "statement": "Adding a tag range moves all matching chunks at the very moment the command returns.",
         "answer": false,
-        "explanation": "ROLLBACK undoes the uncommitted debit and returns the database to the last commit."
+        "explanation": "The balancer moves them later, so the process is not immediate."
       },
       {
-        "statement": "When the engine requires each transaction to finish acquiring locks before it unlocks anything. Which concurrency protocol is that, the correct result is checkpointing.",
+        "statement": "The shard key index becomes especially important as a sharded collection grows.",
+        "answer": true,
+        "explanation": "Routing and splitting both rely on the key, and it is used by many queries."
+      },
+      {
+        "statement": "Chunks outside every tag range can still be moved normally by the balancer.",
+        "answer": true,
+        "explanation": "Tag rules restrict only the ranges they cover."
+      },
+      {
+        "statement": "A shard key must be a single field and cannot combine two fields.",
         "answer": false,
-        "explanation": "Two-phase locking separates a growing phase of lock acquisition from a shrinking phase of releases."
+        "explanation": "Compound shard keys are allowed and often useful."
       },
       {
-        "statement": "When t1 waits for a row lock held by T2, and T2 waits for a row lock held by T1. In this case that wait cycle, the correct result is a deadlock.",
+        "statement": "In MongoDB 2.4, changing the shard key of a large collection already spread across shards is very difficult.",
         "answer": true,
-        "explanation": "Each transaction waits for the other, forming a lock-wait cycle called a deadlock."
+        "explanation": "In classic MongoDB the key cannot simply be changed, so the data would need to be reloaded."
       },
       {
-        "statement": "When a report reads a balance written by another transaction that later aborts. The anomaly occurred, the correct result is a dirty read.",
-        "answer": true,
-        "explanation": "The report consumed an uncommitted balance that the writer subsequently rolled back."
-      },
-      {
-        "statement": "When a transaction rereads seats whose status is open and finds a new row committed by someone else. Which anomaly is that, the correct result is a nonrepeatable read.",
+        "statement": "A low-cardinality shard key lets MongoDB create as many chunks as the data requires.",
         "answer": false,
-        "explanation": "The new open-seat row is a phantom that was not in the first result set."
+        "explanation": "Documents with the same key value cannot be split apart, so chunks can grow too large."
       },
       {
-        "statement": "When an enrolment insert uses a student id that does not exist, and the DBMS rejects the insert. Which rule caused the rejection, the correct result is entity integrity.",
+        "statement": "A timestamp shard key tends to send all new inserts to a single shard.",
+        "answer": true,
+        "explanation": "Timestamps only increase, so new values always fall in the last chunk."
+      },
+      {
+        "statement": "Documents placed in the same chunk are always on different shards.",
         "answer": false,
-        "explanation": "The foreign key has no matching student, so referential integrity forbids the insert."
+        "explanation": "A chunk lives on one shard, so its documents are together."
       },
       {
-        "statement": "When every account update must write an audit row even when the application issues only the update. What database object does that, the correct result is a trigger.",
-        "answer": true,
-        "explanation": "A trigger on the update event runs the audit insert automatically."
-      },
-      {
-        "statement": "When several applications must run the same multi-statement transfer on the database server. In this case hold that program, the correct result is a stored procedure.",
-        "answer": true,
-        "explanation": "A stored procedure keeps the transfer program in the database so every application can call it."
-      },
-      {
-        "statement": "When a SELECT could scan the whole table or use an index, and the engine picks the cheaper plan. Which component chooses, the correct result is the lock manager.",
+        "statement": "A completely random shard key is ideal for every workload.",
         "answer": false,
-        "explanation": "The optimizer compares estimated costs and selects the plan used to run the statement."
+        "explanation": "It spreads writes but loses locality, and it can require much of the index to be in memory."
       },
       {
-        "statement": "When many tellers update accounts at the same time, and the DBMS must keep those updates from corrupting balances. In this case that coordination called, the correct result is concurrency control.",
+        "statement": "With GridFS, a shard key on files_id can keep the parts of one file close together.",
         "answer": true,
-        "explanation": "Concurrency control coordinates the tellers' transactions so conflicting updates stay correct."
+        "explanation": "All GridFS chunks of a file share the same files_id."
+      }
+    ],
+    "16": [
+      {
+        "statement": "config.collections tracks the sharded collections and their shard keys.",
+        "answer": true,
+        "explanation": "Unsharded collections are not listed there."
+      },
+      {
+        "statement": "Raising the maximum chunk size is the only way to move an oversized chunk.",
+        "answer": false,
+        "explanation": "You can often split the chunk instead."
+      },
+      {
+        "statement": "Balancing uses network and disk capacity and can affect application performance.",
+        "answer": true,
+        "explanation": "This is why a balancing window can be set for quiet hours."
+      },
+      {
+        "statement": "Every collection in a sharded cluster must be sharded.",
+        "answer": false,
+        "explanation": "Unsharded collections are allowed and stay on the database's primary shard."
+      },
+      {
+        "statement": "removeShard completes instantly, whatever the amount of data on the shard.",
+        "answer": false,
+        "explanation": "All chunks must be migrated first, which can take a long time."
+      },
+      {
+        "statement": "Connection statistics can help show which clients and members are connected to a server in a cluster.",
+        "answer": true,
+        "explanation": "Commands such as connPoolStats report connections between cluster members."
+      },
+      {
+        "statement": "A primary shard and a replica set primary mean the same thing.",
+        "answer": false,
+        "explanation": "A primary shard is a database's home shard. A primary is the writable member of a replica set."
+      },
+      {
+        "statement": "If many chunks exist, sh.status() may show only chunk counts for each shard.",
+        "answer": true,
+        "explanation": "A full list of ranges would be too long, so it summarizes."
+      },
+      {
+        "statement": "The balancer can be restricted to run only during chosen hours.",
+        "answer": true,
+        "explanation": "An active window keeps migrations away from busy periods."
+      },
+      {
+        "statement": "Editing the config database by hand is a normal and risk-free way to administer a cluster.",
+        "answer": false,
+        "explanation": "Manual edits can corrupt the metadata. Use commands, and back up config before any change."
+      },
+      {
+        "statement": "A new shard is added to a running cluster with the addShard command.",
+        "answer": true,
+        "explanation": "The balancer then starts moving chunks to it."
+      },
+      {
+        "statement": "During a migration, changes made to documents while they are copied are applied on the receiving shard.",
+        "answer": true,
+        "explanation": "The destination replays these operations before the move is committed."
+      },
+      {
+        "statement": "sh.splitAt moves a chunk to another shard.",
+        "answer": false,
+        "explanation": "It only divides a chunk at a given shard key value. moveChunk moves it."
+      },
+      {
+        "statement": "Turning off the balancer immediately aborts any chunk migration already in progress.",
+        "answer": false,
+        "explanation": "It stops new rounds. A running migration finishes, so check before continuing."
+      }
+    ],
+    "17": [
+      {
+        "statement": "A long-running query found with currentOp may point to a missing index.",
+        "answer": true,
+        "explanation": "Without a useful index the server scans many documents, which takes time."
+      },
+      {
+        "statement": "An index is usable and counted in nindexes as soon as its build starts.",
+        "answer": false,
+        "explanation": "It is counted and used only after the build has finished."
+      },
+      {
+        "statement": "Killing operations is safe for every kind of internal operation, including replication threads.",
+        "answer": false,
+        "explanation": "Stopping internal work such as replication or migrations can cause problems. Kill with care."
+      },
+      {
+        "statement": "The profiling level is saved permanently and survives a server restart by default.",
+        "answer": false,
+        "explanation": "It is not persistent. A restart returns to the startup setting."
+      },
+      {
+        "statement": "Turning the profiler on has no effect on the performance of mongod.",
+        "answer": false,
+        "explanation": "Profiling adds work, so it slows the server and is usually used only for a while."
+      },
+      {
+        "statement": "db.stats() can take a scale argument to report sizes in larger units.",
+        "answer": true,
+        "explanation": "For example, a scale of 1024 gives sizes in kilobytes."
+      },
+      {
+        "statement": "Unacknowledged writes waiting in a buffer may still be applied after you kill the client job that sent them.",
+        "answer": true,
+        "explanation": "The server has already received them, so they keep arriving as phantom writes. Acknowledged writes limit this."
+      },
+      {
+        "statement": "The client field in currentOp output can help find which machine sent an unexpected operation.",
+        "answer": true,
+        "explanation": "It shows the address of the connection that issued the operation."
+      }
+    ],
+    "18": [
+      {
+        "statement": "Compaction is a light task that is best run on a primary while it serves clients.",
+        "answer": false,
+        "explanation": "It is resource-intensive and blocks work, so avoid running it on a serving member."
+      },
+      {
+        "statement": "An existing collection can be renamed only by copying its documents one by one.",
+        "answer": false,
+        "explanation": "The renameCollection command renames it directly within the database."
+      },
+      {
+        "statement": "Loading a whole large collection to preheat can be useless if it is bigger than available RAM.",
+        "answer": true,
+        "explanation": "Later pages push earlier ones out, so it is better to load only the data likely to be used."
+      },
+      {
+        "statement": "Running MongoDB in a trusted network, reachable only by trusted machines, is an important security measure.",
+        "answer": true,
+        "explanation": "Authentication helps, but limiting network access is a basic defense."
+      },
+      {
+        "statement": "After compaction in MongoDB 2.4, documents are packed closely unless a padding factor is given.",
+        "answer": true,
+        "explanation": "compact behaves as if the padding factor were 1 by default."
+      },
+      {
+        "statement": "In MongoDB 2.4, a user can be given read-only access to a database.",
+        "answer": true,
+        "explanation": "Read-only users can query but not write."
+      },
+      {
+        "statement": "In MongoDB 2.4, a foreground index build lets other writes to the same database proceed normally.",
+        "answer": false,
+        "explanation": "It blocks them until the build is done. A background build yields to other work."
+      },
+      {
+        "statement": "In MongoDB, turning on authentication encrypts all traffic between clients and the server.",
+        "answer": false,
+        "explanation": "Authentication checks who is connecting. Encrypting traffic needs SSL/TLS."
+      },
+      {
+        "statement": "Compaction always gives the freed disk space back to the operating system.",
+        "answer": false,
+        "explanation": "In that era compact defragments inside the files but does not shrink them. A repair can."
+      },
+      {
+        "statement": "Restarting only the mongod process does not necessarily remove its data from the operating system's memory cache.",
+        "answer": true,
+        "explanation": "RAM is managed by the OS, which evicts pages only when the space is needed."
+      }
+    ],
+    "19": [
+      {
+        "statement": "After a clean shutdown, the classic journal files are no longer needed.",
+        "answer": true,
+        "explanation": "All data has been flushed, so nothing needs replaying."
+      },
+      {
+        "statement": "MongoDB 2.4 offered multi-document transactions, so durability meant the same as in relational databases.",
+        "answer": false,
+        "explanation": "It had no multi-document transactions, which arrived in later versions, so durability refers to individual writes."
+      },
+      {
+        "statement": "Using journaled acknowledgement on every write costs nothing in throughput.",
+        "answer": false,
+        "explanation": "Each write waits for a journal commit, which limits the write rate of a sequential client."
+      },
+      {
+        "statement": "Durability depends partly on the settings chosen on the server and by the application.",
+        "answer": true,
+        "explanation": "Journaling options and write concern decide how strong the guarantee is."
+      },
+      {
+        "statement": "In the classic storage engine, data files are flushed to disk about every 60 seconds by default, while the journal is written far more often.",
+        "answer": true,
+        "explanation": "The journal therefore only needs to cover the writes since the last flush."
+      },
+      {
+        "statement": "A repair guarantees that every document from a corrupted database is recovered.",
+        "answer": false,
+        "explanation": "Repair keeps only what it can read, so corrupt documents may be lost."
+      },
+      {
+        "statement": "In MongoDB 2.4, repair writes its output to new files, so it needs extra free disk space.",
+        "answer": true,
+        "explanation": "A --repairpath on another drive can be used when space is short."
+      }
+    ],
+    "20": [
+      {
+        "statement": "Options for mongod can be placed in a configuration file instead of being typed on the command line.",
+        "answer": true,
+        "explanation": "A file given with -f or --config keeps the startup settings in one place."
+      },
+      {
+        "statement": "Two mongod processes on one machine can safely share the same data directory.",
+        "answer": false,
+        "explanation": "A lock file stops this. Each process needs a separate directory and port."
+      },
+      {
+        "statement": "Running mongod with --quiet is recommended in production so that no detail is lost.",
+        "answer": false,
+        "explanation": "--quiet suppresses messages that may be needed for debugging."
+      },
+      {
+        "statement": "MongoDB startup warnings can safely be ignored forever without ever being read.",
+        "answer": false,
+        "explanation": "Read them, and check again after installs, upgrades or crashes, since they may report real problems."
+      },
+      {
+        "statement": "When the shutdown command is run on a primary, it waits for a secondary to catch up before stopping.",
+        "answer": true,
+        "explanation": "This reduces the chance of rollback. It may fail if no secondary can catch up."
+      },
+      {
+        "statement": "Starting a mongod on a port that is already in use fails with an error.",
+        "answer": true,
+        "explanation": "Each process on a machine needs a free port."
+      },
+      {
+        "statement": "The --directoryperdb option can let different databases be placed on different disks.",
+        "answer": true,
+        "explanation": "Each database gets its own directory, which can be mounted separately."
+      }
+    ],
+    "21": [
+      {
+        "statement": "Replication lag and oplog length are both important values to watch.",
+        "answer": true,
+        "explanation": "Lag shows how far behind secondaries are, and oplog length shows how long they may be away."
+      },
+      {
+        "statement": "A page fault rate should be judged against what the disk can handle and what is normal for the system.",
+        "answer": true,
+        "explanation": "Some faults are normal. The concern is a level that the disk cannot sustain."
+      },
+      {
+        "statement": "A sudden increase in CPU use after a new application release can reveal inefficient queries.",
+        "answer": true,
+        "explanation": "Comparing graphs before and after a release helps find the cause."
+      },
+      {
+        "statement": "A working set much larger than RAM has no effect on query speed.",
+        "answer": false,
+        "explanation": "Data must then be paged from disk often, which is slow."
+      },
+      {
+        "statement": "Monitoring should be in place before deployment so that problems can be seen early.",
+        "answer": true,
+        "explanation": "History and alerts help detect and diagnose issues."
+      },
+      {
+        "statement": "Monitoring free disk space is unnecessary, because MongoDB never runs out of space.",
+        "answer": false,
+        "explanation": "A full disk can stop writes, so plan and move data before it fills."
+      },
+      {
+        "statement": "CPU use is the resource that a MongoDB server typically exhausts before any other.",
+        "answer": false,
+        "explanation": "Memory is typically used up first."
+      },
+      {
+        "statement": "A large virtual memory figure for a classic mongod proves that all that memory is physically in RAM.",
+        "answer": false,
+        "explanation": "Virtual memory includes mapped files that may still be on disk. Resident memory shows RAM use."
+      },
+      {
+        "statement": "MongoDB performs much better when frequently used data fits in RAM.",
+        "answer": true,
+        "explanation": "Memory access is far faster than disk access."
+      },
+      {
+        "statement": "Zero IO wait is required at all times, because a healthy database never reads from disk.",
+        "answer": false,
+        "explanation": "Some IO wait is normal. The worry is when it keeps rising or stays near the maximum."
+      }
+    ],
+    "22": [
+      {
+        "statement": "A backup is only reliable if you have practiced restoring from it.",
+        "answer": true,
+        "explanation": "Testing the restore shows that the backup is usable and that staff know the steps."
+      },
+      {
+        "statement": "A dump of a database must be restored under the same database name.",
+        "answer": false,
+        "explanation": "mongorestore can restore into a different database or collection."
+      },
+      {
+        "statement": "Copying a subset of the files in the data directory is enough for a usable file backup.",
+        "answer": false,
+        "explanation": "Every file and folder must be copied, or the backup may be unusable."
+      },
+      {
+        "statement": "db.fsyncLock() blocks writes only to the database that the shell is currently using.",
+        "answer": false,
+        "explanation": "It stops writes to all databases on that server."
+      },
+      {
+        "statement": "An old backup of one shard always contains every chunk the shard holds today.",
+        "answer": false,
+        "explanation": "Chunks may have migrated to it since the backup was made."
+      },
+      {
+        "statement": "It is wise to use matching versions of mongodump and mongorestore.",
+        "answer": true,
+        "explanation": "Their behavior has changed between versions."
+      },
+      {
+        "statement": "Compared with copying data files, mongodump is usually slower to back up and to restore.",
+        "answer": true,
+        "explanation": "It reads documents through the server and restore must rebuild indexes."
+      }
+    ],
+    "23": [
+      {
+        "statement": "RAID 0 protects data if one of its disks fails.",
+        "answer": false,
+        "explanation": "RAID 0 has no redundancy, so a failed disk loses data."
+      },
+      {
+        "statement": "NUMA means that every processor reaches all memory at exactly the same speed.",
+        "answer": false,
+        "explanation": "In NUMA, each processor has local memory that is faster for it than remote memory."
+      },
+      {
+        "statement": "Linux memory overcommit settings can affect how a MongoDB server behaves under memory pressure.",
+        "answer": true,
+        "explanation": "Overcommitting promises memory that may not exist, which can cause trouble later."
+      },
+      {
+        "statement": "If the working set is larger than RAM, adding RAM or scaling out can help performance.",
+        "answer": true,
+        "explanation": "Both let more of the frequently used data stay in memory."
+      },
+      {
+        "statement": "Virtualized environments can make memory and disk performance harder to predict.",
+        "answer": true,
+        "explanation": "Shared resources and network storage add variation."
+      },
+      {
+        "statement": "On Linux, ext4 or XFS is generally preferred over the older ext3 filesystem for MongoDB data files.",
+        "answer": true,
+        "explanation": "ext3 is slow at allocating large data files, which can stall the server."
+      },
+      {
+        "statement": "SSDs are generally preferred to spinning disks for database storage when the budget allows.",
+        "answer": true,
+        "explanation": "Their access times are much lower."
+      },
+      {
+        "statement": "A burst of client threads can exhaust server threads or descriptors and cause connections to be refused.",
+        "answer": true,
+        "explanation": "Plan system limits and connection pool sizes for peak load."
+      },
+      {
+        "statement": "Keeping system clocks synchronized across cluster machines is good practice.",
+        "answer": true,
+        "explanation": "Time differences can confuse lag measurements and cluster operations, so NTP is used."
+      },
+      {
+        "statement": "RAID 1 doubles the usable capacity compared with a single disk of the same size.",
+        "answer": false,
+        "explanation": "Mirroring two disks gives the capacity of one."
+      },
+      {
+        "statement": "Data access from disk typically takes a few nanoseconds.",
+        "answer": false,
+        "explanation": "A spinning disk access takes milliseconds."
+      },
+      {
+        "statement": "Swapping is a fast and helpful way for a database to gain more memory during normal work.",
+        "answer": false,
+        "explanation": "Swapping uses disk and is very slow, although a little swap space can prevent a process being killed."
+      },
+      {
+        "statement": "A very low readahead is best for every workload, including large documents.",
+        "answer": false,
+        "explanation": "If too low, one large document may need several disk reads."
+      }
+    ],
+    "24": [
+      {
+        "statement": "The data directory must be writable by the user that runs mongod.",
+        "answer": true,
+        "explanation": "Without write permission the server cannot create its files."
+      },
+      {
+        "statement": "Development releases were the recommended choice for production systems.",
+        "answer": false,
+        "explanation": "Stable releases should be used in production."
+      },
+      {
+        "statement": "On many platforms MongoDB can be installed by unpacking an archive and running the binary.",
+        "answer": true,
+        "explanation": "Binaries are distributed for the main operating systems."
+      },
+      {
+        "statement": "Some Linux distributions can install MongoDB through a package manager.",
+        "answer": true,
+        "explanation": "Official packages have been offered for Red Hat, Debian and Ubuntu systems."
+      },
+      {
+        "statement": "A path given to --dbpath that contains spaces can be typed on the command line without quotes.",
+        "answer": false,
+        "explanation": "The path should be quoted, or the shell splits it into several arguments."
+      }
+    ],
+    "25": [
+      {
+        "statement": "BSON is always smaller than the same data written as JSON.",
+        "answer": false,
+        "explanation": "BSON can be slightly larger in some cases, because it stores extras such as lengths."
+      },
+      {
+        "statement": "The classic memory-mapped engine keeps growing one data file without any size limit.",
+        "answer": false,
+        "explanation": "It creates numbered files that double in size up to 2 GB each."
+      },
+      {
+        "statement": "In BSON, the end of a string value is found only by a terminator, with no stored length.",
+        "answer": false,
+        "explanation": "Strings carry a length prefix, which makes skipping through a document fast."
+      },
+      {
+        "statement": "Drivers talk to MongoDB using a wire protocol over TCP/IP.",
+        "answer": true,
+        "explanation": "It is a lightweight protocol that carries BSON documents."
+      },
+      {
+        "statement": "Drivers encode documents to BSON before sending them to the server.",
+        "answer": true,
+        "explanation": "Replies also come back as BSON and are decoded into native objects."
       }
     ]
   }

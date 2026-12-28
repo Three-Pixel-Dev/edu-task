@@ -3,7 +3,7 @@ import type { QuizAnswer, QuizResult } from '@/types';
 import { bool, dataOf, num, str, toIso } from './converters';
 import { AppError, toAppError, withTimeout } from './errors';
 import { COLLECTIONS, getFirebase } from './firebase';
-import { quizTypeOf } from './quizzes';
+import { quizTypeOf, unitField, unitFrom } from './quizzes';
 
 /** Pre-generates a result id when a quiz starts, so submission is idempotent. */
 export const newResultId = () => doc(collection(getFirebase().db, COLLECTIONS.quizResults)).id;
@@ -29,6 +29,7 @@ function toResult(id: string, data: Record<string, unknown>): QuizResult {
     subjectId: str(data.subjectId),
     subjectName: str(data.subjectName, 'Subject'),
     subjectCode: str(data.subjectCode),
+    unit: unitFrom(data.unit),
     level: num(data.level, 1),
     totalQuestions: num(data.totalQuestions),
     correctAnswers: num(data.correctAnswers),
@@ -61,9 +62,9 @@ export async function saveQuizResult(uid: string, result: NewQuizResult, session
       const existing = await withTimeout(getDocFromServer(resultRef), 'read');
       if (existing.exists()) return;
     }
-    const { id: _id, ...fields } = result;
+    const { id: _id, unit, ...fields } = result;
     const batch = writeBatch(db);
-    batch.set(resultRef, { ...fields, userId: uid, completedAt: serverTimestamp() });
+    batch.set(resultRef, { ...fields, ...unitField(unit), userId: uid, completedAt: serverTimestamp() });
     batch.delete(doc(db, COLLECTIONS.users, uid, COLLECTIONS.quizSessions, sessionId));
     await withTimeout(
       batch.commit(),

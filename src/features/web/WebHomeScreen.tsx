@@ -13,6 +13,7 @@ import {
 } from '@/components';
 import { HIDE_TRUE_FALSE, QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName } from '@/data/chapters';
 import {
   useActiveSession,
   useProfile,
@@ -69,7 +70,7 @@ export function WebHomeScreen() {
             <View style={styles.continueTop}>
               <AppText variant="overline" color="onPrimaryMuted">{`Continue · ${QUIZ_TYPES[active.quizType].label}`}</AppText>
               <View style={styles.levelPill}>
-                <AppText variant="captionStrong" color="onPrimary">{`Level ${active.level}`}</AppText>
+                <AppText variant="captionStrong" color="onPrimary">{unitName(active.unit, active.level)}</AppText>
               </View>
             </View>
             <View style={styles.continueInfo}>
@@ -82,10 +83,10 @@ export function WebHomeScreen() {
             <View style={styles.continueBottom}>
               <View style={styles.progressBlock}>
                 <View style={styles.progressLabels}>
-                  <AppText variant="label" color="onPrimaryMuted">{`Question ${active.currentIndex + 1} / 10`}</AppText>
-                  <AppText variant="label" color="onPrimaryMuted">{`${Math.round(((active.currentIndex + 1) / 10) * 100)}%`}</AppText>
+                  <AppText variant="label" color="onPrimaryMuted">{`Question ${active.currentIndex + 1} / ${active.questionIds.length}`}</AppText>
+                  <AppText variant="label" color="onPrimaryMuted">{`${Math.round(((active.currentIndex + 1) / active.questionIds.length) * 100)}%`}</AppText>
                 </View>
-                <ProgressBar value={(active.currentIndex + 1) / 10} height={8} color={colors.onPrimary} trackColor={colors.onPrimaryTrack} />
+                <ProgressBar value={(active.currentIndex + 1) / active.questionIds.length} height={8} color={colors.onPrimary} trackColor={colors.onPrimaryTrack} />
               </View>
               <Button
                 title="Continue"
@@ -99,7 +100,7 @@ export function WebHomeScreen() {
         ) : (
           <Card tone="brand" style={styles.continueCard}>
             <AppText variant="overline" color="onPrimaryMuted">Start learning</AppText>
-            <AppText style={styles.continueTitle} color="onPrimary">Pick a subject and practise with 10 questions.</AppText>
+            <AppText style={styles.continueTitle} color="onPrimary">Pick a subject and practise chapter by chapter.</AppText>
             <Button title="Browse subjects" variant="inverse" rightIcon="arrow-right" fullWidth={false} onPress={() => router.push(routes.quizFields())} />
           </Card>
         )}
@@ -141,7 +142,7 @@ export function WebHomeScreen() {
                   <AppText variant="bodyStrong" numberOfLines={1}>{subject.subjectName}</AppText>
                   <View style={styles.subjectMeta}>
                     <CodeChip code={subject.subjectCode} />
-                    <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[subject.quizType].label} · Level ${subject.level} of 15`}</AppText>
+                    <AppText variant="caption" color="textSecondary">{`${QUIZ_TYPES[subject.quizType].label} · ${subject.status}`}</AppText>
                   </View>
                 </View>
                 <View style={styles.subjectProgress}><ProgressBar value={subject.progress} height={6} /></View>

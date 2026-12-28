@@ -21,6 +21,7 @@ import {
 } from '@/components';
 import { QUIZ_TYPES } from '@/constants/app';
 import { routes } from '@/constants/routes';
+import { unitName } from '@/data/chapters';
 import { useQuizSession, useQuizType, type PrimaryAction } from '@/hooks';
 import { spacing } from '@/theme';
 import { pluralise } from '@/utils/format';
@@ -116,9 +117,9 @@ export function QuestionsScreen() {
         <ScreenHeader back backIcon="x" backLabel="Close" />
         <EmptyState
           icon="inbox"
-          title="Not enough questions are available for this level yet."
-          message={`${screen.subject.name} · Level ${level} has ${pluralise(screen.available, 'question')}. A set needs ${screen.required}, so it can’t start yet. Try another level, or ask your lecturer to add more questions.`}
-          actionLabel="Choose another level"
+          title={`Not enough questions are available for this ${quiz.unit} yet.`}
+          message={`${screen.subject.name} · ${unitName(quiz.unit, level)} has ${pluralise(screen.available, 'question')}. A set needs ${screen.required}, so it can’t start yet. Try another ${quiz.unit}, or ask your lecturer to add more questions.`}
+          actionLabel={`Choose another ${quiz.unit}`}
           actionIcon="arrow-left"
           onAction={leave}
         />
@@ -173,7 +174,7 @@ export function QuestionsScreen() {
           <AppText variant="bodyStrong" numberOfLines={1}>
             {subject.name}
           </AppText>
-          <AppText variant="code" color="textSecondary">{`${QUIZ_TYPES[type].label} · ${subject.code} · Level ${level}`}</AppText>
+          <AppText variant="code" color="textSecondary">{`${QUIZ_TYPES[type].label} · ${subject.code} · ${unitName(quiz.unit, level)}`}</AppText>
         </View>
         <QuizTimer seconds={quiz.remaining} />
       </View>

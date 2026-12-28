@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { QUIZ } from '@/constants/app';
+import { unitOf } from '@/data/chapters';
 import { messageOf } from '@/services/errors';
 import { notifyQuizCompleted } from '@/services/notificationTriggers';
 import { newResultId, saveQuizResult } from '@/services/quizResults';
@@ -7,7 +7,7 @@ import { getQuestionsByIds, saveQuizSession, sessionIdFor, startQuiz } from '@/s
 import { getSubject } from '@/services/subjects';
 import type { Question, QuizSession, QuizType, Subject } from '@/types';
 import { nowIso } from '@/utils/format';
-import { gradeAnswers, summarise } from '@/utils/quiz';
+import { durationFor, gradeAnswers, summarise } from '@/utils/quiz';
 import { useUid } from './useAuth';
 import { useCountdown } from './useCountdown';
 import { useEffectEvent } from './useEffectEvent';
@@ -31,13 +31,14 @@ interface Loaded {
 
 /**
  * All quiz-taking logic for the question screen:
- * load (or resume) → select 10 unique questions → answer/check/next →
+ * load (or resume) → select the chapter's questions → answer/check/next →
  * autosave progress → grade → save the result once → hand back the result id.
  * The screen only renders what this hook returns.
  */
 export function useQuizSession(subjectId: string, level: number, restart: boolean, quizType: QuizType = 'multipleChoice') {
   const uid = useUid();
   const { sessions, status: historyStatus } = useQuizHistory();
+  const unit = unitOf(subjectId);
   const sessionId = sessionIdFor(subjectId, level, quizType);
 
   const [screen, setScreen] = useState<QuizScreenState>({ kind: 'loading' });
@@ -76,7 +77,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
         setScreen({ kind: 'notEnough', subject, available: start.available, required: start.required });
         return;
       }
-      setLoaded({ subject, questions: start.questions, resultId: newResultId(), startedAt: nowIso(), initialRemaining: QUIZ.durationSeconds });
+      setLoaded({ subject, questions: start.questions, resultId: newResultId(), startedAt: nowIso(), initialRemaining: durationFor(start.questions.length) });
       setAnswers({});
       setChecked([]);
       setIndex(0);
@@ -108,7 +109,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
   const isCorrect = Boolean(question && isChecked && selection === question.correctAnswer);
 
   const running = screen.kind === 'ready' && !resultId;
-  const remaining = useCountdown(loaded?.initialRemaining ?? QUIZ.durationSeconds, running);
+  const remaining = useCountdown(loaded?.initialRemaining ?? durationFor(total), running);
   const remainingRef = useRef(remaining);
   useEffect(() => {
     remainingRef.current = remaining;
@@ -125,6 +126,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
       subjectId,
       subjectName: loaded.subject.name,
       subjectCode: loaded.subject.code,
+      unit,
       level,
       questionIds: loaded.questions.map((q) => q.id),
       answers,
@@ -134,7 +136,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
       resultId: loaded.resultId,
       startedAt: loaded.startedAt,
     });
-  }, [loaded, answers, checked, index, uid, sessionId, subjectId, level, resultId, saveTick, quizType]);
+  }, [loaded, answers, checked, index, uid, sessionId, subjectId, unit, level, resultId, saveTick, quizType]);
 
   const submit = useCallback(async () => {
     if (!loaded || submitLock.current || resultId) return;
@@ -152,9 +154,10 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
           subjectId,
           subjectName: loaded.subject.name,
           subjectCode: loaded.subject.code,
+          unit,
           level,
           ...summary,
-          durationSeconds: Math.max(0, QUIZ.durationSeconds - remainingRef.current),
+          durationSeconds: Math.max(0, durationFor(loaded.questions.length) - remainingRef.current),
           answers: graded,
         },
         sessionId,
@@ -166,6 +169,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
         subjectId,
         subjectName: loaded.subject.name,
         subjectCode: loaded.subject.code,
+        unit,
         level,
         quizType,
         percentage: summary.percentage,
@@ -177,7 +181,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
       submitAttempts.current += 1;
       setSubmitting(false);
     }
-  }, [loaded, resultId, answers, uid, subjectId, level, sessionId, quizType]);
+  }, [loaded, resultId, answers, uid, subjectId, unit, level, sessionId, quizType]);
 
   // Time's up → submit automatically (unanswered questions count as incorrect).
   const onTimeUp = useEffectEvent(() => {
@@ -209,6 +213,7 @@ export function useQuizSession(subjectId: string, level: number, restart: boolea
 
   return {
     quizType,
+    unit,
     screen,
     retryLoad,
     subject: loaded?.subject,

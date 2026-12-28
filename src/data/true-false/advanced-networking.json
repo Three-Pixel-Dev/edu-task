@@ -1,784 +1,851 @@
 {
   "subjectId": "advanced-networking",
-  "levels": {
+  "chapters": {
     "1": [
       {
-        "statement": "An OSPF is a link-state interior routing protocol that floods topology data and runs Dijkstra's algorithm inside each area.",
-        "answer": true,
-        "explanation": "OSPF routers build a link-state database and compute shortest paths; it is carried directly in IP."
-      },
-      {
-        "statement": "An OSPF Area is a VLAN that separates broadcast domains on a switch.",
+        "statement": "When estimating subnet size, only user PCs need addresses; router interfaces, printers and servers do not.",
         "answer": false,
-        "explanation": "Flooding and the link-state database stay inside the area, and area 0 is the backbone that connects other areas."
+        "explanation": "Every IP interface needs an address, so routers, printers, servers and managed switches must be counted too."
       },
       {
-        "statement": "A Link-State Advertisement is a record flooded by OSPF that describes a router's links so neighbors can build the area database.",
-        "answer": true,
-        "explanation": "Link-state advertisements are the pieces of topology that, once flooded, form the link-state database."
-      },
-      {
-        "statement": "A SPF Algorithm is bellman-Ford.",
+        "statement": "A switched virtual interface for a VLAN is a separate physical connector on the front of the switch.",
         "answer": false,
-        "explanation": "From the same area database, Dijkstra's algorithm produces each router's shortest-path tree."
+        "explanation": "It is a logical interface, created with interface vlan, that serves all ports of that VLAN."
       },
       {
-        "statement": "A Designated Router is the OSPF router elected on a multiaccess network to originate the network advertisement and reduce adjacencies.",
-        "answer": true,
-        "explanation": "On a broadcast network the designated router becomes adjacent with the others so they need not all become adjacent with each other."
-      },
-      {
-        "statement": "An OSPF Cost is both paths, alternating each packet.",
+        "statement": "Hosts in the same VLAN but on two different switches need a router to communicate if the switches are joined by a trunk.",
         "answer": false,
-        "explanation": "OSPF sums interface costs along a path and prefers the smallest sum, and cost usually falls as bandwidth rises."
+        "explanation": "The trunk carries the VLAN at Layer 2, so hosts in the same VLAN and subnet communicate without routing."
       },
       {
-        "statement": "A BGP is a path-vector exterior routing protocol that exchanges reachability between autonomous systems over TCP.",
+        "statement": "A /30 subnet provides two usable host addresses, which suits a point-to-point link.",
         "answer": true,
-        "explanation": "BGP carries routes between autonomous systems and uses the path of systems to prevent routing loops."
+        "explanation": "It has four addresses; the network and broadcast addresses are reserved, leaving two."
       },
       {
-        "statement": "An Autonomous System is a VLAN on one switch.",
-        "answer": false,
-        "explanation": "Exterior routing treats the whole set as one administrative domain identified by its AS number."
-      },
-      {
-        "statement": "An eBGP is a BGP session between routers in different autonomous systems.",
+        "statement": "Splitting a large flat network into several VLANs reduces the number of hosts that receive each broadcast.",
         "answer": true,
-        "explanation": "External BGP is how separate autonomous systems exchange routes with each other."
+        "explanation": "A broadcast stays inside its VLAN, so each one reaches fewer hosts."
       },
       {
-        "statement": "An iBGP is advertise it to every iBGP peer.",
+        "statement": "In 192.168.1.64/26, the address 192.168.1.127 can be assigned to a host.",
         "answer": false,
-        "explanation": "Internal BGP distributes externally learned routes inside the autonomous system, and iBGP routes are not re-advertised to other iBGP peers."
+        "explanation": "This subnet covers .64 to .127, so .127 is its broadcast address."
+      },
+      {
+        "statement": "By default, the ports of a Cisco switch belong to VLAN 1.",
+        "answer": true,
+        "explanation": "VLAN 1 is the default VLAN until ports are assigned elsewhere."
+      },
+      {
+        "statement": "A VLAN makes a collision domain larger, because it joins several switch ports into one shared cable.",
+        "answer": false,
+        "explanation": "A VLAN is a logical broadcast domain. Each full-duplex switch port is still separate and has no collisions."
+      },
+      {
+        "statement": "The distribution layer connects access switches to the core and is a common place to apply routing and policy.",
+        "answer": true,
+        "explanation": "It aggregates the access layer, so filtering and routing between VLANs are often done there."
+      },
+      {
+        "statement": "A router forwards a Layer 2 broadcast from one network segment to all of its other segments.",
+        "answer": false,
+        "explanation": "Routers do not forward Layer 2 broadcasts, so each router interface bounds a broadcast domain."
+      },
+      {
+        "statement": "A consistent IP addressing plan that leaves room for growth should be made before devices are configured.",
+        "answer": true,
+        "explanation": "Planning subnet sizes early avoids running out of addresses and having to renumber later."
+      },
+      {
+        "statement": "A host sends a packet to its default gateway when the destination address is outside its own subnet.",
+        "answer": true,
+        "explanation": "Local destinations are reached directly; remote ones are handed to the gateway router."
+      },
+      {
+        "statement": "Unshielded twisted-pair cable is immune to electromagnetic interference, so it is safe next to heavy motors.",
+        "answer": false,
+        "explanation": "UTP can pick up electrical noise. Fiber is the medium that is immune to electromagnetic interference."
+      },
+      {
+        "statement": "A multilayer switch can forward frames within a VLAN and also route packets between VLANs.",
+        "answer": true,
+        "explanation": "It combines Layer 2 switching with Layer 3 routing, usually in hardware."
+      },
+      {
+        "statement": "On an 802.1Q trunk, frames of the native VLAN are sent without a tag by default.",
+        "answer": true,
+        "explanation": "Untagged frames belong to the native VLAN, so both ends of a trunk should agree on it."
       }
     ],
     "2": [
       {
-        "statement": "An AS Path is the BGP attribute listing the autonomous systems a route has crossed, used for loop detection and path comparison.",
-        "answer": true,
-        "explanation": "A router rejects a route whose AS path already contains its own AS number, which stops BGP loops."
-      },
-      {
-        "statement": "A VLAN is a longer patch cable.",
+        "statement": "When two routes match a packet, a router always prefers the one with the shorter prefix.",
         "answer": false,
-        "explanation": "Ports in the same VLAN share a broadcast domain even when other VLANs use the same switch."
+        "explanation": "The longest prefix match wins, so the more specific route is used."
       },
       {
-        "statement": "An Access Port is a switch port that carries a single VLAN and typically sends and receives untagged frames.",
-        "answer": true,
-        "explanation": "An end host usually has no VLAN tag, so its switch port is an access port in one VLAN."
-      },
-      {
-        "statement": "A Trunk Port is a hub port that repeats every bit.",
+        "statement": "The command passive-interface under RIP shuts the interface down.",
         "answer": false,
-        "explanation": "A trunk keeps VLAN identity across the link by tagging frames so the next switch can separate the VLANs."
+        "explanation": "The interface keeps forwarding traffic; it only stops sending RIP updates there."
       },
       {
-        "statement": "An IEEE 802.1Q is the standard that adds a 4-byte tag, including a 12-bit VLAN id, to tagged Ethernet frames on a trunk.",
-        "answer": true,
-        "explanation": "The 802.1Q tag carries the VLAN identifier so a trunk can multiplex many VLANs on one Ethernet link."
-      },
-      {
-        "statement": "An Inter-VLAN Routing is a hub on one access port.",
+        "statement": "Link state protocols send their complete routing table to neighbors every 30 seconds.",
         "answer": false,
-        "explanation": "Separate VLANs do not forward to each other at layer 2, so a layer-3 device must route between them."
+        "explanation": "They flood link state information when changes occur, with infrequent refreshes. The 30-second full update belongs to RIP."
       },
       {
-        "statement": "A STP is a layer-2 protocol that blocks redundant switch ports so a looped Ethernet LAN has one active path.",
-        "answer": true,
-        "explanation": "Spanning Tree builds a loop-free tree and places redundant ports in a blocking state."
-      },
-      {
-        "statement": "A Root Bridge is the switch that boots last.",
+        "statement": "RIPv2 sends its updates to the broadcast address 255.255.255.255.",
         "answer": false,
-        "explanation": "The bridge identifier is the priority plus the MAC address, and the lowest identifier becomes the root."
+        "explanation": "RIPv2 uses the multicast address 224.0.0.9. RIPv1 used broadcast."
       },
       {
-        "statement": "A BPDU is a spanning-tree message that advertises bridge identifiers and path costs so switches can build the tree.",
+        "statement": "In the Cisco routing table, a route marked with the letter S was configured as a static route.",
         "answer": true,
-        "explanation": "Switches compare bridge protocol data units to elect the root and to choose root and designated ports."
+        "explanation": "S means static, C means connected and R means RIP."
       },
       {
-        "statement": "A RSTP is a distance-vector routing protocol.",
+        "statement": "RIP can reach a network that is 20 router hops away if the links are fast enough.",
         "answer": false,
-        "explanation": "RSTP replaces the long listening and learning wait with a handshake so alternate ports can forward quickly."
+        "explanation": "The hop limit is 15 regardless of link speed."
+      },
+      {
+        "statement": "A connected route appears in the routing table only while its interface is up and has an address.",
+        "answer": true,
+        "explanation": "If the interface goes down, the connected network is removed from the table."
+      },
+      {
+        "statement": "TFTP requires a username and password before it will transfer a file.",
+        "answer": false,
+        "explanation": "TFTP has no authentication, so it should be used only on trusted networks."
+      },
+      {
+        "statement": "Split horizon stops a router from advertising a route back out of the interface it was learned on.",
+        "answer": true,
+        "explanation": "This reduces routing loops between neighbors."
+      },
+      {
+        "statement": "Static routing uses no bandwidth for routing updates between routers.",
+        "answer": true,
+        "explanation": "Nothing is advertised, which is one reason static routes suit small or stub networks."
+      },
+      {
+        "statement": "A distance vector network generally converges more slowly than a link state network.",
+        "answer": true,
+        "explanation": "Information moves neighbor by neighbor and depends on timers, so changes spread slowly."
+      },
+      {
+        "statement": "By default, RIP sends periodic updates every 30 seconds.",
+        "answer": true,
+        "explanation": "The whole routing table is sent to neighbors at this interval."
+      },
+      {
+        "statement": "A configuration file backed up with TFTP can be copied back to a router to restore its settings.",
+        "answer": true,
+        "explanation": "The command copy tftp running-config merges the saved file into the active configuration."
+      },
+      {
+        "statement": "A static route changes automatically when a link several routers away fails, without any other feature.",
+        "answer": false,
+        "explanation": "Static routes do not learn from the network. An administrator or a tracking feature must change them."
+      },
+      {
+        "statement": "A static route can name an exit interface instead of a next-hop IP address.",
+        "answer": true,
+        "explanation": "IOS accepts either form. The interface form is common on point-to-point links."
       }
     ],
     "3": [
       {
-        "statement": "A QoS is mechanisms that treat some packets preferentially to meet targets for delay, jitter, loss, or bandwidth.",
+        "statement": "An OSPF Hello packet lists the router IDs of neighbors that the sender has heard on that link.",
         "answer": true,
-        "explanation": "Quality of service classifies traffic and then queues, schedules, or drops it so important flows are protected."
+        "explanation": "When a router sees its own ID in that list, it knows communication works in both directions."
       },
       {
-        "statement": "A DiffServ is intServ.",
+        "statement": "Route redistribution happens automatically whenever one router runs two routing protocols.",
         "answer": false,
-        "explanation": "Differentiated Services uses the DSCP in the IP header so each hop can apply a behavior to a traffic class."
+        "explanation": "Routes pass between protocols only when the redistribute command or an equivalent policy is configured."
       },
       {
-        "statement": "A Traffic Shaping is delaying excess packets in a buffer so the output rate stays within a configured profile.",
+        "statement": "On Ethernet links, the default OSPF dead interval is 40 seconds.",
         "answer": true,
-        "explanation": "Shaping meters the output and queues bursts so traffic leaves at the contracted rate instead of being dropped."
+        "explanation": "It is four times the default 10-second hello interval."
       },
       {
-        "statement": "A Traffic Policing is priority queuing.",
-        "answer": false,
-        "explanation": "Policing enforces a rate by acting on excess packets immediately rather than delaying them in a shaping queue."
-      },
-      {
-        "statement": "A NAT is translating IP addresses in packet headers so hosts can communicate with a different address.",
+        "statement": "Redistributing in both directions at two or more routers can create routing loops if routes are not filtered.",
         "answer": true,
-        "explanation": "NAT rewrites addresses, commonly letting private hosts use a public address when they cross the network edge."
+        "explanation": "A route can be fed back into its original protocol with a misleading metric."
       },
       {
-        "statement": "A PAT is a pool that gives each inside host its own public address.",
-        "answer": false,
-        "explanation": "Port address translation, also called NAT overload, distinguishes flows by source port when they share one public address."
-      },
-      {
-        "statement": "A Static NAT is a permanent one-to-one mapping between one private address and one public address.",
+        "statement": "When EIGRP has no feasible successor for a lost route, it sends queries to its neighbors.",
         "answer": true,
-        "explanation": "The mapping does not change, so outside hosts can always reach the inside host at the same public address."
+        "explanation": "The route goes into the active state while the router looks for another path."
       },
       {
-        "statement": "A SDN is distributed OSPF only.",
-        "answer": false,
-        "explanation": "Software-defined networking separates decision-making from packet forwarding and places the decisions in a controller."
-      },
-      {
-        "statement": "A Control Plane is the part of a network that decides how traffic should be forwarded.",
+        "statement": "OSPF is an open standard, so routers from different vendors can run it together.",
         "answer": true,
-        "explanation": "Routing protocols, the controller, and route calculations live in the control plane and produce forwarding rules."
+        "explanation": "It is published by the IETF and is widely implemented."
       },
       {
-        "statement": "A Data Plane is the application.",
+        "statement": "In a multi-area OSPF network, other areas connect to the backbone, area 0.",
+        "answer": true,
+        "explanation": "Area 0 carries traffic between areas, directly or through virtual links."
+      },
+      {
+        "statement": "EIGRP neighbors on the same link must be configured with the same autonomous system number.",
+        "answer": true,
+        "explanation": "A different AS number means they belong to different EIGRP processes and do not form a neighbor relationship."
+      },
+      {
+        "statement": "IS-IS has two routing levels: Level 1 inside an area and Level 2 between areas.",
+        "answer": true,
+        "explanation": "A router can be Level 1, Level 2 or both."
+      },
+      {
+        "statement": "The OSPF process number must be the same on all routers in an area.",
         "answer": false,
-        "explanation": "The data plane, or forwarding plane, matches headers and moves packets without recomputing the routing policy."
+        "explanation": "The process number is only local to the router. Neighbors may use different numbers."
+      },
+      {
+        "statement": "EIGRP is a pure link state protocol that floods a map of the whole network to every router.",
+        "answer": false,
+        "explanation": "EIGRP is an advanced distance vector protocol that uses the DUAL algorithm."
+      },
+      {
+        "statement": "Raising the bandwidth value configured on an interface raises its OSPF cost.",
+        "answer": false,
+        "explanation": "Cost is inversely related to bandwidth, so a higher bandwidth value gives a lower or equal cost."
+      },
+      {
+        "statement": "IS-IS messages are carried inside IP packets, using their own IP protocol number.",
+        "answer": false,
+        "explanation": "IS-IS runs directly over the data link layer. OSPF is the one carried in IP, as protocol 89."
+      },
+      {
+        "statement": "On an Ethernet network, every OSPF router forms a full adjacency with every other router.",
+        "answer": false,
+        "explanation": "A DR and BDR are elected; other routers become fully adjacent only with those two."
+      },
+      {
+        "statement": "OSPF can install several equal-cost routes to one destination and share traffic over them.",
+        "answer": true,
+        "explanation": "Cisco IOS does this by default, up to the maximum-paths limit."
       }
     ],
     "4": [
       {
-        "statement": "An OpenFlow is a southbound protocol with which an SDN controller installs match-action entries in a switch flow table.",
-        "answer": true,
-        "explanation": "OpenFlow carries flow modifications from the controller to the switch, each with match fields and actions."
-      },
-      {
-        "statement": "A MPLS is a layer-2 loop-prevention protocol.",
+        "statement": "Each set command in Junos changes the running behaviour of the router immediately.",
         "answer": false,
-        "explanation": "Multiprotocol Label Switching inserts a label and core routers swap that label to forward the packet."
+        "explanation": "It changes only the candidate configuration until commit is run."
       },
       {
-        "statement": "A Label Switched Path is the path that labeled packets follow through a sequence of MPLS routers from ingress to egress.",
+        "statement": "The edit command moves to a lower level of the Junos configuration hierarchy, giving shorter set commands.",
         "answer": true,
-        "explanation": "The label switched path is the route defined by successive labels from the ingress router to the egress router."
+        "explanation": "For example, after edit protocols ospf, set commands are relative to that level."
       },
       {
-        "statement": "A MPLS Label is a MAC address.",
-        "answer": false,
-        "explanation": "The shim header carries a 20-bit label; a core router looks up that label and swaps it for the next hop."
-      },
-      {
-        "statement": "An IPv6 is the Internet Protocol version that uses 128-bit addresses and a simplified header, and has no broadcast.",
+        "statement": "By default, a Junos RIP router needs an export policy before it advertises RIP routes to neighbors.",
         "answer": true,
-        "explanation": "IPv6 expands the address to 128 bits, simplifies the header, and uses multicast instead of broadcast."
+        "explanation": "Junos imports RIP routes by default but does not export them without a policy."
       },
       {
-        "statement": "A SLAAC is manual configuration.",
+        "statement": "A Junos interface address must be written with a dotted-decimal subnet mask.",
         "answer": false,
-        "explanation": "Stateless Address Autoconfiguration needs a router advertisement for the prefix and does not lease the address from DHCP."
+        "explanation": "Junos uses prefix notation, such as 10.1.1.1/24."
       },
       {
-        "statement": "A Link-Local Address is an IPv6 address in fe80::/10 used only on the local link and configured on every interface.",
+        "statement": "The Junos command show configuration, run in operational mode, displays the active configuration.",
         "answer": true,
-        "explanation": "Link-local addresses are required for neighbor discovery and are never forwarded by a router off the link."
+        "explanation": "It shows what has been committed, not uncommitted candidate edits."
       },
       {
-        "statement": "A Global Unicast Address is a multicast address beginning with ff.",
+        "statement": "A Juniper router and a Cisco router cannot exchange OSPF routes, since their command syntax differs.",
         "answer": false,
-        "explanation": "Global unicast addresses are assigned from 2000::/3 so they can be routed on the public Internet."
+        "explanation": "OSPF is a standard protocol. Only the configuration language differs."
       },
       {
-        "statement": "A Neighbor Discovery is the IPv6 function, carried in ICMPv6, that resolves link-layer addresses and discovers routers on the link.",
+        "statement": "In Junos operational mode, you can view routes with the command show route.",
         "answer": true,
-        "explanation": "Neighbor Solicitation and Advertisement replace ARP, and Router Advertisements support address configuration."
+        "explanation": "It displays the routing table with the protocol and preference of each route."
       },
       {
-        "statement": "An ACL is a routing table.",
+        "statement": "If commit confirmed is not followed by a confirmation in time, Junos rolls the change back.",
+        "answer": true,
+        "explanation": "This protects against locking yourself out of a remote router."
+      },
+      {
+        "statement": "In Junos, the loopback interface is named lo0.",
+        "answer": true,
+        "explanation": "lo0 is often used for the router ID and the IS-IS ISO address."
+      },
+      {
+        "statement": "Junos can refuse to commit a configuration that contains errors, leaving the active one unchanged.",
+        "answer": true,
+        "explanation": "A commit check is made first; if it fails, nothing is activated."
+      },
+      {
+        "statement": "Junos keeps earlier committed configurations that can be restored with rollback.",
+        "answer": true,
+        "explanation": "rollback 1 loads the previous one; a commit then activates it."
+      },
+      {
+        "statement": "The default time limit of commit confirmed is 60 seconds.",
         "answer": false,
-        "explanation": "Access control lists are checked in order, and the first matching rule decides whether the packet is permitted or denied."
+        "explanation": "The default is 10 minutes, and a different value can be given."
+      },
+      {
+        "statement": "The run command lets an operational mode command be executed from configuration mode.",
+        "answer": true,
+        "explanation": "For example, run show interfaces terse works at the # prompt."
+      },
+      {
+        "statement": "A lower Junos route preference value makes a route less preferred.",
+        "answer": false,
+        "explanation": "As with Cisco administrative distance, the lowest value is preferred."
+      },
+      {
+        "statement": "Junos requires the same network-and-wildcard-mask statements as Cisco to start OSPF.",
+        "answer": false,
+        "explanation": "Junos enables OSPF directly on named interfaces."
       }
     ],
     "5": [
       {
-        "statement": "A Standard ACL is an access list that filters only on the source IP address.",
+        "statement": "A DNS server can forward a query it cannot answer, or follow referrals from the root downwards.",
         "answer": true,
-        "explanation": "Because a standard list cannot name the destination, it is usually placed close to the destination so it does not block other wanted paths."
+        "explanation": "This is how names outside its own zones are resolved."
       },
       {
-        "statement": "An Extended ACL is a subnet mask.",
-        "answer": false,
-        "explanation": "Extended entries can name a precise flow, such as TCP to one host and port, so they are often placed near the source."
-      },
-      {
-        "statement": "A Wildcard Mask is a mask in which a 0 bit means the corresponding address bit must match and a 1 bit is ignored.",
+        "statement": "Resolvers cache DNS answers for a time set by the record's TTL.",
         "answer": true,
-        "explanation": "Access lists and some routing commands use wildcards, which are the bit-wise inverse of the usual subnet mask."
+        "explanation": "Caching lowers traffic and delay, but changes take time to be seen everywhere."
       },
       {
-        "statement": "A VLSM is giving every subnet the same /24 regardless of how many hosts it has.",
+        "statement": "DNS works only over TCP.",
         "answer": false,
-        "explanation": "Variable-length subnet masks borrow different numbers of bits so a point-to-point link need not waste a large subnet."
+        "explanation": "Most queries use UDP port 53; TCP is used for large responses and zone transfers."
       },
       {
-        "statement": "A Route Summarization is advertising one aggregate prefix in place of several more specific prefixes that share a common bit pattern.",
+        "statement": "NAT increases the number of bits in an IPv4 address.",
+        "answer": false,
+        "explanation": "Addresses stay 32 bits. NAT saves public addresses by reusing private ones inside."
+      },
+      {
+        "statement": "A CNAME record makes one name an alias for another name.",
         "answer": true,
-        "explanation": "A summary reduces routing-table size when the specific networks are contiguous and match the aggregate."
+        "explanation": "The resolver then looks up the address of the canonical name."
       },
       {
-        "statement": "A Subnet Design is /27.",
-        "answer": false,
-        "explanation": "A design assigns the longest prefix that still holds the required hosts and aligns blocks so they can be summarized."
-      },
-      {
-        "statement": "A Longest Prefix Match is the forwarding rule that selects the matching route with the greatest prefix length.",
+        "statement": "On a Cisco router doing NAT, interfaces are marked with ip nat inside or ip nat outside.",
         "answer": true,
-        "explanation": "A more specific prefix is a better description of the destination, so it beats a shorter matching prefix."
+        "explanation": "The router uses these marks to decide in which direction to translate."
       },
       {
-        "statement": "A Network Troubleshooting is the presentation layer.",
+        "statement": "The thirteen named root DNS servers are thirteen single computers.",
         "answer": false,
-        "explanation": "Methods such as bottom-up, top-down, or divide-and-conquer isolate the failed layer instead of changing many things at once."
+        "explanation": "There are thirteen named servers, but each is spread across many machines worldwide."
       },
       {
-        "statement": "A Traceroute is a diagnostic that sends probes with increasing TTL and lists each hop from the time-exceeded replies.",
+        "statement": "A DHCP lease is for a limited time, and the client tries to renew it before it expires.",
         "answer": true,
-        "explanation": "The first probe dies at the first router, the next at the second, and each ICMP Time Exceeded reveals a hop."
+        "explanation": "Renewal normally begins about halfway through the lease."
       },
       {
-        "statement": "An Administrative Distance is the rule that selects the longest matching prefix when the prefixes differ.",
+        "statement": "The NS record of a zone gives the mail server for that domain.",
         "answer": false,
-        "explanation": "Administrative distance compares sources such as static and OSPF only for the same prefix; it is not the path metric."
+        "explanation": "NS names the authoritative name servers. MX records name mail servers."
+      },
+      {
+        "statement": "PAT alone lets any Internet host start a new connection to any inside PC.",
+        "answer": false,
+        "explanation": "Without an existing or static mapping, the router cannot know which inside host an incoming request is for."
+      },
+      {
+        "statement": "With PAT, two inside hosts that use the same source port can still be told apart, because the router can change the port.",
+        "answer": true,
+        "explanation": "The router assigns a unique translated port for each session."
+      },
+      {
+        "statement": "A DHCP server can lease addresses only for the subnet that the server itself is on.",
+        "answer": false,
+        "explanation": "With a relay agent and several pools, one server can serve many subnets."
+      },
+      {
+        "statement": "DHCP can give a client its subnet mask, default gateway and DNS server along with an IP address.",
+        "answer": true,
+        "explanation": "These are sent as DHCP options together with the leased address."
+      },
+      {
+        "statement": "A DHCP client that has no address sends its Discover message as a unicast to the server.",
+        "answer": false,
+        "explanation": "It does not yet know the server, so it broadcasts the message."
+      },
+      {
+        "statement": "The command show ip nat translations displays the current address mappings on a Cisco router.",
+        "answer": true,
+        "explanation": "It is the usual first check when troubleshooting NAT."
       }
     ],
     "6": [
       {
-        "statement": "In standard textbooks, a path-vector protocol used to exchange routes between autonomous systems is called OSPF.",
+        "statement": "A NetFlow record contains a full copy of the data carried by every packet of the flow.",
         "answer": false,
-        "explanation": "OSPF routers build a link-state database and compute shortest paths; it is carried directly in IP."
+        "explanation": "It holds summary information such as addresses, ports and packet and byte counts."
       },
       {
-        "statement": "Area 1 and area 2 each keep their own database and both connect to area 0.",
+        "statement": "Knowing the normal traffic pattern of a network helps an administrator to notice unusual behaviour.",
         "answer": true,
-        "explanation": "Flooding and the link-state database stay inside the area, and area 0 is the backbone that connects other areas."
+        "explanation": "A baseline gives something to compare against during faults or attacks."
       },
       {
-        "statement": "In standard textbooks, a distance-vector update is called Link-State Advertisement.",
+        "statement": "TCP numbers the bytes it sends and uses acknowledgments to detect lost data.",
+        "answer": true,
+        "explanation": "Unacknowledged data is retransmitted."
+      },
+      {
+        "statement": "Many unanswered SYN segments from many source addresses to one server can indicate a SYN flood.",
+        "answer": true,
+        "explanation": "The attacker leaves handshakes half open to use up the server's resources."
+      },
+      {
+        "statement": "In active mode FTP, the same TCP connection carries both the commands and the file data.",
         "answer": false,
-        "explanation": "Link-state advertisements are the pieces of topology that, once flooded, form the link-state database."
+        "explanation": "FTP uses a separate data connection; port 21 is for control and port 20 for active-mode data."
       },
       {
-        "statement": "After the area database synchronizes, every router independently computes its shortest paths.",
+        "statement": "SNMP agents normally listen for manager requests on UDP port 161.",
         "answer": true,
-        "explanation": "From the same area database, Dijkstra's algorithm produces each router's shortest-path tree."
+        "explanation": "Port 162 is used by the manager to receive traps."
       },
       {
-        "statement": "In standard textbooks, the router that sent the first hello is called Designated Router.",
+        "statement": "SNMPv2c encrypts its community string so that it cannot be read on the network.",
         "answer": false,
-        "explanation": "On a broadcast network the designated router becomes adjacent with the others so they need not all become adjacent with each other."
+        "explanation": "The string is sent in clear text. SNMPv3 adds authentication and encryption."
       },
       {
-        "statement": "With cost inverse to bandwidth, a 1 Gbit/s link is preferred to a 100 Mbit/s link on otherwise equal paths.",
-        "answer": true,
-        "explanation": "OSPF sums interface costs along a path and prefers the smallest sum, and cost usually falls as bandwidth rises."
-      },
-      {
-        "statement": "In standard textbooks, a distance-vector interior protocol that uses hop count is called BGP.",
+        "statement": "A failed ping proves that the target host is switched off.",
         "answer": false,
-        "explanation": "BGP carries routes between autonomous systems and uses the path of systems to prevent routing loops."
+        "explanation": "A firewall may block ICMP, or a problem on the path may cause the failure."
       },
       {
-        "statement": "A university network uses AS 65001 for every prefix it advertises to its ISP.",
-        "answer": true,
-        "explanation": "Exterior routing treats the whole set as one administrative domain identified by its AS number."
-      },
-      {
-        "statement": "In standard textbooks, iBGP is called eBGP.",
+        "statement": "UDP sets up a connection with a handshake before it sends the first datagram.",
         "answer": false,
-        "explanation": "External BGP is how separate autonomous systems exchange routes with each other."
+        "explanation": "UDP is connectionless and sends data without any setup."
       },
       {
-        "statement": "Two edge routers in AS 65001 use iBGP so each learns the prefixes the other learned from providers.",
+        "statement": "Following a TCP stream in Wireshark shows the application data of one conversation put back in order.",
         "answer": true,
-        "explanation": "Internal BGP distributes externally learned routes inside the autonomous system, and iBGP routes are not re-advertised to other iBGP peers."
+        "explanation": "This makes text protocols such as HTTP or FTP commands easy to read."
+      },
+      {
+        "statement": "The display filter \"dns\" shows only packets that a DNS server sends, not the client queries.",
+        "answer": false,
+        "explanation": "It matches all DNS messages, both queries and responses."
+      },
+      {
+        "statement": "An ARP table maps IPv4 addresses on the local network to MAC addresses.",
+        "answer": true,
+        "explanation": "Entries are learned from ARP traffic and expire after a time."
+      },
+      {
+        "statement": "In promiscuous mode, a network card passes up frames even when they are not addressed to it.",
+        "answer": true,
+        "explanation": "A protocol analyzer uses this mode, though it sees only frames that actually reach the port."
+      },
+      {
+        "statement": "A Wireshark display filter permanently deletes the packets that do not match it.",
+        "answer": false,
+        "explanation": "It only hides them. Clearing the filter shows them again."
+      },
+      {
+        "statement": "The command show ip cache flow displays flow statistics held on a Cisco router.",
+        "answer": true,
+        "explanation": "It shows the NetFlow cache, including the main talkers and protocols."
       }
     ],
     "7": [
       {
-        "statement": "In standard textbooks, convert it to an OSPF internal route is called AS Path.",
-        "answer": false,
-        "explanation": "A router rejects a route whose AS path already contains its own AS number, which stops BGP loops."
-      },
-      {
-        "statement": "Staff ports are placed in VLAN 10 and guest ports in VLAN 20 on one access switch.",
+        "statement": "The enable secret command stores the privileged mode password as a hash.",
         "answer": true,
-        "explanation": "Ports in the same VLAN share a broadcast domain even when other VLANs use the same switch."
+        "explanation": "It is preferred to enable password, and it takes precedence if both exist."
       },
       {
-        "statement": "In standard textbooks, a routed port with an IP address and no VLAN membership is called Access Port.",
-        "answer": false,
-        "explanation": "An end host usually has no VLAN tag, so its switch port is an access port in one VLAN."
-      },
-      {
-        "statement": "An uplink between two switches carries VLAN 10 and VLAN 20 on one cable.",
+        "statement": "Sticky port security lets a switch learn MAC addresses and add them to the running configuration.",
         "answer": true,
-        "explanation": "A trunk keeps VLAN identity across the link by tagging frames so the next switch can separate the VLANs."
+        "explanation": "Saving the configuration keeps the learned addresses after a restart."
       },
       {
-        "statement": "In standard textbooks, iSL is called IEEE 802.1Q.",
+        "statement": "MAC address filtering fully protects a wireless network, because MAC addresses cannot be copied.",
         "answer": false,
-        "explanation": "The 802.1Q tag carries the VLAN identifier so a trunk can multiplex many VLANs on one Ethernet link."
+        "explanation": "An attacker can capture an allowed address and set the same one on their own card."
       },
       {
-        "statement": "Hosts in VLAN 10 reach hosts in VLAN 20 through a router-on-a-stick subinterface for each VLAN.",
+        "statement": "IPsec tunnel mode protects the whole original IP packet and adds a new IP header.",
         "answer": true,
-        "explanation": "Separate VLANs do not forward to each other at layer 2, so a layer-3 device must route between them."
+        "explanation": "It is the usual mode for site-to-site VPNs between gateways."
       },
       {
-        "statement": "In standard textbooks, aRP is called STP.",
+        "statement": "The command service password-encryption gives strong protection that cannot be reversed.",
         "answer": false,
-        "explanation": "Spanning Tree builds a loop-free tree and places redundant ports in a blocking state."
+        "explanation": "It uses the weak type 7 method, which is easily decoded. It only hides passwords from casual viewing."
       },
       {
-        "statement": "All switches keep the default priority, and the switch with the lowest MAC address becomes the root.",
-        "answer": true,
-        "explanation": "The bridge identifier is the priority plus the MAC address, and the lowest identifier becomes the root."
-      },
-      {
-        "statement": "In standard textbooks, a BGP update that lists reachable prefixes is called BPDU.",
+        "statement": "A GRE tunnel on its own encrypts all the data that passes through it.",
         "answer": false,
-        "explanation": "Switches compare bridge protocol data units to elect the root and to choose root and designated ports."
+        "explanation": "GRE only encapsulates. IPsec is added when confidentiality is needed."
       },
       {
-        "statement": "After a link failure, the campus tree recovers in about a second instead of waiting roughly 30 to 50 seconds.",
+        "statement": "One ACL can be applied on an interface in the inbound or the outbound direction.",
         "answer": true,
-        "explanation": "RSTP replaces the long listening and learning wait with a handshake so alternate ports can forward quickly."
+        "explanation": "The direction is given with in or out in the ip access-group command."
+      },
+      {
+        "statement": "Keeping operating systems and device software patched is part of preventing network attacks.",
+        "answer": true,
+        "explanation": "Many attacks use known flaws that updates have already fixed."
+      },
+      {
+        "statement": "Sending router logs to a syslog server keeps a record that survives a router reboot.",
+        "answer": true,
+        "explanation": "The local log buffer is in memory and is lost when the router restarts."
+      },
+      {
+        "statement": "Services that a router does not use should be left running, since they cannot be attacked while idle.",
+        "answer": false,
+        "explanation": "Any listening service can be a target, so unused ones should be disabled."
+      },
+      {
+        "statement": "An extended ACL is usually placed close to the source of the traffic it blocks.",
+        "answer": true,
+        "explanation": "This stops unwanted packets before they use bandwidth across the network."
+      },
+      {
+        "statement": "The goal of a denial of service attack is to make a service unavailable to its real users.",
+        "answer": true,
+        "explanation": "It exhausts bandwidth, memory or processing, or crashes the system."
+      },
+      {
+        "statement": "A router checks all entries of an ACL and then applies the most specific match.",
+        "answer": false,
+        "explanation": "Entries are tested from the top, and the first match decides the action."
+      },
+      {
+        "statement": "In an ACL, the wildcard mask 0.0.0.255 means that the last octet must match exactly.",
+        "answer": false,
+        "explanation": "A 0 bit must match and a 1 bit is ignored, so the last octet can be anything."
+      },
+      {
+        "statement": "A firewall at the network edge protects fully against attacks that start from inside the LAN.",
+        "answer": false,
+        "explanation": "Internal traffic may never cross the edge firewall, so switch and host security are also needed."
       }
     ],
     "8": [
       {
-        "statement": "In standard textbooks, nAT is called QoS.",
+        "statement": "A randomly generated privacy interface identifier stays the same for the whole life of the computer.",
         "answer": false,
-        "explanation": "Quality of service classifies traffic and then queues, schedules, or drops it so important flows are protected."
+        "explanation": "Temporary addresses change over time, which makes a device harder to track."
       },
       {
-        "statement": "Routers honor a DSCP that selects a low-latency queue for voice, with no per-call reservation.",
+        "statement": "Optional features of IPv6 are placed in extension headers that follow the main header.",
         "answer": true,
-        "explanation": "Differentiated Services uses the DSCP in the IP header so each hop can apply a behavior to a traffic class."
+        "explanation": "This keeps the main header simple and fixed in size."
       },
       {
-        "statement": "In standard textbooks, head-of-line blocking is called Traffic Shaping.",
+        "statement": "The 6to4 method carries IPv6 traffic across an IPv4 network and uses addresses that embed an IPv4 address.",
+        "answer": true,
+        "explanation": "6to4 addresses start with 2002::/16 followed by the 32-bit IPv4 address."
+      },
+      {
+        "statement": "Every IPv6-enabled interface has a link-local address.",
+        "answer": true,
+        "explanation": "It is used for communication on the local link, including neighbor discovery."
+      },
+      {
+        "statement": "IPv6 has no broadcast address; multicast is used for one-to-many functions.",
+        "answer": true,
+        "explanation": "For example, FF02::1 reaches all nodes on a link."
+      },
+      {
+        "statement": "A router forwards packets with a link-local destination to other networks.",
         "answer": false,
-        "explanation": "Shaping meters the output and queues bursts so traffic leaves at the contracted rate instead of being dropped."
+        "explanation": "Link-local packets stay on their own link."
       },
       {
-        "statement": "A provider drops packets that exceed the contracted 50 Mbit/s instead of queuing the excess.",
+        "statement": "With stateless autoconfiguration, a host can build a global address from a router's advertised prefix.",
         "answer": true,
-        "explanation": "Policing enforces a rate by acting on excess packets immediately rather than delaying them in a shaping queue."
+        "explanation": "The host adds its own interface identifier to the /64 prefix, with no DHCP server needed."
       },
       {
-        "statement": "In standard textbooks, blocking redundant Ethernet ports is called NAT.",
+        "statement": "OSPFv3 on Cisco IOS is enabled with a network statement and a wildcard mask for each subnet.",
         "answer": false,
-        "explanation": "NAT rewrites addresses, commonly letting private hosts use a public address when they cross the network edge."
+        "explanation": "It is enabled on each interface, for example with ipv6 ospf 99 area 0."
       },
       {
-        "statement": "Two hundred PCs share 203.0.113.5, and the router tracks each flow by its source port.",
+        "statement": "IPv6 uses Multicast Listener Discovery in the role that IGMP has in IPv4.",
         "answer": true,
-        "explanation": "Port address translation, also called NAT overload, distinguishes flows by source port when they share one public address."
+        "explanation": "Switches can snoop MLD to forward multicast only where listeners exist."
       },
       {
-        "statement": "In standard textbooks, pAT is called Static NAT.",
+        "statement": "IPv4-only and IPv6-only hosts can communicate directly without any transition mechanism.",
         "answer": false,
-        "explanation": "The mapping does not change, so outside hosts can always reach the inside host at the same public address."
+        "explanation": "The protocols are not compatible; dual stack, tunneling or translation is needed."
       },
       {
-        "statement": "Access switches forward according to rules pushed by a central controller instead of each computing routes.",
-        "answer": true,
-        "explanation": "Software-defined networking separates decision-making from packet forwarding and places the decisions in a controller."
-      },
-      {
-        "statement": "In standard textbooks, the management VLAN is called Control Plane.",
+        "statement": "The double colon can be used twice in one address if there are two separate runs of zeros.",
         "answer": false,
-        "explanation": "Routing protocols, the controller, and route calculations live in the control plane and produce forwarding rules."
+        "explanation": "It may appear only once, or the number of zeros in each place could not be known."
       },
       {
-        "statement": "A switch moves a frame from port 3 to port 8 using an already installed forwarding entry.",
+        "statement": "The next hop of an IPv6 static route can be a link-local address when the exit interface is also given.",
         "answer": true,
-        "explanation": "The data plane, or forwarding plane, matches headers and moves packets without recomputing the routing policy."
+        "explanation": "Link-local addresses are not unique across links, so the interface must be named."
+      },
+      {
+        "statement": "Unique local addresses starting with FD are meant for use inside an organization, much like private IPv4 addresses.",
+        "answer": true,
+        "explanation": "They are not routed on the public Internet."
+      },
+      {
+        "statement": "The prefix 2001:DB8::/32 is commonly assigned to production web servers on the Internet.",
+        "answer": false,
+        "explanation": "It is reserved for documentation and examples."
+      },
+      {
+        "statement": "The fixed IPv6 header is 20 bytes long, the same as the basic IPv4 header.",
+        "answer": false,
+        "explanation": "The IPv6 main header is 40 bytes, mainly because the addresses are much longer."
       }
     ],
     "9": [
       {
-        "statement": "In standard textbooks, a protocol that negotiates bundled Ethernet links is called OpenFlow.",
+        "statement": "The command rmdir removes a directory together with all the files inside it.",
         "answer": false,
-        "explanation": "OpenFlow carries flow modifications from the controller to the switch, each with match fields and actions."
+        "explanation": "rmdir removes only empty directories. rm -r removes a directory and its contents."
       },
       {
-        "statement": "Core routers forward a packet by a short label and do not look up the full destination IP at each hop.",
+        "statement": "The command cat prints the contents of a file to the terminal.",
         "answer": true,
-        "explanation": "Multiprotocol Label Switching inserts a label and core routers swap that label to forward the packet."
+        "explanation": "For long files, less or more shows one screen at a time."
       },
       {
-        "statement": "In standard textbooks, a spanning tree is called Label Switched Path.",
+        "statement": "Disabling boot services that are not needed reduces the ways a system can be attacked.",
+        "answer": true,
+        "explanation": "Fewer running services mean fewer open ports and fewer flaws to exploit."
+      },
+      {
+        "statement": "The root account has full administrative rights on a Linux system.",
+        "answer": true,
+        "explanation": "For safety, it should be used only when needed."
+      },
+      {
+        "statement": "The command ps gives the process ID that the kill command needs to stop a process.",
+        "answer": true,
+        "explanation": "For example, kill 1234 sends a termination signal to process 1234."
+      },
+      {
+        "statement": "Entries in /etc/hosts can map a name to an IP address without using a DNS server.",
+        "answer": true,
+        "explanation": "With the usual lookup order, the file is checked before DNS."
+      },
+      {
+        "statement": "Changing the hostname of a Linux computer also changes its IP address.",
         "answer": false,
-        "explanation": "The label switched path is the route defined by successive labels from the ingress router to the egress router."
+        "explanation": "The name and the address are configured separately."
       },
       {
-        "statement": "A core router receives label 18, swaps it for label 42, and forwards the packet to the next router.",
+        "statement": "In Linux, file and command names are case-sensitive.",
         "answer": true,
-        "explanation": "The shim header carries a 20-bit label; a core router looks up that label and swaps it for the next hop."
+        "explanation": "Report.txt and report.txt are two different files."
       },
       {
-        "statement": "In standard textbooks, appleTalk is called IPv6.",
+        "statement": "System log files, often under /var/log, help to find the cause of boot and service problems.",
+        "answer": true,
+        "explanation": "Messages from the kernel and services record what failed and when."
+      },
+      {
+        "statement": "A user needs no special rights to change the permissions of files owned by another user.",
         "answer": false,
-        "explanation": "IPv6 expands the address to 128 bits, simplifies the header, and uses multicast instead of broadcast."
+        "explanation": "Only the owner of a file or root can change its permissions."
       },
       {
-        "statement": "A host hears prefix 2001:db8:1::/64 in a router advertisement and creates its own interface address.",
-        "answer": true,
-        "explanation": "Stateless Address Autoconfiguration needs a router advertisement for the prefix and does not lease the address from DHCP."
-      },
-      {
-        "statement": "In standard textbooks, a multicast address that begins with ff is called Link-Local Address.",
+        "statement": "On modern Linux systems, password hashes are stored in the world-readable file /etc/passwd.",
         "answer": false,
-        "explanation": "Link-local addresses are required for neighbor discovery and are never forwarded by a router off the link."
+        "explanation": "They are kept in /etc/shadow, which only privileged users can read."
       },
       {
-        "statement": "The address 2001:db8:acad::10 belongs to the global unicast range used in documentation examples.",
-        "answer": true,
-        "explanation": "Global unicast addresses are assigned from 2000::/3 so they can be routed on the public Internet."
-      },
-      {
-        "statement": "In standard textbooks, aRP is called Neighbor Discovery.",
+        "statement": "The execute permission on a directory allows its files to be run as programs.",
         "answer": false,
-        "explanation": "Neighbor Solicitation and Advertisement replace ARP, and Router Advertisements support address configuration."
+        "explanation": "On a directory, execute means permission to enter it and access what is inside."
       },
       {
-        "statement": "A router drops traffic from 10.1.1.5 because the first matching rule in the list says deny.",
+        "statement": "Linux applications can be installed only by compiling their source code.",
+        "answer": false,
+        "explanation": "Package managers such as apt or yum install ready-built packages."
+      },
+      {
+        "statement": "The mv command keeps the original file and creates a second copy.",
+        "answer": false,
+        "explanation": "mv moves or renames. cp makes a copy."
+      },
+      {
+        "statement": "The command pwd prints the full path of the current working directory.",
         "answer": true,
-        "explanation": "Access control lists are checked in order, and the first matching rule decides whether the packet is permitted or denied."
+        "explanation": "It helps to confirm where relative paths will be resolved."
       }
     ],
     "10": [
       {
-        "statement": "In standard textbooks, on every access port of every switch is called Standard ACL.",
-        "answer": false,
-        "explanation": "Because a standard list cannot name the destination, it is usually placed close to the destination so it does not block other wanted paths."
-      },
-      {
-        "statement": "A rule denies TCP from any host to 10.2.2.10 port 23 and permits other IP traffic.",
+        "statement": "The default administrative distance of an eBGP route on Cisco routers is 20.",
         "answer": true,
-        "explanation": "Extended entries can name a precise flow, such as TCP to one host and port, so they are often placed near the source."
+        "explanation": "iBGP routes have distance 200."
       },
       {
-        "statement": "In standard textbooks, a mask of all 1s that ignores every address bit is called Wildcard Mask.",
-        "answer": false,
-        "explanation": "Access lists and some routing commands use wildcards, which are the bit-wise inverse of the usual subnet mask."
-      },
-      {
-        "statement": "From 10.5.0.0/16, one LAN uses /26 for 50 hosts and a router link uses /30 for two hosts.",
+        "statement": "Making your own AS path longer by repeating your AS number can make a path less attractive to incoming traffic.",
         "answer": true,
-        "explanation": "Variable-length subnet masks borrow different numbers of bits so a point-to-point link need not waste a large subnet."
+        "explanation": "This is called AS path prepending."
       },
       {
-        "statement": "In standard textbooks, 10.1.0.0/23 is called Route Summarization.",
+        "statement": "BGP chooses the best path by the highest link bandwidth by default.",
         "answer": false,
-        "explanation": "A summary reduces routing-table size when the specific networks are contiguous and match the aggregate."
+        "explanation": "It uses path attributes such as local preference and AS path length, not bandwidth."
       },
       {
-        "statement": "A designer gives router links /30 and a 50-PC LAN a /26, leaving the rest of the block for growth.",
-        "answer": true,
-        "explanation": "A design assigns the longest prefix that still holds the required hosts and aligns blocks so they can be summarized."
-      },
-      {
-        "statement": "In standard textbooks, neither route, because the prefixes differ is called Longest Prefix Match.",
+        "statement": "By default, a router passes a route learned from one iBGP neighbor on to its other iBGP neighbors.",
         "answer": false,
-        "explanation": "A more specific prefix is a better description of the destination, so it beats a shorter matching prefix."
+        "explanation": "It does not, so iBGP needs a full mesh, route reflectors or confederations."
       },
       {
-        "statement": "No one can connect and the switch port link light is off, so the check starts at the cable and port.",
+        "statement": "BGP neighbors must be configured explicitly on a Cisco router in normal setups.",
         "answer": true,
-        "explanation": "Methods such as bottom-up, top-down, or divide-and-conquer isolate the failed layer instead of changing many things at once."
+        "explanation": "Unlike OSPF, classic BGP peering does not discover neighbors by itself."
       },
       {
-        "statement": "In standard textbooks, a query that resolves a name to an address is called Traceroute.",
+        "statement": "A BGP router accepts a route from an external neighbor even if its own AS number is already in the AS path.",
         "answer": false,
-        "explanation": "The first probe dies at the first router, the next at the second, and each ICMP Time Exceeded reveals a hop."
+        "explanation": "By default such a route is rejected, because it indicates a loop."
       },
       {
-        "statement": "On a Cisco router a static route and OSPF both offer 10.1.0.0/16, and the static route is installed.",
+        "statement": "BGP sends its entire routing table to each neighbor every 30 seconds.",
+        "answer": false,
+        "explanation": "After the first exchange it sends only changes, plus keepalives."
+      },
+      {
+        "statement": "If a BGP router hears nothing from a neighbor for the whole hold time, the session is closed.",
         "answer": true,
-        "explanation": "Administrative distance compares sources such as static and OSPF only for the same prefix; it is not the path metric."
+        "explanation": "Keepalive messages are sent to prevent this when there are no updates."
+      },
+      {
+        "statement": "BGP is a path vector protocol that records the list of autonomous systems a route has passed.",
+        "answer": true,
+        "explanation": "The AS path is used for path choice and for loop prevention."
+      },
+      {
+        "statement": "An IPv6 network cannot reach another IPv6 network if only IPv4 lies between them, even with tunneling.",
+        "answer": false,
+        "explanation": "A tunnel can carry IPv6 packets inside IPv4 across that part."
+      },
+      {
+        "statement": "Filtering BGP advertisements helps to stop an organization from becoming an unwanted transit network between its providers.",
+        "answer": true,
+        "explanation": "Usually it should advertise only its own prefixes."
+      },
+      {
+        "statement": "The command show ip bgp summary lists BGP neighbors with their state or the number of prefixes received.",
+        "answer": true,
+        "explanation": "A number in the last column shows that the session is established."
+      },
+      {
+        "statement": "In best path selection, a lower MED is preferred.",
+        "answer": true,
+        "explanation": "MED suggests to a neighboring AS which entry point to use."
+      },
+      {
+        "statement": "A BGP neighbor in the Active state is working normally and exchanging routes.",
+        "answer": false,
+        "explanation": "Active means the router is still trying to set up the TCP session. Established is the working state."
+      },
+      {
+        "statement": "Junos starts advertising a router's static routes into BGP automatically once a neighbor is configured.",
+        "answer": false,
+        "explanation": "An export policy is needed to advertise static or connected routes."
       }
     ],
     "11": [
       {
-        "statement": "When a firewall must permit OSPF, which is carried directly in IP. Which IP protocol number should it allow, the correct result is 6.",
+        "statement": "A jitter buffer removes all delay from a voice call.",
         "answer": false,
-        "explanation": "OSPF uses IP protocol number 89, whereas 6 is TCP, 17 is UDP, and 1 is ICMP."
+        "explanation": "It smooths variation by holding packets briefly, which adds some delay."
       },
       {
-        "statement": "When three OSPF areas are planned. Which area must the others normally attach to so inter-area routes can flow, the correct result is the highest numbered area.",
+        "statement": "In FIFO queuing, voice packets automatically move ahead of large data packets.",
         "answer": false,
-        "explanation": "OSPF requires the backbone, area 0, as the area to which other areas normally connect."
+        "explanation": "FIFO sends packets in arrival order with no priority."
       },
       {
-        "statement": "When a router floods a record describing its links so neighbors can build the same area topology database. In this case that record, the correct result is a link-state advertisement.",
-        "answer": true,
-        "explanation": "The flooded topology record in OSPF is a link-state advertisement."
-      },
-      {
-        "statement": "When after the link-state database is synchronized, each OSPF router computes its shortest-path tree. The algorithm does it use, the correct result is dijkstra's algorithm.",
-        "answer": true,
-        "explanation": "OSPF's SPF calculation is Dijkstra's algorithm, not the distance-vector Bellman-Ford method."
-      },
-      {
-        "statement": "When four OSPF routers on one Ethernet LAN have priority 1. Which one becomes the designated router, the correct result is the router with the lowest interface cost.",
+        "statement": "A network with high one-way latency is good for voice as long as the latency is constant.",
         "answer": false,
-        "explanation": "When priorities tie, OSPF elects the designated router with the highest router ID."
+        "explanation": "Constant delay means little jitter, but long delay still causes people to talk over each other."
       },
       {
-        "statement": "When costs are inverse to bandwidth and both paths have two hops. One path is 1 Gbit/s and the other is 100 Mbit/s. Which path does OSPF choose, the correct result is both paths, alternating each packet.",
+        "statement": "RTP headers carry sequence numbers and timestamps that help the receiver play audio in order.",
+        "answer": true,
+        "explanation": "They also let the receiver detect loss and measure jitter."
+      },
+      {
+        "statement": "VoIP audio is usually sent over TCP so that every lost packet can be sent again.",
         "answer": false,
-        "explanation": "A faster link has the lower OSPF cost, so the 1 Gbit/s path is preferred."
+        "explanation": "It uses UDP, because a late retransmitted packet is useless in a live conversation."
       },
       {
-        "statement": "When a firewall must allow BGP sessions. The transport and port should be permitted, the correct result is tCP port 179.",
+        "statement": "Weak passwords on a VoIP system can let attackers make calls at the owner's expense.",
         "answer": true,
-        "explanation": "BGP sessions run over TCP port 179."
+        "explanation": "This is toll fraud, so strong authentication and call restrictions are needed."
       },
       {
-        "statement": "When a campus advertises all of its prefixes to providers under the number 65001. In this case 65001 identify, the correct result is an autonomous system.",
+        "statement": "An IP PBX handles call control for telephones over the IP network.",
         "answer": true,
-        "explanation": "The number used when advertising a domain's prefixes to other domains is an autonomous system number."
+        "explanation": "It registers phones and routes calls, as a traditional PBX did for its lines."
       },
       {
-        "statement": "When aS 65001 peers with the ISP's AS 64500 to exchange Internet routes. Which session type is required between them, the correct result is rIP.",
+        "statement": "IP telephony systems cannot be affected by denial of service attacks, because they carry only voice.",
         "answer": false,
-        "explanation": "Routers in different autonomous systems exchange routes with eBGP."
+        "explanation": "Phones and call servers are IP devices and can be flooded like any other."
       },
       {
-        "statement": "When router C learns a prefix from iBGP peer A. Under the iBGP rule, what may C do with that prefix toward its other iBGP peers, the correct result is not advertise it to them.",
+        "statement": "VoIP can reduce costs by carrying voice and data over the same network.",
         "answer": true,
-        "explanation": "iBGP split horizon stops a router from advertising an iBGP-learned route to other iBGP peers."
-      }
-    ],
-    "12": [
+        "explanation": "One infrastructure can replace separate telephone lines between sites."
+      },
       {
-        "statement": "When a route advertisement returns to AS 65001 and the AS path already contains 65001. What should the router do, the correct result is prepend 65001 and forward it to all peers.",
+        "statement": "Voice traffic is sensitive to packet loss, delay and jitter.",
+        "answer": true,
+        "explanation": "These directly affect how natural the conversation sounds."
+      },
+      {
+        "statement": "A gradual migration can connect an existing PBX to IP phones before the organization moves fully to IP telephony.",
+        "answer": true,
+        "explanation": "Upgraded PBXs or gateways let old and new equipment work together."
+      },
+      {
+        "statement": "The actual bandwidth of a VoIP call on the wire is equal to the codec bit rate.",
         "answer": false,
-        "explanation": "BGP discards a route that already lists the router's own autonomous system, preventing a loop."
+        "explanation": "IP, UDP, RTP and Layer 2 headers add considerably to it."
       },
       {
-        "statement": "When staff PCs must share broadcasts with each other but not with guest PCs on the same switch. Which configuration separates them, the correct result is a longer patch cable.",
+        "statement": "Placing IP phones in a separate VLAN helps both security and traffic management.",
+        "answer": true,
+        "explanation": "Voice can be isolated from data hosts and easily identified for priority."
+      },
+      {
+        "statement": "Adding more bandwidth is the same thing as configuring Quality of Service.",
         "answer": false,
-        "explanation": "Different VLANs are different broadcast domains, even on one switch."
+        "explanation": "QoS decides how traffic is treated, especially during congestion; more capacity alone gives no priority."
       },
       {
-        "statement": "When a PC should receive only VLAN 20 traffic and should not see VLAN tags. The switch-port mode should be used, the correct result is access mode.",
+        "statement": "G.729 needs less bandwidth than G.711.",
         "answer": true,
-        "explanation": "A single untagged VLAN for an end host is an access port."
-      },
-      {
-        "statement": "When two switches must carry VLAN 10 and VLAN 20 on one uplink. The port mode should that uplink use, the correct result is trunk mode.",
-        "answer": true,
-        "explanation": "Multiple VLANs on one inter-switch link require a trunk."
-      },
-      {
-        "statement": "When a trunk frame needs a standard 4-byte VLAN tag. Which tagging method should be used, the correct result is hDLC.",
-        "answer": false,
-        "explanation": "The standard 4-byte Ethernet VLAN tag is IEEE 802.1Q."
-      },
-      {
-        "statement": "When pCs in VLAN 10 and VLAN 20 on the same switch cannot ping each other. What must be added so they can communicate, the correct result is a hub on one access port.",
-        "answer": false,
-        "explanation": "Different VLANs communicate only when a layer-3 device routes between them."
-      },
-      {
-        "statement": "When two links connect the same pair of switches and broadcasts start multiplying. The protocol should block one port, the correct result is sTP.",
-        "answer": true,
-        "explanation": "Spanning Tree blocks a redundant layer-2 port to break a switching loop."
-      },
-      {
-        "statement": "When every switch uses the default spanning-tree priority. The switch becomes the root bridge, the correct result is the switch with the lowest MAC address.",
-        "answer": true,
-        "explanation": "With equal priority, the lowest MAC address yields the lowest bridge ID and wins the root election."
-      },
-      {
-        "statement": "When switches exchange messages carrying the root id and the path cost to choose root and designated ports. What are those messages, the correct result is lSAs.",
-        "answer": false,
-        "explanation": "Spanning-tree control messages are bridge protocol data units."
-      },
-      {
-        "statement": "When classic listening and learning timers make failover take about 30 to 50 seconds. The protocol is chosen to converge in seconds instead, the correct result is rSTP.",
-        "answer": true,
-        "explanation": "Rapid Spanning Tree removes the long forward delay of classic STP."
-      }
-    ],
-    "13": [
-      {
-        "statement": "When voice packets must be forwarded ahead of bulk backups when the uplink is full. Which set of mechanisms is needed, the correct result is dNS.",
-        "answer": false,
-        "explanation": "Preferential treatment of selected packets under congestion is quality of service."
-      },
-      {
-        "statement": "When packets are marked with a DSCP and each router applies a per-hop behavior, with no per-call reservation. Which architecture is this, the correct result is intServ.",
-        "answer": false,
-        "explanation": "DSCP marking and per-hop behavior without per-flow reservations is DiffServ."
-      },
-      {
-        "statement": "When excess bursts should be buffered and released gradually so the provider does not drop them. The treatment is this, the correct result is traffic shaping.",
-        "answer": true,
-        "explanation": "Buffering excess traffic to smooth the output rate is traffic shaping."
-      },
-      {
-        "statement": "When packets above the contracted rate are dropped at once and are not queued to smooth the flow. The treatment is this, the correct result is traffic policing.",
-        "answer": true,
-        "explanation": "Dropping excess packets instead of buffering them is traffic policing."
-      },
-      {
-        "statement": "When office hosts use 10.0.0.0/8 and the border router rewrites their source address to a public address. Which function is the rewrite, the correct result is oSPF.",
-        "answer": false,
-        "explanation": "Rewriting IP addresses between private and public space is network address translation."
-      },
-      {
-        "statement": "When two hundred PCs share one public address, and the router tells their flows apart by source port. Which translation is this, the correct result is a one-to-one public pool.",
-        "answer": false,
-        "explanation": "Many private hosts sharing one public address by port number is PAT."
-      },
-      {
-        "statement": "When a web server at 10.1.1.10 must always appear on the Internet as 203.0.113.10. The translation should be configured, the correct result is static NAT.",
-        "answer": true,
-        "explanation": "A fixed one-to-one private-to-public mapping is static NAT."
-      },
-      {
-        "statement": "When forwarding switches do not compute routes themselves; a central controller pushes their forwarding rules. The architecture is this, the correct result is sDN.",
-        "answer": true,
-        "explanation": "A central controller programming the forwarding devices is software-defined networking."
-      },
-      {
-        "statement": "When a router calculates best paths and builds the routing table, yet this work does not itself move user packets. Which plane is calculating, the correct result is the power plane.",
-        "answer": false,
-        "explanation": "Deciding the paths and building the table is control-plane work."
-      },
-      {
-        "statement": "When a switch moves a frame from port 3 to port 8 using an already installed forwarding entry. The plane performs that move, the correct result is the data plane.",
-        "answer": true,
-        "explanation": "Forwarding with an installed rule is the data plane."
-      }
-    ],
-    "14": [
-      {
-        "statement": "When a controller installs a match on destination IP and an output-port action in a switch. Which classic SDN protocol carries that instruction, the correct result is bGP.",
-        "answer": false,
-        "explanation": "Installing match-action flow entries from a controller is the role of OpenFlow."
-      },
-      {
-        "statement": "When core routers forward using a short tag and skip a full destination-IP lookup at each hop. Which technology is this, the correct result is sTP.",
-        "answer": false,
-        "explanation": "Label swapping instead of a full IP lookup at each core hop is MPLS."
-      },
-      {
-        "statement": "When labeled packets travel a set sequence of routers from the ingress edge to the egress edge. In this case that sequence called, the correct result is a label switched path.",
-        "answer": true,
-        "explanation": "The sequence of MPLS routers a labeled packet follows is a label switched path."
-      },
-      {
-        "statement": "When each core hop swaps a 20-bit value in the shim header and forwards on that value. In this case the value, the correct result is an MPLS label.",
-        "answer": true,
-        "explanation": "The 20-bit value swapped at each MPLS hop is the label."
-      },
-      {
-        "statement": "When the campus plans addresses that are 128 bits long and written in hexadecimal groups. Which protocol is this, the correct result is iPX.",
-        "answer": false,
-        "explanation": "128-bit hexadecimal addresses identify IPv6."
-      },
-      {
-        "statement": "When a host hears a router advertisement with prefix 2001:db8:1::/64 and forms its address without a DHCP lease. Which method is this, the correct result is manual configuration.",
-        "answer": false,
-        "explanation": "Building an address from a router advertisement prefix is SLAAC."
-      },
-      {
-        "statement": "When with no router, a host still has an address beginning with fe80 for on-link neighbors. The address type is it, the correct result is link-local.",
-        "answer": true,
-        "explanation": "Addresses in fe80::/10 used only on the link are link-local addresses."
-      },
-      {
-        "statement": "When the IPv6 address type is 2001:db8:acad::10, an address from 2000::/3 rather than from fe80::/10, the correct result is global unicast.",
-        "answer": true,
-        "explanation": "2001:db8:acad::10 falls in 2000::/3, the global unicast range."
-      },
-      {
-        "statement": "When an IPv6 host needs a neighbor's MAC address and sends an ICMPv6 Neighbor Solicitation. Which function is it using, the correct result is wINS.",
-        "answer": false,
-        "explanation": "ICMPv6 Neighbor Solicitation is part of IPv6 Neighbor Discovery, which replaces ARP."
-      },
-      {
-        "statement": "When a router checks an ordered list and drops packets from 10.1.1.5 because the first matching rule says deny. The feature is the list, the correct result is an ACL.",
-        "answer": true,
-        "explanation": "An ordered permit and deny list applied to packets is an access control list."
-      }
-    ],
-    "15": [
-      {
-        "statement": "When a standard ACL can match only source addresses. Where should it be placed so it does not block a source from other allowed destinations, the correct result is on the DNS server only.",
-        "answer": false,
-        "explanation": "A standard ACL cannot distinguish destinations, so it is placed near the destination."
-      },
-      {
-        "statement": "When a rule must deny TCP to 10.2.2.10 port 23 and allow other traffic. Which ACL type can express that, the correct result is a subnet mask.",
-        "answer": false,
-        "explanation": "Matching protocol and destination port requires an extended ACL."
-      },
-      {
-        "statement": "When an ACL must match every host in 192.168.5.0/24. The wildcard mask is correct, the correct result is 0.0.0.255.",
-        "answer": true,
-        "explanation": "A /24 ignores the last eight bits, so the wildcard is 0.0.0.255, not the subnet mask."
-      },
-      {
-        "statement": "When one subnet needs 50 hosts and another needs 2, and both come from 10.5.0.0/16 with different prefix lengths. The technique is this, the correct result is vLSM.",
-        "answer": true,
-        "explanation": "Different prefix lengths inside one network are variable-length subnet masking."
-      },
-      {
-        "statement": "When the prefixes 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24, and 10.1.3.0/24 should be advertised as one block. Which summary is exact, the correct result is 10.1.0.0/24.",
-        "answer": false,
-        "explanation": "Those four /24 networks share 22 bits, so the exact summary is 10.1.0.0/22."
-      },
-      {
-        "statement": "When a LAN needs addresses for 50 hosts. Which is the longest IPv4 prefix that still has enough usable host addresses, the correct result is /27.",
-        "answer": false,
-        "explanation": "Fifty hosts need 6 host bits because 2 to the 6th minus 2 is 62, so the longest fit is /26."
-      },
-      {
-        "statement": "When the table has 10.0.0.0/8 via router A and 10.1.1.0/24 via router B. The route is used for 10.1.1.5, the correct result is 10.1.1.0/24 via router B.",
-        "answer": true,
-        "explanation": "Both routes match, and the longer prefix, /24, is selected."
-      },
-      {
-        "statement": "When nobody can connect, and the switch-port link light is off. Using a bottom-up method, The layer should be checked first, the correct result is the physical layer.",
-        "answer": true,
-        "explanation": "A dark link light is a physical symptom, so bottom-up troubleshooting starts at the physical layer."
-      },
-      {
-        "statement": "When probes are sent with TTL starting at 1 and increasing, and each router that expires a probe replies. Which tool is this, the correct result is ping.",
-        "answer": false,
-        "explanation": "Listing hops from increasing TTL and time-exceeded replies is traceroute."
-      },
-      {
-        "statement": "When on a Cisco router the same prefix is offered by OSPF and by a static route. The source is installed, the correct result is the static route.",
-        "answer": true,
-        "explanation": "Cisco administrative distance prefers a static route, distance 1, over OSPF, distance 110, for the same prefix."
+        "explanation": "It compresses voice to 8 kbps compared with 64 kbps."
       }
     ]
   }

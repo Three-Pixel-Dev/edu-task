@@ -4,14 +4,17 @@ export const APP_NAME = 'EduTask';
  * When `true`, hides the true/false quiz everywhere in the app.
  * Set to `false` to restore it.
  */
-export const HIDE_TRUE_FALSE: boolean = true;
+export const HIDE_TRUE_FALSE: boolean = false;
 
 export const QUIZ = {
-  /** Client requirement: every quiz has exactly 10 questions. */
+  /** Subjects without a chapter list: levels 1–15 with exactly 10 questions. */
   questionsPerQuiz: 10,
-  /** Client requirement: levels 1–15 for every subject. */
   levelCount: 15,
-  durationSeconds: 10 * 60,
+  /** A chapter attempt uses the whole chapter: 5–15 questions. Keep in step with firestore.rules. */
+  minChapterQuestions: 5,
+  maxChapterQuestions: 15,
+  /** Time limit: one minute per question. */
+  secondsPerQuestion: 60,
   /** The timer turns amber below this many seconds. */
   lowTimeSeconds: 2 * 60,
 } as const;
