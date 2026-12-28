@@ -1,0 +1,2860 @@
+{
+  "subjectId": "database-management-system",
+  "chapters": {
+    "1": [
+      {
+        "question": "MongoDB is best described as which kind of database?",
+        "options": [
+          "A document-oriented database",
+          "A table-based relational database",
+          "A column-only data warehouse engine",
+          "A pure in-memory key-value cache"
+        ],
+        "correctAnswer": "A document-oriented database",
+        "explanation": "MongoDB stores records as documents, which may contain embedded documents and arrays, instead of rows in fixed tables."
+      },
+      {
+        "question": "A company buys one much larger server because its database has grown. What is this approach called?",
+        "options": [
+          "Replicating the data",
+          "Sharding the data",
+          "Scaling out",
+          "Scaling up"
+        ],
+        "correctAnswer": "Scaling up",
+        "explanation": "Scaling up means using a bigger machine. Scaling out means spreading the data over more machines."
+      },
+      {
+        "question": "Which is a real drawback of scaling out compared with scaling up?",
+        "options": [
+          "There is a hard physical limit on total capacity",
+          "Each new machine must be far more expensive",
+          "Data cannot be divided between the machines",
+          "Many machines are harder to administer than one"
+        ],
+        "correctAnswer": "Many machines are harder to administer than one",
+        "explanation": "Scaling out with commodity servers is cheaper and grows further, but managing many machines is more work."
+      },
+      {
+        "question": "Which feature common in relational databases was left out of classic MongoDB to make scaling easier?",
+        "options": [
+          "Sorting of query results",
+          "Joins between collections",
+          "Secondary indexes on fields",
+          "Range queries on values"
+        ],
+        "correctAnswer": "Joins between collections",
+        "explanation": "Joins and complex multi-row transactions are hard to provide efficiently in a distributed system. Indexes, sorting and ranges are supported."
+      },
+      {
+        "question": "An application must add a new field to some user records but not to others. Why is this easy in MongoDB?",
+        "options": [
+          "The server alters the table definition itself",
+          "Every collection is rebuilt after each write",
+          "Documents have no fixed, predefined schema",
+          "All missing fields are filled with zero values"
+        ],
+        "correctAnswer": "Documents have no fixed, predefined schema",
+        "explanation": "Keys and value types are not fixed in advance, so documents in one collection can have different fields."
+      }
+    ],
+    "2": [
+      {
+        "question": "In MongoDB, which relational concept is closest to a document?",
+        "options": [
+          "A column",
+          "A table",
+          "A schema",
+          "A row"
+        ],
+        "correctAnswer": "A row",
+        "explanation": "A document is the basic unit of data, roughly like a row but much more expressive."
+      },
+      {
+        "question": "What is a MongoDB collection most similar to?",
+        "options": [
+          "An index ordered on a single field",
+          "A database with its own set of users",
+          "A table with a dynamic schema",
+          "A row with a fixed set of columns"
+        ],
+        "correctAnswer": "A table with a dynamic schema",
+        "explanation": "A collection groups documents, and those documents do not need to share the same structure."
+      },
+      {
+        "question": "Which statement about the \"_id\" key is correct?",
+        "options": [
+          "Its value must be unique across all databases",
+          "Its value can be repeated if documents differ",
+          "Its value must always be of type ObjectId",
+          "Its value must be unique within a collection"
+        ],
+        "correctAnswer": "Its value must be unique within a collection",
+        "explanation": "\"_id\" may be of any type except an array, and it only has to be unique inside its collection."
+      },
+      {
+        "question": "A document is inserted without an \"_id\" key. What happens?",
+        "options": [
+          "The insert is rejected with an error",
+          "An \"_id\" with an ObjectId value is added",
+          "An \"_id\" counting up from 1 is assigned",
+          "The document is stored without any key"
+        ],
+        "correctAnswer": "An \"_id\" with an ObjectId value is added",
+        "explanation": "A missing \"_id\" is generated automatically, by default as an ObjectId, usually by the driver or shell."
+      },
+      {
+        "question": "How many bytes of storage does an ObjectId use, and how long is its hexadecimal string?",
+        "options": [
+          "12 bytes, 12 hex digits",
+          "12 bytes, 24 hex digits",
+          "16 bytes, 32 hex digits",
+          "24 bytes, 24 hex digits"
+        ],
+        "correctAnswer": "12 bytes, 24 hex digits",
+        "explanation": "Each of the 12 bytes is written as two hexadecimal digits, giving 24 characters."
+      },
+      {
+        "question": "Why does MongoDB use ObjectIds rather than auto-increment integers as the default \"_id\"?",
+        "options": [
+          "ObjectIds sort documents alphabetically by content",
+          "Integers cannot be indexed in a MongoDB collection",
+          "ObjectIds take fewer bytes than any integer type",
+          "IDs can be made on many servers without coordination"
+        ],
+        "correctAnswer": "IDs can be made on many servers without coordination",
+        "explanation": "Keeping one counter in step across servers is slow and difficult. ObjectIds can be generated independently."
+      },
+      {
+        "question": "In the MongoDB shell, what does the global variable db refer to?",
+        "options": [
+          "The database currently in use",
+          "The collection last queried",
+          "The list of all databases",
+          "The server's data directory"
+        ],
+        "correctAnswer": "The database currently in use",
+        "explanation": "db is the main access point to the current database. It starts as test unless another is chosen."
+      },
+      {
+        "question": "Which shell command switches the current database to one named shop?",
+        "options": [
+          "use shop",
+          "open shop",
+          "db.select(\"shop\")",
+          "connect db.shop"
+        ],
+        "correctAnswer": "use shop",
+        "explanation": "The use helper assigns the named database to the variable db."
+      },
+      {
+        "question": "In the MongoDB 2.4 shell, which expression stores the value 3 as a 4-byte signed integer?",
+        "options": [
+          "{\"x\" : NumberInt(\"3\")}",
+          "{\"x\" : 3}",
+          "{\"x\" : Number(\"3\")}",
+          "{\"x\" : NumberLong(\"3\")}"
+        ],
+        "correctAnswer": "{\"x\" : NumberInt(\"3\")}",
+        "explanation": "NumberInt gives a 32-bit integer and NumberLong a 64-bit one. A plain 3 in the shell is a 64-bit floating-point number."
+      },
+      {
+        "question": "How does MongoDB store a value of the date type?",
+        "options": [
+          "As a text string that keeps the time zone",
+          "As seconds counted from the server start",
+          "As milliseconds since the Unix epoch",
+          "As separate day, month and year fields"
+        ],
+        "correctAnswer": "As milliseconds since the Unix epoch",
+        "explanation": "A date is a count of milliseconds since the epoch. No time zone is stored with it."
+      },
+      {
+        "question": "A collection is named blog.posts. What is true of it?",
+        "options": [
+          "It is stored inside the documents of the blog collection",
+          "The dot is a naming habit for organizing collections",
+          "It can exist only if a blog collection was made first",
+          "It inherits the indexes of the blog collection"
+        ],
+        "correctAnswer": "The dot is a naming habit for organizing collections",
+        "explanation": "Subcollections have no special properties. The parent name need not even exist as a collection."
+      },
+      {
+        "question": "Which of these documents would be treated as having two different keys?",
+        "options": [
+          "{\"age\" : 3, \"age\" : \"3\"}",
+          "{\"Age\" : 3, \"age\" : 3}",
+          "{\"age\" : 3, \"age\" : null}",
+          "{\"age\" : 3, \"age\" : 4}"
+        ],
+        "correctAnswer": "{\"Age\" : 3, \"age\" : 3}",
+        "explanation": "MongoDB keys are case-sensitive, so \"Age\" and \"age\" differ. A document cannot contain the same key twice."
+      },
+      {
+        "question": "How do you run a JavaScript file named setup.js from inside a running mongo shell?",
+        "options": [
+          "run setup.js",
+          "use setup.js",
+          "load(\"setup.js\")",
+          "db.import(\"setup.js\")"
+        ],
+        "correctAnswer": "load(\"setup.js\")",
+        "explanation": "load() executes a script file within the current shell, with access to db."
+      },
+      {
+        "question": "A script file run by the mongo shell must list the collections. Which statement works there?",
+        "options": [
+          "db.getCollectionNames()",
+          "show tables",
+          "use collections",
+          "show collections"
+        ],
+        "correctAnswer": "db.getCollectionNames()",
+        "explanation": "Shell helpers such as show collections and use do not work in script files. Their JavaScript equivalents do."
+      }
+    ],
+    "3": [
+      {
+        "question": "What is the main benefit of a batch insert in MongoDB?",
+        "options": [
+          "Documents can go into several collections at once",
+          "Indexes are skipped for all the inserted documents",
+          "Many documents reach the server in fewer round trips",
+          "The documents are stored without any \"_id\" values"
+        ],
+        "correctAnswer": "Many documents reach the server in fewer round trips",
+        "explanation": "Sending an array of documents at once cuts overhead. A batch insert targets a single collection."
+      },
+      {
+        "question": "Which operation removes all documents from a collection but keeps the collection and its indexes?",
+        "options": [
+          "db.dropDatabase()",
+          "db.foo.dropIndexes()",
+          "db.foo.drop()",
+          "db.foo.remove({})"
+        ],
+        "correctAnswer": "db.foo.remove({})",
+        "explanation": "Removing with an empty query deletes the documents only. drop() removes the collection together with its indexes."
+      },
+      {
+        "question": "You want to delete every document in a large collection as fast as possible and do not need its indexes. Which is fastest?",
+        "options": [
+          "Update each document to empty",
+          "Remove each document by \"_id\"",
+          "Call remove with an empty query",
+          "Drop the collection"
+        ],
+        "correctAnswer": "Drop the collection",
+        "explanation": "drop() discards the whole collection at once, which is much faster than removing documents one by one."
+      },
+      {
+        "question": "In the MongoDB 2.4 shell, a document is {\"_id\" : 1, \"a\" : 5, \"b\" : 7}. After update({\"_id\" : 1}, {\"a\" : 9}), what is stored?",
+        "options": [
+          "{\"_id\" : 1, \"a\" : 9, \"b\" : 7}",
+          "{\"_id\" : 1, \"a\" : 9}",
+          "{\"_id\" : 1, \"a\" : 14, \"b\" : 7}",
+          "{\"a\" : 9, \"b\" : 7}"
+        ],
+        "correctAnswer": "{\"_id\" : 1, \"a\" : 9}",
+        "explanation": "Without an update operator, the second argument replaces the whole document. \"_id\" is kept and \"b\" is lost."
+      },
+      {
+        "question": "A score document is {\"score\" : 50}. What is score after update({}, {\"$inc\" : {\"score\" : 10000}})?",
+        "options": [
+          "10000",
+          "10050",
+          "50",
+          "15000"
+        ],
+        "correctAnswer": "10050",
+        "explanation": "$inc adds the amount to the existing value: 50 + 10000 = 10050."
+      },
+      {
+        "question": "An array is [1, 1, 2, 1]. What remains after applying {\"$pull\" : {\"x\" : 1}} to it?",
+        "options": [
+          "[1, 2, 1]",
+          "[2]",
+          "[1, 1, 2, 1]",
+          "[1, 1, 2]"
+        ],
+        "correctAnswer": "[2]",
+        "explanation": "$pull removes every element that matches, not only the first one."
+      },
+      {
+        "question": "Which operator adds a value to an array only if the value is not already in it?",
+        "options": [
+          "$addToSet",
+          "$inc",
+          "$pop",
+          "$push"
+        ],
+        "correctAnswer": "$addToSet",
+        "explanation": "$addToSet treats the array like a set and avoids duplicates, while $push always appends."
+      },
+      {
+        "question": "A comments array must never hold more than the 10 newest items. Which approach does this in one update?",
+        "options": [
+          "$addToSet with $each and a $skip of 10",
+          "$pull with a $limit of 10 on the array",
+          "$push with $each and a $slice of -10",
+          "$pop with a value of -10 on the array"
+        ],
+        "correctAnswer": "$push with $each and a $slice of -10",
+        "explanation": "A negative $slice keeps only the last elements of the array after the push."
+      },
+      {
+        "question": "What does {\"$pop\" : {\"todo\" : -1}} do to the todo array?",
+        "options": [
+          "Removes the first element",
+          "Removes the last element",
+          "Removes all values equal to -1",
+          "Removes one element at random"
+        ],
+        "correctAnswer": "Removes the first element",
+        "explanation": "$pop with -1 takes from the start of the array, and with 1 takes from the end."
+      },
+      {
+        "question": "What does an upsert do when no document matches the query?",
+        "options": [
+          "It creates a document from the query and the update",
+          "It updates the first document in the collection",
+          "It raises an error and stops the whole operation",
+          "It does nothing and reports zero documents changed"
+        ],
+        "correctAnswer": "It creates a document from the query and the update",
+        "explanation": "An upsert inserts a new document built from the criteria plus the update document when nothing matches."
+      },
+      {
+        "question": "In the MongoDB 2.4 shell, which call updates every document that matches criteria q with modifier m?",
+        "options": [
+          "db.c.update(q, m)",
+          "db.c.update(q, m, false, false)",
+          "db.c.update(q, m, true, false)",
+          "db.c.update(q, m, false, true)"
+        ],
+        "correctAnswer": "db.c.update(q, m, false, true)",
+        "explanation": "The third argument is the upsert flag and the fourth is the multi flag. By default only one document is updated."
+      },
+      {
+        "question": "Which command returns a document while updating or removing it in a single atomic step?",
+        "options": [
+          "batchInsert",
+          "findAndModify",
+          "getLastError",
+          "findOne followed by save"
+        ],
+        "correctAnswer": "findAndModify",
+        "explanation": "findAndModify is useful for queues, because no other client can take the same item between the read and the write."
+      },
+      {
+        "question": "In MongoDB 2.4, why can a $push that enlarges a document be slower than a $inc on a number?",
+        "options": [
+          "The grown document may have to be moved on disk",
+          "Arrays force the whole collection to be locked",
+          "The \"_id\" value must be generated again each time",
+          "Numbers are kept only in memory and never written"
+        ],
+        "correctAnswer": "The grown document may have to be moved on disk",
+        "explanation": "In the classic storage engine, a document that outgrows its space is relocated, which costs extra work."
+      },
+      {
+        "question": "With unacknowledged writes, which problem can an application miss?",
+        "options": [
+          "An index making later read queries run faster",
+          "A syntax error raised by the application code itself",
+          "An insert failing because of a duplicate \"_id\"",
+          "A query returning documents in an unexpected order"
+        ],
+        "correctAnswer": "An insert failing because of a duplicate \"_id\"",
+        "explanation": "Unacknowledged writes get no response from the server, so server-side errors such as duplicate keys go unnoticed."
+      }
+    ],
+    "4": [
+      {
+        "question": "Which documents does db.c.find({}) return?",
+        "options": [
+          "No documents from the collection",
+          "All documents in the collection",
+          "Only documents that have no fields",
+          "Only the first document inserted"
+        ],
+        "correctAnswer": "All documents in the collection",
+        "explanation": "An empty query document matches everything."
+      },
+      {
+        "question": "Which query finds users with age from 18 to 30, including both ends?",
+        "options": [
+          "{\"age\" : {\"$gt\" : 18, \"$lt\" : 30}}",
+          "{\"age\" : {\"$gte\" : 18, \"$lte\" : 30}}",
+          "{\"age\" : {\"$in\" : [18, 30]}}",
+          "{\"age\" : [18, 30]}"
+        ],
+        "correctAnswer": "{\"age\" : {\"$gte\" : 18, \"$lte\" : 30}}",
+        "explanation": "$gte and $lte include the boundary values."
+      },
+      {
+        "question": "What does the second argument of find({}, {\"email\" : 1, \"_id\" : 0}) do?",
+        "options": [
+          "Sorts by email and then by \"_id\"",
+          "Matches documents whose email equals 1",
+          "Returns every field except the email",
+          "Returns only email and leaves out \"_id\""
+        ],
+        "correctAnswer": "Returns only email and leaves out \"_id\"",
+        "explanation": "The second document is a projection. \"_id\" is returned unless it is excluded."
+      },
+      {
+        "question": "Which operator matches a key whose value is any one of a list of values?",
+        "options": [
+          "$slice",
+          "$size",
+          "$all",
+          "$in"
+        ],
+        "correctAnswer": "$in",
+        "explanation": "$in matches if the value equals any listed item. $all requires an array to contain every listed item."
+      },
+      {
+        "question": "Documents have fruit arrays. Which query matches only those containing both \"apple\" and \"banana\", in any order?",
+        "options": [
+          "{\"fruit\" : {\"$in\" : [\"apple\", \"banana\"]}}",
+          "{\"fruit\" : {\"$all\" : [\"apple\", \"banana\"]}}",
+          "{\"$or\" : [{\"fruit\" : \"apple\"}, {\"fruit\" : \"banana\"}]}",
+          "{\"fruit\" : [\"apple\", \"banana\"]}"
+        ],
+        "correctAnswer": "{\"fruit\" : {\"$all\" : [\"apple\", \"banana\"]}}",
+        "explanation": "$all needs every listed element. An exact array match would depend on order and on there being no other elements."
+      },
+      {
+        "question": "Which values of n from 1 to 10 match {\"n\" : {\"$mod\" : [5, 1]}}?",
+        "options": [
+          "1 and 6",
+          "5 and 10",
+          "1 and 5",
+          "4 and 9"
+        ],
+        "correctAnswer": "1 and 6",
+        "explanation": "$mod [5, 1] matches values with remainder 1 when divided by 5."
+      },
+      {
+        "question": "A collection has {\"y\" : null}, {\"y\" : 1} and {\"x\" : 5}. What does find({\"y\" : null}) return?",
+        "options": [
+          "{\"y\" : null} and {\"x\" : 5}",
+          "All three documents",
+          "Only {\"y\" : null}",
+          "Only {\"x\" : 5}"
+        ],
+        "correctAnswer": "{\"y\" : null} and {\"x\" : 5}",
+        "explanation": "A null query matches fields that are null and also documents that lack the field."
+      },
+      {
+        "question": "Which query matches arrays named tags that hold exactly three elements?",
+        "options": [
+          "{\"tags\" : {\"$size\" : 3}}",
+          "{\"tags\" : {\"$slice\" : 3}}",
+          "{\"tags\" : 3}",
+          "{\"tags\" : {\"$gt\" : 3}}"
+        ],
+        "correctAnswer": "{\"tags\" : {\"$size\" : 3}}",
+        "explanation": "$size matches arrays of exactly the given length. It cannot be combined with a range."
+      },
+      {
+        "question": "What does the projection {\"comments\" : {\"$slice\" : -1}} return for comments?",
+        "options": [
+          "All but the last element",
+          "The array sorted in reverse",
+          "Only the last element",
+          "Only the first element"
+        ],
+        "correctAnswer": "Only the last element",
+        "explanation": "A negative $slice counts from the end of the array."
+      },
+      {
+        "question": "Posts have an array of comments. Which operator finds one comment by \"joe\" with score at least 5?",
+        "options": [
+          "$exists",
+          "$or",
+          "$all",
+          "$elemMatch"
+        ],
+        "correctAnswer": "$elemMatch",
+        "explanation": "$elemMatch requires a single array element to meet all the conditions. Dot conditions may be met by different elements."
+      },
+      {
+        "question": "What does db.c.find().sort({\"age\" : -1}).skip(2).limit(3) return for ages 10, 20, 30, 40, 50?",
+        "options": [
+          "50, 40, 30",
+          "40, 30, 20",
+          "30, 20, 10",
+          "30, 40, 50"
+        ],
+        "correctAnswer": "30, 20, 10",
+        "explanation": "Sorted descending: 50, 40, 30, 20, 10. Skipping 2 and taking 3 gives 30, 20, 10."
+      },
+      {
+        "question": "In the mongo shell, when is a query built with find() actually sent to the server?",
+        "options": [
+          "As soon as the find() method has been typed",
+          "When results are first requested from the cursor",
+          "Only after the cursor has been closed by code",
+          "When the shell is next restarted by the user"
+        ],
+        "correctAnswer": "When results are first requested from the cursor",
+        "explanation": "Cursors are lazy, so sort, limit and skip can still be added before iteration."
+      },
+      {
+        "question": "Why can a large skip make paging slow?",
+        "options": [
+          "The client must download the whole collection",
+          "The skipped results are deleted from the disk",
+          "The server rebuilds the index for every page",
+          "The skipped results must still be passed over"
+        ],
+        "correctAnswer": "The skipped results must still be passed over",
+        "explanation": "The server walks through the skipped entries. Ranging on the last seen value is usually better."
+      },
+      {
+        "question": "Why does a find on {\"$where\" : ...} usually perform poorly?",
+        "options": [
+          "It copies the collection to every secondary first",
+          "It may only be used on the admin database",
+          "JavaScript runs on each document, without index use",
+          "It returns one document for each request"
+        ],
+        "correctAnswer": "JavaScript runs on each document, without index use",
+        "explanation": "Documents are converted to JavaScript objects and tested one by one, so avoid it when other operators work."
+      },
+      {
+        "question": "What is a main security concern with $where and server-side JavaScript?",
+        "options": [
+          "All users are granted the admin role by it",
+          "The data is sent to the client unencrypted",
+          "User input placed in code can enable injection",
+          "The indexes are deleted after each execution"
+        ],
+        "correctAnswer": "User input placed in code can enable injection",
+        "explanation": "Building code strings from user input lets attackers run their own code. Pass values through scope instead."
+      }
+    ],
+    "5": [
+      {
+        "question": "What is the main purpose of an index?",
+        "options": [
+          "To find matching documents without a full scan",
+          "To compress data so that it takes less space",
+          "To check that documents have the same fields",
+          "To keep a second backup copy of each document"
+        ],
+        "correctAnswer": "To find matching documents without a full scan",
+        "explanation": "An index is an ordered structure pointing to documents, so the server need not read the whole collection."
+      },
+      {
+        "question": "In MongoDB 2.4, explain() shows \"cursor\" : \"BasicCursor\". What does this mean?",
+        "options": [
+          "The query returned no documents",
+          "A hashed index served the query",
+          "A covering index served the query",
+          "No index was used for the query"
+        ],
+        "correctAnswer": "No index was used for the query",
+        "explanation": "BasicCursor means a collection scan. BtreeCursor names an index that was used."
+      },
+      {
+        "question": "A query returned n = 10 but nscanned = 1,000,000. What does this suggest?",
+        "options": [
+          "The collection holds only ten documents",
+          "The query result came from memory only",
+          "A better index could reduce the work",
+          "The index is already as good as possible"
+        ],
+        "correctAnswer": "A better index could reduce the work",
+        "explanation": "The server examined far more entries than it returned, so the query is poorly supported."
+      },
+      {
+        "question": "With the index {\"age\" : 1, \"username\" : 1}, which query cannot use it efficiently?",
+        "options": [
+          "find({\"username\" : \"u1\"})",
+          "find({\"age\" : 21})",
+          "find({\"age\" : {\"$gt\" : 20}})",
+          "find({\"age\" : 21, \"username\" : \"u1\"})"
+        ],
+        "correctAnswer": "find({\"username\" : \"u1\"})",
+        "explanation": "A compound index serves queries on a prefix of its keys. username alone is not a prefix."
+      },
+      {
+        "question": "An index is {\"a\" : 1, \"b\" : 1, \"c\" : 1}. Which of these is a prefix of it?",
+        "options": [
+          "{\"c\" : 1}",
+          "{\"a\" : 1, \"c\" : 1}",
+          "{\"b\" : 1, \"c\" : 1}",
+          "{\"a\" : 1, \"b\" : 1}"
+        ],
+        "correctAnswer": "{\"a\" : 1, \"b\" : 1}",
+        "explanation": "A prefix is the first one or more keys in order, starting with the first."
+      },
+      {
+        "question": "A query filters on status by equality and sorts by date. Which index usually works best?",
+        "options": [
+          "{\"date\" : 1, \"status\" : 1}",
+          "{\"status\" : 1, \"date\" : 1}",
+          "{\"date\" : 1}",
+          "{\"_id\" : 1, \"date\" : 1}"
+        ],
+        "correctAnswer": "{\"status\" : 1, \"date\" : 1}",
+        "explanation": "Equality on the first key leaves entries already ordered by date, so no in-memory sort is needed."
+      },
+      {
+        "question": "What is a covered query?",
+        "options": [
+          "One that scans every document twice",
+          "One protected by a read-only user",
+          "One that uses two separate indexes",
+          "One answered entirely from the index"
+        ],
+        "correctAnswer": "One answered entirely from the index",
+        "explanation": "All requested fields are in the index, so documents are not fetched."
+      },
+      {
+        "question": "A collection has an index on {\"name\" : 1}. Which query is covered by it?",
+        "options": [
+          "find({\"name\" : \"joe\"}, {\"name\" : 1, \"_id\" : 0})",
+          "find({\"name\" : \"joe\"}, {\"name\" : 1})",
+          "find({\"name\" : \"joe\"}, {\"age\" : 1, \"_id\" : 0})",
+          "find({\"name\" : \"joe\"})"
+        ],
+        "correctAnswer": "find({\"name\" : \"joe\"}, {\"name\" : 1, \"_id\" : 0})",
+        "explanation": "Only name may be returned. \"_id\" is included by default and is not in this index."
+      },
+      {
+        "question": "Which field generally has high cardinality?",
+        "options": [
+          "A gender code",
+          "A day of the week",
+          "An email address",
+          "A yes or no flag"
+        ],
+        "correctAnswer": "An email address",
+        "explanation": "Cardinality is the number of distinct values. High-cardinality fields narrow searches more."
+      },
+      {
+        "question": "Which call creates a unique index on username in MongoDB 2.4?",
+        "options": [
+          "db.users.ensureIndex({\"unique\" : 1}, {\"username\" : true})",
+          "db.users.ensureIndex({\"username\" : 1}, {\"unique\" : true})",
+          "db.users.find({\"username\" : 1}).unique()",
+          "db.users.ensureIndex({\"username\" : 1}, {\"sparse\" : true})"
+        ],
+        "correctAnswer": "db.users.ensureIndex({\"username\" : 1}, {\"unique\" : true})",
+        "explanation": "The unique option rejects duplicate values. Later versions use createIndex."
+      },
+      {
+        "question": "What does a sparse index do?",
+        "options": [
+          "Stores its keys without any ordering",
+          "Includes only documents that have the field",
+          "Removes documents that lack the field",
+          "Includes only one document for each value"
+        ],
+        "correctAnswer": "Includes only documents that have the field",
+        "explanation": "Documents without the indexed field are left out of a sparse index."
+      },
+      {
+        "question": "What can hint() be used for?",
+        "options": [
+          "Turning a query into an update",
+          "Removing an index after a query",
+          "Listing all indexes of a database",
+          "Forcing a query to use a chosen index"
+        ],
+        "correctAnswer": "Forcing a query to use a chosen index",
+        "explanation": "hint tells the optimizer which index to use, which helps when testing."
+      },
+      {
+        "question": "When can a full collection scan be better than using an index?",
+        "options": [
+          "When the field has a different value in each",
+          "When the query returns one document of millions",
+          "When the query returns most of the collection",
+          "When the collection is much larger than RAM"
+        ],
+        "correctAnswer": "When the query returns most of the collection",
+        "explanation": "Using an index then means extra lookups for nearly every document."
+      },
+      {
+        "question": "An index is on an array field. What is this index called?",
+        "options": [
+          "A covering index",
+          "A multikey index",
+          "A sparse index",
+          "A hashed index"
+        ],
+        "correctAnswer": "A multikey index",
+        "explanation": "It holds an entry for each array element."
+      },
+      {
+        "question": "Which command removes an index named age_1 from users?",
+        "options": [
+          "db.users.drop(\"age_1\")",
+          "db.users.deleteKey(\"age_1\")",
+          "db.users.dropIndex(\"age_1\")",
+          "db.users.remove(\"age_1\")"
+        ],
+        "correctAnswer": "db.users.dropIndex(\"age_1\")",
+        "explanation": "dropIndex removes only the named index and keeps the documents."
+      }
+    ],
+    "6": [
+      {
+        "question": "What happens when a document is inserted into a full capped collection?",
+        "options": [
+          "The newest existing document is overwritten",
+          "The oldest documents are removed to make room",
+          "The collection doubles its size automatically",
+          "The insert is rejected until space is freed"
+        ],
+        "correctAnswer": "The oldest documents are removed to make room",
+        "explanation": "A capped collection behaves like a circular queue with a fixed size."
+      },
+      {
+        "question": "Which use fits a capped collection best?",
+        "options": [
+          "Storing customer records that must be kept",
+          "Keeping only the most recent log entries",
+          "Holding documents that grow with each update",
+          "Storing files that are deleted one at a time"
+        ],
+        "correctAnswer": "Keeping only the most recent log entries",
+        "explanation": "Old entries age out automatically, and writes in insertion order are fast."
+      },
+      {
+        "question": "What does a tailable cursor do?",
+        "options": [
+          "Returns only the last document and closes",
+          "Sorts results from the oldest to newest",
+          "Deletes documents after they are read",
+          "Stays open and waits for new documents"
+        ],
+        "correctAnswer": "Stays open and waits for new documents",
+        "explanation": "Like tail -f, it keeps returning documents added to a capped collection."
+      },
+      {
+        "question": "What does a TTL index do?",
+        "options": [
+          "Limits how long any single query may run",
+          "Orders documents by how often they are read",
+          "Removes documents after they reach a set age",
+          "Fixes the total size of a collection in bytes"
+        ],
+        "correctAnswer": "Removes documents after they reach a set age",
+        "explanation": "A TTL index uses a date field to expire documents, which suits sessions and caches."
+      },
+      {
+        "question": "A TTL index has expireAfterSeconds of 3600 on lastUpdated. A document's lastUpdated is 10:00 and is then changed to 10:30. When does it expire?",
+        "options": [
+          "At about 10:30",
+          "At about 11:00",
+          "At about 11:30",
+          "It never expires"
+        ],
+        "correctAnswer": "At about 11:30",
+        "explanation": "Expiry is counted from the current value of the date field: 10:30 + 1 hour."
+      },
+      {
+        "question": "In MongoDB 2.4, how did you run a full-text search on the collection hn?",
+        "options": [
+          "With find and a $near condition on a text field",
+          "With the text command, after creating a text index",
+          "With ensureSearch on a capped copy of the data",
+          "With the group command and a regular expression"
+        ],
+        "correctAnswer": "With the text command, after creating a text index",
+        "explanation": "In 2.4 text search was an enabled-on-request feature used through the text command. Later versions use $text."
+      },
+      {
+        "question": "In a text search, what does the term \"-startup\" mean?",
+        "options": [
+          "Ignore the case of \"startup\"",
+          "Give \"startup\" a higher score",
+          "Exclude results containing \"startup\"",
+          "Search for the exact phrase only"
+        ],
+        "correctAnswer": "Exclude results containing \"startup\"",
+        "explanation": "A leading minus sign negates a word."
+      },
+      {
+        "question": "Which index type suits points on the Earth's surface?",
+        "options": [
+          "hashed",
+          "text",
+          "2d",
+          "2dsphere"
+        ],
+        "correctAnswer": "2dsphere",
+        "explanation": "2dsphere uses spherical geometry and GeoJSON. 2d is for flat planes."
+      },
+      {
+        "question": "When is GridFS appropriate?",
+        "options": [
+          "Storing files larger than the document size limit",
+          "Running joins between two large collections",
+          "Keeping small counters that change each second",
+          "Indexing the points of a map on a sphere"
+        ],
+        "correctAnswer": "Storing files larger than the document size limit",
+        "explanation": "GridFS splits large files into chunks stored as documents, avoiding the 16 MB limit."
+      },
+      {
+        "question": "Which two collections does GridFS use by default?",
+        "options": [
+          "fs.files and fs.chunks",
+          "grid.meta and grid.blob",
+          "files.head and files.tail",
+          "fs.data and fs.index"
+        ],
+        "correctAnswer": "fs.files and fs.chunks",
+        "explanation": "fs.files holds file metadata and fs.chunks holds the pieces."
+      },
+      {
+        "question": "What is a drawback of GridFS?",
+        "options": [
+          "A file cannot be modified in place as one unit",
+          "A file cannot carry any metadata with it",
+          "A file cannot be larger than a few megabytes",
+          "A file cannot be read through a driver"
+        ],
+        "correctAnswer": "A file cannot be modified in place as one unit",
+        "explanation": "To change a file you delete and save it again, because its chunks cannot all be locked together."
+      }
+    ],
+    "7": [
+      {
+        "question": "How is work organized in MongoDB's aggregation framework?",
+        "options": [
+          "As a pipeline of stages that pass documents along",
+          "As a set of SQL joins that run on the database server",
+          "As a list of indexes that are read in parallel",
+          "As one JavaScript function applied to each shard"
+        ],
+        "correctAnswer": "As a pipeline of stages that pass documents along",
+        "explanation": "Each stage, such as $match or $group, takes the documents from the previous stage and passes its output on."
+      },
+      {
+        "question": "Which pipeline stage filters documents, much like a find query?",
+        "options": [
+          "$project",
+          "$match",
+          "$unwind",
+          "$group"
+        ],
+        "correctAnswer": "$match",
+        "explanation": "$match keeps only the documents that satisfy its criteria."
+      },
+      {
+        "question": "Why is it good practice to put $match as early as possible in a pipeline?",
+        "options": [
+          "It sorts the documents for all later stages",
+          "It is the only stage allowed to run first",
+          "It writes the results to a new collection",
+          "It shrinks the data early and can use an index"
+        ],
+        "correctAnswer": "It shrinks the data early and can use an index",
+        "explanation": "Filtering first means later stages handle fewer documents, and an early $match can use indexes."
+      },
+      {
+        "question": "In a $group stage, what does the \"_id\" field specify?",
+        "options": [
+          "The order in which groups are returned",
+          "The name of the output collection",
+          "The value or fields that define each group",
+          "The ObjectId of the first input document"
+        ],
+        "correctAnswer": "The value or fields that define each group",
+        "explanation": "Documents with the same \"_id\" expression are placed in the same group."
+      },
+      {
+        "question": "Three input documents have author values \"Ann\", \"Ben\" and \"Ann\". What does {\"$group\" : {\"_id\" : \"$author\", \"n\" : {\"$sum\" : 1}}} produce?",
+        "options": [
+          "Three documents, each with n = 1",
+          "Ann with n = 1 and Ben with n = 1",
+          "Ann with n = 2 and Ben with n = 1",
+          "One document with n = 3 for all authors"
+        ],
+        "correctAnswer": "Ann with n = 2 and Ben with n = 1",
+        "explanation": "One group is made per distinct author, and $sum : 1 adds 1 for every document in the group."
+      },
+      {
+        "question": "A document has tags [\"a\", \"b\", \"c\"]. What does {\"$unwind\" : \"$tags\"} produce from it?",
+        "options": [
+          "One document with the tags joined as text",
+          "Three documents, one for each tag",
+          "Three arrays nested inside one document",
+          "One document with a tag count of 3"
+        ],
+        "correctAnswer": "Three documents, one for each tag",
+        "explanation": "$unwind outputs a copy of the document for each array element, with the array replaced by that element."
+      },
+      {
+        "question": "Which stages find the five authors with the highest \"count\" after grouping?",
+        "options": [
+          "$limit 5, then $sort on count descending",
+          "$sort on count descending, then $limit 5",
+          "$match count 5, then $sort on count",
+          "$sort on count ascending, then $skip 5"
+        ],
+        "correctAnswer": "$sort on count descending, then $limit 5",
+        "explanation": "The documents must be sorted before limiting. Limiting first would keep five arbitrary groups."
+      },
+      {
+        "question": "A document has salary 1000, bonus 200 and tax 150. What does {\"$subtract\" : [{\"$add\" : [\"$salary\", \"$bonus\"]}, \"$tax\"]} give?",
+        "options": [
+          "650",
+          "1350",
+          "950",
+          "1050"
+        ],
+        "correctAnswer": "1050",
+        "explanation": "First 1000 + 200 = 1200, then 1200 - 150 = 1050."
+      },
+      {
+        "question": "Which $group operator collects all values seen in a group into an array, keeping duplicates?",
+        "options": [
+          "$push",
+          "$max",
+          "$addToSet",
+          "$first"
+        ],
+        "correctAnswer": "$push",
+        "explanation": "$push appends every value, while $addToSet keeps each distinct value once."
+      },
+      {
+        "question": "In a MongoDB map-reduce operation, what is the job of the map function?",
+        "options": [
+          "To send the final results back to the client sorted",
+          "To combine all values for one key into one result",
+          "To emit key and value pairs from each document",
+          "To choose which shard stores the source documents"
+        ],
+        "correctAnswer": "To emit key and value pairs from each document",
+        "explanation": "map calls emit to produce keys and values. reduce then combines the values that share a key."
+      },
+      {
+        "question": "Why must a reduce function's output have the same shape as the values it receives?",
+        "options": [
+          "reduce may run again on its own earlier results",
+          "MongoDB can only store arrays as final results",
+          "The finalize step is skipped for other shapes",
+          "map refuses to emit values of a different type"
+        ],
+        "correctAnswer": "reduce may run again on its own earlier results",
+        "explanation": "MongoDB may call reduce repeatedly on partial results, so its output must be usable as input."
+      },
+      {
+        "question": "When is map-reduce a reasonable choice over the aggregation framework?",
+        "options": [
+          "The query must be answered from an index alone",
+          "The task is only to count documents in a collection",
+          "The logic is too complex for the built-in operators",
+          "The result is needed by a user in real time"
+        ],
+        "correctAnswer": "The logic is too complex for the built-in operators",
+        "explanation": "Map-reduce allows arbitrary JavaScript but is comparatively slow, so it suits complex offline jobs."
+      },
+      {
+        "question": "A collection has values of color: \"red\", \"blue\", \"red\". What does the distinct command on color return?",
+        "options": [
+          "The number 3",
+          "[\"red\", \"blue\"]",
+          "[\"red\"]",
+          "[\"red\", \"blue\", \"red\"]"
+        ],
+        "correctAnswer": "[\"red\", \"blue\"]",
+        "explanation": "distinct returns each different value of a key once."
+      },
+      {
+        "question": "In the MongoDB 2.4 group command, what is the role of the initial value?",
+        "options": [
+          "It is the first document read from the collection",
+          "It is the number of groups that will be created",
+          "It is the smallest key that will be grouped",
+          "It is the starting accumulator for each group"
+        ],
+        "correctAnswer": "It is the starting accumulator for each group",
+        "explanation": "Each new group begins with a copy of the initial document, which the reduce function then updates."
+      },
+      {
+        "question": "In map-reduce, what does the finalize function do?",
+        "options": [
+          "Processes each key's reduced result at the end",
+          "Drops the source collection after the job",
+          "Filters the input documents before map runs",
+          "Sorts the documents before they are mapped"
+        ],
+        "correctAnswer": "Processes each key's reduced result at the end",
+        "explanation": "finalize is an optional last step applied to the output of reduce, for example to compute an average."
+      }
+    ],
+    "8": [
+      {
+        "question": "In document database design, what does normalization mean?",
+        "options": [
+          "Splitting data into collections linked by references",
+          "Changing all field names to one common style",
+          "Copying related data into each document that uses it",
+          "Giving every document in a database the same size"
+        ],
+        "correctAnswer": "Splitting data into collections linked by references",
+        "explanation": "Normalized data lives in one place and other documents refer to it. Denormalization embeds copies."
+      },
+      {
+        "question": "What is usually the main advantage of embedding related data in one document?",
+        "options": [
+          "The data takes less space than references",
+          "An update changes every copy automatically",
+          "One query can fetch all the related data",
+          "The document may grow without any limit"
+        ],
+        "correctAnswer": "One query can fetch all the related data",
+        "explanation": "Embedding tends to make reads faster. Updates to duplicated data become harder."
+      },
+      {
+        "question": "A value is used in thousands of documents and changes very often. Which design usually suits it best?",
+        "options": [
+          "Duplicate it in a new field on each change",
+          "Embed a full copy in every document",
+          "Store it as part of every \"_id\" value",
+          "Store it once and keep references to it"
+        ],
+        "correctAnswer": "Store it once and keep references to it",
+        "explanation": "With references, a change updates one document instead of thousands."
+      },
+      {
+        "question": "An order must keep the product price as it was at the time of purchase. What is a good design?",
+        "options": [
+          "Recompute the price from current stock",
+          "Keep only a reference to the product",
+          "Embed the price in the order document",
+          "Store the price only in an index"
+        ],
+        "correctAnswer": "Embed the price in the order document",
+        "explanation": "The historical value should not change when the product changes, so a copy in the order is correct."
+      },
+      {
+        "question": "A blog post may receive a very large and growing number of comments. What is usually the better design?",
+        "options": [
+          "Embed every comment inside the post",
+          "Keep comments in their own collection",
+          "Store all comments in one array of the author",
+          "Make one database for each new post"
+        ],
+        "correctAnswer": "Keep comments in their own collection",
+        "explanation": "Large, fast-growing one-to-many data is better referenced. Embedding would grow the post without bound."
+      },
+      {
+        "question": "What is the hybrid approach between embedding and referencing?",
+        "options": [
+          "Store each document twice in two databases",
+          "Embed the often-used fields and keep a reference",
+          "Embed half the documents and reference the rest",
+          "Keep references in memory and data only on disk"
+        ],
+        "correctAnswer": "Embed the often-used fields and keep a reference",
+        "explanation": "Commonly needed details are read at once, and the reference leads to the full record when required."
+      },
+      {
+        "question": "Which change usually helps a write-heavy MongoDB collection?",
+        "options": [
+          "Making documents grow with each update",
+          "Removing indexes that queries do not need",
+          "Requiring a table scan before each insert",
+          "Adding an index on every field in use"
+        ],
+        "correctAnswer": "Removing indexes that queries do not need",
+        "explanation": "Every index must be updated on writes, so unnecessary indexes slow writing."
+      },
+      {
+        "question": "Logs must be kept for about six months and then discarded cheaply. Which method fits well?",
+        "options": [
+          "A collection per month, dropping old ones",
+          "Embedding all the logs in a single document",
+          "One collection and a daily remove of each log",
+          "A new database for every single log entry"
+        ],
+        "correctAnswer": "A collection per month, dropping old ones",
+        "explanation": "Dropping a whole collection is far cheaper than removing documents one at a time."
+      },
+      {
+        "question": "An application inserts a document on one pooled connection and reads it on another. What can happen with unacknowledged writes?",
+        "options": [
+          "The document is returned twice by the query",
+          "The read always fails with a duplicate key error",
+          "The insert is permanently lost after the read",
+          "The read may briefly not see the new document"
+        ],
+        "correctAnswer": "The read may briefly not see the new document",
+        "explanation": "Requests on different connections may be processed out of order, so the read can run before the insert."
+      },
+      {
+        "question": "For which need is a relational database usually a better choice than classic MongoDB?",
+        "options": [
+          "Joining many kinds of data in many ways",
+          "Spreading data over many cheap servers",
+          "Storing documents with varying fields",
+          "Fetching one nested record in one query"
+        ],
+        "correctAnswer": "Joining many kinds of data in many ways",
+        "explanation": "MongoDB has limited support for joins, so data needing many cross-table joins fits a relational system better."
+      }
+    ],
+    "9": [
+      {
+        "question": "What is a MongoDB replica set?",
+        "options": [
+          "A group of indexes built on one collection",
+          "A set of backup files stored on one disk",
+          "Servers that each hold a different data range",
+          "Servers that keep copies of the same data"
+        ],
+        "correctAnswer": "Servers that keep copies of the same data",
+        "explanation": "A replica set has one primary and secondaries that copy its data. Splitting data by range is sharding."
+      },
+      {
+        "question": "Which member of a healthy replica set accepts client writes?",
+        "options": [
+          "The arbiter only",
+          "Any secondary",
+          "The primary only",
+          "All members equally"
+        ],
+        "correctAnswer": "The primary only",
+        "explanation": "MongoDB supports a single primary at a time, and secondaries copy its operations."
+      },
+      {
+        "question": "The primary of a three-member set crashes and the other two can reach each other. What happens?",
+        "options": [
+          "A new empty server is added automatically",
+          "They elect one of themselves as primary",
+          "Both become primary and accept writes",
+          "The set stays read-only until it restarts"
+        ],
+        "correctAnswer": "They elect one of themselves as primary",
+        "explanation": "Two of three members form a majority, so one secondary can be elected."
+      },
+      {
+        "question": "How many members of a five-member replica set must be reachable to elect a primary?",
+        "options": [
+          "3",
+          "5",
+          "2",
+          "4"
+        ],
+        "correctAnswer": "3",
+        "explanation": "A majority is more than half of the members, which is 3 of 5."
+      },
+      {
+        "question": "In a three-member set, two members go down. What happens to the remaining member?",
+        "options": [
+          "It stays or becomes the primary",
+          "It becomes an arbiter for the set",
+          "It removes the other two members",
+          "It is or becomes a secondary"
+        ],
+        "correctAnswer": "It is or becomes a secondary",
+        "explanation": "One of three is not a majority, so there is no primary. If it was primary, it steps down."
+      },
+      {
+        "question": "Why does a replica set require a majority to have a primary?",
+        "options": [
+          "To prevent two primaries during a network split",
+          "To make each write go to all members at once",
+          "To let secondaries accept writes during a split",
+          "To keep the data files the same size everywhere"
+        ],
+        "correctAnswer": "To prevent two primaries during a network split",
+        "explanation": "Only one side of a partition can hold a majority, so two sides cannot both elect a primary."
+      },
+      {
+        "question": "Which shell helper starts a new replica set using a configuration document?",
+        "options": [
+          "rs.status(config)",
+          "rs.initiate(config)",
+          "rs.slaveOk(config)",
+          "rs.stepDown(config)"
+        ],
+        "correctAnswer": "rs.initiate(config)",
+        "explanation": "rs.initiate sends the initial configuration to a member, which passes it to the others."
+      },
+      {
+        "question": "Which option must a mongod be started with to join a replica set named spock?",
+        "options": [
+          "--replSet spock",
+          "--master spock",
+          "--dbpath spock",
+          "--shardsvr spock"
+        ],
+        "correctAnswer": "--replSet spock",
+        "explanation": "--replSet gives the set name, which all members must share."
+      },
+      {
+        "question": "In the MongoDB 2.4 shell, what must be done before querying a secondary directly?",
+        "options": [
+          "Restart the secondary without --replSet",
+          "Add an arbiter to the replica set",
+          "Call rs.stepDown() on that secondary",
+          "Call setSlaveOk() on that connection"
+        ],
+        "correctAnswer": "Call setSlaveOk() on that connection",
+        "explanation": "By default secondaries refuse reads so that clients do not get stale data by accident."
+      },
+      {
+        "question": "How do you change the host name of an existing member in a running replica set?",
+        "options": [
+          "Rename the data directory on that member",
+          "Call rs.initiate() again with the new name",
+          "Edit rs.config() and pass it to rs.reconfig()",
+          "Edit the oplog entry that names the member"
+        ],
+        "correctAnswer": "Edit rs.config() and pass it to rs.reconfig()",
+        "explanation": "The shell loads the current configuration, the field is changed, and rs.reconfig sends the new version."
+      },
+      {
+        "question": "A two-data-center design has two members in one center and one in the other. Which center can elect a primary if the link between them fails?",
+        "options": [
+          "Neither of the data centers",
+          "The one holding two members",
+          "Both of the data centers",
+          "The one holding one member"
+        ],
+        "correctAnswer": "The one holding two members",
+        "explanation": "Two of three is a majority. The single member cannot elect itself."
+      },
+      {
+        "question": "Which request will a member weigh when another member asks to be elected primary?",
+        "options": [
+          "Whether the candidate has the largest disk drive",
+          "Whether the candidate started before the others",
+          "Whether the candidate is up to date in replication",
+          "Whether the candidate has the most collections"
+        ],
+        "correctAnswer": "Whether the candidate is up to date in replication",
+        "explanation": "Members check, among other things, reachability, how current the candidate is, and priorities."
+      }
+    ],
+    "10": [
+      {
+        "question": "What is the oplog in a MongoDB replica set?",
+        "options": [
+          "A text file that stores the server's error messages",
+          "A capped collection that records write operations",
+          "A backup copy of all the data files on the primary",
+          "An index that orders documents by their write time"
+        ],
+        "correctAnswer": "A capped collection that records write operations",
+        "explanation": "The oplog lives in the local database, and secondaries read it to repeat the primary's writes."
+      },
+      {
+        "question": "What happens when a secondary that was stopped for a short time starts again?",
+        "options": [
+          "It always deletes its data and copies it again",
+          "It becomes primary to collect the missed writes",
+          "It resumes from the last operation in its oplog",
+          "It skips the missed writes and reads new ones"
+        ],
+        "correctAnswer": "It resumes from the last operation in its oplog",
+        "explanation": "It continues syncing from its last recorded operation, as long as the source's oplog still reaches back that far."
+      },
+      {
+        "question": "What does a member do at the start of an initial sync?",
+        "options": [
+          "Sends its data to the primary",
+          "Removes its existing data",
+          "Merges its data with the source",
+          "Archives its data to another set"
+        ],
+        "correctAnswer": "Removes its existing data",
+        "explanation": "Initial sync begins from an empty data set, so any data already in the directory is dropped."
+      },
+      {
+        "question": "Why can an initial sync slow down the member used as the sync source?",
+        "options": [
+          "Cloning can push its frequently used data out of memory",
+          "Cloning makes it step down and hold a new election",
+          "Cloning forces it to rebuild all of its own indexes",
+          "Cloning locks its oplog so that no write can be recorded"
+        ],
+        "correctAnswer": "Cloning can push its frequently used data out of memory",
+        "explanation": "Reading all the data pages it into RAM and can evict the working set, so requests go to disk."
+      },
+      {
+        "question": "A secondary has fallen so far behind that its sync source's oplog no longer holds the next operation. What is this member?",
+        "options": [
+          "Stale",
+          "Hidden",
+          "Delayed",
+          "Passive"
+        ],
+        "correctAnswer": "Stale",
+        "explanation": "A stale member cannot catch up from the oplog and must be fully resynced or restored."
+      },
+      {
+        "question": "How often do replica set members send heartbeats to each other?",
+        "options": [
+          "Once per election",
+          "Every two seconds",
+          "Every half hour",
+          "Every two minutes"
+        ],
+        "correctAnswer": "Every two seconds",
+        "explanation": "Frequent heartbeats let members notice failures and learn each other's state."
+      },
+      {
+        "question": "Which member state means the member is working but not currently available for reads?",
+        "options": [
+          "PRIMARY",
+          "ARBITER",
+          "SECONDARY",
+          "RECOVERING"
+        ],
+        "correctAnswer": "RECOVERING",
+        "explanation": "A member is in RECOVERING during startup checks and in some other situations where reads are not safe."
+      },
+      {
+        "question": "When does a rollback happen in a replica set?",
+        "options": [
+          "An index build fails while a member is still cloning",
+          "A client cancels a query before it has finished",
+          "A secondary restarts and reads its oplog a second time",
+          "A former primary has writes the new primary never got"
+        ],
+        "correctAnswer": "A former primary has writes the new primary never got",
+        "explanation": "Writes that were not replicated before failover are undone when the old primary rejoins."
+      },
+      {
+        "question": "In the classic MongoDB rollback process, where do the rolled-back documents go?",
+        "options": [
+          "Straight into the new primary",
+          "Back into the oplog for replay",
+          "Into files in a rollback directory",
+          "Into the arbiter's data directory"
+        ],
+        "correctAnswer": "Into files in a rollback directory",
+        "explanation": "They are saved for an administrator, who must decide whether to apply them."
+      }
+    ],
+    "11": [
+      {
+        "question": "What is a seed list in a replica set connection string?",
+        "options": [
+          "The shard keys used to route each client request",
+          "The list of documents loaded when the set starts",
+          "The only members that are allowed to become primary",
+          "Some members the driver contacts to find the others"
+        ],
+        "correctAnswer": "Some members the driver contacts to find the others",
+        "explanation": "The driver connects to the seeds and discovers the rest of the set from them."
+      },
+      {
+        "question": "By default, where do drivers send reads and writes for a replica set?",
+        "options": [
+          "To the nearest secondary",
+          "To every member in turn",
+          "To the arbiter first",
+          "To the primary"
+        ],
+        "correctAnswer": "To the primary",
+        "explanation": "From the application's view the set behaves like one server, with traffic going to the primary."
+      },
+      {
+        "question": "In MongoDB, what does a write concern of w : \"majority\" ask for?",
+        "options": [
+          "Wait until the primary alone has the write",
+          "Wait until most members have the write",
+          "Wait until most shards have the write",
+          "Wait until every member has the write"
+        ],
+        "correctAnswer": "Wait until most members have the write",
+        "explanation": "The write is confirmed only after a majority of the replica set has replicated it."
+      },
+      {
+        "question": "Why does a majority-acknowledged write protect against rollback?",
+        "options": [
+          "The old primary can no longer ever fail",
+          "A new primary will have to hold that write",
+          "The write is kept out of every oplog",
+          "Secondaries stop holding any more elections"
+        ],
+        "correctAnswer": "A new primary will have to hold that write",
+        "explanation": "A candidate needs majority support and must be up to date, so the confirmed write is carried forward."
+      },
+      {
+        "question": "In MongoDB 2.4, a getLastError call with w : 4 is used on a set where only three members can receive the write. Without a timeout, what happens?",
+        "options": [
+          "The primary adds a fourth member by itself",
+          "The call returns success after the third member",
+          "The call keeps waiting until enough members exist",
+          "The write is automatically undone on all members"
+        ],
+        "correctAnswer": "The call keeps waiting until enough members exist",
+        "explanation": "It blocks until the condition is met. The wtimeout option limits the wait."
+      },
+      {
+        "question": "A write reports a wtimeout error while waiting for replication. What does this mean?",
+        "options": [
+          "It was applied to the arbiter but not the primary",
+          "It failed because the query had a syntax error",
+          "It was not replicated widely enough in time",
+          "It was removed from the primary and lost"
+        ],
+        "correctAnswer": "It was not replicated widely enough in time",
+        "explanation": "The timeout only ends the wait. The write stays on the members that already have it and may still spread."
+      },
+      {
+        "question": "A custom rule must confirm writes in at least two data centers. What is configured first?",
+        "options": [
+          "Tags on members that name their data center",
+          "An arbiter placed in each of the data centers",
+          "A separate shard key for every data center",
+          "A capped oplog for every single data center"
+        ],
+        "correctAnswer": "Tags on members that name their data center",
+        "explanation": "Members are tagged, then a getLastErrorModes rule says how many distinct tag values must receive the write."
+      },
+      {
+        "question": "Which read preference reads from the primary if possible and otherwise from a secondary?",
+        "options": [
+          "nearest",
+          "primary",
+          "primaryPreferred",
+          "secondaryPreferred"
+        ],
+        "correctAnswer": "primaryPreferred",
+        "explanation": "primaryPreferred falls back to secondaries when no primary is available."
+      },
+      {
+        "question": "Why is sending reads to secondaries often a poor way to scale?",
+        "options": [
+          "After a failure the others may become overloaded",
+          "Secondaries are unable to hold any indexes at all",
+          "Reads on a secondary block its oplog permanently",
+          "Secondaries answer only queries made on \"_id\""
+        ],
+        "correctAnswer": "After a failure the others may become overloaded",
+        "explanation": "If the set depends on every member for read capacity, losing one can overload the rest. Reads may also be stale."
+      }
+    ],
+    "12": [
+      {
+        "question": "How do you start a replica set member in standalone mode for maintenance?",
+        "options": [
+          "Delete its oplog while it is still running",
+          "Restart it with two --replSet options, same port",
+          "Restart it without --replSet, on another port",
+          "Run rs.add on it while the set is running"
+        ],
+        "correctAnswer": "Restart it without --replSet, on another port",
+        "explanation": "Without the set name it runs alone, and a different port keeps the other members from contacting it."
+      },
+      {
+        "question": "A majority of a replica set is permanently lost. How can the remaining members be reconfigured?",
+        "options": [
+          "Run rs.stepDown on the surviving arbiter",
+          "Call rs.initiate again on each of the lost members",
+          "Wait until a secondary promotes itself to primary",
+          "Send rs.reconfig with the force option to a secondary"
+        ],
+        "correctAnswer": "Send rs.reconfig with the force option to a secondary",
+        "explanation": "A forced reconfig lets a non-primary accept a new valid configuration."
+      },
+      {
+        "question": "Which setting makes a member ineligible to become primary?",
+        "options": [
+          "priority set to 0",
+          "priority set to 1",
+          "votes set to 1",
+          "slaveDelay set to 0"
+        ],
+        "correctAnswer": "priority set to 0",
+        "explanation": "A member with priority 0 is passive: it keeps data but is never elected primary."
+      },
+      {
+        "question": "What is true of a hidden member of a replica set?",
+        "options": [
+          "It stores no data and only casts an election vote",
+          "It copies only the indexes and no documents",
+          "Clients do not see it or send requests to it",
+          "It is elected primary before any other member"
+        ],
+        "correctAnswer": "Clients do not see it or send requests to it",
+        "explanation": "A hidden member must have priority 0 and suits jobs such as backups."
+      },
+      {
+        "question": "What is the purpose of a delayed secondary?",
+        "options": [
+          "To hold elections when the network has failed",
+          "To make write operations finish faster on the primary",
+          "To spread read traffic evenly across the whole set",
+          "To recover from mistakes such as a dropped database"
+        ],
+        "correctAnswer": "To recover from mistakes such as a dropped database",
+        "explanation": "It applies operations after a set delay, so it still holds the older data for a while."
+      },
+      {
+        "question": "An arbiter is useful mainly when",
+        "options": [
+          "a slow disk must be used as the only backup copy",
+          "a third full copy of the data is urgently required",
+          "an extra vote is needed but not an extra data copy",
+          "reads must be spread across more secondary servers"
+        ],
+        "correctAnswer": "an extra vote is needed but not an extra data copy",
+        "explanation": "An arbiter votes in elections and stores no data."
+      },
+      {
+        "question": "What does the buildIndexes : false member option do?",
+        "options": [
+          "The member cannot store documents, only indexes",
+          "The member does not build the secondary indexes",
+          "The member drops the \"_id\" index on the primary",
+          "The member builds indexes before other members"
+        ],
+        "correctAnswer": "The member does not build the secondary indexes",
+        "explanation": "It is meant for members used only for backup. Such a member must have priority 0."
+      },
+      {
+        "question": "Which shell function summarizes the size and time span of the oplog on the primary?",
+        "options": [
+          "rs.conf()",
+          "db.printReplicationInfo()",
+          "rs.printOplog()",
+          "db.printShardingStatus()"
+        ],
+        "correctAnswer": "db.printReplicationInfo()",
+        "explanation": "It reports the configured oplog size and the time range of the operations it holds."
+      },
+      {
+        "question": "The primary's last operation is at 10:05:30 and a secondary has applied up to 10:05:00. What is the replication lag?",
+        "options": [
+          "0 seconds",
+          "30 seconds",
+          "5 minutes",
+          "5 seconds"
+        ],
+        "correctAnswer": "30 seconds",
+        "explanation": "Lag is the time difference between the two last operations: 30 seconds."
+      },
+      {
+        "question": "Which command shows each member's state, health and last operation time?",
+        "options": [
+          "rs.status()",
+          "rs.stepDown()",
+          "rs.initiate()",
+          "rs.add()"
+        ],
+        "correctAnswer": "rs.status()",
+        "explanation": "rs.status() reports the set as seen by the member you are connected to."
+      },
+      {
+        "question": "What does rs.freeze(10000) on a secondary do?",
+        "options": [
+          "Stops it from replicating for that many operations",
+          "Locks all its collections against every read",
+          "Stops it from seeking election for that many seconds",
+          "Makes it primary for that number of milliseconds"
+        ],
+        "correctAnswer": "Stops it from seeking election for that many seconds",
+        "explanation": "Freezing keeps a member secondary, for example while you do maintenance on the primary."
+      },
+      {
+        "question": "How do you ask a primary to become a secondary for a while before maintenance?",
+        "options": [
+          "rs.stepDown()",
+          "rs.remove()",
+          "rs.reconfig()",
+          "rs.addArb()"
+        ],
+        "correctAnswer": "rs.stepDown()",
+        "explanation": "stepDown demotes the primary so that another member can be elected."
+      },
+      {
+        "question": "Why should a large index build sometimes be done one member at a time?",
+        "options": [
+          "A primary is unable to hold more than one index",
+          "Indexes can never be replicated to any secondary",
+          "Arbiters must index the data before the primary",
+          "Building on all members at once can hurt the whole set"
+        ],
+        "correctAnswer": "Building on all members at once can hurt the whole set",
+        "explanation": "A rolling build keeps most members serving requests while one is taken out to build the index."
+      }
+    ],
+    "13": [
+      {
+        "question": "What does sharding do in MongoDB?",
+        "options": [
+          "Splits a collection's data across several machines",
+          "Copies the whole data set onto several machines",
+          "Divides one query into several index builds",
+          "Compresses old documents into a smaller format"
+        ],
+        "correctAnswer": "Splits a collection's data across several machines",
+        "explanation": "Each shard holds a subset of the data. Keeping full copies is replication."
+      },
+      {
+        "question": "Which process routes client requests to the right shards?",
+        "options": [
+          "mongod",
+          "mongos",
+          "mongostat",
+          "mongodump"
+        ],
+        "correctAnswer": "mongos",
+        "explanation": "mongos is the router. It knows where data is and merges the results from the shards."
+      },
+      {
+        "question": "In manual sharding, who decides which server stores each piece of data?",
+        "options": [
+          "The mongos router",
+          "The application code",
+          "The config servers",
+          "The replica set primary"
+        ],
+        "correctAnswer": "The application code",
+        "explanation": "With manual sharding the application connects to separate databases and manages the placement itself."
+      },
+      {
+        "question": "In a sharded cluster, what is a chunk?",
+        "options": [
+          "A block of memory used to cache one index",
+          "A single file in the data directory on disk",
+          "A fixed group of servers that hold one copy",
+          "A range of shard key values and its documents"
+        ],
+        "correctAnswer": "A range of shard key values and its documents",
+        "explanation": "A collection is divided into chunks by shard key range, and chunks are spread across shards."
+      },
+      {
+        "question": "What must exist on the shard key field before a collection that already holds data is sharded?",
+        "options": [
+          "An index on the key",
+          "A capped oplog",
+          "A tag on each shard",
+          "A second collection"
+        ],
+        "correctAnswer": "An index on the key",
+        "explanation": "MongoDB needs an index that starts with the shard key in order to shard the collection."
+      },
+      {
+        "question": "A users collection is sharded on username. Which query can mongos send to a single shard?",
+        "options": [
+          "find({})",
+          "find({\"age\" : 25})",
+          "find({\"username\" : \"user123\"})",
+          "find({\"email\" : \"a@b.com\"})"
+        ],
+        "correctAnswer": "find({\"username\" : \"user123\"})",
+        "explanation": "A query on the shard key can be targeted. The others do not include it and must go to all shards."
+      },
+      {
+        "question": "Why is an application often unaware that its data is sharded?",
+        "options": [
+          "The driver stores the chunk ranges by itself",
+          "Sharding changes nothing inside the cluster",
+          "mongos behaves to it much like a single mongod",
+          "Each shard keeps a complete copy of the data"
+        ],
+        "correctAnswer": "mongos behaves to it much like a single mongod",
+        "explanation": "The router hides the cluster: it forwards requests and combines the responses."
+      }
+    ],
+    "14": [
+      {
+        "question": "Which is a common reason to shard a MongoDB deployment?",
+        "options": [
+          "The application needs joins between collections",
+          "The team wants to make administration simpler",
+          "The data needs a second identical copy for safety",
+          "One server can no longer handle the data or load"
+        ],
+        "correctAnswer": "One server can no longer handle the data or load",
+        "explanation": "Sharding is used to get more RAM, disk or throughput than one mongod can provide."
+      },
+      {
+        "question": "What do the config servers of a sharded cluster store?",
+        "options": [
+          "Metadata saying which shard holds which data",
+          "The application's user interface settings only",
+          "A full copy of all documents in every collection",
+          "The log messages written by all the mongos routers"
+        ],
+        "correctAnswer": "Metadata saying which shard holds which data",
+        "explanation": "Config servers hold the cluster's table of contents, not the application data itself."
+      },
+      {
+        "question": "How many config servers does a production cluster have in the MongoDB 2.4 design?",
+        "options": [
+          "Two",
+          "Three",
+          "Ten",
+          "One"
+        ],
+        "correctAnswer": "Three",
+        "explanation": "That era used three config servers, updated together, for redundancy."
+      },
+      {
+        "question": "Which command adds a new shard to a running cluster?",
+        "options": [
+          "rs.add()",
+          "sh.enableSharding()",
+          "sh.shardCollection()",
+          "sh.addShard()"
+        ],
+        "correctAnswer": "sh.addShard()",
+        "explanation": "sh.addShard registers a server or replica set as a shard, and the balancer then moves chunks to it."
+      },
+      {
+        "question": "A chunk covers ages 3 to 17 and grows too large. What can MongoDB do?",
+        "options": [
+          "Delete the oldest ages until the chunk is small again",
+          "Copy it into two chunks that both cover ages 3 to 17",
+          "Split it into two chunks with non-overlapping ranges",
+          "Turn it into a separate collection on the same shard"
+        ],
+        "correctAnswer": "Split it into two chunks with non-overlapping ranges",
+        "explanation": "A split divides the range, for example into 3-11 and 12-17. Ranges never overlap."
+      },
+      {
+        "question": "A collection is sharded on {\"username\" : 1, \"age\" : 1}. Which query is likely to reach all or most chunks?",
+        "options": [
+          "A query on an exact username",
+          "A query on age only",
+          "A query on username only",
+          "A query on username and age"
+        ],
+        "correctAnswer": "A query on age only",
+        "explanation": "The key is ordered by username first, so a given age is scattered across many username ranges."
+      },
+      {
+        "question": "In MongoDB 2.4, which process decides when a chunk should be split?",
+        "options": [
+          "The config server, on its own",
+          "The client driver in the application",
+          "The mongos that routes the writes",
+          "The arbiter of each replica set"
+        ],
+        "correctAnswer": "The mongos that routes the writes",
+        "explanation": "mongos tracks how much data it has written to each chunk and asks the shard for split points."
+      },
+      {
+        "question": "In MongoDB 2.4, why can a cluster fail to split chunks while one config server is down?",
+        "options": [
+          "The config server is the only copy of the data",
+          "The mongos processes all shut down immediately",
+          "The new metadata must be written to all of them",
+          "The shards cannot read their own data without it"
+        ],
+        "correctAnswer": "The new metadata must be written to all of them",
+        "explanation": "Metadata changes require all three config servers, so splits and migrations wait until all are up."
+      },
+      {
+        "question": "Why might a cluster with only two or three shards perform worse than a single server for some work?",
+        "options": [
+          "Routing and data movement add overhead",
+          "Only one shard can be read at a time",
+          "Each shard must hold all of the data",
+          "Indexes cannot be used on a shard at all"
+        ],
+        "correctAnswer": "Routing and data movement add overhead",
+        "explanation": "The extra network hop, metadata upkeep and migrations cost time, which few shards may not repay."
+      },
+      {
+        "question": "Why should mongos processes be told the same list of config servers?",
+        "options": [
+          "The list sets which documents each may delete",
+          "It decides the order of members in an election",
+          "Each one stores a separate part of the documents",
+          "They must share one view of the cluster metadata"
+        ],
+        "correctAnswer": "They must share one view of the cluster metadata",
+        "explanation": "All routers must read the same metadata, so --configdb should list the same servers in the same way."
+      }
+    ],
+    "15": [
+      {
+        "question": "A collection is sharded on an ever-increasing key such as an ObjectId \"_id\". What happens to inserts?",
+        "options": [
+          "They are spread evenly over all chunks at random",
+          "They are rejected once the first chunk is full",
+          "They go mostly to the chunk with the highest range",
+          "They go to whichever shard has the most free disk"
+        ],
+        "correctAnswer": "They go mostly to the chunk with the highest range",
+        "explanation": "Each new value is larger than the last, so it falls in the top chunk and one shard becomes a hot spot."
+      },
+      {
+        "question": "What is the main strength of a hashed shard key?",
+        "options": [
+          "No index is needed on the shard key field",
+          "Inserts are spread evenly across the shards",
+          "Documents are stored in date order on disk",
+          "Range queries are sent to one shard only"
+        ],
+        "correctAnswer": "Inserts are spread evenly across the shards",
+        "explanation": "Hashing scatters neighboring values, which distributes writes well."
+      },
+      {
+        "question": "What is the main weakness of a hashed shard key?",
+        "options": [
+          "Writes always go to one shard of the cluster",
+          "Chunks of a hashed key can never be split",
+          "Equality queries on the key cannot be targeted",
+          "Range queries on the key cannot be targeted"
+        ],
+        "correctAnswer": "Range queries on the key cannot be targeted",
+        "explanation": "Close key values land in unrelated chunks, so a range must be sent to all shards."
+      },
+      {
+        "question": "Which shard key has low cardinality and so limits how far a collection can be split?",
+        "options": [
+          "An order number unique to each purchase",
+          "A log level with only five possible values",
+          "A username that differs for every account",
+          "A hashed device serial number per sensor"
+        ],
+        "correctAnswer": "A log level with only five possible values",
+        "explanation": "With five values there can be at most about five useful chunks, however much data there is."
+      },
+      {
+        "question": "Why is a compound key such as a coarse time field plus user often a good choice?",
+        "options": [
+          "It keeps every document of a user on all shards",
+          "It makes all queries go to exactly one shard",
+          "It removes the need for any index on the shards",
+          "It gives locality for reads while spreading writes"
+        ],
+        "correctAnswer": "It gives locality for reads while spreading writes",
+        "explanation": "A slowly ascending first part keeps related data together, and the second part gives more places to split."
+      },
+      {
+        "question": "What can shard tags and tag ranges be used for?",
+        "options": [
+          "Giving a query a higher priority than others",
+          "Keeping certain key ranges on chosen shards",
+          "Naming the indexes used by the shard key",
+          "Encrypting certain documents before storage"
+        ],
+        "correctAnswer": "Keeping certain key ranges on chosen shards",
+        "explanation": "A range is attached to a tag, and the balancer moves those chunks to shards with that tag."
+      },
+      {
+        "question": "Which field type cannot be used as a shard key?",
+        "options": [
+          "An array",
+          "A string",
+          "A number",
+          "A date"
+        ],
+        "correctAnswer": "An array",
+        "explanation": "Shard key values cannot be arrays, and a multikey index cannot serve as a shard key."
+      },
+      {
+        "question": "A cluster has one powerful SSD server and several slower ones. How can new writes be sent to the SSD shard?",
+        "options": [
+          "Tag it and assign the new key range to that tag",
+          "Make the slower shards into arbiter members",
+          "Give it a higher replica set election priority",
+          "Turn off indexes on all of the slower servers"
+        ],
+        "correctAnswer": "Tag it and assign the new key range to that tag",
+        "explanation": "Tag ranges can pin the range that receives current data to the fast shard."
+      },
+      {
+        "question": "Which question matters most before choosing a shard key?",
+        "options": [
+          "How the application reads and writes the data",
+          "Which text editor the developers prefer to use",
+          "How long the collection name is in characters",
+          "Which port numbers the shard servers listen on"
+        ],
+        "correctAnswer": "How the application reads and writes the data",
+        "explanation": "A good key depends on the workload: how requests are distributed and which queries are common."
+      },
+      {
+        "question": "An application nearly always queries by user_id and inserts for many users at once. Which shard key fits best?",
+        "options": [
+          "{\"created_at\" : 1}",
+          "{\"_id\" : 1}",
+          "{\"user_id\" : 1}",
+          "{\"country\" : 1}"
+        ],
+        "correctAnswer": "{\"user_id\" : 1}",
+        "explanation": "Queries can be targeted and writes spread across many users. Time and ObjectId keys ascend, and country has few values."
+      }
+    ],
+    "16": [
+      {
+        "question": "Which shell helper gives a summary of shards, databases and sharded collections?",
+        "options": [
+          "rs.status()",
+          "db.stats()",
+          "sh.status()",
+          "sh.addShard()"
+        ],
+        "correctAnswer": "sh.status()",
+        "explanation": "sh.status() reports on the sharded cluster. rs.status() covers one replica set."
+      },
+      {
+        "question": "In which database is a sharded cluster's metadata kept?",
+        "options": [
+          "admin",
+          "config",
+          "local",
+          "test"
+        ],
+        "correctAnswer": "config",
+        "explanation": "The config database holds collections such as shards, databases, collections and chunks."
+      },
+      {
+        "question": "What is a database's primary shard?",
+        "options": [
+          "The primary member of the config replica set",
+          "The shard holding its unsharded collections",
+          "The shard with the fastest disks in the cluster",
+          "The shard that runs all of the mongos routers"
+        ],
+        "correctAnswer": "The shard holding its unsharded collections",
+        "explanation": "Each database has a home shard where new and unsharded collections are placed."
+      },
+      {
+        "question": "Which config collection records where each range of a sharded collection lives?",
+        "options": [
+          "config.chunks",
+          "config.version",
+          "config.mongos",
+          "config.shards"
+        ],
+        "correctAnswer": "config.chunks",
+        "explanation": "Each document in config.chunks gives a namespace, the min and max key values and the shard."
+      },
+      {
+        "question": "How should you change the members of a replica set shard?",
+        "options": [
+          "Delete the config database and rebuild it",
+          "Run sh.shardCollection once more on it",
+          "Edit the config.shards collection by hand",
+          "Reconfigure the replica set on its primary"
+        ],
+        "correctAnswer": "Reconfigure the replica set on its primary",
+        "explanation": "The change is made on the set itself, and the cluster picks it up."
+      },
+      {
+        "question": "What is a safe step before most sharding maintenance?",
+        "options": [
+          "Shut down every replica set member at once",
+          "Delete the config database to clear its old state",
+          "Split every chunk into single documents first",
+          "Stop the balancer and check no migration is running"
+        ],
+        "correctAnswer": "Stop the balancer and check no migration is running",
+        "explanation": "Migrations during maintenance can cause trouble. Turning the balancer off does not stop a current one at once."
+      },
+      {
+        "question": "Which command turns the balancer off in the shell?",
+        "options": [
+          "rs.stepDown(false)",
+          "sh.setBalancerState(false)",
+          "sh.status(false)",
+          "db.setProfilingLevel(false)"
+        ],
+        "correctAnswer": "sh.setBalancerState(false)",
+        "explanation": "sh.setBalancerState(false) stops new balancing rounds from starting."
+      },
+      {
+        "question": "During a chunk migration, when is the chunk's location changed in the metadata?",
+        "options": [
+          "After the data is copied and caught up",
+          "As the first document arrives",
+          "Only when the cluster restarts",
+          "Before any document has been copied"
+        ],
+        "correctAnswer": "After the data is copied and caught up",
+        "explanation": "The new shard copies the data and later changes, then the move is committed."
+      },
+      {
+        "question": "What happens when a shard is removed with removeShard?",
+        "options": [
+          "Its data is deleted without being copied",
+          "Its server processes are shut down at once",
+          "Its chunks stay and become read-only",
+          "Its chunks are first moved to other shards"
+        ],
+        "correctAnswer": "Its chunks are first moved to other shards",
+        "explanation": "This is called draining, and you repeat the command to check progress."
+      },
+      {
+        "question": "A shard being removed is the primary shard of an unsharded database. What must the administrator do?",
+        "options": [
+          "Move that database to another shard with movePrimary",
+          "Shard every collection in the admin database",
+          "Restart all the config servers one by one",
+          "Delete the database and ignore the data in it"
+        ],
+        "correctAnswer": "Move that database to another shard with movePrimary",
+        "explanation": "Draining moves chunks, but unsharded data needs movePrimary."
+      },
+      {
+        "question": "A chunk cannot be moved because it is larger than the maximum size. What is one way to deal with it?",
+        "options": [
+          "Stop the balancer and wait for it to shrink",
+          "Split it at chosen points into smaller chunks",
+          "Rename the collection that contains it",
+          "Add more mongos routers to the cluster"
+        ],
+        "correctAnswer": "Split it at chosen points into smaller chunks",
+        "explanation": "sh.splitAt or sh.splitFind can divide it, provided the documents have different shard key values."
+      },
+      {
+        "question": "Why can a chunk become jumbo and impossible to split?",
+        "options": [
+          "The mongos processes were started together",
+          "The cluster contains more than three shards",
+          "Too many documents share one shard key value",
+          "The collection has more than one index on it"
+        ],
+        "correctAnswer": "Too many documents share one shard key value",
+        "explanation": "A split point must fall between different key values, so one repeated value cannot be divided."
+      },
+      {
+        "question": "What can flushRouterConfig help with?",
+        "options": [
+          "A mongod whose data files need compaction",
+          "A config server with a full journal disk",
+          "A mongos using out-of-date cluster metadata",
+          "A replica set that has no primary member"
+        ],
+        "correctAnswer": "A mongos using out-of-date cluster metadata",
+        "explanation": "It makes mongos discard its cached configuration and reload it."
+      },
+      {
+        "question": "What does sh.moveChunk() do?",
+        "options": [
+          "Manually migrates a chunk to a chosen shard",
+          "Changes the shard key of a whole collection",
+          "Splits a chunk into two chunks on one shard",
+          "Deletes a chunk together with its documents"
+        ],
+        "correctAnswer": "Manually migrates a chunk to a chosen shard",
+        "explanation": "It lets an administrator move a chunk by hand, usually with the balancer off."
+      }
+    ],
+    "17": [
+      {
+        "question": "Which shell function lists the operations a mongod is performing right now?",
+        "options": [
+          "db.killOp()",
+          "db.stats()",
+          "db.getProfilingLevel()",
+          "db.currentOp()"
+        ],
+        "correctAnswer": "db.currentOp()",
+        "explanation": "db.currentOp() shows in-progress operations with details such as opid, type, namespace and running time."
+      },
+      {
+        "question": "How is a running operation stopped in the mongo shell?",
+        "options": [
+          "Call db.dropDatabase() on it",
+          "Call rs.stepDown() with its name",
+          "Call db.currentOp() with its opid",
+          "Call db.killOp() with its opid"
+        ],
+        "correctAnswer": "Call db.killOp() with its opid",
+        "explanation": "The opid reported by currentOp identifies the operation to kill."
+      },
+      {
+        "question": "Where does the database profiler record the operations it captures?",
+        "options": [
+          "In the system.profile collection",
+          "In the local.oplog.rs collection",
+          "In the admin.users collection",
+          "In the config.chunks collection"
+        ],
+        "correctAnswer": "In the system.profile collection",
+        "explanation": "Profiled operations are stored as documents in system.profile of the database."
+      },
+      {
+        "question": "What does profiling level 1 record?",
+        "options": [
+          "No operations, while keeping the old records",
+          "Only operations slower than the threshold",
+          "Only the operations that ended with an error",
+          "Every operation on the database, of any speed"
+        ],
+        "correctAnswer": "Only operations slower than the threshold",
+        "explanation": "Level 0 is off, level 1 records slow operations and level 2 records everything."
+      },
+      {
+        "question": "With slowms set to 50 and profiling off, which operation is written to the mongod log as slow?",
+        "options": [
+          "One that takes 80 ms",
+          "Every single operation",
+          "One that takes 5 ms",
+          "One that takes 20 ms"
+        ],
+        "correctAnswer": "One that takes 80 ms",
+        "explanation": "slowms also controls the slow operation messages in the log, even when the profiler is off."
+      },
+      {
+        "question": "A collection's stats show count = 2000 and avgObjSize = 500 bytes. About what is its size value?",
+        "options": [
+          "10,000,000 bytes",
+          "1,000,000 bytes",
+          "2,500 bytes",
+          "100,000 bytes"
+        ],
+        "correctAnswer": "1,000,000 bytes",
+        "explanation": "size is about count × average object size: 2000 × 500 = 1,000,000 bytes."
+      },
+      {
+        "question": "In MongoDB 2.4, why is a collection's storageSize usually larger than its size?",
+        "options": [
+          "It adds the size of the server's program files",
+          "It counts each document twice for safety reasons",
+          "It includes empty space set aside for the collection",
+          "It includes the data of every other collection"
+        ],
+        "correctAnswer": "It includes empty space set aside for the collection",
+        "explanation": "Storage size covers allocated space, including unused and freed areas, not only the document bytes."
+      },
+      {
+        "question": "Which command-line tool reports how much time is spent reading and writing each collection?",
+        "options": [
+          "mongodump",
+          "mongofiles",
+          "mongotop",
+          "mongoimport"
+        ],
+        "correctAnswer": "mongotop",
+        "explanation": "mongotop shows activity per namespace. mongostat shows overall server statistics."
+      }
+    ],
+    "18": [
+      {
+        "question": "In MongoDB 2.4, what can a user do if created in admin with db.addUser(name, password)?",
+        "options": [
+          "Connect without giving a password",
+          "Read every database but write none",
+          "Read and write in admin only",
+          "Read and write in every database"
+        ],
+        "correctAnswer": "Read and write in every database",
+        "explanation": "Admin database users act as superusers and can also run admin commands."
+      },
+      {
+        "question": "In the MongoDB 2.4 shell, which helper created a database user before createUser replaced it?",
+        "options": [
+          "db.addUser()",
+          "db.newLogin()",
+          "db.grant()",
+          "db.insertUser()"
+        ],
+        "correctAnswer": "db.addUser()",
+        "explanation": "db.addUser was used in that era. Later versions use db.createUser."
+      },
+      {
+        "question": "What is the difference between a foreground and a background index build in classic MongoDB?",
+        "options": [
+          "A background build always finishes much sooner",
+          "A background build lets other operations continue",
+          "A foreground build runs only on the secondaries",
+          "A foreground build creates a smaller dataset"
+        ],
+        "correctAnswer": "A background build lets other operations continue",
+        "explanation": "A background build yields the write lock regularly, but takes longer. A foreground build blocks."
+      },
+      {
+        "question": "Why is a rolling index build used on a large replica set?",
+        "options": [
+          "To keep the index only in the primary's oplog",
+          "To make each member hold a different index",
+          "To avoid all secondaries being busy at once",
+          "To remove the need for a primary in the set"
+        ],
+        "correctAnswer": "To avoid all secondaries being busy at once",
+        "explanation": "If the index is built through replication, every secondary may start building together and fall behind."
+      },
+      {
+        "question": "What is the purpose of preheating a newly started server?",
+        "options": [
+          "To rebuild each index before the server is started",
+          "To create all user accounts before the first login",
+          "To raise the CPU temperature for faster disk access",
+          "To load needed data into RAM before it serves users"
+        ],
+        "correctAnswer": "To load needed data into RAM before it serves users",
+        "explanation": "Reading data from disk is slow, so it is paged in first and users do not suffer the delay."
+      },
+      {
+        "question": "If \"_id\" values are ObjectIds, how can you select documents created in the last week?",
+        "options": [
+          "Query for \"_id\" greater than one built from that time",
+          "Query for \"_id\" equal to the current week number",
+          "Count the \"_id\" values that end in the digit 7",
+          "Sort on \"_id\" and take the first seven results"
+        ],
+        "correctAnswer": "Query for \"_id\" greater than one built from that time",
+        "explanation": "An ObjectId begins with its creation timestamp, so a range query on \"_id\" selects by time."
+      },
+      {
+        "question": "What does the compact command do to a collection?",
+        "options": [
+          "Compresses its documents into zip files",
+          "Removes fragmentation in its data",
+          "Merges it with the other collections",
+          "Deletes its least recently used documents"
+        ],
+        "correctAnswer": "Removes fragmentation in its data",
+        "explanation": "compact rewrites documents close together and rebuilds indexes, which reduces fragmentation."
+      },
+      {
+        "question": "How should compaction be done on a replica set that must stay available?",
+        "options": [
+          "On all members at once during peak hours",
+          "On the primary first while it keeps serving",
+          "On the arbiter, which then copies the result",
+          "On secondaries first, then on the old primary"
+        ],
+        "correctAnswer": "On secondaries first, then on the old primary",
+        "explanation": "Compaction is heavy, so members are done one at a time and the primary steps down before its turn."
+      },
+      {
+        "question": "In MongoDB 2.4, why might data files be preallocated by hand?",
+        "options": [
+          "To make the documents in the files unreadable",
+          "To stop the database from ever using the files",
+          "To avoid file allocation delays during heavy load",
+          "To turn off replication for the new data files"
+        ],
+        "correctAnswer": "To avoid file allocation delays during heavy load",
+        "explanation": "Creating large files takes time, so doing it in advance avoids stalls while the application runs."
+      },
+      {
+        "question": "In MongoDB 2.4, a collection was converted with convertToCapped. Which operation is now restricted?",
+        "options": [
+          "Removing individual documents",
+          "Reading documents in insert order",
+          "Counting the documents it holds",
+          "Inserting new documents at the end"
+        ],
+        "correctAnswer": "Removing individual documents",
+        "explanation": "Capped collections do not allow single removes. The oldest documents age out automatically."
+      }
+    ],
+    "19": [
+      {
+        "question": "What does durability mean for a database write?",
+        "options": [
+          "It is finished within a fixed number of seconds",
+          "It can be read by many users at the same time",
+          "Once committed, it survives a later failure",
+          "It takes up the smallest possible disk space"
+        ],
+        "correctAnswer": "Once committed, it survives a later failure",
+        "explanation": "Durability is the guarantee that committed operations are not lost."
+      },
+      {
+        "question": "How does MongoDB's journal help after a sudden crash?",
+        "options": [
+          "It restores the data from a remote backup",
+          "Its recorded changes are replayed on startup",
+          "It elects a new primary for a single server",
+          "It deletes every collection that was open"
+        ],
+        "correctAnswer": "Its recorded changes are replayed on startup",
+        "explanation": "The journal records the disk changes, so writes not yet flushed to the data files can be reapplied."
+      },
+      {
+        "question": "In MongoDB 2.4, what does passing j : true to getLastError ask the server to do?",
+        "options": [
+          "Skip the journal to make the write faster",
+          "Wait until the write is on all members",
+          "Wait until the write is in the journal",
+          "Return before the write has been applied"
+        ],
+        "correctAnswer": "Wait until the write is in the journal",
+        "explanation": "The call returns once the write has been journaled, so it is safe on that server's disk."
+      },
+      {
+        "question": "If each journaled acknowledgement takes 30 ms and writes are sent one after another, about how many writes per second are possible?",
+        "options": [
+          "About 33",
+          "About 3,000",
+          "About 300",
+          "About 3"
+        ],
+        "correctAnswer": "About 33",
+        "explanation": "1000 ms divided by 30 ms is about 33 writes per second."
+      },
+      {
+        "question": "A MongoDB 2.4 server with journaling disabled crashes. How should its data be treated?",
+        "options": [
+          "As safe if the server restarts without errors",
+          "As fully safe, since RAM keeps the data",
+          "As out of date by exactly one write only",
+          "As possibly corrupt: repair or replace it"
+        ],
+        "correctAnswer": "As possibly corrupt: repair or replace it",
+        "explanation": "Without a journal there is no integrity guarantee. Replacing it from a good copy is best."
+      },
+      {
+        "question": "In the classic storage engine, which command checks a collection for corruption?",
+        "options": [
+          "distinct",
+          "validate",
+          "explain",
+          "compact"
+        ],
+        "correctAnswer": "validate",
+        "explanation": "validate examines the collection's structures and reports whether they are sound."
+      },
+      {
+        "question": "Which situation can MongoDB's journaling not protect against?",
+        "options": [
+          "A crash before data files were next flushed",
+          "A mongod process that is killed while writing",
+          "A server that loses power after journaling",
+          "A disk that reports a write before storing it"
+        ],
+        "correctAnswer": "A disk that reports a write before storing it",
+        "explanation": "The database relies on the hardware and filesystem telling the truth about writes."
+      }
+    ],
+    "20": [
+      {
+        "question": "Which mongod option sets the data directory?",
+        "options": [
+          "--fork",
+          "--dbpath",
+          "--logpath",
+          "--port"
+        ],
+        "correctAnswer": "--dbpath",
+        "explanation": "--dbpath chooses where the data files are kept. Each mongod needs its own directory."
+      },
+      {
+        "question": "What is the default port of a mongod that is not a shard or config server?",
+        "options": [
+          "27019",
+          "27018",
+          "27017",
+          "28017"
+        ],
+        "correctAnswer": "27017",
+        "explanation": "27017 is the default. 27018 is for shard servers, 27019 for config servers and 28017 was the old web interface."
+      },
+      {
+        "question": "What does the --fork option do on Linux or similar systems?",
+        "options": [
+          "Sends each log message to two different files",
+          "Splits the database into two separate copies",
+          "Runs mongod in the background as a daemon",
+          "Starts a second server that acts as arbiter"
+        ],
+        "correctAnswer": "Runs mongod in the background as a daemon",
+        "explanation": "The server process is forked away from the terminal."
+      },
+      {
+        "question": "With --logpath, which extra option keeps old log entries after a restart?",
+        "options": [
+          "--directoryperdb",
+          "--quiet",
+          "--repair",
+          "--logappend"
+        ],
+        "correctAnswer": "--logappend",
+        "explanation": "Without --logappend an existing log file could be overwritten at startup."
+      },
+      {
+        "question": "What is the cleanest way to stop a running mongod from the shell?",
+        "options": [
+          "db.shutdownServer() on the admin database",
+          "Deleting mongod.lock from the data folder",
+          "db.dropDatabase() on the admin database",
+          "kill -9 on the process from the terminal"
+        ],
+        "correctAnswer": "db.shutdownServer() on the admin database",
+        "explanation": "The shutdown command lets the server close cleanly. kill -9 does not."
+      },
+      {
+        "question": "Which option limits the network interfaces on which mongod listens?",
+        "options": [
+          "--nojournal",
+          "--dbpath",
+          "--replSet",
+          "--bind_ip"
+        ],
+        "correctAnswer": "--bind_ip",
+        "explanation": "Binding to an internal address keeps the server unreachable from the outside world."
+      },
+      {
+        "question": "In MongoDB 2.4, on which port would the built-in HTTP status page appear for a mongod on port 27017?",
+        "options": [
+          "8080",
+          "28017",
+          "27018",
+          "27117"
+        ],
+        "correctAnswer": "28017",
+        "explanation": "The web interface used a port 1000 above the server port, unless disabled with --nohttpinterface."
+      }
+    ],
+    "21": [
+      {
+        "question": "What is a page fault in MongoDB monitoring terms?",
+        "options": [
+          "A log page was lost when the server restarted",
+          "A query was written with a syntax mistake",
+          "Needed data had to be read from disk into memory",
+          "A document failed validation and was rejected"
+        ],
+        "correctAnswer": "Needed data had to be read from disk into memory",
+        "explanation": "When a requested page is not in RAM, the operating system loads it from disk, which is much slower."
+      },
+      {
+        "question": "Which memory statistic tracks how much data is actually in physical RAM?",
+        "options": [
+          "Free disk space",
+          "Mapped memory",
+          "Virtual memory",
+          "Resident memory"
+        ],
+        "correctAnswer": "Resident memory",
+        "explanation": "Resident memory is the part held in RAM. Virtual and mapped sizes grow with the data set."
+      },
+      {
+        "question": "What is the working set of an application?",
+        "options": [
+          "Every byte that was ever stored in it",
+          "The set of servers that run its queries",
+          "The data and indexes it uses frequently",
+          "The list of users logged in at present"
+        ],
+        "correctAnswer": "The data and indexes it uses frequently",
+        "explanation": "The working set is what needs to be in RAM for good performance."
+      },
+      {
+        "question": "An application adds 800 MB of actively used data per week and users mostly read the last 4 weeks. About how large is this active data?",
+        "options": [
+          "3.2 GB",
+          "2.0 GB",
+          "0.8 GB",
+          "8.0 GB"
+        ],
+        "correctAnswer": "3.2 GB",
+        "explanation": "800 MB × 4 weeks = 3200 MB, about 3.2 GB, before allowing for indexes."
+      },
+      {
+        "question": "What does a steadily rising background flush time suggest in classic MongoDB?",
+        "options": [
+          "The disk is having trouble keeping up with writes",
+          "The number of users has dropped to nearly zero",
+          "The indexes are no longer being updated by writes",
+          "The network has become faster than it was before"
+        ],
+        "correctAnswer": "The disk is having trouble keeping up with writes",
+        "explanation": "Flushing dirty pages taking longer is an early warning that the disk is a bottleneck."
+      },
+      {
+        "question": "What does a high IO wait on the CPU mean?",
+        "options": [
+          "The processor is often waiting for the disk",
+          "The processor is busy sorting in memory",
+          "The data set now fits entirely in RAM",
+          "The network card has been switched off"
+        ],
+        "correctAnswer": "The processor is often waiting for the disk",
+        "explanation": "IO wait is time spent waiting on disk. Very high values suggest the disk is overloaded."
+      },
+      {
+        "question": "What does it mean that requests are queued on a mongod?",
+        "options": [
+          "They are sent to another shard for storage",
+          "They are waiting, often for a lock, to be run",
+          "They have been saved to disk as a backup",
+          "They have failed and will not be retried"
+        ],
+        "correctAnswer": "They are waiting, often for a lock, to be run",
+        "explanation": "A growing queue means operations arrive faster than the server can process them."
+      },
+      {
+        "question": "The primary's last operation is at time 1000 s and a secondary's last applied operation is at 940 s. What is the lag?",
+        "options": [
+          "940 seconds",
+          "0 seconds",
+          "1940 seconds",
+          "60 seconds"
+        ],
+        "correctAnswer": "60 seconds",
+        "explanation": "Lag is the difference between the two times: 1000 - 940 = 60."
+      },
+      {
+        "question": "A primary's oplog covers 24 hours of writes. A secondary is offline for 30 hours under the same write rate. What is likely?",
+        "options": [
+          "It continues as if nothing happened",
+          "It becomes stale and must be resynced",
+          "It catches up fully from the oplog",
+          "It becomes primary when it restarts"
+        ],
+        "correctAnswer": "It becomes stale and must be resynced",
+        "explanation": "The operations it needs have already been overwritten."
+      },
+      {
+        "question": "When a CPU graph shows high user time and very few page faults, what is a likely thing to check?",
+        "options": [
+          "Whether the disk has more free space",
+          "Whether journal files were removed",
+          "Whether the oplog has been made smaller",
+          "Whether queries are using good indexes"
+        ],
+        "correctAnswer": "Whether queries are using good indexes",
+        "explanation": "Scanning or sorting many in-memory documents uses CPU, which often points to poor indexes."
+      }
+    ],
+    "22": [
+      {
+        "question": "What must be true to back up a running mongod with a single filesystem snapshot?",
+        "options": [
+          "Profiling is on and the oplog has been emptied",
+          "The server is a mongos with no data files at all",
+          "Journaling is off and the server is a primary",
+          "Journaling is on and snapshots are supported"
+        ],
+        "correctAnswer": "Journaling is on and snapshots are supported",
+        "explanation": "With a journal, a snapshot looks like a crash image that MongoDB can recover on startup."
+      },
+      {
+        "question": "What is the purpose of db.fsyncLock() before copying data files?",
+        "options": [
+          "Delete the journal so that it is not copied",
+          "Block reads so that the files become smaller",
+          "Encrypt the data files with the server password",
+          "Flush to disk and block writes during the copy"
+        ],
+        "correctAnswer": "Flush to disk and block writes during the copy",
+        "explanation": "It gives a stable set of files to copy. db.fsyncUnlock() allows writes again."
+      },
+      {
+        "question": "Which mongorestore option is needed to apply a dump made with mongodump --oplog?",
+        "options": [
+          "--repair",
+          "--journal",
+          "--oplogReplay",
+          "--drop"
+        ],
+        "correctAnswer": "--oplogReplay",
+        "explanation": "--oplogReplay applies the writes captured during the dump, giving a point-in-time result."
+      },
+      {
+        "question": "Which backup method is convenient for copying only one collection?",
+        "options": [
+          "fsyncLock followed by cp",
+          "mongodump",
+          "A disk snapshot",
+          "Copying the journal"
+        ],
+        "correctAnswer": "mongodump",
+        "explanation": "mongodump can select a database, a collection or a subset. File methods copy everything."
+      },
+      {
+        "question": "On a replica set, which member is usually the better place to take a backup?",
+        "options": [
+          "A secondary",
+          "A mongos",
+          "The primary",
+          "The arbiter"
+        ],
+        "correctAnswer": "A secondary",
+        "explanation": "Backups add load, so a secondary keeps the primary free. An arbiter has no data."
+      },
+      {
+        "question": "What should be done to the balancer before backing up a sharded cluster?",
+        "options": [
+          "Run it at full speed to even out the data",
+          "Turn it off so chunks do not move meanwhile",
+          "Restart it on each shard during the copy",
+          "Remove it permanently from the config data"
+        ],
+        "correctAnswer": "Turn it off so chunks do not move meanwhile",
+        "explanation": "Migrations during a backup can cause documents to be missed or duplicated."
+      },
+      {
+        "question": "What does the --drop option of mongorestore do?",
+        "options": [
+          "Skips every document that causes an error",
+          "Deletes the dump files after they are used",
+          "Drops each collection before restoring it",
+          "Removes all users from the admin database"
+        ],
+        "correctAnswer": "Drops each collection before restoring it",
+        "explanation": "It replaces the existing collection rather than merging into it."
+      }
+    ],
+    "23": [
+      {
+        "question": "Which storage gives the fastest access to database data?",
+        "options": [
+          "RAM",
+          "Network drive",
+          "SSD",
+          "Spinning disk"
+        ],
+        "correctAnswer": "RAM",
+        "explanation": "RAM is far faster than SSD, which is much faster than spinning disks."
+      },
+      {
+        "question": "A RAM access takes 100 ns and a disk access 10 ms. About how many times slower is the disk?",
+        "options": [
+          "100,000 times",
+          "1,000 times",
+          "10,000,000 times",
+          "100 times"
+        ],
+        "correctAnswer": "100,000 times",
+        "explanation": "10 ms = 10,000,000 ns, and 10,000,000 / 100 = 100,000."
+      },
+      {
+        "question": "What is the key property of RAID 0?",
+        "options": [
+          "Combining mirroring and striping together",
+          "Keeping parity so two disks may fail",
+          "Mirroring every block onto a second disk",
+          "Striping for speed with no redundant copy"
+        ],
+        "correctAnswer": "Striping for speed with no redundant copy",
+        "explanation": "RAID 0 spreads data over disks. If one disk fails, its data is lost."
+      },
+      {
+        "question": "What does RAID 1 do?",
+        "options": [
+          "Splits data over disks without any copy",
+          "Compresses data before writing one disk",
+          "Stores only indexes on a second disk",
+          "Mirrors the same data onto another disk"
+        ],
+        "correctAnswer": "Mirrors the same data onto another disk",
+        "explanation": "Mirroring keeps a duplicate, so one disk may fail without data loss."
+      },
+      {
+        "question": "What is RAID 10?",
+        "options": [
+          "One disk that is divided into ten parts",
+          "Striping across mirrored pairs of disks",
+          "Parity spread over exactly ten disks",
+          "Ten independent disks with no striping"
+        ],
+        "correctAnswer": "Striping across mirrored pairs of disks",
+        "explanation": "It combines mirroring for safety with striping for speed, at the cost of extra disks."
+      },
+      {
+        "question": "Why can NUMA hardware hurt MongoDB performance?",
+        "options": [
+          "NUMA turns off the disk cache for data files",
+          "NUMA systems are unable to run 64-bit programs",
+          "Memory may be used unevenly between CPU nodes",
+          "Each CPU needs a separate copy of the database"
+        ],
+        "correctAnswer": "Memory may be used unevenly between CPU nodes",
+        "explanation": "A database uses one large memory pool, so node-local allocation can cause swapping while memory is free elsewhere."
+      },
+      {
+        "question": "What is a common way to deal with NUMA when starting mongod on Linux?",
+        "options": [
+          "Place the data directory on a network drive",
+          "Give it only one CPU core of the computer",
+          "Run it with memory interleaved across nodes",
+          "Turn off journaling before starting mongod"
+        ],
+        "correctAnswer": "Run it with memory interleaved across nodes",
+        "explanation": "Interleaving, for example with numactl --interleave=all, spreads allocations evenly."
+      },
+      {
+        "question": "What is disk readahead?",
+        "options": [
+          "Reading a query twice to check for any errors",
+          "Keeping a second copy of each index on disk",
+          "Loading extra nearby data when reading from disk",
+          "Writing data before the client has sent it"
+        ],
+        "correctAnswer": "Loading extra nearby data when reading from disk",
+        "explanation": "The system reads more than requested in case it is needed soon. Too much wastes RAM."
+      },
+      {
+        "question": "Readahead is set to 256 sectors of 512 bytes. How much data is that?",
+        "options": [
+          "256 KB",
+          "128 KB",
+          "512 KB",
+          "64 KB"
+        ],
+        "correctAnswer": "128 KB",
+        "explanation": "256 × 512 = 131,072 bytes, which is 128 KB."
+      },
+      {
+        "question": "What can happen if readahead is set much too high for small documents?",
+        "options": [
+          "Secondaries are removed from the set",
+          "RAM fills with data that is not needed",
+          "The oplog stops recording new writes",
+          "Documents are cut into smaller pieces"
+        ],
+        "correctAnswer": "RAM fills with data that is not needed",
+        "explanation": "Extra pages push useful data out of memory."
+      },
+      {
+        "question": "20 application servers each run 100 processes, each with 10 threads that connect to MongoDB. What is the peak number of connections?",
+        "options": [
+          "200,000",
+          "130",
+          "20,000",
+          "2,000"
+        ],
+        "correctAnswer": "20,000",
+        "explanation": "20 × 100 × 10 = 20,000 connections."
+      },
+      {
+        "question": "Why should the limit on open file descriptors be checked on a MongoDB server?",
+        "options": [
+          "Each CPU core must hold one descriptor open",
+          "Each field name opens a separate file on disk",
+          "Each stored document needs its own descriptor",
+          "Each incoming and outgoing connection uses one"
+        ],
+        "correctAnswer": "Each incoming and outgoing connection uses one",
+        "explanation": "Data files and network connections use descriptors, so a low limit can cause refused connections."
+      },
+      {
+        "question": "Which is a sound network rule for a production MongoDB deployment?",
+        "options": [
+          "Let only the machines that need it connect",
+          "Allow clients to reach shards but not mongos",
+          "Block all traffic between replica set members",
+          "Open every port to the public internet"
+        ],
+        "correctAnswer": "Let only the machines that need it connect",
+        "explanation": "Restrict access by firewall while keeping members able to reach each other."
+      }
+    ],
+    "24": [
+      {
+        "question": "In the MongoDB versioning scheme of the 2.x era, which release was a stable one?",
+        "options": [
+          "2.5.7",
+          "2.3.0",
+          "2.5.1",
+          "2.4.1"
+        ],
+        "correctAnswer": "2.4.1",
+        "explanation": "An even second number meant stable and an odd one meant a development release."
+      },
+      {
+        "question": "What is the name of the MongoDB server program?",
+        "options": [
+          "mongotop",
+          "mongod",
+          "mongos",
+          "mongo"
+        ],
+        "correctAnswer": "mongod",
+        "explanation": "mongod is the database server. mongo was the shell and mongos the sharding router."
+      },
+      {
+        "question": "What two things does a mongod need in order to run?",
+        "options": [
+          "A second machine and a shared disk",
+          "A config server and two query routers",
+          "A writable data directory and a free port",
+          "A web server and a relational database"
+        ],
+        "correctAnswer": "A writable data directory and a free port",
+        "explanation": "The server writes its files into the data directory and listens for connections on a port."
+      },
+      {
+        "question": "Which data directory does mongod use by default on Linux in the 2.x era?",
+        "options": [
+          "/etc/mongo",
+          "/data/db",
+          "/usr/db",
+          "/tmp/data"
+        ],
+        "correctAnswer": "/data/db",
+        "explanation": "The default was /data/db, and another path can be given with --dbpath."
+      },
+      {
+        "question": "On Windows, mongod is run from drive C: with no --dbpath option. Which folder did it use in the 2.x era?",
+        "options": [
+          "C:\\data\\db",
+          "C:\\Users\\data",
+          "C:\\Windows\\db",
+          "C:\\mongo\\bin"
+        ],
+        "correctAnswer": "C:\\data\\db",
+        "explanation": "The default was \\data\\db on the current drive."
+      }
+    ],
+    "25": [
+      {
+        "question": "What is BSON?",
+        "options": [
+          "A binary format for representing documents",
+          "A network protocol for electing a primary",
+          "A compression tool for backup archives",
+          "A query language that is based on SQL"
+        ],
+        "correctAnswer": "A binary format for representing documents",
+        "explanation": "BSON is the byte format used to store documents and exchange them between drivers and the server."
+      },
+      {
+        "question": "Which is one of the design goals of BSON?",
+        "options": [
+          "Being readable in a plain text editor",
+          "Supporting only string values",
+          "Easy and fast traversal of documents",
+          "Encrypting every field by default"
+        ],
+        "correctAnswer": "Easy and fast traversal of documents",
+        "explanation": "BSON aims at efficiency, traversability and fast encoding and decoding."
+      },
+      {
+        "question": "In the classic memory-mapped engine, a database's data files are app.0, app.1 and app.2, with app.0 at 64 MB. How large is app.2 by default?",
+        "options": [
+          "192 MB",
+          "128 MB",
+          "256 MB",
+          "64 MB"
+        ],
+        "correctAnswer": "256 MB",
+        "explanation": "Each new file doubles in size: 64, 128, then 256 MB, up to 2 GB."
+      },
+      {
+        "question": "Who manages which parts of memory-mapped data files are in RAM?",
+        "options": [
+          "The application user",
+          "The mongos router",
+          "The client driver",
+          "The operating system"
+        ],
+        "correctAnswer": "The operating system",
+        "explanation": "The server maps the files and the OS handles paging data in and out."
+      },
+      {
+        "question": "In the classic storage layout, what is an extent?",
+        "options": [
+          "A list of all users who may read a database",
+          "A contiguous block allocated to a namespace",
+          "A backup copy made of one whole database",
+          "A network message sent between the members"
+        ],
+        "correctAnswer": "A contiguous block allocated to a namespace",
+        "explanation": "A collection or index grows by allocating extents inside the data files."
+      }
+    ]
+  }
+}

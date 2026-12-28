@@ -1,83 +1,36 @@
-import { collection, deleteDoc, doc, documentId, getDocs, onSnapshot, query, serverTimestamp, setDoc, Timestamp, where } from 'firebase/firestore';
+import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore';
 import { QUIZ, QUIZ_TYPES } from '@/constants/app';
 import { findUnit, unitOf } from '@/data/chapters';
-import { getLocalTrueFalseByIds, getLocalTrueFalseQuestions } from '@/data/trueFalseBank';
+import { getBundledQuestions, getBundledQuestionsByIds } from '@/data/questionBank';
 import type { Question, QuizSession, QuizType, QuizUnit } from '@/types';
 import { durationFor, selectQuizQuestions, validateQuestion } from '@/utils/quiz';
-import { bool, dataOf, num, str, strArray, toIso } from './converters';
-import { toAppError, withTimeout } from './errors';
+import { dataOf, num, str, strArray, toIso } from './converters';
+import { toAppError } from './errors';
 import { COLLECTIONS, getFirebase } from './firebase';
 
 // ── Questions (read-only content) ────────────────────────────────────────
-/** Multiple choice lives in Firestore `questions`. Quiz (True / False) is bundled locally. */
-const questionCollection = (_type: QuizType) => COLLECTIONS.questions;
-
+// Both types ship inside the app (src/data/questionBank.ts); nothing here is read from Firestore.
 export const quizTypeOf = (value: unknown): QuizType => (value === 'trueFalse' ? 'trueFalse' : 'multipleChoice');
 
 /** Results and sessions saved before chapters existed have no unit: they are levels. */
 export const unitFrom = (value: unknown): QuizUnit => (value === 'chapter' ? 'chapter' : 'level');
 
-function toQuestion(id: string, data: Record<string, unknown>): Question {
-  return {
-    id,
-    subjectId: str(data.subjectId),
-    // Chapter questions carry `chapter`, level questions carry `level` — never both.
-    level: num(data.chapter, num(data.level)),
-    question: str(data.question),
-    options: strArray(data.options),
-    correctAnswer: str(data.correctAnswer),
-    explanation: str(data.explanation),
-    order: num(data.order, 999),
-    isActive: bool(data.isActive, true),
-  };
-}
-
 export interface QuestionPool {
   /** Valid, active questions for the subject + chapter (or level). */
   questions: Question[];
-  /** Documents skipped because they're malformed (e.g. correctAnswer not in options). */
+  /** Questions skipped because they're malformed (e.g. correctAnswer not in options). */
   invalidCount: number;
 }
 
 /** All active questions for one chapter (or level) of a subject, for one quiz type. */
-export async function getQuestions(subjectId: string, level: number, type: QuizType = 'multipleChoice'): Promise<QuestionPool> {
-  try {
-    if (type === 'trueFalse') {
-      const all = getLocalTrueFalseQuestions(subjectId, level);
-      const questions = all.filter((q) => validateQuestion(q) === null).sort((a, b) => a.order - b.order);
-      if (__DEV__ && questions.length < all.length) {
-        all.forEach((q) => {
-          const problem = validateQuestion(q);
-          if (problem) console.warn(`[EduTask] Skipping local true/false ${q.id}: ${problem}`);
-        });
-      }
-      return { questions, invalidCount: all.length - questions.length };
-    }
-
-    const { db } = getFirebase();
-    const snap = await withTimeout(
-      getDocs(
-        query(
-          collection(db, questionCollection(type)),
-          where('subjectId', '==', subjectId),
-          where(unitOf(subjectId), '==', level),
-          where('isActive', '==', true),
-        ),
-      ),
-      'read',
-    );
-    const all = snap.docs.map((d) => toQuestion(d.id, dataOf(d)));
-    const questions = all.filter((q) => validateQuestion(q) === null).sort((a, b) => a.order - b.order);
-    if (__DEV__ && questions.length < all.length) {
-      all.forEach((q) => {
-        const problem = validateQuestion(q);
-        if (problem) console.warn(`[EduTask] Skipping question ${q.id}: ${problem}`);
-      });
-    }
-    return { questions, invalidCount: all.length - questions.length };
-  } catch (error) {
-    throw toAppError(error, 'We couldn’t load the questions.');
-  }
+export function getQuestions(subjectId: string, level: number, type: QuizType = 'multipleChoice'): QuestionPool {
+  const all = getBundledQuestions(subjectId, level, type);
+  const questions = all.filter((q) => {
+    const problem = validateQuestion(q);
+    if (problem && __DEV__) console.warn(`[EduTask] Skipping question ${q.id}: ${problem}`);
+    return problem === null;
+  });
+  return { questions, invalidCount: all.length - questions.length };
 }
 
 export type QuizStart =
@@ -88,10 +41,9 @@ export type QuizStart =
  * Loads the pool and picks unique questions in random order: the whole chapter
  * (5–15 questions), or 10 for a level. Never starts an incomplete quiz —
  * returns `notEnough` instead.
- * Question documents are only read, never modified.
  */
 export async function startQuiz(subjectId: string, level: number, type: QuizType = 'multipleChoice'): Promise<QuizStart> {
-  const { questions } = await getQuestions(subjectId, level, type);
+  const { questions } = getQuestions(subjectId, level, type);
   const isChapter = unitOf(subjectId) === 'chapter';
   const required = isChapter ? QUIZ.minChapterQuestions : QUIZ.questionsPerQuiz;
   const exists = findUnit(subjectId, level) !== undefined;
@@ -103,26 +55,11 @@ export async function startQuiz(subjectId: string, level: number, type: QuizType
 
 /**
  * Re-loads the exact questions of a saved session, in the saved order.
- * Returns null if any question was removed or deactivated since.
+ * Returns null if any question was removed or deactivated in a newer app version.
  */
 export async function getQuestionsByIds(ids: string[], type: QuizType = 'multipleChoice'): Promise<Question[] | null> {
-  if (ids.length === 0 || ids.length > 30) return null; // Firestore "in" supports up to 30 values
-  try {
-    if (type === 'trueFalse') {
-      const ordered = getLocalTrueFalseByIds(ids);
-      if (!ordered || ordered.some((q) => validateQuestion(q) !== null)) return null;
-      return ordered;
-    }
-
-    const { db } = getFirebase();
-    const snap = await withTimeout(getDocs(query(collection(db, questionCollection(type)), where(documentId(), 'in', ids))), 'read');
-    const byId = new Map(snap.docs.map((d) => [d.id, toQuestion(d.id, dataOf(d))]));
-    const ordered = ids.map((id) => byId.get(id));
-    if (ordered.some((q) => !q || !q.isActive || validateQuestion(q) !== null)) return null;
-    return ordered as Question[];
-  } catch (error) {
-    throw toAppError(error, 'We couldn’t load this quiz.');
-  }
+  const questions = getBundledQuestionsByIds(ids, type);
+  return questions?.every((q) => validateQuestion(q) === null) ? questions : null;
 }
 
 // ── Unfinished quiz sessions: users/{uid}/quizSessions/{subjectId__C{chapter}} ──

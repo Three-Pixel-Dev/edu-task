@@ -3,7 +3,7 @@ import catalog from './chapters.json';
 
 /**
  * Chapter list per subject. The source is tools/firestore-seed/data/chapters.json;
- * `npm run sync:true-false` copies it here. Chapter numbers follow the subject
+ * `npm run sync:questions` copies it here. Chapter numbers follow the subject
  * list, so they can skip (Cryptography: 1, 2, 3, 7 …) — never count 1..N.
  *
  * Subjects that aren't listed (Project Management & Practice, Computer

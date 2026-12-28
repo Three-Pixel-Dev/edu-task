@@ -1,0 +1,1231 @@
+{
+  "subjectId": "c-programming",
+  "chapters": {
+    "1": [
+      {
+        "question": "Where does the execution of a C program begin?",
+        "options": [
+          "At the function named main",
+          "At the first #include line of the source",
+          "At the first function written in the file",
+          "At the function that is declared last"
+        ],
+        "correctAnswer": "At the function named main",
+        "explanation": "Every program must have a main function, and execution starts there."
+      },
+      {
+        "question": "What does the line #include <stdio.h> do?",
+        "options": [
+          "Compiles the whole standard library into a new source file",
+          "Starts the program by calling a function named stdio",
+          "Declares that the program has no input and no output",
+          "Brings in information about the standard input/output library"
+        ],
+        "correctAnswer": "Brings in information about the standard input/output library",
+        "explanation": "The header supplies declarations for functions such as printf."
+      },
+      {
+        "question": "What does this statement print?\n    printf(\"%d\", 5 / 9 * 100);",
+        "options": [
+          "55",
+          "100",
+          "0",
+          "55.5"
+        ],
+        "correctAnswer": "0",
+        "explanation": "5 / 9 is integer division and gives 0, and 0 * 100 is 0."
+      },
+      {
+        "question": "What does this code print?\n    int i;\n    for (i = 0; i < 10; i = i + 3)\n        printf(\"%d \", i);",
+        "options": [
+          "0 3 6 9",
+          "3 6 9",
+          "0 3 6 9 12",
+          "0 1 2 3"
+        ],
+        "correctAnswer": "0 3 6 9",
+        "explanation": "i takes 0, 3, 6 and 9; at 12 the test i < 10 is false."
+      },
+      {
+        "question": "In printf, what does the format %6.1f ask for?",
+        "options": [
+          "A width of at least 6 with 1 digit after the point",
+          "Exactly 6 digits after the point and 1 before it",
+          "Six separate numbers, each printed with 1 digit",
+          "A width of 1 with at most 6 digits after the point"
+        ],
+        "correctAnswer": "A width of at least 6 with 1 digit after the point",
+        "explanation": "6 is the minimum field width and .1 is the precision."
+      },
+      {
+        "question": "What happens after #define STEP 20 when the program is compiled?",
+        "options": [
+          "A function named STEP that returns 20 is made",
+          "Later uses of the name STEP are replaced by 20",
+          "Every number 20 in the program is renamed STEP",
+          "A variable STEP is created and may be changed"
+        ],
+        "correctAnswer": "Later uses of the name STEP are replaced by 20",
+        "explanation": "A symbolic constant is simple text replacement, not a variable."
+      },
+      {
+        "question": "Why is the variable that receives the result of getchar() declared as int?",
+        "options": [
+          "It must hold EOF as well as any character value",
+          "Characters cannot be stored in a variable at all",
+          "An int makes the keyboard input run much faster",
+          "getchar() returns a whole line packed as a number"
+        ],
+        "correctAnswer": "It must hold EOF as well as any character value",
+        "explanation": "EOF must be distinct from every real character, so a larger type than char is used."
+      },
+      {
+        "question": "What does this loop do?\n    while ((c = getchar()) != EOF)\n        putchar(c);",
+        "options": [
+          "Reads one character and then writes it again forever",
+          "Copies the input to the output one character at a time",
+          "Counts the input lines and prints only the final total",
+          "Stores the whole input in c and prints it at the end"
+        ],
+        "correctAnswer": "Copies the input to the output one character at a time",
+        "explanation": "Each character read is written immediately until end of file."
+      },
+      {
+        "question": "What is printed?\n    void twice(int n) { n = 2 * n; }\n    int main(void)\n    {\n        int x = 5;\n        twice(x);\n        printf(\"%d\", x);\n        return 0;\n    }",
+        "options": [
+          "0",
+          "10",
+          "2",
+          "5"
+        ],
+        "correctAnswer": "5",
+        "explanation": "C passes arguments by value, so twice changes only its own copy."
+      },
+      {
+        "question": "How many elements does the array defined by int ndigit[10]; have, and what is the first index?",
+        "options": [
+          "11 elements, starting at index 0",
+          "9 elements, starting at index 1",
+          "10 elements, starting at index 0",
+          "10 elements, starting at index 1"
+        ],
+        "correctAnswer": "10 elements, starting at index 0",
+        "explanation": "The valid subscripts are 0 to 9."
+      },
+      {
+        "question": "A program adds 1 to ndigit[c - '0'] when c is a digit. If c is '7', which element changes?",
+        "options": [
+          "ndigit[6]",
+          "ndigit[55]",
+          "ndigit[7]",
+          "ndigit[0]"
+        ],
+        "correctAnswer": "ndigit[7]",
+        "explanation": "The digit characters have consecutive values, so '7' - '0' is 7."
+      },
+      {
+        "question": "How many array elements are needed to store the string \"hello\\n\"?",
+        "options": [
+          "8",
+          "5",
+          "7",
+          "6"
+        ],
+        "correctAnswer": "7",
+        "explanation": "There are five letters, one newline character and the terminating '\\0'."
+      },
+      {
+        "question": "What does this print?\n    int power(int base, int n)\n    {\n        int p;\n        for (p = 1; n > 0; --n)\n            p = p * base;\n        return p;\n    }\n    ...\n    printf(\"%d\", power(2, 5));",
+        "options": [
+          "10",
+          "32",
+          "25",
+          "64"
+        ],
+        "correctAnswer": "32",
+        "explanation": "The loop multiplies 1 by 2 five times."
+      },
+      {
+        "question": "What happens to an automatic variable when its function returns?",
+        "options": [
+          "It is copied into the calling function",
+          "It disappears and its value is not kept",
+          "It keeps its value for the next call",
+          "It becomes an external variable"
+        ],
+        "correctAnswer": "It disappears and its value is not kept",
+        "explanation": "Automatic variables exist only while the function is active."
+      },
+      {
+        "question": "A word-counting program keeps a state variable set to IN or OUT. What is it for?",
+        "options": [
+          "To record whether the input file was opened or closed",
+          "To count how many output lines have already been made",
+          "To choose between reading a character and a whole line",
+          "To know whether the current character is inside a word"
+        ],
+        "correctAnswer": "To know whether the current character is inside a word",
+        "explanation": "A new word is counted when a non-space character appears while the state is OUT."
+      }
+    ],
+    "2": [
+      {
+        "question": "Which of these is a legal variable name in C?",
+        "options": [
+          "2nd_value",
+          "total-sum",
+          "max_len2",
+          "float"
+        ],
+        "correctAnswer": "max_len2",
+        "explanation": "Names use letters, digits and underscore, cannot start with a digit and cannot be keywords."
+      },
+      {
+        "question": "Which statement about integer type sizes is guaranteed by ANSI C?",
+        "options": [
+          "int is no longer than long",
+          "short is exactly 1 byte long",
+          "long is twice as long as int",
+          "int is exactly 4 bytes long"
+        ],
+        "correctAnswer": "int is no longer than long",
+        "explanation": "Sizes depend on the machine; the standard only fixes minimum sizes and their ordering."
+      },
+      {
+        "question": "What is the decimal value of the constant 037?",
+        "options": [
+          "31",
+          "55",
+          "25",
+          "37"
+        ],
+        "correctAnswer": "31",
+        "explanation": "A leading 0 means octal: 3 × 8 + 7 = 31."
+      },
+      {
+        "question": "After the declaration enum color { RED = 1, GREEN, BLUE }; what is the value of BLUE?",
+        "options": [
+          "2",
+          "4",
+          "1",
+          "3"
+        ],
+        "correctAnswer": "3",
+        "explanation": "Unspecified values continue from the last one, so GREEN is 2 and BLUE is 3."
+      },
+      {
+        "question": "What does this print?\n    double d = 7 / 2;\n    printf(\"%.1f\", d);",
+        "options": [
+          "7.2",
+          "3.5",
+          "4.0",
+          "3.0"
+        ],
+        "correctAnswer": "3.0",
+        "explanation": "Both operands are int, so the division gives 3 before it is converted to double."
+      },
+      {
+        "question": "If c holds the character '8', what is the value of c - '0'?",
+        "options": [
+          "The character '8'",
+          "The integer 8",
+          "The integer 0",
+          "The integer 56"
+        ],
+        "correctAnswer": "The integer 8",
+        "explanation": "Digit characters are consecutive, so subtracting '0' gives the numeric value."
+      },
+      {
+        "question": "Given int i = 0; what happens in if (i != 0 && 10 / i > 1)?",
+        "options": [
+          "The right side decides the result because it is evaluated last",
+          "The division is not evaluated because the left side is false",
+          "The division is evaluated first and causes a run-time error",
+          "Both sides are evaluated and the results are added together"
+        ],
+        "correctAnswer": "The division is not evaluated because the left side is false",
+        "explanation": "&& stops as soon as the left operand is false."
+      },
+      {
+        "question": "What does this print?\n    int x = 5, y;\n    y = x++ + 10;\n    printf(\"%d %d\", x, y);",
+        "options": [
+          "6 15",
+          "5 16",
+          "6 16",
+          "5 15"
+        ],
+        "correctAnswer": "6 15",
+        "explanation": "The old value 5 is used in the sum, and x is then 6."
+      },
+      {
+        "question": "What is the value of 0x0C ^ 0x0A?",
+        "options": [
+          "8",
+          "6",
+          "22",
+          "14"
+        ],
+        "correctAnswer": "6",
+        "explanation": "Exclusive OR of 1100 and 1010 is 0110, which is 6."
+      },
+      {
+        "question": "What is the value of (52 >> 2) & 07?",
+        "options": [
+          "7",
+          "13",
+          "5",
+          "4"
+        ],
+        "correctAnswer": "5",
+        "explanation": "52 >> 2 is 13 (binary 1101), and the mask keeps the low three bits, 101."
+      },
+      {
+        "question": "Which expression clears the last 6 bits of the integer x, whatever the word length?",
+        "options": [
+          "x & 077",
+          "x | 077",
+          "x ^ 077",
+          "x & ~077"
+        ],
+        "correctAnswer": "x & ~077",
+        "explanation": "~077 has zeros only in the low six positions, so AND keeps all other bits."
+      },
+      {
+        "question": "What is x after this code?\n    int x = 2, y = 3;\n    x *= y + 1;",
+        "options": [
+          "7",
+          "6",
+          "9",
+          "8"
+        ],
+        "correctAnswer": "8",
+        "explanation": "It means x = x * (y + 1), which is 2 * 4."
+      },
+      {
+        "question": "What does this print?\n    int a = 4, b = 9;\n    printf(\"%d\", (a > b) ? a : b);",
+        "options": [
+          "9",
+          "4",
+          "0",
+          "1"
+        ],
+        "correctAnswer": "9",
+        "explanation": "The condition is false, so the expression takes the value after the colon."
+      },
+      {
+        "question": "How is x & MASK == 0 grouped by the compiler?",
+        "options": [
+          "(x == 0) & MASK",
+          "x == (MASK & 0)",
+          "x & (MASK == 0)",
+          "(x & MASK) == 0"
+        ],
+        "correctAnswer": "x & (MASK == 0)",
+        "explanation": "== has higher precedence than &, so parentheses are needed to test the masked bits."
+      }
+    ],
+    "3": [
+      {
+        "question": "What is printed?\n    int n = 2, s = 0;\n    switch (n) {\n    case 1: s += 1;\n    case 2: s += 2;\n    case 3: s += 4; break;\n    default: s += 8;\n    }\n    printf(\"%d\", s);",
+        "options": [
+          "6",
+          "2",
+          "7",
+          "14"
+        ],
+        "correctAnswer": "6",
+        "explanation": "Execution starts at case 2 and falls into case 3, giving 2 + 4; break then leaves the switch."
+      },
+      {
+        "question": "What is printed?\n    int a = 1, b = 0;\n    if (a)\n        if (b)\n            printf(\"X\");\n    else\n        printf(\"Y\");",
+        "options": [
+          "XY",
+          "X",
+          "Y",
+          "Nothing"
+        ],
+        "correctAnswer": "Y",
+        "explanation": "An else belongs to the nearest unmatched if, here if (b), despite the indentation."
+      },
+      {
+        "question": "What is printed?\n    int i = 10;\n    do\n        i++;\n    while (i < 5);\n    printf(\"%d\", i);",
+        "options": [
+          "10",
+          "5",
+          "15",
+          "11"
+        ],
+        "correctAnswer": "11",
+        "explanation": "A do-while runs its body once before testing the condition."
+      },
+      {
+        "question": "What is printed?\n    int i, sum = 0;\n    for (i = 0; i < 6; i++) {\n        if (i % 2)\n            continue;\n        sum += i;\n    }\n    printf(\"%d\", sum);",
+        "options": [
+          "15",
+          "0",
+          "9",
+          "6"
+        ],
+        "correctAnswer": "6",
+        "explanation": "Odd values are skipped, so the sum is 0 + 2 + 4."
+      },
+      {
+        "question": "In a for loop, where does continue transfer control?",
+        "options": [
+          "To the test, skipping the increment",
+          "To the increment step, then the test",
+          "To the initialization, to start again",
+          "To the first statement after the loop"
+        ],
+        "correctAnswer": "To the increment step, then the test",
+        "explanation": "The third expression still runs after continue."
+      },
+      {
+        "question": "A break appears in a loop that is nested inside another loop. What does it leave?",
+        "options": [
+          "Both of the loops at once",
+          "Only the innermost enclosing loop",
+          "Only the outermost loop",
+          "The whole current function"
+        ],
+        "correctAnswer": "Only the innermost enclosing loop",
+        "explanation": "break exits the innermost enclosing loop or switch."
+      },
+      {
+        "question": "What is true about the loop for (;;)?",
+        "options": [
+          "It repeats until something inside exits it",
+          "It is rejected as a syntax error",
+          "Its body is never executed even once",
+          "It runs exactly once and then stops"
+        ],
+        "correctAnswer": "It repeats until something inside exits it",
+        "explanation": "A missing test is treated as permanently true."
+      },
+      {
+        "question": "What are i and j after this loop ends?\n    int i, j;\n    for (i = 0, j = 8; i < j; i++, j--)\n        ;",
+        "options": [
+          "i = 3, j = 5",
+          "i = 8, j = 0",
+          "i = 4, j = 4",
+          "i = 5, j = 3"
+        ],
+        "correctAnswer": "i = 4, j = 4",
+        "explanation": "The pairs are (0,8), (1,7), (2,6), (3,5) and (4,4); then i < j is false."
+      },
+      {
+        "question": "For which task is goto sometimes reasonable?",
+        "options": [
+          "Jumping into another function's body",
+          "Replacing every ordinary for loop",
+          "Returning a value to the caller",
+          "Leaving several nested loops at once"
+        ],
+        "correctAnswer": "Leaving several nested loops at once",
+        "explanation": "break leaves only one level, so a goto to a label can exit a deeply nested structure."
+      }
+    ],
+    "4": [
+      {
+        "question": "What is the main benefit of dividing a program into functions?",
+        "options": [
+          "Every variable automatically becomes visible to the whole program",
+          "The program no longer needs a main function in order to be run",
+          "The compiler can then skip all checking of types and arguments",
+          "Details are hidden and code can be reused and changed more easily"
+        ],
+        "correctAnswer": "Details are hidden and code can be reused and changed more easily",
+        "explanation": "Functions break a large task into smaller parts with clear interfaces."
+      },
+      {
+        "question": "A function returns double and is defined in another file. What should the calling file have?",
+        "options": [
+          "A second full definition of the function",
+          "A #define that gives the function a value",
+          "A declaration that states it returns double",
+          "A static variable with the same name"
+        ],
+        "correctAnswer": "A declaration that states it returns double",
+        "explanation": "Without a correct declaration, the compiler may assume the wrong return type."
+      },
+      {
+        "question": "What is printed?\n    int next(void)\n    {\n        static int n = 0;\n        return ++n;\n    }\n    ...\n    next(); next();\n    printf(\"%d\", next());",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "0"
+        ],
+        "correctAnswer": "3",
+        "explanation": "A static local keeps its value between calls, so the third call returns 3."
+      },
+      {
+        "question": "What does static mean for a function or external variable?",
+        "options": [
+          "It is destroyed each time a function returns to main",
+          "Its name is visible only within its own source file",
+          "Its value can never be changed after initialization",
+          "It is stored in a processor register for extra speed"
+        ],
+        "correctAnswer": "Its name is visible only within its own source file",
+        "explanation": "External static limits the scope of a name to the rest of the file being compiled."
+      },
+      {
+        "question": "What does the declaration extern int sp; do?",
+        "options": [
+          "Defines a new variable and reserves its storage",
+          "Announces a variable that is defined elsewhere",
+          "Creates a local copy of a register variable",
+          "Makes the variable private to one function"
+        ],
+        "correctAnswer": "Announces a variable that is defined elsewhere",
+        "explanation": "A declaration states the type; the single definition is what allocates storage."
+      },
+      {
+        "question": "What is the initial value of an external int that has no initializer?",
+        "options": [
+          "Undefined",
+          "1",
+          "-1",
+          "0"
+        ],
+        "correctAnswer": "0",
+        "explanation": "External and static variables are guaranteed to start at zero."
+      },
+      {
+        "question": "What is printed?\n    int x = 1;\n    void f(void)\n    {\n        int x = 5;\n        x++;\n    }\n    ...\n    f();\n    printf(\"%d\", x);",
+        "options": [
+          "1",
+          "5",
+          "2",
+          "6"
+        ],
+        "correctAnswer": "1",
+        "explanation": "The local x hides the external x, which is not changed."
+      },
+      {
+        "question": "Why are shared declarations often placed in a header file?",
+        "options": [
+          "So the linker is no longer needed for the program",
+          "So the functions run faster when they are called",
+          "So all source files use one consistent copy of them",
+          "So each file receives its own separate variables"
+        ],
+        "correctAnswer": "So all source files use one consistent copy of them",
+        "explanation": "A single copy is easier to keep correct as the program grows."
+      },
+      {
+        "question": "What is printed?\n    void show(int n)\n    {\n        if (n > 0) {\n            show(n - 1);\n            printf(\"%d\", n);\n        }\n    }\n    ...\n    show(3);",
+        "options": [
+          "0123",
+          "321",
+          "123",
+          "3210"
+        ],
+        "correctAnswer": "123",
+        "explanation": "Each call prints after the recursive call returns, so the smallest number comes first."
+      },
+      {
+        "question": "What is printed?\n    #define SQ(x) x * x\n    ...\n    printf(\"%d\", SQ(2 + 3));",
+        "options": [
+          "11",
+          "13",
+          "25",
+          "10"
+        ],
+        "correctAnswer": "11",
+        "explanation": "The text expands to 2 + 3 * 2 + 3, which is 11; the macro needs parentheses."
+      },
+      {
+        "question": "Which macro safely computes the larger of two simple values with correct grouping?",
+        "options": [
+          "#define MAX(a,b) ((a) > (b) ? (a) : (b))",
+          "#define MAX(a,b) (a > b) ? b : a",
+          "#define MAX(a,b) a > b ? a : b",
+          "#define MAX(a,b) ((a) < (b) ? (a) : (b))"
+        ],
+        "correctAnswer": "#define MAX(a,b) ((a) > (b) ? (a) : (b))",
+        "explanation": "Parentheses around each argument and the whole result protect the grouping."
+      },
+      {
+        "question": "In a macro, what does placing # before a parameter in the replacement text do?",
+        "options": [
+          "Joins the argument to the next token",
+          "Turns the argument into a quoted string",
+          "Removes the argument from the output",
+          "Evaluates the argument only one time"
+        ],
+        "correctAnswer": "Turns the argument into a quoted string",
+        "explanation": "#expr becomes a string containing the argument's text; ## is used for joining tokens."
+      },
+      {
+        "question": "What is the purpose of #ifndef HDR, #define HDR ... #endif around a header?",
+        "options": [
+          "To check that the header has no syntax errors",
+          "To load the header only when the program runs",
+          "To stop its contents being processed twice",
+          "To make every name in the header static"
+        ],
+        "correctAnswer": "To stop its contents being processed twice",
+        "explanation": "The second inclusion finds HDR already defined and skips the body."
+      },
+      {
+        "question": "Which operation is not allowed on a variable declared register?",
+        "options": [
+          "Taking its address with &",
+          "Passing its value to a function",
+          "Using it as a loop counter",
+          "Adding one to it with ++"
+        ],
+        "correctAnswer": "Taking its address with &",
+        "explanation": "A register variable may not have an address, whether or not it really is kept in a register."
+      },
+      {
+        "question": "How does #include \"defs.h\" usually differ from #include <defs.h>?",
+        "options": [
+          "The angle form includes only the constants from the header",
+          "The quoted form copies the header only when it has changed",
+          "The quoted form compiles the header as a separate program",
+          "The quoted form typically looks first near the source file"
+        ],
+        "correctAnswer": "The quoted form typically looks first near the source file",
+        "explanation": "Both insert the file's text; they differ in where the file is searched for."
+      }
+    ],
+    "5": [
+      {
+        "question": "What is a pointer?",
+        "options": [
+          "A function that returns the size of an object",
+          "A constant that names the first line of a program",
+          "A variable that contains the address of a variable",
+          "A variable that contains a copy of another value"
+        ],
+        "correctAnswer": "A variable that contains the address of a variable",
+        "explanation": "A pointer refers to a location, which can then be read or changed through it."
+      },
+      {
+        "question": "What are x and y after this code?\n    int x = 1, y = 2;\n    int *p = &x;\n    y = *p;\n    *p = 0;",
+        "options": [
+          "x = 0, y = 2",
+          "x = 0, y = 1",
+          "x = 2, y = 1",
+          "x = 1, y = 0"
+        ],
+        "correctAnswer": "x = 0, y = 1",
+        "explanation": "y receives the value of x, and then x is set to 0 through p."
+      },
+      {
+        "question": "A swap function takes two int parameters and exchanges them. Why do the caller's variables stay unchanged?",
+        "options": [
+          "The function exchanges only copies of the values",
+          "The compiler removes assignments to parameters",
+          "Integers cannot be exchanged by any function",
+          "The variables of a caller are always constant"
+        ],
+        "correctAnswer": "The function exchanges only copies of the values",
+        "explanation": "C passes by value; pass pointers to let a function change the originals."
+      },
+      {
+        "question": "What is printed?\n    int a[] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf(\"%d %d\", *(p + 2), p[-1]);",
+        "options": [
+          "40 10",
+          "30 10",
+          "40 20",
+          "23 19"
+        ],
+        "correctAnswer": "40 10",
+        "explanation": "p points to a[1], so p + 2 is a[3] and p[-1] is a[0]."
+      },
+      {
+        "question": "If pa points to an int element of an array, what does pa + 1 point to?",
+        "options": [
+          "The last element of the array",
+          "The next byte of memory",
+          "The next int element",
+          "The same element plus one"
+        ],
+        "correctAnswer": "The next int element",
+        "explanation": "Pointer arithmetic is scaled by the size of the object pointed to."
+      },
+      {
+        "question": "What are v and *p after this code?\n    int a[] = {3, 5, 7};\n    int *p = a;\n    int v = *p++;",
+        "options": [
+          "v = 4, *p is 4",
+          "v = 3, *p is 3",
+          "v = 3, *p is 5",
+          "v = 5, *p is 5"
+        ],
+        "correctAnswer": "v = 3, *p is 5",
+        "explanation": "*p++ reads the value at p and then advances the pointer."
+      },
+      {
+        "question": "What is printed?\n    char *s = \"program\";\n    char *p = s;\n    while (*p != '\\0')\n        p++;\n    printf(\"%d\", (int)(p - s));",
+        "options": [
+          "7",
+          "0",
+          "6",
+          "8"
+        ],
+        "correctAnswer": "7",
+        "explanation": "The difference of the two pointers is the number of characters before '\\0'."
+      },
+      {
+        "question": "What does while ((*s++ = *t++) != '\\0') ; do?",
+        "options": [
+          "Compares the strings and stops at the first difference",
+          "Copies the string at s to t without the final '\\0'",
+          "Joins the string at t onto the end of the string at s",
+          "Copies the string at t to s, including the final '\\0'"
+        ],
+        "correctAnswer": "Copies the string at t to s, including the final '\\0'",
+        "explanation": "Each character is assigned before it is tested, so the terminator is copied too."
+      },
+      {
+        "question": "Given char amsg[] = \"now\"; and char *pmsg = \"now\"; which is allowed?",
+        "options": [
+          "amsg can be assigned a new address",
+          "amsg can be incremented with amsg++",
+          "The literal that pmsg points to may be safely rewritten",
+          "pmsg can be made to point somewhere else"
+        ],
+        "correctAnswer": "pmsg can be made to point somewhere else",
+        "explanation": "pmsg is a variable; an array name is not. Changing a string literal is undefined."
+      },
+      {
+        "question": "In a function parameter list, what does char s[] mean?",
+        "options": [
+          "An array of pointers",
+          "A single character",
+          "The same as char *s",
+          "A copy of a whole array"
+        ],
+        "correctAnswer": "The same as char *s",
+        "explanation": "The function receives a pointer to the first element."
+      },
+      {
+        "question": "What is printed?\n    int m[2][3] = { {1, 2, 3}, {4, 5, 6} };\n    printf(\"%d\", m[1][0]);",
+        "options": [
+          "2",
+          "5",
+          "1",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The first index selects the second row, and 0 selects its first element."
+      },
+      {
+        "question": "A program is run as: echo hello world. What is the value of argc?",
+        "options": [
+          "10",
+          "2",
+          "1",
+          "3"
+        ],
+        "correctAnswer": "3",
+        "explanation": "argv[0] is the program name, followed by two arguments."
+      },
+      {
+        "question": "What does int (*comp)(void *, void *) declare?",
+        "options": [
+          "A pointer to an array of two integers",
+          "A pointer to a function that returns int",
+          "A function that returns a pointer to int",
+          "An array of pointers to integer values"
+        ],
+        "correctAnswer": "A pointer to a function that returns int",
+        "explanation": "The parentheses bind * to comp first, so comp is a pointer to a function."
+      },
+      {
+        "question": "How does int *b[10] differ from int a[10][20]?",
+        "options": [
+          "b is a pointer to an array, while a is a list of pointers",
+          "b holds 10 pointers, while a reserves 200 int locations",
+          "There is no difference in the storage that is reserved",
+          "b reserves 200 int locations, while a holds 10 pointers"
+        ],
+        "correctAnswer": "b holds 10 pointers, while a reserves 200 int locations",
+        "explanation": "The rows that b points to must be set up separately and can have different lengths."
+      },
+      {
+        "question": "When is it meaningful to compare two pointers with <?",
+        "options": [
+          "When both point to elements of the same array",
+          "When neither of them has been given a value",
+          "When both point to any two separate variables",
+          "When one points to an int and one to a function"
+        ],
+        "correctAnswer": "When both point to elements of the same array",
+        "explanation": "Order comparison is defined for elements of one array, including one past its end."
+      }
+    ],
+    "6": [
+      {
+        "question": "What is a structure in C?",
+        "options": [
+          "A source file that collects related declarations and macros",
+          "A group of variables, possibly of different types, under one name",
+          "A function that returns several separate values to its caller",
+          "A list of elements that must all have exactly the same type"
+        ],
+        "correctAnswer": "A group of variables, possibly of different types, under one name",
+        "explanation": "Structures let related data be handled as a unit."
+      },
+      {
+        "question": "In struct point { int x; int y; }; what is the word point?",
+        "options": [
+          "A variable name",
+          "A new keyword",
+          "The structure tag",
+          "A member name"
+        ],
+        "correctAnswer": "The structure tag",
+        "explanation": "The tag names this kind of structure so it can be used again as struct point."
+      },
+      {
+        "question": "What is printed?\n    struct point { int x, y; };\n    ...\n    struct point a = {1, 2}, b;\n    b = a;\n    b.x = 9;\n    printf(\"%d %d\", a.x, b.x);",
+        "options": [
+          "9 1",
+          "9 9",
+          "1 1",
+          "1 9"
+        ],
+        "correctAnswer": "1 9",
+        "explanation": "Assignment copies the whole structure, so changing b does not affect a."
+      },
+      {
+        "question": "What is printed?\n    struct point { int x, y; };\n    void move(struct point p) { p.x += 10; }\n    ...\n    struct point a = {1, 2};\n    move(a);\n    printf(\"%d\", a.x);",
+        "options": [
+          "1",
+          "10",
+          "11",
+          "2"
+        ],
+        "correctAnswer": "1",
+        "explanation": "The structure is passed by value, so only the copy is changed."
+      },
+      {
+        "question": "If pp is a pointer to a structure with a member x, which expression is the same as pp->x?",
+        "options": [
+          "*(pp.x)",
+          "pp.x",
+          "(*pp).x",
+          "*pp.x"
+        ],
+        "correctAnswer": "(*pp).x",
+        "explanation": "pp->x means the member of the structure that pp points to; the parentheses are needed."
+      },
+      {
+        "question": "What is s.len after this code?\n    struct str { int len; char *text; };\n    ...\n    struct str s = {5, \"abc\"}, *p = &s;\n    ++p->len;",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "6"
+        ],
+        "correctAnswer": "6",
+        "explanation": "-> binds more tightly than ++, so the member len is incremented, not p."
+      },
+      {
+        "question": "Which expression gives the number of elements of an array tab of structures?",
+        "options": [
+          "sizeof tab * sizeof tab[0]",
+          "sizeof tab / sizeof tab[0]",
+          "sizeof tab - sizeof tab[0]",
+          "sizeof tab[0] / sizeof tab"
+        ],
+        "correctAnswer": "sizeof tab / sizeof tab[0]",
+        "explanation": "Total bytes divided by bytes per element gives the count."
+      },
+      {
+        "question": "A structure has a char member and an int member. What can be said about its sizeof?",
+        "options": [
+          "It is at least the sum of the member sizes",
+          "It is the size of a pointer to the structure",
+          "It equals the size of the larger member only",
+          "It is always exactly the sum of member sizes"
+        ],
+        "correctAnswer": "It is at least the sum of the member sizes",
+        "explanation": "The compiler may add padding so that members are properly aligned."
+      },
+      {
+        "question": "How can a structure for a binary tree node refer to child nodes of the same type?",
+        "options": [
+          "With a macro that expands the structure inside itself",
+          "With a union that contains every node of the tree",
+          "With members that are pointers to that structure type",
+          "With members that are complete structures of that type"
+        ],
+        "correctAnswer": "With members that are pointers to that structure type",
+        "explanation": "A structure cannot contain itself, but it can contain pointers to its own type."
+      },
+      {
+        "question": "In a binary search tree of words, what holds at every node?",
+        "options": [
+          "Smaller words are on the left and greater words on the right",
+          "Newer words are on the left and older words on the right",
+          "Shorter words are on the left and longer words on the right",
+          "Both children hold words that are smaller than the node's"
+        ],
+        "correctAnswer": "Smaller words are on the left and greater words on the right",
+        "explanation": "This ordering guides searching, and an in-order walk prints the words sorted."
+      },
+      {
+        "question": "A hash table resolves names that have the same hash value by chaining. What does each table entry hold?",
+        "options": [
+          "A pointer to a linked list of entries",
+          "The number of names that were lost",
+          "A sorted copy of the whole program",
+          "Exactly one name and no other data"
+        ],
+        "correctAnswer": "A pointer to a linked list of entries",
+        "explanation": "All names with that hash value are linked in one list, which is then searched."
+      },
+      {
+        "question": "What does typedef int Length; do?",
+        "options": [
+          "Defines a macro that returns a length",
+          "Creates a new type unrelated to int",
+          "Makes Length another name for int",
+          "Declares a variable called Length"
+        ],
+        "correctAnswer": "Makes Length another name for int",
+        "explanation": "typedef adds a name for an existing type without new behaviour."
+      },
+      {
+        "question": "How are the members of a union stored?",
+        "options": [
+          "They are kept in separate files on the disk",
+          "They share the same storage, one value at a time",
+          "Only the first member ever receives storage",
+          "Each has its own storage, one after the other"
+        ],
+        "correctAnswer": "They share the same storage, one value at a time",
+        "explanation": "A union is large enough for its largest member; the program must track which one is in use."
+      },
+      {
+        "question": "What are bit-fields mainly used for?",
+        "options": [
+          "Making floating-point arithmetic more accurate",
+          "Linking the nodes of a list without any pointers",
+          "Storing strings that have no fixed maximum length",
+          "Packing several small flags into a machine word"
+        ],
+        "correctAnswer": "Packing several small flags into a machine word",
+        "explanation": "Each field has a stated width in bits, though the layout is machine dependent."
+      },
+      {
+        "question": "What does a function such as strdup need malloc for?",
+        "options": [
+          "To find the length of the original string",
+          "To get new storage for a copy of the string",
+          "To compare the copy with the original",
+          "To release the original string's storage"
+        ],
+        "correctAnswer": "To get new storage for a copy of the string",
+        "explanation": "It allocates strlen(s) + 1 bytes and copies the string there."
+      }
+    ],
+    "7": [
+      {
+        "question": "What is printed?\n    printf(\"[%5d][%-5d]\", 42, 42);",
+        "options": [
+          "[42][42]",
+          "[42   ][   42]",
+          "[   42][42   ]",
+          "[00042][42000]"
+        ],
+        "correctAnswer": "[   42][42   ]",
+        "explanation": "The width 5 pads on the left by default and on the right with the minus flag."
+      },
+      {
+        "question": "What is printed?\n    printf(\"%.3s|%6.2f\", \"hello\", 3.14159);",
+        "options": [
+          "hel|3.141590",
+          "hello|3.14159",
+          "hel|  3.14",
+          "llo|  3.14"
+        ],
+        "correctAnswer": "hel|  3.14",
+        "explanation": "Precision limits a string to 3 characters; %6.2f gives two decimals in width 6."
+      },
+      {
+        "question": "What does scanf(\"%d %d\", &a, &b) return when the input is 7 8?",
+        "options": [
+          "2",
+          "8",
+          "0",
+          "15"
+        ],
+        "correctAnswer": "2",
+        "explanation": "scanf returns the number of input items successfully assigned."
+      },
+      {
+        "question": "Why is scanf(\"%d\", n) wrong when n is an int variable?",
+        "options": [
+          "The format for an int must be %f instead",
+          "An int variable cannot receive any input",
+          "scanf can only read characters and strings",
+          "scanf needs the address of n, not its value"
+        ],
+        "correctAnswer": "scanf needs the address of n, not its value",
+        "explanation": "Arguments to scanf must be pointers, so write &n."
+      },
+      {
+        "question": "What does fopen return if it cannot open the file?",
+        "options": [
+          "-2",
+          "NULL",
+          "EOF",
+          "0.0"
+        ],
+        "correctAnswer": "NULL",
+        "explanation": "The program should test for NULL before using the file pointer."
+      },
+      {
+        "question": "Which fopen mode adds new data at the end of an existing text file?",
+        "options": [
+          "\"w\"",
+          "\"r\"",
+          "\"x\"",
+          "\"a\""
+        ],
+        "correctAnswer": "\"a\"",
+        "explanation": "\"w\" discards the old contents, while \"a\" appends."
+      },
+      {
+        "question": "Why should error messages be written to stderr?",
+        "options": [
+          "They cause the program to stop without any more code",
+          "They still appear when normal output is redirected",
+          "They are printed faster than any other kind of text",
+          "They are then stored in the input file automatically"
+        ],
+        "correctAnswer": "They still appear when normal output is redirected",
+        "explanation": "stderr is a separate stream, so redirecting stdout does not hide the messages."
+      },
+      {
+        "question": "How does fgets treat the newline at the end of a line that fits in the buffer?",
+        "options": [
+          "It leaves it unread in the file",
+          "It discards the newline silently",
+          "It keeps the newline in the string",
+          "It replaces the newline with EOF"
+        ],
+        "correctAnswer": "It keeps the newline in the string",
+        "explanation": "The stored line contains the newline followed by '\\0'."
+      },
+      {
+        "question": "In a function with a variable argument list, what does va_arg do?",
+        "options": [
+          "Counts how many arguments the caller supplied",
+          "Prints every argument with its correct format",
+          "Releases the memory used by the argument list",
+          "Returns the next argument, using a type you give"
+        ],
+        "correctAnswer": "Returns the next argument, using a type you give",
+        "explanation": "va_start sets up the list, va_arg steps through it and va_end cleans up."
+      },
+      {
+        "question": "What does sprintf do?",
+        "options": [
+          "Writes formatted output into a character array",
+          "Reads formatted input from a character array",
+          "Sends formatted output directly to a printer",
+          "Sorts the characters held in a string buffer"
+        ],
+        "correctAnswer": "Writes formatted output into a character array",
+        "explanation": "It works like printf but stores the result in a string."
+      },
+      {
+        "question": "What is the return value of strcmp(\"apple\", \"apply\")?",
+        "options": [
+          "Zero",
+          "The value NULL",
+          "A positive number",
+          "A negative number"
+        ],
+        "correctAnswer": "A negative number",
+        "explanation": "The strings first differ at 'e' and 'y', and 'e' is smaller."
+      },
+      {
+        "question": "What does calloc do that malloc does not?",
+        "options": [
+          "Sets the allocated storage to zero",
+          "Returns a pointer to a function",
+          "Allocates storage inside a file",
+          "Frees the storage automatically"
+        ],
+        "correctAnswer": "Sets the allocated storage to zero",
+        "explanation": "calloc(n, size) allocates space for n objects and clears it."
+      },
+      {
+        "question": "What does the ungetc function do?",
+        "options": [
+          "Converts a character to its upper case form",
+          "Pushes a character back onto an input stream",
+          "Deletes a character from a file on the disk",
+          "Reads a character without using a buffer"
+        ],
+        "correctAnswer": "Pushes a character back onto an input stream",
+        "explanation": "The character will be returned by the next read from that stream; one is guaranteed."
+      }
+    ],
+    "8": [
+      {
+        "question": "What is a file descriptor in UNIX?",
+        "options": [
+          "A small non-negative integer that refers to an open file",
+          "A structure that stores the whole contents of a file",
+          "A pointer to the first disk block that a file occupies",
+          "A text string that holds the full path name of a file"
+        ],
+        "correctAnswer": "A small non-negative integer that refers to an open file",
+        "explanation": "After a file is opened, reads and writes use this number."
+      },
+      {
+        "question": "Which file descriptor normally refers to standard error?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "correctAnswer": "2",
+        "explanation": "0 is standard input, 1 standard output and 2 standard error."
+      },
+      {
+        "question": "What does the read system call return at end of file?",
+        "options": [
+          "NULL",
+          "1",
+          "0",
+          "-1"
+        ],
+        "correctAnswer": "0",
+        "explanation": "A return of 0 means end of file and -1 means an error."
+      },
+      {
+        "question": "A call write(fd, buf, 100) on a regular file returns 60. How should this be understood?",
+        "options": [
+          "Only 60 of the 100 bytes were written to the file",
+          "The remaining 40 bytes are written automatically",
+          "The file descriptor number has now changed to 60",
+          "The data was compressed to 60 bytes on the disk"
+        ],
+        "correctAnswer": "Only 60 of the 100 bytes were written to the file",
+        "explanation": "write returns the number of bytes transferred; a smaller count than requested means the write was not complete, so the program must handle it."
+      },
+      {
+        "question": "Why is copying a file one byte per read call slow?",
+        "options": [
+          "A file can be read only in multiples of one megabyte",
+          "The kernel reopens the file before each byte is read",
+          "Single bytes must be sorted before they are returned",
+          "Every call into the system has a significant overhead"
+        ],
+        "correctAnswer": "Every call into the system has a significant overhead",
+        "explanation": "Larger buffers need far fewer system calls for the same data."
+      },
+      {
+        "question": "In the permission value 0640, what may the group do with the file?",
+        "options": [
+          "Nothing at all",
+          "Read it only",
+          "Read and write it",
+          "Execute it only"
+        ],
+        "correctAnswer": "Read it only",
+        "explanation": "The octal digits are for owner, group and others; 4 is read permission."
+      },
+      {
+        "question": "What does the unlink system call do?",
+        "options": [
+          "Removes a name from the file system",
+          "Breaks a network connection",
+          "Closes an open file descriptor",
+          "Empties the file but keeps its name"
+        ],
+        "correctAnswer": "Removes a name from the file system",
+        "explanation": "unlink corresponds to the standard library function remove."
+      },
+      {
+        "question": "What does lseek(fd, 0L, 2) do?",
+        "options": [
+          "Reads two bytes without moving the position",
+          "Moves the position two bytes forward from here",
+          "Moves the current position to the end of the file",
+          "Moves the current position to the start of the file"
+        ],
+        "correctAnswer": "Moves the current position to the end of the file",
+        "explanation": "Origin 2 measures the offset from the end; 0 is the start and 1 the current position."
+      },
+      {
+        "question": "Why does a library implementation of getc keep a buffer?",
+        "options": [
+          "To sort the characters before the program receives any of them",
+          "To avoid needing any system call while the whole program runs",
+          "To read a large block at once and hand out one character per call",
+          "To keep a permanent second copy of the file in case of damage"
+        ],
+        "correctAnswer": "To read a large block at once and hand out one character per call",
+        "explanation": "The system is called only when the buffer is empty."
+      },
+      {
+        "question": "Which information does the stat system call provide?",
+        "options": [
+          "The full text stored inside the file",
+          "The list of processes reading the file",
+          "The source code that created the file",
+          "Details such as a file's size, mode and times"
+        ],
+        "correctAnswer": "Details such as a file's size, mode and times",
+        "explanation": "stat returns the information kept about a file, not its contents."
+      },
+      {
+        "question": "How can a program find the total size of all files under a directory with subdirectories?",
+        "options": [
+          "Count the characters of every file name found",
+          "Read only the size of the top directory entry",
+          "Open each disk sector of the machine in turn",
+          "Recurse into each entry that is itself a directory"
+        ],
+        "correctAnswer": "Recurse into each entry that is itself a directory",
+        "explanation": "A directory walk calls itself for subdirectories."
+      },
+      {
+        "question": "In a free-list storage allocator, what happens when a free block is larger than the request?",
+        "options": [
+          "The whole block is given out and the extra is destroyed",
+          "It is split, and the unused part stays on the free list",
+          "The request fails, because the sizes must match exactly",
+          "The block is first copied to disk and then given out"
+        ],
+        "correctAnswer": "It is split, and the unused part stays on the free list",
+        "explanation": "Only the needed amount is returned to the caller."
+      },
+      {
+        "question": "Why does the allocator join a freed block with adjacent free blocks?",
+        "options": [
+          "To move the blocks in use closer to the start of memory",
+          "To avoid breaking storage into many small unusable pieces",
+          "To make every block in the program exactly the same size",
+          "To erase the old data so that no one can read it again"
+        ],
+        "correctAnswer": "To avoid breaking storage into many small unusable pieces",
+        "explanation": "Coalescing reduces fragmentation so that large requests can still be met."
+      },
+      {
+        "question": "Why does the allocator consider alignment?",
+        "options": [
+          "Each block must start at the beginning of a disk sector",
+          "Addresses must be printed in neat columns for debugging",
+          "Pointers can only hold addresses that are prime numbers",
+          "Returned memory must suit any type of object stored in it"
+        ],
+        "correctAnswer": "Returned memory must suit any type of object stored in it",
+        "explanation": "Some machines require certain types to start at particular addresses."
+      }
+    ]
+  }
+}

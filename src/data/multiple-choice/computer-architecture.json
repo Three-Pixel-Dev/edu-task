@@ -1,0 +1,1007 @@
+{
+  "subjectId": "computer-architecture",
+  "chapters": {
+    "1": [
+      {
+        "question": "A program spends 40% of its execution time in a part that can be made 10 times faster. What is the overall speedup?",
+        "options": [
+          "4.00",
+          "1.67",
+          "1.56",
+          "6.40"
+        ],
+        "correctAnswer": "1.56",
+        "explanation": "Amdahl's law: 1 / (0.6 + 0.4/10) = 1 / 0.64 = 1.56."
+      },
+      {
+        "question": "A part that takes 80% of run time is made faster without limit. What is the greatest overall speedup possible?",
+        "options": [
+          "80",
+          "1.8",
+          "5",
+          "8"
+        ],
+        "correctAnswer": "5",
+        "explanation": "The remaining 20% is unchanged, so the speedup cannot exceed 1 / 0.2 = 5."
+      },
+      {
+        "question": "A processor's supply voltage and clock frequency are both reduced by 20%, with the same capacitance. About what fraction of the original dynamic power does it now use?",
+        "options": [
+          "0.80",
+          "0.64",
+          "0.51",
+          "0.60"
+        ],
+        "correctAnswer": "0.51",
+        "explanation": "Dynamic power is proportional to C × V² × f, so the factor is 0.8³ = 0.512."
+      },
+      {
+        "question": "A task runs on a processor after only the supply voltage is lowered to 90% of its old value. What happens to the dynamic energy for the task?",
+        "options": [
+          "It falls to 73% of the old value",
+          "It falls to 81% of the old value",
+          "It falls to 90% of the old value",
+          "It stays at 100% of the old value"
+        ],
+        "correctAnswer": "It falls to 81% of the old value",
+        "explanation": "Switching energy depends on V², and 0.9² = 0.81."
+      },
+      {
+        "question": "A server has MTTF = 999 hours and MTTR = 1 hour. What is its module availability?",
+        "options": [
+          "90.0%",
+          "99.9%",
+          "99.0%",
+          "99.99%"
+        ],
+        "correctAnswer": "99.9%",
+        "explanation": "Availability = MTTF / (MTTF + MTTR) = 999 / 1000."
+      },
+      {
+        "question": "A system has 20 disks, each with an MTTF of 1,000,000 hours. Failures are independent with constant rates, and any failure stops the system. What is the MTTF of the set of disks?",
+        "options": [
+          "50,000 hours",
+          "500,000 hours",
+          "1,000,000 hours",
+          "20,000,000 hours"
+        ],
+        "correctAnswer": "50,000 hours",
+        "explanation": "Failure rates add: 20 / 1,000,000 per hour, so the MTTF is 1,000,000 / 20 = 50,000 hours."
+      },
+      {
+        "question": "Program P has 3 × 10^9 instructions and a CPI of 2 on a 2 GHz processor. A new compiler cuts the instruction count by 20% but raises CPI to 2.2. What is the new execution time?",
+        "options": [
+          "2.64 s",
+          "3.30 s",
+          "2.40 s",
+          "2.20 s"
+        ],
+        "correctAnswer": "2.64 s",
+        "explanation": "Time = 2.4×10^9 × 2.2 / (2×10^9) = 2.64 s."
+      },
+      {
+        "question": "In a program, 25% of instructions take 4 cycles and the other 75% take 1 cycle. What is the average CPI?",
+        "options": [
+          "1.75",
+          "1.25",
+          "3.25",
+          "2.50"
+        ],
+        "correctAnswer": "1.75",
+        "explanation": "CPI = 0.25×4 + 0.75×1 = 1.75."
+      },
+      {
+        "question": "A machine's performance ratios against a reference are 2 and 8 on two benchmarks. What is the geometric mean?",
+        "options": [
+          "3.2",
+          "4",
+          "16",
+          "5"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The geometric mean is √(2 × 8) = √16 = 4."
+      },
+      {
+        "question": "Which class of computer emphasizes availability, scalability and throughput for many client requests?",
+        "options": [
+          "Servers",
+          "Desktop computers",
+          "Embedded computers",
+          "Personal mobile devices"
+        ],
+        "correctAnswer": "Servers",
+        "explanation": "Servers must keep running, grow with demand and complete many requests per unit time."
+      },
+      {
+        "question": "A web service handles many independent user requests in parallel. Which kind of parallelism is this mainly?",
+        "options": [
+          "Bit-level parallelism in the ALU",
+          "Request-level parallelism",
+          "Instruction-level parallelism",
+          "Parallelism between vector lanes"
+        ],
+        "correctAnswer": "Request-level parallelism",
+        "explanation": "Independent requests can run on different cores or servers with little coordination."
+      },
+      {
+        "question": "Over past technology generations, how have bandwidth and latency improved for processors, memory and disks?",
+        "options": [
+          "Latency has improved much more than bandwidth",
+          "Both have improved at almost the same rate",
+          "Bandwidth has improved while latency became far worse",
+          "Bandwidth has improved much more than latency"
+        ],
+        "correctAnswer": "Bandwidth has improved much more than latency",
+        "explanation": "A rule of thumb is that bandwidth grows by at least the square of the latency improvement."
+      },
+      {
+        "question": "Why is static (leakage) power a growing concern?",
+        "options": [
+          "It exists only while the processor runs floating-point code",
+          "It rises with the square of how often the gates switch",
+          "It disappears when more transistors are added to the chip",
+          "Current flows even when transistors are not switching"
+        ],
+        "correctAnswer": "Current flows even when transistors are not switching",
+        "explanation": "Static power is leakage current times voltage, so it grows with transistor count. Power gating can cut it."
+      },
+      {
+        "question": "Why does a larger die usually cost much more per good chip?",
+        "options": [
+          "Larger dies must be made on wafers of a more expensive material",
+          "Each larger die needs a higher supply voltage during fabrication",
+          "Fewer dies fit on a wafer and a smaller fraction is defect-free",
+          "Testing is skipped for small dies but required for large dies"
+        ],
+        "correctAnswer": "Fewer dies fit on a wafer and a smaller fraction is defect-free",
+        "explanation": "Cost per good die depends on dies per wafer and on yield, and both worsen as area grows."
+      },
+      {
+        "question": "Which is the most reliable way to compare the performance of two computers?",
+        "options": [
+          "Run one very small loop that fits in the registers",
+          "Compare the clock frequencies of the two processors",
+          "Compare the peak rate printed in the specification",
+          "Measure the execution time of real applications"
+        ],
+        "correctAnswer": "Measure the execution time of real applications",
+        "explanation": "Execution time of real programs is what users experience. Peak rates and toy kernels can mislead."
+      }
+    ],
+    "2": [
+      {
+        "question": "A cache has a hit time of 1 cycle, a miss rate of 4% and a miss penalty of 50 cycles. What is the average memory access time?",
+        "options": [
+          "2 cycles",
+          "3 cycles",
+          "5 cycles",
+          "51 cycles"
+        ],
+        "correctAnswer": "3 cycles",
+        "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 3."
+      },
+      {
+        "question": "L1 has a 1-cycle hit time and 10% miss rate. L2 has a 10-cycle hit time and a local miss rate of 20%. Memory takes 100 cycles. What is the average memory access time?",
+        "options": [
+          "31 cycles",
+          "4 cycles",
+          "3 cycles",
+          "13 cycles"
+        ],
+        "correctAnswer": "4 cycles",
+        "explanation": "1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = 4."
+      },
+      {
+        "question": "In the \"three Cs\" model, what is a conflict miss?",
+        "options": [
+          "A miss because the whole working set exceeds capacity",
+          "A miss on the very first access ever made to a block",
+          "A miss because too many blocks map to the same set",
+          "A miss because another process has locked main memory"
+        ],
+        "correctAnswer": "A miss because too many blocks map to the same set",
+        "explanation": "Conflict misses occur in direct-mapped or set-associative caches when blocks compete for one set."
+      },
+      {
+        "question": "What is the main reason to keep a first-level cache small and simple?",
+        "options": [
+          "To raise the number of blocks written to memory",
+          "To remove compulsory misses at program start",
+          "To lower the miss rate by holding more blocks",
+          "To shorten hit time and save energy per access"
+        ],
+        "correctAnswer": "To shorten hit time and save energy per access",
+        "explanation": "Small caches with low associativity can be accessed quickly, which often sets the clock cycle, and use less power."
+      },
+      {
+        "question": "How does way prediction reduce hit time in a set-associative cache?",
+        "options": [
+          "It guesses the next block address and fetches it from memory",
+          "It removes the tags so that each set holds more data blocks",
+          "It searches the whole cache one way after another every time",
+          "It guesses the way in advance and first checks that one tag"
+        ],
+        "correctAnswer": "It guesses the way in advance and first checks that one tag",
+        "explanation": "A correct guess gives nearly direct-mapped speed. A wrong guess costs extra cycles to check the other ways."
+      },
+      {
+        "question": "What does a nonblocking cache allow?",
+        "options": [
+          "Writes to skip both the cache and main memory entirely",
+          "The processor to run with no miss penalty of any kind",
+          "Several processors to write one block at the same time",
+          "Hits to be served while an earlier miss is still pending"
+        ],
+        "correctAnswer": "Hits to be served while an earlier miss is still pending",
+        "explanation": "\"Hit under miss\" (and more) lets useful work continue and reduces the effective miss penalty."
+      },
+      {
+        "question": "What is the idea of critical word first?",
+        "options": [
+          "Fetch the requested word first and send it to the processor",
+          "Fetch the block in address order and wait until it is complete",
+          "Write the most frequently used word to memory before others",
+          "Place the operating system's words in a separate fast cache"
+        ],
+        "correctAnswer": "Fetch the requested word first and send it to the processor",
+        "explanation": "The processor restarts as soon as its word arrives, while the rest of the block fills in."
+      },
+      {
+        "question": "What does a merging write buffer do?",
+        "options": [
+          "It joins the instruction cache with the data cache on writes",
+          "It delays reads until every pending write has been completed",
+          "It copies each dirty block into two levels of cache at once",
+          "It combines writes to the same block into one buffer entry"
+        ],
+        "correctAnswer": "It combines writes to the same block into one buffer entry",
+        "explanation": "Merging uses the buffer and memory more efficiently and reduces stalls from a full buffer."
+      },
+      {
+        "question": "Which compiler technique splits array loops into small submatrices so that data is reused before it is evicted?",
+        "options": [
+          "Loop unrolling",
+          "Branch prediction",
+          "Blocking",
+          "Register renaming"
+        ],
+        "correctAnswer": "Blocking",
+        "explanation": "Blocking improves temporal locality by working on pieces that fit in the cache."
+      },
+      {
+        "question": "A nested loop walks a large row-major array column by column. Which change usually reduces its cache misses most directly?",
+        "options": [
+          "Unroll the outer loop so it runs fewer iterations",
+          "Interchange the loops so that it walks along rows",
+          "Replace the loop counter with a floating-point value",
+          "Store each array element as a larger data type"
+        ],
+        "correctAnswer": "Interchange the loops so that it walks along rows",
+        "explanation": "Loop interchange gives sequential access and uses every word of a block before moving on."
+      },
+      {
+        "question": "A virtually indexed, physically tagged L1 cache uses 4 KB pages and 4-way associativity. What is its largest size if the index must lie within the page offset?",
+        "options": [
+          "8 KB",
+          "64 KB",
+          "16 KB",
+          "4 KB"
+        ],
+        "correctAnswer": "16 KB",
+        "explanation": "Each way can be at most one page, so the size limit is 4 × 4 KB = 16 KB."
+      },
+      {
+        "question": "What is the main risk of hardware prefetching?",
+        "options": [
+          "It requires the programmer to insert each prefetch",
+          "It stops the cache from holding any dirty blocks",
+          "Unused prefetched data wastes bandwidth and energy",
+          "It changes the results that the program computes"
+        ],
+        "correctAnswer": "Unused prefetched data wastes bandwidth and energy",
+        "explanation": "Useless prefetches consume memory bandwidth and power and may evict useful blocks."
+      },
+      {
+        "question": "What does a DDR SDRAM do to raise peak bandwidth?",
+        "options": [
+          "It sends the row and column address together",
+          "It transfers data on both edges of the clock",
+          "It removes the need to refresh the memory",
+          "It stores two bits in every capacitor cell"
+        ],
+        "correctAnswer": "It transfers data on both edges of the clock",
+        "explanation": "Double data rate moves data on the rising and falling edges."
+      },
+      {
+        "question": "What is the role of a virtual machine monitor (hypervisor)?",
+        "options": [
+          "To share the real hardware among isolated guest systems",
+          "To translate high-level source code into machine code",
+          "To predict branches for programs inside the processor",
+          "To add cache capacity by compressing main memory pages"
+        ],
+        "correctAnswer": "To share the real hardware among isolated guest systems",
+        "explanation": "The VMM controls physical resources so each guest appears to have its own machine."
+      },
+      {
+        "question": "In a system with virtual memory protection, why must user processes be unable to change the supervisor mode bit?",
+        "options": [
+          "Otherwise they could give themselves full privileges",
+          "Otherwise the cache would no longer store their data",
+          "Otherwise their page offsets would change their size",
+          "Otherwise the clock rate of the processor would drop"
+        ],
+        "correctAnswer": "Otherwise they could give themselves full privileges",
+        "explanation": "The operating system can control processes only if they cannot alter protection state."
+      }
+    ],
+    "3": [
+      {
+        "question": "Instruction i writes register F0 and a later instruction j reads F0. What kind of dependence is this?",
+        "options": [
+          "An antidependence",
+          "A control dependence",
+          "An output dependence",
+          "A true data dependence"
+        ],
+        "correctAnswer": "A true data dependence",
+        "explanation": "The value flows from i to j, so j must get it after it is produced (a RAW hazard if mishandled)."
+      },
+      {
+        "question": "Instruction i reads register F4 and a later instruction j writes F4. Which hazard can occur if j writes first?",
+        "options": [
+          "WAW (write after write)",
+          "A structural hazard",
+          "RAW (read after write)",
+          "WAR (write after read)"
+        ],
+        "correctAnswer": "WAR (write after read)",
+        "explanation": "This is an antidependence: i might read the new value instead of the old one."
+      },
+      {
+        "question": "How can WAR and WAW hazards be removed?",
+        "options": [
+          "By renaming the registers involved",
+          "By adding more forwarding paths only",
+          "By predicting every branch as taken",
+          "By making the data cache much larger"
+        ],
+        "correctAnswer": "By renaming the registers involved",
+        "explanation": "They are name dependences. No value flows between the instructions, so different registers can be used."
+      },
+      {
+        "question": "A loop body has 3 useful instructions and 2 loop-overhead instructions per iteration. After unrolling 4 times with one set of overhead, how many instructions run per original iteration?",
+        "options": [
+          "14",
+          "3.5",
+          "3",
+          "5"
+        ],
+        "correctAnswer": "3.5",
+        "explanation": "The unrolled body has 4 × 3 + 2 = 14 instructions for 4 iterations, so 3.5 each."
+      },
+      {
+        "question": "A loop branch is taken 9 times and then not taken, and the loop runs many times. After warm-up, how often does a 2-bit saturating counter mispredict per run of the loop?",
+        "options": [
+          "9 times",
+          "1 time",
+          "0 times",
+          "2 times"
+        ],
+        "correctAnswer": "1 time",
+        "explanation": "The single not-taken outcome only moves the counter to weakly taken, so the next run starts correctly."
+      },
+      {
+        "question": "A (2,2) correlating predictor uses 1024 entries for each global history pattern. How many predictor bits does it hold?",
+        "options": [
+          "8192",
+          "4096",
+          "2048",
+          "16384"
+        ],
+        "correctAnswer": "8192",
+        "explanation": "2 history bits give 4 patterns, so the total is 4 × 1024 × 2 = 8192 bits."
+      },
+      {
+        "question": "What idea does a tournament predictor use?",
+        "options": [
+          "Two processors race to execute both sides of a branch",
+          "A selector picks between local and global predictors",
+          "The compiler removes every branch before the program runs",
+          "One counter is shared by all branches in the whole program"
+        ],
+        "correctAnswer": "A selector picks between local and global predictors",
+        "explanation": "The selector learns which predictor has been more accurate for a given branch."
+      },
+      {
+        "question": "In Tomasulo's approach, where does an instruction wait for operands that are not yet available?",
+        "options": [
+          "In the instruction cache",
+          "In the page table entry",
+          "In the branch target buffer",
+          "In a reservation station"
+        ],
+        "correctAnswer": "In a reservation station",
+        "explanation": "The station watches the common data bus and captures each operand when it is broadcast."
+      },
+      {
+        "question": "In a dynamically scheduled processor with speculation, what is the job of the reorder buffer?",
+        "options": [
+          "To hold the decoded form of loops to skip repeated fetches",
+          "To record branch targets so that fetch can be redirected",
+          "To let instructions commit their results in program order",
+          "To sort instructions so that loads are issued before stores"
+        ],
+        "correctAnswer": "To let instructions commit their results in program order",
+        "explanation": "Results stay in the ROB until commit, which allows recovery from mispredictions and precise exceptions."
+      },
+      {
+        "question": "A speculative processor finds that a branch was mispredicted when it reaches the head of the reorder buffer. What happens?",
+        "options": [
+          "Only the branch is discarded and later instructions are kept",
+          "The processor halts until the operating system repairs state",
+          "The buffer is flushed and fetch restarts on the correct path",
+          "The wrong results are written to registers and then reversed"
+        ],
+        "correctAnswer": "The buffer is flushed and fetch restarts on the correct path",
+        "explanation": "Speculative results have not yet changed architectural state, so they can simply be discarded."
+      },
+      {
+        "question": "Which processor type relies mainly on the compiler to choose the operations issued together in one long instruction?",
+        "options": [
+          "Scalar pipeline with Tomasulo",
+          "Fine-grained multithreaded scalar",
+          "Dynamically scheduled superscalar",
+          "VLIW"
+        ],
+        "correctAnswer": "VLIW",
+        "explanation": "A VLIW packs independent operations at compile time, which keeps the issue hardware simple."
+      },
+      {
+        "question": "What does a branch-target buffer provide during instruction fetch?",
+        "options": [
+          "The predicted address of the next instruction",
+          "The data values that the branch will compare",
+          "A free physical register for the destination",
+          "The number of cycles until the branch commits"
+        ],
+        "correctAnswer": "The predicted address of the next instruction",
+        "explanation": "It lets the fetch unit redirect before the instruction has been decoded."
+      },
+      {
+        "question": "Why does a processor use a return address stack?",
+        "options": [
+          "The stack keeps the local variables of each function in the CPU",
+          "The call instruction cannot write its return address to a register",
+          "Returns go to varying callers, which a target buffer predicts poorly",
+          "Returns are conditional branches that need a two-bit counter each"
+        ],
+        "correctAnswer": "Returns go to varying callers, which a target buffer predicts poorly",
+        "explanation": "Matching calls with returns gives an accurate predicted target."
+      },
+      {
+        "question": "How does simultaneous multithreading (SMT) differ from fine-grained multithreading?",
+        "options": [
+          "It runs one thread until the thread ends before the next one",
+          "It switches threads only after a very long cache miss stall",
+          "It can issue from several threads in the same clock cycle",
+          "It needs one complete separate core for every thread it runs"
+        ],
+        "correctAnswer": "It can issue from several threads in the same clock cycle",
+        "explanation": "Fine-grained designs pick one thread each cycle. SMT fills issue slots from several threads at once."
+      },
+      {
+        "question": "The ideal pipeline CPI is 1. Data hazard stalls average 0.3 and control stalls average 0.2 cycles per instruction. What is the speedup if all these stalls are removed?",
+        "options": [
+          "2.0",
+          "1.5",
+          "1.2",
+          "1.3"
+        ],
+        "correctAnswer": "1.5",
+        "explanation": "CPI falls from 1.5 to 1.0 at the same clock rate, a speedup of 1.5."
+      }
+    ],
+    "4": [
+      {
+        "question": "Why can SIMD execution be more energy efficient than MIMD for data-parallel work?",
+        "options": [
+          "The arithmetic units run without using any electrical power",
+          "One instruction fetch and decode drives many data operations",
+          "Data no longer has to be read from memory into the processor",
+          "Each data element gets its own independent instruction stream"
+        ],
+        "correctAnswer": "One instruction fetch and decode drives many data operations",
+        "explanation": "The instruction overhead is shared across many elements."
+      },
+      {
+        "question": "In a vector processor, what does the vector-length register control?",
+        "options": [
+          "How many instructions may be grouped in one convoy",
+          "How many vector functional units the chip contains",
+          "How many elements each vector instruction processes",
+          "How many bits wide each element in a register is"
+        ],
+        "correctAnswer": "How many elements each vector instruction processes",
+        "explanation": "It handles loops whose length is not the full register length, known only at run time."
+      },
+      {
+        "question": "A vector machine has 64-element registers. Strip mining is used for a loop of 200 elements. How many passes of the vector code are needed?",
+        "options": [
+          "8",
+          "200",
+          "4",
+          "3"
+        ],
+        "correctAnswer": "4",
+        "explanation": "Three full passes cover 192 elements, and one more pass handles the remaining 8."
+      },
+      {
+        "question": "A vector sequence forms 3 convoys and works on 64-element vectors with one lane. Ignoring start-up time, about how many clock cycles does it take?",
+        "options": [
+          "192",
+          "67",
+          "64",
+          "576"
+        ],
+        "correctAnswer": "192",
+        "explanation": "Each convoy takes one chime of about n cycles: 3 × 64 = 192."
+      },
+      {
+        "question": "One vector add on 64 elements runs on a unit with 4 lanes, each finishing one element per cycle. Ignoring start-up, how many cycles are needed?",
+        "options": [
+          "16",
+          "60",
+          "4",
+          "256"
+        ],
+        "correctAnswer": "16",
+        "explanation": "Four elements complete per cycle, so 64 / 4 = 16."
+      },
+      {
+        "question": "What is chaining in a vector processor?",
+        "options": [
+          "Passing results to a dependent operation as each element is ready",
+          "Waiting for a whole vector to be written before it is read again",
+          "Running the same vector instruction twice to check its result",
+          "Linking several vector registers to form one very long register"
+        ],
+        "correctAnswer": "Passing results to a dependent operation as each element is ready",
+        "explanation": "Chaining is the vector form of forwarding and lets dependent operations overlap."
+      },
+      {
+        "question": "A loop contains \"if (X[i] != 0)\" around its arithmetic. How can a vector machine still vectorize it?",
+        "options": [
+          "Use a longer vector register to skip the zero elements",
+          "Use strip mining to remove the condition from the loop",
+          "Use a branch target buffer to predict each element test",
+          "Use a mask register to enable only the selected elements"
+        ],
+        "correctAnswer": "Use a mask register to enable only the selected elements",
+        "explanation": "A vector compare sets the mask, and later operations apply to the elements whose mask bit is 1."
+      },
+      {
+        "question": "Which vector memory operation is designed for sparse matrices accessed through index arrays?",
+        "options": [
+          "Operation chaining",
+          "Unit-stride load",
+          "Gather-scatter",
+          "Strip mining"
+        ],
+        "correctAnswer": "Gather-scatter",
+        "explanation": "Gather loads elements at base plus each index, and scatter stores them back the same way."
+      },
+      {
+        "question": "A program reads column elements of a 100 × 100 matrix stored in row-major order. What stride, in elements, does a vector load need?",
+        "options": [
+          "1",
+          "10,000",
+          "99",
+          "100"
+        ],
+        "correctAnswer": "100",
+        "explanation": "Consecutive items of a column are one whole row apart."
+      },
+      {
+        "question": "In the roofline model, peak floating-point speed is 40 GFLOP/s and memory bandwidth is 16 GB/s. A kernel does 0.5 FLOP per byte. What is the attainable speed?",
+        "options": [
+          "16 GFLOP/s",
+          "8 GFLOP/s",
+          "40 GFLOP/s",
+          "32 GFLOP/s"
+        ],
+        "correctAnswer": "8 GFLOP/s",
+        "explanation": "Attainable = min(16 × 0.5, 40) = 8 GFLOP/s, so memory bandwidth is the limit."
+      },
+      {
+        "question": "With peak performance 40 GFLOP/s and memory bandwidth 16 GB/s, at what arithmetic intensity (FLOP per byte) is the roofline ridge point?",
+        "options": [
+          "0.4",
+          "2.5",
+          "640",
+          "24"
+        ],
+        "correctAnswer": "2.5",
+        "explanation": "The ridge is where 16 × I = 40, so I = 2.5."
+      },
+      {
+        "question": "In a GPU, what happens when elements in one thread of SIMD instructions take different sides of a branch?",
+        "options": [
+          "Both results are stored and the program picks one later",
+          "Masks let each path run while other lanes stay idle",
+          "The GPU returns the whole loop to the host CPU to run",
+          "Each lane gets a new program counter and its own core"
+        ],
+        "correctAnswer": "Masks let each path run while other lanes stay idle",
+        "explanation": "Branch divergence is handled with masks, so both paths are executed in turn and efficiency drops."
+      },
+      {
+        "question": "Which feature lets a GPU hide long memory latency?",
+        "options": [
+          "A very high clock rate for one single thread",
+          "Very large coherent caches for every lane",
+          "Out-of-order issue with a large reorder buffer",
+          "Switching among many ready SIMD threads"
+        ],
+        "correctAnswer": "Switching among many ready SIMD threads",
+        "explanation": "While one thread waits for memory, the scheduler issues instructions from another."
+      },
+      {
+        "question": "Applying the GCD test to a loop that writes X[2i + 3] and reads X[2i], what is concluded?",
+        "options": [
+          "A dependence, since both indexes use 2i",
+          "A dependence, since 3 is larger than 2",
+          "No result, since the GCD of 2 and 2 is 1",
+          "No dependence, since 2 does not divide 3"
+        ],
+        "correctAnswer": "No dependence, since 2 does not divide 3",
+        "explanation": "GCD(2, 2) = 2 and it does not divide (0 − 3), so the two can never refer to the same element."
+      },
+      {
+        "question": "Which loop has a loop-carried dependence that blocks straightforward vectorization?",
+        "options": [
+          "C[i] = B[i] - A[i]",
+          "A[i] = B[i] + C[i]",
+          "A[i] = A[i-1] + B[i]",
+          "A[i] = A[i] * s"
+        ],
+        "correctAnswer": "A[i] = A[i-1] + B[i]",
+        "explanation": "Each iteration needs the value produced by the previous one. The others treat elements independently."
+      }
+    ],
+    "5": [
+      {
+        "question": "What distinguishes a symmetric (centralized) shared-memory multiprocessor?",
+        "options": [
+          "One processor runs the system while the others only do I/O",
+          "Memory access time depends strongly on which node holds the data",
+          "Each processor has private memory that no other one can address",
+          "Processors have roughly equal access time to one shared memory"
+        ],
+        "correctAnswer": "Processors have roughly equal access time to one shared memory",
+        "explanation": "SMPs are also called UMA machines. Distributed shared memory gives nonuniform access times."
+      },
+      {
+        "question": "What is the cache coherence problem?",
+        "options": [
+          "Processors may see different values for the same memory location",
+          "A processor may execute its own instructions out of order",
+          "Two programs may be given the same register by the compiler",
+          "A cache may be too small to hold the working set of one program"
+        ],
+        "correctAnswer": "Processors may see different values for the same memory location",
+        "explanation": "Private caches can hold stale copies after another processor writes."
+      },
+      {
+        "question": "In a write-invalidate protocol, what happens when a core writes a block that others share?",
+        "options": [
+          "The other copies are invalidated before the write proceeds",
+          "The write is delayed until the other cores evict the block",
+          "The new value is sent to update each of the other copies",
+          "The other cores are stopped until the block reaches disk"
+        ],
+        "correctAnswer": "The other copies are invalidated before the write proceeds",
+        "explanation": "The writer gains exclusive access, and later readers miss and fetch the new value."
+      },
+      {
+        "question": "In a basic MSI snooping protocol, a block in the Modified state is read by another core. What happens to the owner's copy?",
+        "options": [
+          "It changes to Exclusive and keeps the only copy",
+          "It supplies the data and changes to Shared",
+          "It stays Modified and ignores the read request",
+          "It is discarded without supplying the latest data"
+        ],
+        "correctAnswer": "It supplies the data and changes to Shared",
+        "explanation": "The dirty data must reach the reader (and memory), after which both may hold it as Shared."
+      },
+      {
+        "question": "What advantage does the Exclusive state in MESI provide?",
+        "options": [
+          "A replaced block must always be written to disk",
+          "The block can be read without being in any cache",
+          "Many cores can write the block at the same time",
+          "A write to such a block needs no invalidate message"
+        ],
+        "correctAnswer": "A write to such a block needs no invalidate message",
+        "explanation": "The core knows it has the only clean copy, so it can move to Modified silently."
+      },
+      {
+        "question": "Two cores repeatedly write different variables that happen to lie in the same cache block. What is this called?",
+        "options": [
+          "True sharing",
+          "A structural hazard",
+          "A capacity miss",
+          "False sharing"
+        ],
+        "correctAnswer": "False sharing",
+        "explanation": "Coherence works on whole blocks, so the block ping-pongs although no value is actually shared."
+      },
+      {
+        "question": "What does a directory keep for each memory block in a directory-based protocol?",
+        "options": [
+          "The full history of values that were stored in it",
+          "Its state and which processors have copies of it",
+          "The list of instructions that will use it next",
+          "The physical wires that connect it to each cache"
+        ],
+        "correctAnswer": "Its state and which processors have copies of it",
+        "explanation": "Messages can then go only to the sharers instead of being broadcast."
+      },
+      {
+        "question": "Why do large multiprocessors favour directory protocols over pure snooping?",
+        "options": [
+          "Broadcasting every miss to all nodes does not scale",
+          "Directories make every memory access take one cycle",
+          "Directories remove the need for any cache in a node",
+          "Snooping cannot work with write-back caches at all"
+        ],
+        "correctAnswer": "Broadcasting every miss to all nodes does not scale",
+        "explanation": "Broadcast traffic grows with processor count and would saturate the interconnect."
+      },
+      {
+        "question": "A processor has a base CPI of 0.8. A fraction 0.005 of instructions make a remote reference costing 200 cycles. What is the effective CPI?",
+        "options": [
+          "1.3",
+          "10.8",
+          "1.8",
+          "1.0"
+        ],
+        "correctAnswer": "1.8",
+        "explanation": "CPI = 0.8 + 0.005 × 200 = 1.8."
+      },
+      {
+        "question": "A speedup of 50 is wanted on 100 processors. By Amdahl's law, about what fraction of the original execution may be sequential, if the rest is perfectly parallel?",
+        "options": [
+          "About 10%",
+          "About 1%",
+          "About 2%",
+          "About 50%"
+        ],
+        "correctAnswer": "About 1%",
+        "explanation": "50 = 1 / (s + (1 − s)/100) gives s = 1/99, about 1.01%."
+      },
+      {
+        "question": "What does an atomic exchange operation guarantee when used to build a lock?",
+        "options": [
+          "The read and the write of the lock happen as one indivisible step",
+          "The lock is held by each processor for the same length of time",
+          "The protected data is copied to every cache before the lock opens",
+          "The waiting processors are served in the order in which they came"
+        ],
+        "correctAnswer": "The read and the write of the lock happen as one indivisible step",
+        "explanation": "No other processor can slip in between reading the old value and writing the new one."
+      },
+      {
+        "question": "With load-linked and store-conditional, when does the store-conditional fail?",
+        "options": [
+          "If the processor executed a load from a completely private address",
+          "If the value being stored is equal to the value that was loaded",
+          "If the linked location was written by another processor first",
+          "If the cache block was brought in by the load-linked itself"
+        ],
+        "correctAnswer": "If the linked location was written by another processor first",
+        "explanation": "Failure signals that the pair was not atomic, so the code retries."
+      },
+      {
+        "question": "Why is it better for a waiting processor to spin on a cached copy of a lock?",
+        "options": [
+          "The waiting processor no longer needs to test the value",
+          "Writes by the lock holder then skip the coherence protocol",
+          "The lock is then released by the hardware after one cycle",
+          "Reading hits locally, causing little interconnect traffic"
+        ],
+        "correctAnswer": "Reading hits locally, causing little interconnect traffic",
+        "explanation": "Traffic occurs mainly when the holder writes the lock and the copies are invalidated."
+      },
+      {
+        "question": "Which statement describes sequential consistency?",
+        "options": [
+          "All caches are flushed to memory after every single instruction runs",
+          "Each processor may reorder its writes freely while others are reading",
+          "All accesses appear in one interleaved order that keeps each program order",
+          "Only one processor is allowed to run at any time in the whole system"
+        ],
+        "correctAnswer": "All accesses appear in one interleaved order that keeps each program order",
+        "explanation": "It is the most intuitive model, but it restricts hardware and compiler optimizations."
+      },
+      {
+        "question": "How do relaxed consistency models allow higher performance?",
+        "options": [
+          "They forbid programs from using synchronization",
+          "They remove the need to keep caches coherent at all",
+          "They let some memory accesses complete out of order",
+          "They make every processor share one register file"
+        ],
+        "correctAnswer": "They let some memory accesses complete out of order",
+        "explanation": "Programs use synchronization operations to enforce ordering where it matters."
+      }
+    ],
+    "6": [
+      {
+        "question": "Which workload feature most helps a warehouse-scale computer spread work over thousands of servers?",
+        "options": [
+          "Many independent requests that can be handled in parallel",
+          "One long sequential calculation with tight data dependences",
+          "A single user who needs the shortest possible clock cycle",
+          "Threads that write the same shared variable very frequently"
+        ],
+        "correctAnswer": "Many independent requests that can be handled in parallel",
+        "explanation": "Request-level parallelism needs little communication between requests."
+      },
+      {
+        "question": "In the MapReduce model, what does the Map step do?",
+        "options": [
+          "It chooses which server will supply power to the rack",
+          "It processes input records and emits key-value pairs",
+          "It copies the final output file to every client machine",
+          "It combines all values that share a key into a result"
+        ],
+        "correctAnswer": "It processes input records and emits key-value pairs",
+        "explanation": "Map runs in parallel over pieces of the input, and Reduce then merges values by key."
+      },
+      {
+        "question": "One MapReduce task is running far slower than the others. What does the runtime commonly do near the end of the job?",
+        "options": [
+          "It starts a backup copy of the task on another node",
+          "It raises the clock rate of the slow server's disk",
+          "It restarts the whole job from the very beginning",
+          "It stops the job and reports the answer as failed"
+        ],
+        "correctAnswer": "It starts a backup copy of the task on another node",
+        "explanation": "Whichever copy finishes first is used, which limits the effect of stragglers."
+      },
+      {
+        "question": "A data center draws 12 MW in total, of which the IT equipment uses 8 MW. What is its PUE?",
+        "options": [
+          "0.67",
+          "2.5",
+          "4.0",
+          "1.5"
+        ],
+        "correctAnswer": "1.5",
+        "explanation": "PUE = total facility power / IT power = 12 / 8 = 1.5."
+      },
+      {
+        "question": "A rack has 48 servers with 1 Gbit/s links and 8 uplinks of 1 Gbit/s to the array switch. What is the oversubscription ratio?",
+        "options": [
+          "40",
+          "8",
+          "6",
+          "48"
+        ],
+        "correctAnswer": "6",
+        "explanation": "The servers can offer 48 Gbit/s but only 8 Gbit/s leaves the rack: 48 / 8 = 6."
+      },
+      {
+        "question": "Which order lists storage access in a warehouse-scale computer from lowest latency to highest, for DRAM?",
+        "options": [
+          "Another rack in the array, then same rack, then local server",
+          "Local server, then same rack, then another rack in the array",
+          "Local server, then another rack in the array, then same rack",
+          "Same rack, then local server, then another rack in the array"
+        ],
+        "correctAnswer": "Local server, then same rack, then another rack in the array",
+        "explanation": "Each extra level of switches adds delay and usually reduces bandwidth."
+      },
+      {
+        "question": "Servers cost $1,800,000 and are written off evenly over 36 months. Ignoring interest, what is the monthly cost?",
+        "options": [
+          "$5,000",
+          "$64,800",
+          "$50,000",
+          "$150,000"
+        ],
+        "correctAnswer": "$50,000",
+        "explanation": "$1,800,000 / 36 = $50,000 per month."
+      },
+      {
+        "question": "Which is an example of a capital expense (CAPEX) for a warehouse-scale computer?",
+        "options": [
+          "Buying the servers and building the facility",
+          "Paying the monthly electricity utility bill",
+          "Paying for the yearly maintenance visits",
+          "Paying the salaries of the security staff"
+        ],
+        "correctAnswer": "Buying the servers and building the facility",
+        "explanation": "CAPEX is up-front investment. Power and people are operating expenses (OPEX)."
+      },
+      {
+        "question": "What does an energy-proportional server do?",
+        "options": [
+          "Uses the same peak power at every level of utilization",
+          "Uses more power when it is idle than when fully busy",
+          "Uses power in proportion to the number of disks it owns",
+          "Uses power roughly in proportion to the work it performs"
+        ],
+        "correctAnswer": "Uses power roughly in proportion to the work it performs",
+        "explanation": "This matters because many servers spend much time at low utilization."
+      },
+      {
+        "question": "A service of 2000 servers has each server fail twice a year on average. About how many server failures occur per day?",
+        "options": [
+          "About 11",
+          "About 2",
+          "About 4000",
+          "About 55"
+        ],
+        "correctAnswer": "About 11",
+        "explanation": "2000 × 2 = 4000 failures per year, and 4000 / 365 is about 11."
+      },
+      {
+        "question": "Why can cheap commodity servers be used to build a highly available service?",
+        "options": [
+          "Each server has its own private backup power station",
+          "Software replicates data and work to tolerate failures",
+          "Commodity servers are built so that they do not break",
+          "Failures in one rack are prevented by the array switch"
+        ],
+        "correctAnswer": "Software replicates data and work to tolerate failures",
+        "explanation": "With so many machines, failures are expected, so redundancy is handled above the hardware."
+      },
+      {
+        "question": "What is a main economic benefit of cloud computing for a customer with a short burst of work?",
+        "options": [
+          "The work is finished without any data crossing the Internet at all",
+          "1000 servers for one hour cost about the same as one for 1000 hours",
+          "The customer must buy servers but pays no electricity bill for them",
+          "The provider gives unlimited servers without charging for their use"
+        ],
+        "correctAnswer": "1000 servers for one hour cost about the same as one for 1000 hours",
+        "explanation": "Pay-as-you-go elasticity lets users finish sooner without owning hardware."
+      },
+      {
+        "question": "What gives large cloud providers lower cost per unit of computing?",
+        "options": [
+          "Keeping most servers switched off for most of the year",
+          "Using a different kind of electricity from small companies",
+          "Running each customer's job on a dedicated supercomputer",
+          "Economies of scale in purchasing, operation and utilization"
+        ],
+        "correctAnswer": "Economies of scale in purchasing, operation and utilization",
+        "explanation": "Bulk buying, automation and sharing among many users raise efficiency."
+      },
+      {
+        "question": "Cooling a facility with cooling towers instead of running chillers helps mainly how?",
+        "options": [
+          "It removes the need for an uninterruptible power supply",
+          "It increases the network bandwidth between the arrays",
+          "It raises the clock rate of each processor in the racks",
+          "It lowers the energy spent on cooling and improves PUE"
+        ],
+        "correctAnswer": "It lowers the energy spent on cooling and improves PUE",
+        "explanation": "Evaporative cooling in suitable weather uses less energy than mechanical chilling."
+      },
+      {
+        "question": "Why does service latency matter for an interactive web service?",
+        "options": [
+          "Slower responses lower the price of the servers bought",
+          "Users do not notice delays shorter than several minutes",
+          "Slower responses reduce how much users use the service",
+          "Latency matters only for offline batch processing jobs"
+        ],
+        "correctAnswer": "Slower responses reduce how much users use the service",
+        "explanation": "Studies show that added delay reduces user activity, so requests have response-time targets."
+      }
+    ]
+  }
+}

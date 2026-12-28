@@ -1,22 +1,17 @@
 #!/usr/bin/env node
 /**
- * EduTask content seed — writes subjectFields, subjects and Multiple choice
- * questions to Firestore with the Firebase Admin SDK.
+ * EduTask content seed — checks all content in data/, then writes the subject
+ * catalogue (subjectFields and subjects) to Firestore with the Firebase Admin SDK.
  *
- * Quiz (True / False) statements in data/true-false/ are validated here but
- * NOT written to Firestore — the app loads them from bundled JSON
- * (see sync-true-false-to-app.mjs). That keeps free-tier write quota free for
- * user data (results, tasks, sessions).
+ * Questions are only checked here, never written: both types ship inside the
+ * app (see sync-questions-to-app.mjs).
  *
  * This is an ADMIN tool. It runs on your computer, never inside the mobile
  * app, and needs a service-account key that must never be committed or put in
  * an EXPO_PUBLIC_ variable.
  *
  *   node seed.mjs --dry-run                   validate data/ only (no credentials needed)
- *   node seed.mjs --project <projectId>       validate, then write MCQ + catalogue
- *   node seed.mjs --project <id> --prune      also delete MCQ that were removed from data/
- *                                             (this removes the old level questions of subjects that now
- *                                             have chapters — only once every student has the new app)
+ *   node seed.mjs --project <projectId>       validate, then write fields + subjects
  *
  * Credentials: set GOOGLE_APPLICATION_CREDENTIALS to the service-account JSON
  * path (Firebase console → Project settings → Service accounts → Generate new
@@ -38,7 +33,6 @@ const option = (name) => {
 };
 
 const dryRun = flag('--dry-run');
-const prune = flag('--prune');
 const dataDir = path.resolve(option('--data') ?? path.join(here, 'data'));
 
 async function loadRetiredIds() {
@@ -129,15 +123,9 @@ async function main() {
   const db = getFirestore();
   console.log(`\nWriting to project "${projectId}"${emulator ? ` (emulator ${emulator})` : ''}…`);
 
-  console.log(
-    `\nNote: ${data.trueFalseQuestions.length} Quiz (true/false) statements stay in data/true-false/ ` +
-      `(app bundle). They are not written to Firestore.`,
-  );
-
   const writes = [
     ...data.subjectFields.map(({ id, ...rest }) => ({ ref: db.collection('subjectFields').doc(id), data: rest })),
     ...data.subjects.map(({ id, ...rest }) => ({ ref: db.collection('subjects').doc(id), data: rest })),
-    ...data.questions.map(({ id, data: q }) => ({ ref: db.collection('questions').doc(id), data: q })),
   ];
 
   for (let i = 0; i < writes.length; i += 400) {
@@ -145,26 +133,6 @@ async function main() {
     writes.slice(i, i + 400).forEach((w) => batch.set(w.ref, w.data));
     await batch.commit();
     console.log(`  committed ${Math.min(i + 400, writes.length)}/${writes.length}`);
-  }
-
-  const pruneCollection = async (collectionName, list) => {
-    const keep = new Set(list.map((q) => q.id));
-    const seededSubjects = new Set(list.map((q) => q.data.subjectId));
-    let removed = 0;
-    for (const subjectId of seededSubjects) {
-      const snap = await db.collection(collectionName).where('subjectId', '==', subjectId).get();
-      const stale = snap.docs.filter((d) => !keep.has(d.id));
-      for (let i = 0; i < stale.length; i += 400) {
-        const batch = db.batch();
-        stale.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
-        await batch.commit();
-      }
-      removed += stale.length;
-    }
-    console.log(`  pruned ${removed} ${collectionName} document(s) no longer in data/`);
-  };
-  if (prune) {
-    await pruneCollection('questions', data.questions);
   }
 
   if (retiredIds.length) {

@@ -8,7 +8,8 @@ rules_version = '2';
 // • Quiz content (subjectFields, subjects, questions) is read-only for students.
 //   Only accounts with the custom claim `admin: true` may write it
 //   (the seed tool uses the Admin SDK, which bypasses rules entirely).
-//   Legacy trueFalseQuestions rules remain for cleanup; the app loads T/F from local JSON.
+//   The app no longer reads questions or trueFalseQuestions: all questions ship inside it.
+//   Those two rules only keep older app versions from failing with a permission error.
 // • Nothing is ever open with `if true`.
 service cloud.firestore {
   match /databases/{database}/documents {

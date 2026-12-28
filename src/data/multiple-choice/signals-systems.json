@@ -1,0 +1,1877 @@
+{
+  "subjectId": "signals-systems",
+  "chapters": {
+    "1": [
+      {
+        "question": "Which description best matches the meaning of a signal?",
+        "options": [
+          "A device that changes one physical quantity into another one",
+          "A set of equations that relates an input to an output",
+          "A function of one or more variables that carries information",
+          "A constant value that does not depend on any variable"
+        ],
+        "correctAnswer": "A function of one or more variables that carries information",
+        "explanation": "A signal is a function that conveys information about a phenomenon, such as a voltage that changes with time."
+      },
+      {
+        "question": "A grayscale photograph gives light intensity at each horizontal and vertical position. How is this signal classified?",
+        "options": [
+          "Zero-dimensional, because the picture does not change with time",
+          "Two-dimensional, because it has two independent variables",
+          "Three-dimensional, because position and intensity are three quantities",
+          "One-dimensional, because it records only one intensity value"
+        ],
+        "correctAnswer": "Two-dimensional, because it has two independent variables",
+        "explanation": "The dimension of a signal is the number of independent variables. Here they are the two spatial coordinates."
+      },
+      {
+        "question": "The closing price of a share is recorded once for each trading day and indexed by day number. What kind of signal is this?",
+        "options": [
+          "A continuous-time signal, since a price can have a decimal part",
+          "A discrete-time signal, since the day index is an integer",
+          "A continuous-time signal, since prices exist in the real world",
+          "A two-dimensional signal, since it has a day and a price"
+        ],
+        "correctAnswer": "A discrete-time signal, since the day index is an integer",
+        "explanation": "The type depends on the independent variable. An integer index gives a discrete-time signal, even if the values are real."
+      },
+      {
+        "question": "A robot controller has six joint commands as inputs and six joint angles as outputs. How should this system be classified?",
+        "options": [
+          "Multi-input multi-output",
+          "Multi-input single-output",
+          "Single-input multi-output",
+          "Single-input single-output"
+        ],
+        "correctAnswer": "Multi-input multi-output",
+        "explanation": "The system has more than one input and more than one output, so it is MIMO."
+      },
+      {
+        "question": "A device samples a continuous-time sensor voltage, processes the samples, and displays a number for each sample. The whole device is best called what?",
+        "options": [
+          "A continuous-time system",
+          "A discrete-time system",
+          "A multi-dimensional system",
+          "A hybrid system"
+        ],
+        "correctAnswer": "A hybrid system",
+        "explanation": "A system that handles both continuous-time and discrete-time signals is called hybrid, or a sampled-data system."
+      },
+      {
+        "question": "In a simple model of a communication link, what is the usual goal for the output of the receiver?",
+        "options": [
+          "To copy the signal exactly as it appears on the noisy channel",
+          "To track a fixed reference value that ignores the message",
+          "To be as close as possible to the message that was sent",
+          "To have the largest possible amplitude at every instant"
+        ],
+        "correctAnswer": "To be as close as possible to the message that was sent",
+        "explanation": "The receiver estimates the original message from the channel signal, and a good design makes the estimate close to it."
+      }
+    ],
+    "2": [
+      {
+        "question": "Which set does the notation [2..6) describe, where the two dots mean a range of integers?",
+        "options": [
+          "{3, 4, 5, 6}",
+          "{3, 4, 5}",
+          "{2, 3, 4, 5}",
+          "{2, 3, 4, 5, 6}"
+        ],
+        "correctAnswer": "{2, 3, 4, 5}",
+        "explanation": "The square bracket includes the endpoint 2, and the round bracket excludes the endpoint 6."
+      },
+      {
+        "question": "Which interval contains −π but does not contain π?",
+        "options": [
+          "[−π, π)",
+          "[−π, π]",
+          "(−π, π]",
+          "(−π, π)"
+        ],
+        "correctAnswer": "[−π, π)",
+        "explanation": "A square bracket includes its endpoint and a parenthesis excludes it."
+      },
+      {
+        "question": "A mapping f has domain A and codomain B. What does the mapping do?",
+        "options": [
+          "Combines A and B into one larger set of elements",
+          "Associates each element of A with an element of B",
+          "Pairs only some elements of A with all of B",
+          "Associates each element of B with an element of A"
+        ],
+        "correctAnswer": "Associates each element of A with an element of B",
+        "explanation": "A mapping assigns to every element in its domain an element from its codomain."
+      },
+      {
+        "question": "H is a system operator and x is a function. What does the expression Hx(t − 3) denote?",
+        "options": [
+          "The output of H when its input is the number x(t − 3)",
+          "The output of H for input x, minus the number 3",
+          "The value of H at t − 3, multiplied by x",
+          "The output of H for input x, evaluated at t − 3"
+        ],
+        "correctAnswer": "The output of H for input x, evaluated at t − 3",
+        "explanation": "Hx is the output function, and (t − 3) is where it is evaluated. A system operator acts on functions, not on numbers."
+      },
+      {
+        "question": "H1 and H2 are system operators and x is a function. In what order is H2 H1 x computed?",
+        "options": [
+          "H1 and H2 both act on x, and the results are multiplied",
+          "H2 acts on x, then H1 acts on that result",
+          "H1 and H2 both act on x, and the results are added",
+          "H1 acts on x, then H2 acts on that result"
+        ],
+        "correctAnswer": "H1 acts on x, then H2 acts on that result",
+        "explanation": "The expression means H2(H1 x), so the operator nearest to x is applied first."
+      },
+      {
+        "question": "Which statement correctly separates f from f(t) for a function f?",
+        "options": [
+          "f is a transform, and f(t) is the signal it acts on",
+          "f is the function itself, and f(t) is its value at t",
+          "f is the value at zero, and f(t) is the value at t",
+          "f is a sequence, and f(t) is a continuous function"
+        ],
+        "correctAnswer": "f is the function itself, and f(t) is its value at t",
+        "explanation": "Keeping the function apart from its value avoids ambiguity, for example when operators act on whole functions."
+      },
+      {
+        "question": "The notation g(2·) uses a dot in place of the variable. Which function does it represent?",
+        "options": [
+          "The number obtained by evaluating g at 2",
+          "The function whose value at t is 2g(t)",
+          "The function whose value at t is g(2t)",
+          "The function whose value at t is g(t + 2)"
+        ],
+        "correctAnswer": "The function whose value at t is g(2t)",
+        "explanation": "In dot notation the dot marks where the variable goes, so g(2·) maps t to g(2t)."
+      },
+      {
+        "question": "What does the continuous-time Fourier series map from and to?",
+        "options": [
+          "T-periodic functions to sequences",
+          "Sequences to 2π-periodic functions",
+          "N-periodic sequences to N-periodic sequences",
+          "Sequences to T-periodic functions"
+        ],
+        "correctAnswer": "T-periodic functions to sequences",
+        "explanation": "The analysis step takes a periodic function of a real variable and gives one coefficient for each integer k."
+      },
+      {
+        "question": "A real function x satisfies x(−t) = −x(t) for all t, and x is defined at 0. What must be true?",
+        "options": [
+          "x(0) = 1",
+          "x(t) ≥ 0 for all t > 0",
+          "x(t) is periodic",
+          "x(0) = 0"
+        ],
+        "correctAnswer": "x(0) = 0",
+        "explanation": "For an odd function, x(0) = −x(0), and this is possible only if x(0) = 0."
+      },
+      {
+        "question": "x is a conjugate symmetric function, that is, x(t) = x*(−t). What follows about its real and imaginary parts?",
+        "options": [
+          "The real part is even and the imaginary part is odd",
+          "Both the real part and the imaginary part are even",
+          "The real part is odd and the imaginary part is even",
+          "Both the real part and the imaginary part are odd"
+        ],
+        "correctAnswer": "The real part is even and the imaginary part is odd",
+        "explanation": "Writing x = a + jb gives a(t) = a(−t) and b(t) = −b(−t). The complex sinusoid is an example."
+      },
+      {
+        "question": "What is the sum of an even function and an odd function, when neither one is identically zero?",
+        "options": [
+          "A function that is odd",
+          "A function that is both even and odd",
+          "A function that is neither even nor odd",
+          "A function that is even"
+        ],
+        "correctAnswer": "A function that is neither even nor odd",
+        "explanation": "Under time reversal only the odd part changes sign, so the sum equals neither itself reversed nor its negative."
+      },
+      {
+        "question": "A sequence x has period 6, meaning x(n) = x(n + 6) for all n. Which other number is guaranteed to be a period of x?",
+        "options": [
+          "3",
+          "18",
+          "2",
+          "9"
+        ],
+        "correctAnswer": "18",
+        "explanation": "Every positive integer multiple of a period is also a period. Divisors of 6 are not guaranteed to work."
+      }
+    ],
+    "3": [
+      {
+        "question": "The graph of x is nonzero only for 0 ≤ t ≤ 2. Where is y(t) = x(t + 3) nonzero?",
+        "options": [
+          "On 0 ≤ t ≤ 6",
+          "On −3 ≤ t ≤ −1",
+          "On 3 ≤ t ≤ 5",
+          "On −1 ≤ t ≤ 1"
+        ],
+        "correctAnswer": "On −3 ≤ t ≤ −1",
+        "explanation": "y is nonzero when 0 ≤ t + 3 ≤ 2. This is a shift to the left, or an advance, by 3."
+      },
+      {
+        "question": "A signal x is nonzero only for 2 ≤ t ≤ 6. Where is y(t) = x(2t − 4) nonzero?",
+        "options": [
+          "On 0 ≤ t ≤ 8",
+          "On 8 ≤ t ≤ 16",
+          "On 5 ≤ t ≤ 7",
+          "On 3 ≤ t ≤ 5"
+        ],
+        "correctAnswer": "On 3 ≤ t ≤ 5",
+        "explanation": "Solve 2 ≤ 2t − 4 ≤ 6, which gives 6 ≤ 2t ≤ 10 and so 3 ≤ t ≤ 5."
+      },
+      {
+        "question": "You want y(t) = x(3t − 6) from x by first shifting and then time scaling. Which steps are correct?",
+        "options": [
+          "Shift left by 6, then compress by a factor of 3",
+          "Shift right by 2, then compress by a factor of 3",
+          "Shift right by 6, then compress by a factor of 3",
+          "Shift right by 6, then expand by a factor of 3"
+        ],
+        "correctAnswer": "Shift right by 6, then compress by a factor of 3",
+        "explanation": "Shifting gives v(t) = x(t − 6). Replacing t by 3t then gives v(3t) = x(3t − 6)."
+      },
+      {
+        "question": "What is the even part of the function x(t) = eᵗ?",
+        "options": [
+          "eᵗ + e⁻ᵗ",
+          "(eᵗ − e⁻ᵗ)/2",
+          "(eᵗ + e⁻ᵗ)/2",
+          "(eᵗ + eᵗ)/2"
+        ],
+        "correctAnswer": "(eᵗ + e⁻ᵗ)/2",
+        "explanation": "The even part is [x(t) + x(−t)]/2, which here is the hyperbolic cosine."
+      },
+      {
+        "question": "A function x satisfies x(t) = 0 for all t > 5 but is nonzero for arbitrarily large negative t. How is x described?",
+        "options": [
+          "Left sided but not right sided",
+          "Finite duration",
+          "Right sided but not left sided",
+          "Two sided"
+        ],
+        "correctAnswer": "Left sided but not right sided",
+        "explanation": "A left sided function is zero to the right of some point. Since x extends without limit to the left, it is not right sided."
+      },
+      {
+        "question": "What is the energy of x(t) = e^(−2t) u(t), where u is the unit step?",
+        "options": [
+          "1/2",
+          "2",
+          "1/4",
+          "4"
+        ],
+        "correctAnswer": "1/4",
+        "explanation": "The energy is the integral of |x(t)|² = e^(−4t) from 0 to ∞, which equals 1/4."
+      },
+      {
+        "question": "What is the average power of x(t) = 4 cos(3t)?",
+        "options": [
+          "4",
+          "2√2",
+          "16",
+          "8"
+        ],
+        "correctAnswer": "8",
+        "explanation": "A sinusoid with amplitude A has average power A²/2, so the power is 16/2 = 8."
+      },
+      {
+        "question": "x(t) = cos(4πt) + sin(6πt). What is the fundamental period of x?",
+        "options": [
+          "1/6",
+          "1",
+          "2",
+          "5/6"
+        ],
+        "correctAnswer": "1",
+        "explanation": "The two periods are 1/2 and 1/3. Their least common multiple is 1."
+      },
+      {
+        "question": "What is the value of the integral of (t² + 1) δ(t − 2) over all real t?",
+        "options": [
+          "2",
+          "5",
+          "4",
+          "1"
+        ],
+        "correctAnswer": "5",
+        "explanation": "The sifting property picks the value of t² + 1 at t = 2, which is 5."
+      },
+      {
+        "question": "What is the value of the integral of cos(πt) δ(2t − 2) over all real t?",
+        "options": [
+          "−1/2",
+          "1/2",
+          "−1",
+          "−2"
+        ],
+        "correctAnswer": "−1/2",
+        "explanation": "Since δ(2t − 2) = δ(t − 1)/2, the integral is cos(π)/2 = −1/2."
+      },
+      {
+        "question": "The unit step satisfies u(t) = 1 for t ≥ 0 and 0 otherwise. Which expression equals 1 exactly for 1 ≤ t < 4 and 0 elsewhere?",
+        "options": [
+          "u(t − 4) − u(t − 1)",
+          "u(t + 1) − u(t + 4)",
+          "u(t − 1) + u(t − 4)",
+          "u(t − 1) − u(t − 4)"
+        ],
+        "correctAnswer": "u(t − 1) − u(t − 4)",
+        "explanation": "The first step switches on at t = 1 and subtracting the second one switches the result off at t = 4."
+      },
+      {
+        "question": "Which system is memoryless?",
+        "options": [
+          "Hx(t) = x(t − 1) cos t",
+          "Hx(t) = integral of x(τ) for τ from −∞ to t",
+          "Hx(t) = x(2t) + 1",
+          "Hx(t) = x(t) cos(t + 1)"
+        ],
+        "correctAnswer": "Hx(t) = x(t) cos(t + 1)",
+        "explanation": "A memoryless output at time t uses the input only at time t. The factor cos(t + 1) does not involve the input."
+      },
+      {
+        "question": "Is the system Hx(t) = x(−t) causal?",
+        "options": [
+          "No, because for t < 0 the output uses a future input value",
+          "Yes, because the output at t = 0 uses the input at t = 0",
+          "Yes, because it only reorders values that already exist",
+          "No, because for t > 0 the output uses a future input value"
+        ],
+        "correctAnswer": "No, because for t < 0 the output uses a future input value",
+        "explanation": "At t = −1 the output is x(1), an input from a later time. One such instant is enough to break causality."
+      },
+      {
+        "question": "Which system is invertible?",
+        "options": [
+          "Hx(t) = |x(t)|",
+          "Hx(t) = x²(t)",
+          "Hx(t) = 2x(t) + 3",
+          "Hx(t) = 0·x(t)"
+        ],
+        "correctAnswer": "Hx(t) = 2x(t) + 3",
+        "explanation": "The input can be recovered as [y(t) − 3]/2. The other systems give equal outputs for some different inputs."
+      },
+      {
+        "question": "Which system is NOT bounded-input bounded-output (BIBO) stable?",
+        "options": [
+          "Hx(t) = x²(t) + 3x(t) for every time t",
+          "Hx(t) = integral of x(τ) for τ from −∞ to t",
+          "Hx(t) = x(t − 5) + x(t + 5) for every time t",
+          "Hx(t) = sin(x(t)) + cos(x(t)) for every time t"
+        ],
+        "correctAnswer": "Hx(t) = integral of x(τ) for τ from −∞ to t",
+        "explanation": "A bounded input such as the unit step gives a ramp output t u(t), which grows without bound."
+      }
+    ],
+    "4": [
+      {
+        "question": "Which integral defines the convolution x∗h evaluated at time t?",
+        "options": [
+          "∫ x(τ) h(t + τ) dτ over all τ",
+          "∫ x(τ) h(t − τ) dτ over all τ",
+          "∫ x(τ) h(τ − t) dτ over all τ",
+          "∫ x(t) h(t − τ) dτ over all τ"
+        ],
+        "correctAnswer": "∫ x(τ) h(t − τ) dτ over all τ",
+        "explanation": "One function is evaluated at τ and the other is reversed and shifted, giving h(t − τ)."
+      },
+      {
+        "question": "Let u be the unit step. What is u∗u?",
+        "options": [
+          "u(t)",
+          "(t²/2) u(t)",
+          "t u(t)",
+          "2 u(t)"
+        ],
+        "correctAnswer": "t u(t)",
+        "explanation": "For t ≥ 0 the two steps overlap on 0 ≤ τ ≤ t with product 1, so the integral equals t."
+      },
+      {
+        "question": "x(t) = u(t) and h(t) = e^(−t) u(t). What is x∗h?",
+        "options": [
+          "e^(−t) u(t)",
+          "(1 + e^(−t)) u(t)",
+          "(1 − e^(−t)) u(t)",
+          "t e^(−t) u(t)"
+        ],
+        "correctAnswer": "(1 − e^(−t)) u(t)",
+        "explanation": "For t ≥ 0 the result is the integral of e^(−λ) from 0 to t, which is 1 − e^(−t)."
+      },
+      {
+        "question": "x is nonzero only on [1, 3] and h is nonzero only on [2, 5]. Outside which interval must x∗h be zero?",
+        "options": [
+          "[1, 5]",
+          "[2, 3]",
+          "[2, 15]",
+          "[3, 8]"
+        ],
+        "correctAnswer": "[3, 8]",
+        "explanation": "The start times add (1 + 2 = 3) and the end times add (3 + 5 = 8)."
+      },
+      {
+        "question": "rect t is 1 for −1/2 ≤ t < 1/2 and 0 otherwise. What is the shape of rect∗rect?",
+        "options": [
+          "A rectangle from −1 to 1 with height 1",
+          "A triangle from −1 to 1 with peak value 1",
+          "A triangle from −1 to 1 with peak value 2",
+          "A triangle from −1/2 to 1/2 with peak value 1"
+        ],
+        "correctAnswer": "A triangle from −1 to 1 with peak value 1",
+        "explanation": "The result equals the overlap length of two unit pulses. It is 1 at t = 0 and falls linearly to 0 at t = ±1."
+      },
+      {
+        "question": "What is x(t) ∗ δ(t − 4), written as a function of t?",
+        "options": [
+          "x(t − 4)",
+          "x(4)",
+          "x(t + 4)",
+          "x(4) δ(t − 4)"
+        ],
+        "correctAnswer": "x(t − 4)",
+        "explanation": "Convolving with a shifted impulse shifts the signal by the same amount. Multiplying by the impulse is a different operation."
+      },
+      {
+        "question": "An LTI system has step response s(t) = (1 − e^(−3t)) u(t). What is its impulse response?",
+        "options": [
+          "e^(−3t) u(t)",
+          "−3 e^(−3t) u(t)",
+          "3 e^(−3t) u(t)",
+          "(t + e^(−3t)/3) u(t)"
+        ],
+        "correctAnswer": "3 e^(−3t) u(t)",
+        "explanation": "The impulse response is the derivative of the step response. The jump term is zero because s(0) = 0."
+      },
+      {
+        "question": "Two LTI systems with impulse responses h1 and h2 are connected in parallel and their outputs are added. What is the overall impulse response?",
+        "options": [
+          "h1 − h2",
+          "h1 h2",
+          "h1 ∗ h2",
+          "h1 + h2"
+        ],
+        "correctAnswer": "h1 + h2",
+        "explanation": "By distributivity, x∗h1 + x∗h2 = x∗(h1 + h2)."
+      },
+      {
+        "question": "Two LTI systems are connected in series. What happens to the overall input-output behaviour if their order is swapped?",
+        "options": [
+          "It changes, because the second system sees a new input",
+          "It stays the same, because convolution commutes",
+          "It stays the same only if the input is periodic",
+          "It stays the same only if both systems are memoryless"
+        ],
+        "correctAnswer": "It stays the same, because convolution commutes",
+        "explanation": "With associativity and commutativity, x∗h1∗h2 = x∗h2∗h1 when the convolutions exist."
+      },
+      {
+        "question": "An LTI system is memoryless exactly when its impulse response has which form?",
+        "options": [
+          "h(t) = K δ(t) for a constant K",
+          "h(t) = K δ(t − 1) for a constant K",
+          "h(t) = K u(t) for a constant K",
+          "h(t) = K rect t for a constant K"
+        ],
+        "correctAnswer": "h(t) = K δ(t) for a constant K",
+        "explanation": "A memoryless system needs h(t) = 0 for all t ≠ 0, so the output is just K x(t)."
+      },
+      {
+        "question": "Which impulse response belongs to a causal LTI system?",
+        "options": [
+          "h(t) = e^(−|t|)",
+          "h(t) = u(t + 1)",
+          "h(t) = e^(t) u(−t)",
+          "h(t) = e^(−t) u(t − 1)"
+        ],
+        "correctAnswer": "h(t) = e^(−t) u(t − 1)",
+        "explanation": "A causal LTI system has h(t) = 0 for all t < 0. Only the first choice satisfies this."
+      },
+      {
+        "question": "Which impulse response gives a BIBO stable LTI system?",
+        "options": [
+          "h(t) = e^(−2t) u(t)",
+          "h(t) = u(t)",
+          "h(t) = cos(t) u(t)",
+          "h(t) = e^(2t) u(t)"
+        ],
+        "correctAnswer": "h(t) = e^(−2t) u(t)",
+        "explanation": "Stability requires the integral of |h(t)| to be finite. For e^(−2t) u(t) it is 1/2."
+      },
+      {
+        "question": "An LTI system has h(t) = δ(t − 3). Which impulse response describes its inverse system?",
+        "options": [
+          "δ(t + 3)",
+          "δ(t − 3)",
+          "−δ(t − 3)",
+          "δ(t − 1/3)"
+        ],
+        "correctAnswer": "δ(t + 3)",
+        "explanation": "The inverse must satisfy h∗h_inv = δ, so it advances the signal by 3 to undo the delay."
+      },
+      {
+        "question": "An LTI system has h(t) = e^(−2t) u(t). What is the output for the input x(t) = eᵗ, for all t?",
+        "options": [
+          "e^(−2t)/3",
+          "eᵗ",
+          "3eᵗ",
+          "eᵗ/3"
+        ],
+        "correctAnswer": "eᵗ/3",
+        "explanation": "A complex exponential is an eigenfunction. The gain is H(1) = ∫ e^(−2t) e^(−t) dt over t ≥ 0, which is 1/3."
+      },
+      {
+        "question": "Why are complex exponentials e^(st) especially useful when studying LTI systems?",
+        "options": [
+          "They are the only inputs that allow convolution",
+          "The output is the same exponential times a constant",
+          "They make every LTI system BIBO stable",
+          "The output is the same for every possible system"
+        ],
+        "correctAnswer": "The output is the same exponential times a constant",
+        "explanation": "e^(st) is an eigenfunction: the response is H(s) e^(st), provided the integral defining H(s) converges."
+      }
+    ],
+    "5": [
+      {
+        "question": "A continuous-time Fourier series represents a periodic function as a combination of which building blocks?",
+        "options": [
+          "Shifted unit-step functions of equal height",
+          "Unrelated sinusoids of arbitrary frequencies",
+          "Decaying real exponentials of equal rate",
+          "Harmonically related complex sinusoids"
+        ],
+        "correctAnswer": "Harmonically related complex sinusoids",
+        "explanation": "The terms are e^(jkω0t) for integer k, all with frequencies that are multiples of ω0."
+      },
+      {
+        "question": "x has period T and ω0 = 2π/T. Which formula gives the Fourier series coefficient c_k?",
+        "options": [
+          "(1/T) ∫ over T of x(t) e^(jkω0t) dt",
+          "(1/T) ∫ over T of x(t) e^(−jkω0t) dt",
+          "(1/2π) ∫ over T of x(t) e^(−jkω0t) dt",
+          "∫ over T of x(t) e^(−jkω0t) dt"
+        ],
+        "correctAnswer": "(1/T) ∫ over T of x(t) e^(−jkω0t) dt",
+        "explanation": "The analysis equation averages x(t) times the conjugate harmonic over one period."
+      },
+      {
+        "question": "x(t) = 3 + 2 sin(ω0 t), with fundamental frequency ω0. What is the Fourier series coefficient c_1?",
+        "options": [
+          "1",
+          "−j",
+          "j",
+          "2"
+        ],
+        "correctAnswer": "−j",
+        "explanation": "2 sin(ω0t) = −j e^(jω0t) + j e^(−jω0t), so c_1 = −j and c_(−1) = j."
+      },
+      {
+        "question": "What does the Fourier series coefficient c_0 of a periodic function represent?",
+        "options": [
+          "The amplitude of its fundamental component",
+          "Its average value over one period",
+          "Its average power over one period",
+          "Its largest value within one period"
+        ],
+        "correctAnswer": "Its average value over one period",
+        "explanation": "With k = 0 the exponential equals 1, so c_0 is simply the mean of x over a period."
+      },
+      {
+        "question": "x has fundamental frequency ω0 and coefficients c_k. What are the coefficients of x(t − t0)?",
+        "options": [
+          "c_(k − t0)",
+          "c_k e^(jkω0t0)",
+          "c_k e^(−jkω0t0)",
+          "c_k − kω0t0"
+        ],
+        "correctAnswer": "c_k e^(−jkω0t0)",
+        "explanation": "A time shift changes only the phase of each coefficient, by an amount proportional to k."
+      },
+      {
+        "question": "x has coefficients c_k. Which coefficients does e^(jMω0t) x(t) have, for an integer M?",
+        "options": [
+          "c_(k + M)",
+          "c_k e^(−jkM)",
+          "c_(k − M)",
+          "M c_k"
+        ],
+        "correctAnswer": "c_(k − M)",
+        "explanation": "Multiplying by a harmonic moves every spectral line up by M positions."
+      },
+      {
+        "question": "A periodic function x is real and odd. What can be said about its Fourier series coefficients c_k?",
+        "options": [
+          "They are purely real and odd in k",
+          "They are purely imaginary and even in k",
+          "They are purely imaginary and odd in k",
+          "They are purely real and even in k"
+        ],
+        "correctAnswer": "They are purely imaginary and odd in k",
+        "explanation": "Oddness gives c_(−k) = −c_k, and realness gives c_(−k) = c_k*. Together they force c_k to be imaginary."
+      },
+      {
+        "question": "A periodic x has c_0 = 1, c_1 = c_(−1) = 2, and all other coefficients zero. What is its average power?",
+        "options": [
+          "9",
+          "25",
+          "5",
+          "3"
+        ],
+        "correctAnswer": "9",
+        "explanation": "By Parseval's relation the power is the sum of |c_k|², which is 1 + 4 + 4 = 9."
+      },
+      {
+        "question": "A periodic square wave jumps from 0 to 4. Its Fourier series meets the Dirichlet conditions. To what value does the series converge at the jump?",
+        "options": [
+          "2",
+          "0",
+          "4",
+          "About 4.36"
+        ],
+        "correctAnswer": "2",
+        "explanation": "At a discontinuity the series converges to the average of the left and right limits."
+      },
+      {
+        "question": "As more harmonics are added to the partial Fourier sum of a square wave, what happens to the overshoot near each jump?",
+        "options": [
+          "It gets wider and spreads over the whole period",
+          "It grows in height without any upper bound",
+          "It gets narrower but its height does not vanish",
+          "It gets shorter until it disappears completely"
+        ],
+        "correctAnswer": "It gets narrower but its height does not vanish",
+        "explanation": "This is the Gibbs phenomenon. The overshoot stays near 9% of the jump while moving closer to it."
+      },
+      {
+        "question": "An LTI system has frequency response H(ω). Its input is periodic with coefficients c_k. What are the output coefficients?",
+        "options": [
+          "c_k / H(kω0)",
+          "c_k H(ω0)",
+          "c_k + H(kω0)",
+          "c_k H(kω0)"
+        ],
+        "correctAnswer": "c_k H(kω0)",
+        "explanation": "Each harmonic e^(jkω0t) is multiplied by the value of H at its own frequency."
+      },
+      {
+        "question": "An ideal lowpass filter passes |ω| ≤ 4 rad/s and blocks the rest. What is its output for x(t) = 1 + 2cos(2t) + cos(6t)?",
+        "options": [
+          "1 + cos(6t)",
+          "cos(6t)",
+          "2cos(2t) + cos(6t)",
+          "1 + 2cos(2t)"
+        ],
+        "correctAnswer": "1 + 2cos(2t)",
+        "explanation": "The frequencies 0 and 2 rad/s lie in the passband, and 6 rad/s is removed."
+      },
+      {
+        "question": "x is complex-valued, with fundamental period T and coefficients c_k. A new signal is y(t) = x(−t). What are its coefficients?",
+        "options": [
+          "c_(−k)",
+          "−c_k",
+          "c_k e^(−jkπ)",
+          "c_k*"
+        ],
+        "correctAnswer": "c_(−k)",
+        "explanation": "Time reversal maps harmonic k to harmonic −k, so the coefficient sequence is reversed too."
+      },
+      {
+        "question": "Which of these is one of the Dirichlet conditions for a periodic function, over a single period?",
+        "options": [
+          "It has no discontinuities",
+          "It is absolutely integrable",
+          "It is differentiable everywhere",
+          "It takes only real values"
+        ],
+        "correctAnswer": "It is absolutely integrable",
+        "explanation": "The conditions are absolute integrability, finitely many maxima and minima, and finitely many finite jumps."
+      },
+      {
+        "question": "In the line spectrum of a T-periodic signal, at which angular frequencies can components appear?",
+        "options": [
+          "Only at integer multiples of 2π/T",
+          "At every real frequency from 0 upward",
+          "Only at odd multiples of 2π/T",
+          "Only at integer multiples of T/2π"
+        ],
+        "correctAnswer": "Only at integer multiples of 2π/T",
+        "explanation": "A Fourier series contains only the harmonics kω0, where ω0 = 2π/T."
+      }
+    ],
+    "6": [
+      {
+        "question": "With X(ω) = ∫ x(t) e^(−jωt) dt, what is the Fourier transform of x(t) = e^(−3t) u(t)?",
+        "options": [
+          "1/(3 + jω)",
+          "6/(9 + ω²)",
+          "1/(3 − jω)",
+          "1/(jω − 3)"
+        ],
+        "correctAnswer": "1/(3 + jω)",
+        "explanation": "Integrating e^(−(3+jω)t) from 0 to ∞ gives 1/(3 + jω)."
+      },
+      {
+        "question": "With the inverse written as (1/2π) ∫ X(ω) e^(jωt) dω, what is the Fourier transform of x(t) = 1?",
+        "options": [
+          "2π δ(ω)",
+          "δ(ω)/2π",
+          "δ(ω)",
+          "1"
+        ],
+        "correctAnswer": "2π δ(ω)",
+        "explanation": "The inverse formula applied to 2πδ(ω) returns 1."
+      },
+      {
+        "question": "rect t has transform sinc(ω/2), where sinc λ = (sin λ)/λ. What is the transform of rect(t/4)?",
+        "options": [
+          "sinc(2ω)/4",
+          "4 sinc(2ω)",
+          "4 sinc(ω/8)",
+          "sinc(ω/8)/4"
+        ],
+        "correctAnswer": "4 sinc(2ω)",
+        "explanation": "By scaling, x(at) has transform X(ω/a)/|a| with a = 1/4."
+      },
+      {
+        "question": "x has Fourier transform X(ω). What is the transform of x(t − 5)?",
+        "options": [
+          "X(ω − 5)",
+          "X(ω) − 5",
+          "e^(j5ω) X(ω)",
+          "e^(−j5ω) X(ω)"
+        ],
+        "correctAnswer": "e^(−j5ω) X(ω)",
+        "explanation": "A time delay leaves the magnitude unchanged and adds the linear phase −5ω."
+      },
+      {
+        "question": "The pair e^(−t) u(t) ↔ 1/(1 + jω) is known. By duality, what is the Fourier transform of 1/(1 + jt)?",
+        "options": [
+          "2π e^(−ω) u(ω)",
+          "e^(−ω) u(ω)/2π",
+          "2π e^(ω) u(−ω)",
+          "e^(ω) u(−ω)"
+        ],
+        "correctAnswer": "2π e^(ω) u(−ω)",
+        "explanation": "Duality says X(t) has transform 2π x(−ω), where x is the original time function."
+      },
+      {
+        "question": "The multiplication y(t) = x1(t) x2(t) corresponds to which frequency-domain result, with angular frequency ω?",
+        "options": [
+          "(1/2π) times X1 convolved with X2",
+          "The product of X1 and X2",
+          "2π times X1 convolved with X2",
+          "The sum of X1 and X2 divided by 2π"
+        ],
+        "correctAnswer": "(1/2π) times X1 convolved with X2",
+        "explanation": "Multiplication in time becomes convolution in frequency, with a factor 1/(2π) in this convention."
+      },
+      {
+        "question": "X(ω) = 1 for |ω| < 3 and 0 elsewhere. What is the energy of x, with X(ω) = ∫ x(t) e^(−jωt) dt?",
+        "options": [
+          "12π",
+          "3/π",
+          "6",
+          "3"
+        ],
+        "correctAnswer": "3/π",
+        "explanation": "Parseval's relation gives E = (1/2π) ∫ |X(ω)|² dω = 6/(2π) = 3/π."
+      },
+      {
+        "question": "A system obeys y′(t) + 4y(t) = 2x(t). What is its frequency response H(ω)?",
+        "options": [
+          "2/(4 − jω)",
+          "2jω/(4 + jω)",
+          "(4 + jω)/2",
+          "2/(4 + jω)"
+        ],
+        "correctAnswer": "2/(4 + jω)",
+        "explanation": "Transforming gives (jω + 4)Y = 2X, so H = Y/X = 2/(jω + 4)."
+      },
+      {
+        "question": "Which frequency response, with K > 0 and t0 ≥ 0, gives distortionless transmission at all frequencies?",
+        "options": [
+          "Magnitude K/ω and phase −ωt0",
+          "Magnitude K and phase −ωt0",
+          "Magnitude Kω and phase −t0",
+          "Magnitude K and phase −ω²t0"
+        ],
+        "correctAnswer": "Magnitude K and phase −ωt0",
+        "explanation": "H(ω) = K e^(−jωt0) only scales and delays the signal, so its shape is preserved."
+      },
+      {
+        "question": "A channel has frequency response H(ω) = 5/(2 + jω). Which equalizer placed in series restores the original signal?",
+        "options": [
+          "(2 + jω)/5",
+          "(2 − jω)/5",
+          "5(2 + jω)",
+          "5/(2 + jω)"
+        ],
+        "correctAnswer": "(2 + jω)/5",
+        "explanation": "The equalizer G must make G(ω) H(ω) = 1, so G = 1/H."
+      },
+      {
+        "question": "x has spectrum X(ω). What is the spectrum of y(t) = x(t) cos(ωc t)?",
+        "options": [
+          "[X(ω − ωc) − X(ω + ωc)]/2j",
+          "X(ω) cos(ωc)/2",
+          "[X(ω − ωc) + X(ω + ωc)]/2",
+          "X(ω − ωc) + X(ω + ωc)"
+        ],
+        "correctAnswer": "[X(ω − ωc) + X(ω + ωc)]/2",
+        "explanation": "Write the cosine as two complex exponentials. Each one shifts the spectrum and carries the factor 1/2."
+      },
+      {
+        "question": "What is the main advantage of SSB/SC amplitude modulation over DSB/SC modulation?",
+        "options": [
+          "It can be received without any frequency shifting",
+          "It needs only about half the transmission bandwidth",
+          "It removes the need for the message to be bandlimited",
+          "It sends a strong carrier that simplifies the receiver"
+        ],
+        "correctAnswer": "It needs only about half the transmission bandwidth",
+        "explanation": "The two sidebands of a real message carry the same information, so sending one of them is enough."
+      },
+      {
+        "question": "A signal has no frequency content above 4 kHz, with content right up to 4 kHz. Which sampling rate surely avoids aliasing?",
+        "options": [
+          "4 kHz",
+          "6 kHz",
+          "9 kHz",
+          "7 kHz"
+        ],
+        "correctAnswer": "9 kHz",
+        "explanation": "The rate must exceed twice the highest frequency, here 8 kHz. Only 9 kHz does."
+      },
+      {
+        "question": "A signal is sampled by multiplying it with an impulse train of period T. What happens to its spectrum?",
+        "options": [
+          "A single copy is compressed by the factor T",
+          "A single copy is shifted to the frequency 2π/T",
+          "Copies scaled by T repeat every T",
+          "Copies scaled by 1/T repeat every 2π/T"
+        ],
+        "correctAnswer": "Copies scaled by 1/T repeat every 2π/T",
+        "explanation": "The impulse train transforms to impulses spaced 2π/T apart, and convolving with them makes shifted copies."
+      },
+      {
+        "question": "x(t) has transform X(ω). What is the transform of its derivative x′(t)?",
+        "options": [
+          "−jω X(ω)",
+          "X(ω)/(jω)",
+          "jω X(ω)",
+          "dX(ω)/dω"
+        ],
+        "correctAnswer": "jω X(ω)",
+        "explanation": "Differentiating the synthesis integral brings down a factor jω."
+      }
+    ],
+    "7": [
+      {
+        "question": "What is the Laplace transform of x(t) = −e^(−4t) u(−t), including its region of convergence?",
+        "options": [
+          "−1/(s + 4) for Re(s) < −4",
+          "1/(s + 4) for Re(s) > −4",
+          "1/(s − 4) for Re(s) < 4",
+          "1/(s + 4) for Re(s) < −4"
+        ],
+        "correctAnswer": "1/(s + 4) for Re(s) < −4",
+        "explanation": "This left-sided signal has the same algebraic form as e^(−4t) u(t), but the region lies to the left of the pole."
+      },
+      {
+        "question": "A rational Laplace transform has poles only at s = −3 and s = 1. How many different regions of convergence are possible?",
+        "options": [
+          "One",
+          "Three",
+          "Four",
+          "Two"
+        ],
+        "correctAnswer": "Three",
+        "explanation": "The regions are Re(s) < −3, the strip −3 < Re(s) < 1, and Re(s) > 1."
+      },
+      {
+        "question": "A signal x has finite duration, and its Laplace transform converges at some value of s. What is its region of convergence?",
+        "options": [
+          "A vertical strip of finite width",
+          "The entire complex plane",
+          "A left half-plane",
+          "A right half-plane"
+        ],
+        "correctAnswer": "The entire complex plane",
+        "explanation": "For a finite-duration signal the integral runs over a bounded interval, so it converges for every s."
+      },
+      {
+        "question": "A two-sided signal has a rational Laplace transform that exists. What shape can its region of convergence be?",
+        "options": [
+          "A half-plane to the right of all poles",
+          "A half-plane to the left of all poles",
+          "A vertical strip bounded by poles",
+          "A disk centred at the origin"
+        ],
+        "correctAnswer": "A vertical strip bounded by poles",
+        "explanation": "The right-sided part limits Re(s) from below and the left-sided part limits it from above."
+      },
+      {
+        "question": "What is the Laplace transform of x(t) = t e^(−2t) u(t), for Re(s) > −2?",
+        "options": [
+          "1/(s + 2)²",
+          "2/(s + 2)³",
+          "1/(s − 2)²",
+          "1/(s + 2)"
+        ],
+        "correctAnswer": "1/(s + 2)²",
+        "explanation": "Multiplying by t corresponds to −d/ds, and −d/ds of 1/(s + 2) is 1/(s + 2)²."
+      },
+      {
+        "question": "A damped oscillation is given by e^(−t) sin(2t) u(t). Which expression is its transform X(s) when Re(s) > −1?",
+        "options": [
+          "2/((s + 1)² + 4)",
+          "2/(s² + 4)",
+          "(s + 1)/((s + 1)² + 4)",
+          "2/((s − 1)² + 4)"
+        ],
+        "correctAnswer": "2/((s + 1)² + 4)",
+        "explanation": "Start from 2/(s² + 4) and replace s by s + 1 because of the factor e^(−t)."
+      },
+      {
+        "question": "X(s) = 1/((s + 1)(s + 3)) with Re(s) > −1. What is x(t)?",
+        "options": [
+          "(e^(−t) − e^(−3t)) u(t)",
+          "(e^(−t) − e^(−3t)) u(t)/2",
+          "(e^(−t) + e^(−3t)) u(t)/2",
+          "(e^(−3t) − e^(−t)) u(t)/2"
+        ],
+        "correctAnswer": "(e^(−t) − e^(−3t)) u(t)/2",
+        "explanation": "Partial fractions give (1/2)/(s + 1) − (1/2)/(s + 3), and the region makes both terms right sided."
+      },
+      {
+        "question": "X(s) = 1/(s − 2) with Re(s) < 2. Which signal has this transform?",
+        "options": [
+          "−e^(2t) u(−t)",
+          "e^(2t) u(t)",
+          "−e^(−2t) u(−t)",
+          "e^(2t) u(−t)"
+        ],
+        "correctAnswer": "−e^(2t) u(−t)",
+        "explanation": "A region to the left of the pole means a left-sided signal, which carries a minus sign."
+      },
+      {
+        "question": "A causal signal has X(s) = (2s + 1)/(s² + 3s). What is the limit of x(t) as t goes to infinity?",
+        "options": [
+          "1/3",
+          "3",
+          "0",
+          "2"
+        ],
+        "correctAnswer": "1/3",
+        "explanation": "The limit exists, so by the final value theorem it equals the limit of sX(s) as s → 0, which is 1/3."
+      },
+      {
+        "question": "A causal signal with no impulses at the origin has X(s) = (5s + 2)/(s² + 4s + 7). What is x(0+)?",
+        "options": [
+          "0",
+          "5",
+          "2",
+          "2/7"
+        ],
+        "correctAnswer": "5",
+        "explanation": "The initial value theorem gives the limit of sX(s) as s → ∞, which is 5."
+      },
+      {
+        "question": "An LTI system has H(s) = 1/((s + 1)(s − 2)). Which region of convergence makes it BIBO stable?",
+        "options": [
+          "Re(s) < −1",
+          "Re(s) > −1",
+          "−1 < Re(s) < 2",
+          "Re(s) > 2"
+        ],
+        "correctAnswer": "−1 < Re(s) < 2",
+        "explanation": "Stability needs the region to contain the imaginary axis. Here that is the strip between the poles."
+      },
+      {
+        "question": "A causal LTI system has a proper rational system function. When is it BIBO stable?",
+        "options": [
+          "All poles have magnitude less than one",
+          "All zeros have negative real parts",
+          "All poles lie on the imaginary axis",
+          "All poles have negative real parts"
+        ],
+        "correctAnswer": "All poles have negative real parts",
+        "explanation": "The region lies to the right of the rightmost pole, and it contains the imaginary axis only if all poles are left of it."
+      },
+      {
+        "question": "A system obeys y″(t) + 3y′(t) + 2y(t) = x′(t). What is its system function H(s)?",
+        "options": [
+          "(s² + 3s + 2)/s",
+          "1/(s² + 3s + 2)",
+          "s/(s² + 3s + 2)",
+          "s/(2s² + 3s + 1)"
+        ],
+        "correctAnswer": "s/(s² + 3s + 2)",
+        "explanation": "Transforming gives (s² + 3s + 2)Y = sX, so H = Y/X."
+      },
+      {
+        "question": "A system with H1(s) = 1/(s − 2) is placed in a negative feedback loop with a constant gain K in the feedback path. For which K is the causal closed-loop system stable?",
+        "options": [
+          "K < −2",
+          "K < 2",
+          "K > 0",
+          "K > 2"
+        ],
+        "correctAnswer": "K > 2",
+        "explanation": "The closed loop is H1/(1 + K H1) = 1/(s − 2 + K). The pole 2 − K is in the left half-plane when K > 2."
+      },
+      {
+        "question": "With the unilateral Laplace transform, y′(t) + 2y(t) = 0 and y(0−) = 3. What is Y(s)?",
+        "options": [
+          "3/(s − 2)",
+          "3s/(s + 2)",
+          "1/(s + 2)",
+          "3/(s + 2)"
+        ],
+        "correctAnswer": "3/(s + 2)",
+        "explanation": "The derivative rule gives sY − 3 + 2Y = 0, so Y = 3/(s + 2)."
+      }
+    ],
+    "8": [
+      {
+        "question": "A sequence x is nonzero only for 0 ≤ n ≤ 4. Where is y(n) = x(2 − n) nonzero?",
+        "options": [
+          "On −6 ≤ n ≤ −2",
+          "On 2 ≤ n ≤ 6",
+          "On −2 ≤ n ≤ 2",
+          "On −4 ≤ n ≤ 0"
+        ],
+        "correctAnswer": "On −2 ≤ n ≤ 2",
+        "explanation": "Solve 0 ≤ 2 − n ≤ 4, which gives −2 ≤ n ≤ 2. The signal is reversed and then shifted."
+      },
+      {
+        "question": "x(n) = n² for every integer n, and y(n) = x(3n) is a downsampled version of x. What is y(2)?",
+        "options": [
+          "18",
+          "12",
+          "4",
+          "36"
+        ],
+        "correctAnswer": "36",
+        "explanation": "y(2) = x(6) = 6² = 36."
+      },
+      {
+        "question": "y is x upsampled by 3: y(n) = x(n/3) when n is a multiple of 3, and 0 otherwise. If x(n) = n + 1, what are y(4) and y(6)?",
+        "options": [
+          "y(4) = 2 and y(6) = 3",
+          "y(4) = 0 and y(6) = 3",
+          "y(4) = 0 and y(6) = 7",
+          "y(4) = 5 and y(6) = 7"
+        ],
+        "correctAnswer": "y(4) = 0 and y(6) = 3",
+        "explanation": "4 is not a multiple of 3, so y(4) = 0. Also y(6) = x(2) = 3."
+      },
+      {
+        "question": "What is the fundamental period of x(n) = cos(3πn/5)?",
+        "options": [
+          "5",
+          "3",
+          "20",
+          "10"
+        ],
+        "correctAnswer": "10",
+        "explanation": "We need (3π/5)N = 2πm with integers N and m. The smallest N is 10, with m = 3."
+      },
+      {
+        "question": "x1 has period 6 and x2 has period 8. Which number is a period of x1 + x2?",
+        "options": [
+          "2",
+          "24",
+          "8",
+          "14"
+        ],
+        "correctAnswer": "24",
+        "explanation": "The least common multiple of 6 and 8 is 24, and it is a period of the sum."
+      },
+      {
+        "question": "For which frequency Ω does cos(Ωn) oscillate most rapidly?",
+        "options": [
+          "π/2",
+          "π",
+          "2π",
+          "4π"
+        ],
+        "correctAnswer": "π",
+        "explanation": "The rate rises from Ω = 0 to π, where the sequence alternates ±1. At even multiples of π it is constant."
+      },
+      {
+        "question": "Which sequence equals cos(0.3πn) for every integer n?",
+        "options": [
+          "cos(3.0πn)",
+          "cos(1.3πn)",
+          "cos(2.3πn)",
+          "cos(0.7πn)"
+        ],
+        "correctAnswer": "cos(2.3πn)",
+        "explanation": "Adding 2π to the frequency changes each phase by a whole number of turns, so the samples do not change."
+      },
+      {
+        "question": "What is the energy of x(n) = (1/2)ⁿ u(n)?",
+        "options": [
+          "4/3",
+          "2",
+          "4",
+          "1"
+        ],
+        "correctAnswer": "4/3",
+        "explanation": "The energy is the sum of (1/4)ⁿ for n ≥ 0, which is 1/(1 − 1/4) = 4/3."
+      },
+      {
+        "question": "u is the unit-step sequence. How many nonzero samples does u(n − 2) − u(n − 6) have?",
+        "options": [
+          "5",
+          "8",
+          "3",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The difference is 1 for n = 2, 3, 4 and 5."
+      },
+      {
+        "question": "What is the even part of the unit-step sequence u(n)?",
+        "options": [
+          "1/2 + δ(n)/2",
+          "u(n)/2 + δ(n)",
+          "1/2 for every n",
+          "1/2 − δ(n)/2"
+        ],
+        "correctAnswer": "1/2 + δ(n)/2",
+        "explanation": "[u(n) + u(−n)]/2 equals 1/2 for n ≠ 0 and 1 at n = 0."
+      },
+      {
+        "question": "Which expression equals the unit impulse δ(n)?",
+        "options": [
+          "u(n) − u(n + 1)",
+          "u(n − 1) − u(n)",
+          "u(n) + u(−n)",
+          "u(n) − u(n − 1)"
+        ],
+        "correctAnswer": "u(n) − u(n − 1)",
+        "explanation": "The first difference of the step is nonzero only at n = 0, where it equals 1."
+      },
+      {
+        "question": "What is the sum over all integers n of n² δ(n − 3)?",
+        "options": [
+          "0",
+          "6",
+          "9",
+          "3"
+        ],
+        "correctAnswer": "9",
+        "explanation": "The sifting property picks the value of n² at n = 3."
+      },
+      {
+        "question": "Which system is causal?",
+        "options": [
+          "y(n) = x(n) − x(n − 1)",
+          "y(n) = x(n + 1) − x(n)",
+          "y(n) = x(2n)",
+          "y(n) = x(−n)"
+        ],
+        "correctAnswer": "y(n) = x(n) − x(n − 1)",
+        "explanation": "A causal output uses only present and past inputs. The others need a future value for some n."
+      },
+      {
+        "question": "Why is the system y(n) = x(2n) not invertible?",
+        "options": [
+          "The output can grow without any bound",
+          "The system is not linear for complex inputs",
+          "The odd-indexed input samples are lost",
+          "The output is delayed by one sample"
+        ],
+        "correctAnswer": "The odd-indexed input samples are lost",
+        "explanation": "Inputs that differ only at odd indices give the same output, so the input cannot be recovered."
+      },
+      {
+        "question": "Which system is time invariant?",
+        "options": [
+          "y(n) = x(3n)",
+          "y(n) = x(n) + x(n − 2)",
+          "y(n) = x(−n)",
+          "y(n) = n x(n − 1)"
+        ],
+        "correctAnswer": "y(n) = x(n) + x(n − 2)",
+        "explanation": "Delaying the input of the first system delays its output by the same amount. This fails for the others."
+      }
+    ],
+    "9": [
+      {
+        "question": "Which expression defines the discrete-time convolution x∗h at index n?",
+        "options": [
+          "The product x(n) h(n)",
+          "The sum over k of x(k) h(n + k)",
+          "The sum over k of x(k) h(n − k)",
+          "The sum over k of x(n) h(n − k)"
+        ],
+        "correctAnswer": "The sum over k of x(k) h(n − k)",
+        "explanation": "One sequence is indexed by k and the other is reversed and shifted to give h(n − k)."
+      },
+      {
+        "question": "x has values 1, 2, 3 at n = 0, 1, 2 and h has values 1, 1 at n = 0, 1. Both are zero elsewhere. What are the values of x∗h from n = 0 to 3?",
+        "options": [
+          "1, 3, 6, 5",
+          "2, 4, 6, 3",
+          "1, 2, 3, 0",
+          "1, 3, 5, 3"
+        ],
+        "correctAnswer": "1, 3, 5, 3",
+        "explanation": "Each output is x(n) + x(n − 1): 1, 2 + 1, 3 + 2 and 3."
+      },
+      {
+        "question": "x has 5 consecutive nonzero positive samples and h has 8. How many nonzero samples does x∗h have?",
+        "options": [
+          "40",
+          "12",
+          "8",
+          "13"
+        ],
+        "correctAnswer": "12",
+        "explanation": "With positive samples nothing cancels, so the length is 5 + 8 − 1 = 12."
+      },
+      {
+        "question": "x is zero outside 2 ≤ n ≤ 4 and h is zero outside −1 ≤ n ≤ 3. Outside which range must x∗h be zero?",
+        "options": [
+          "−1 ≤ n ≤ 4",
+          "2 ≤ n ≤ 3",
+          "1 ≤ n ≤ 7",
+          "3 ≤ n ≤ 7"
+        ],
+        "correctAnswer": "1 ≤ n ≤ 7",
+        "explanation": "The first possible index is 2 + (−1) = 1 and the last is 4 + 3 = 7."
+      },
+      {
+        "question": "What is u∗u, where u is the unit-step sequence?",
+        "options": [
+          "2 u(n)",
+          "n u(n)",
+          "u(n)",
+          "(n + 1) u(n)"
+        ],
+        "correctAnswer": "(n + 1) u(n)",
+        "explanation": "For n ≥ 0 the sum counts the terms k = 0 to n, which gives n + 1."
+      },
+      {
+        "question": "An LTI system has h(n) = (1/2)ⁿ u(n). What is the step response for n ≥ 0?",
+        "options": [
+          "2 + (1/2)ⁿ",
+          "1 − (1/2)ⁿ",
+          "(n + 1)(1/2)ⁿ",
+          "2 − (1/2)ⁿ"
+        ],
+        "correctAnswer": "2 − (1/2)ⁿ",
+        "explanation": "s(n) is the sum of (1/2)^k for k = 0 to n, which equals 2 − (1/2)ⁿ."
+      },
+      {
+        "question": "How is the impulse response h obtained from the unit step response s of an LTI system?",
+        "options": [
+          "h(n) = s(n) − s(n − 1)",
+          "h(n) = sum of s(k) for all k ≤ n",
+          "h(n) = s(n) + s(n − 1)",
+          "h(n) = s(n + 1) − s(n − 1)"
+        ],
+        "correctAnswer": "h(n) = s(n) − s(n − 1)",
+        "explanation": "Since δ(n) = u(n) − u(n − 1), linearity and time invariance give the first difference of s."
+      },
+      {
+        "question": "An LTI accumulator has impulse response h(n) = u(n). What is the impulse response of its inverse?",
+        "options": [
+          "δ(n − 1) − δ(n)",
+          "δ(n) + δ(n − 1)",
+          "δ(n) − δ(n − 1)",
+          "u(−n)"
+        ],
+        "correctAnswer": "δ(n) − δ(n − 1)",
+        "explanation": "u(n) − u(n − 1) = δ(n), so the first difference undoes accumulation."
+      },
+      {
+        "question": "Two LTI systems h1(n) = δ(n − 2) and h2(n) = δ(n − 3) are connected in series. What is the overall impulse response?",
+        "options": [
+          "δ(n − 5)",
+          "δ(n − 2) + δ(n − 3)",
+          "δ(n − 1)",
+          "δ(n − 6)"
+        ],
+        "correctAnswer": "δ(n − 5)",
+        "explanation": "Series connection convolves the responses, so the two delays add."
+      },
+      {
+        "question": "Which impulse response describes a BIBO stable LTI system?",
+        "options": [
+          "(−0.8)ⁿ u(n)",
+          "(0.5)ⁿ u(−n)",
+          "(1.2)ⁿ u(n)",
+          "u(n)"
+        ],
+        "correctAnswer": "(−0.8)ⁿ u(n)",
+        "explanation": "Stability needs an absolutely summable h. The sum of 0.8ⁿ for n ≥ 0 is finite."
+      },
+      {
+        "question": "Which impulse response describes a causal LTI system?",
+        "options": [
+          "h(n) = δ(n + 1)",
+          "h(n) = u(n − 2)",
+          "h(n) = u(n + 2)",
+          "h(n) = u(−n)"
+        ],
+        "correctAnswer": "h(n) = u(n − 2)",
+        "explanation": "A causal LTI system needs h(n) = 0 for all n < 0."
+      },
+      {
+        "question": "An LTI system is memoryless. Which form must its impulse response have?",
+        "options": [
+          "h(n) = K u(n)",
+          "h(n) = K δ(n)",
+          "h(n) = K δ(n − 1)",
+          "h(n) = K [δ(n) + δ(n − 1)]"
+        ],
+        "correctAnswer": "h(n) = K δ(n)",
+        "explanation": "The output may use only the present input, so h(n) = 0 for every n ≠ 0."
+      },
+      {
+        "question": "An LTI system has h(n) = δ(n) + δ(n − 1). What is the output for x(n) = (−1)ⁿ, defined for all n?",
+        "options": [
+          "2(−1)ⁿ for all n",
+          "0 for all n",
+          "1 for all n",
+          "(−1)ⁿ for all n"
+        ],
+        "correctAnswer": "0 for all n",
+        "explanation": "The output is x(n) + x(n − 1), and neighbouring samples of (−1)ⁿ cancel."
+      },
+      {
+        "question": "An LTI system has h(n) = (1/3)ⁿ u(n). What is its output for the constant input x(n) = 2?",
+        "options": [
+          "3/2",
+          "2",
+          "3",
+          "6"
+        ],
+        "correctAnswer": "3",
+        "explanation": "The gain for a constant is the sum of (1/3)ⁿ, which is 3/2, so the output is 3."
+      },
+      {
+        "question": "An LTI system is driven by the complex exponential zⁿ, and H(z) converges. What is the output?",
+        "options": [
+          "H(z) zⁿ",
+          "H(z) δ(n)",
+          "zⁿ + H(z)",
+          "H(z) u(n)"
+        ],
+        "correctAnswer": "H(z) zⁿ",
+        "explanation": "zⁿ is an eigensequence, so the system only multiplies it by the complex constant H(z)."
+      }
+    ],
+    "10": [
+      {
+        "question": "With x(n) = sum over one period of c_k e^(j(2π/N)kn), which formula gives c_k?",
+        "options": [
+          "(1/2π) Σ over one period of x(n) e^(−j(2π/N)kn)",
+          "(1/N) Σ over one period of x(n) e^(−j(2π/N)kn)",
+          "(1/N) Σ over one period of x(n) e^(j(2π/N)kn)",
+          "Σ over one period of x(n) e^(−j(2π/N)kn)"
+        ],
+        "correctAnswer": "(1/N) Σ over one period of x(n) e^(−j(2π/N)kn)",
+        "explanation": "The analysis equation uses the conjugate exponential and divides by the period N."
+      },
+      {
+        "question": "How many distinct complex sinusoids e^(j(2π/N)kn), with integer k, have period N?",
+        "options": [
+          "Exactly 2N",
+          "Infinitely many",
+          "Exactly N/2",
+          "Exactly N"
+        ],
+        "correctAnswer": "Exactly N",
+        "explanation": "Changing k by a multiple of N gives the same sequence, so only N of them are different."
+      },
+      {
+        "question": "x has period 4, with x(0) = 1 and x(1) = x(2) = x(3) = 0. What are its Fourier series coefficients c_k?",
+        "options": [
+          "1/4 for k = 0 and 0 for k = 1, 2, 3",
+          "1/4 for every k",
+          "1 for every k",
+          "1 for k = 0 and 0 for k = 1, 2, 3"
+        ],
+        "correctAnswer": "1/4 for every k",
+        "explanation": "Only the n = 0 term remains in the analysis sum, so c_k = 1/4."
+      },
+      {
+        "question": "x(n) = cos(2πn/6) has period 6. Which coefficients in 0 ≤ k ≤ 5 are nonzero?",
+        "options": [
+          "c_1 and c_5, each equal to 3",
+          "c_1 only, equal to 1",
+          "c_1 and c_2, each equal to 1/2",
+          "c_1 and c_5, each equal to 1/2"
+        ],
+        "correctAnswer": "c_1 and c_5, each equal to 1/2",
+        "explanation": "The cosine splits into e^(±j2πn/6). The index −1 is the same as index 5."
+      },
+      {
+        "question": "x(n) = (−1)ⁿ is treated with period N = 2. What are c_0 and c_1?",
+        "options": [
+          "c_0 = 1/2 and c_1 = 1/2",
+          "c_0 = 1 and c_1 = 0",
+          "c_0 = 0 and c_1 = 2",
+          "c_0 = 0 and c_1 = 1"
+        ],
+        "correctAnswer": "c_0 = 0 and c_1 = 1",
+        "explanation": "The average over a period is zero, and (−1)ⁿ is exactly e^(jπn), the k = 1 term."
+      },
+      {
+        "question": "x has period 4 with one period 2, 0, −2, 0 for n = 0 to 3. What is c_1?",
+        "options": [
+          "0",
+          "j",
+          "1",
+          "4"
+        ],
+        "correctAnswer": "1",
+        "explanation": "c_1 = [2 + (−2)e^(−jπ)]/4 = (2 + 2)/4 = 1."
+      },
+      {
+        "question": "A sequence x has period 4 and coefficient c_1. What is coefficient number 1 of x(n − 2)?",
+        "options": [
+          "−j c_1",
+          "−c_1",
+          "c_1",
+          "j c_1"
+        ],
+        "correctAnswer": "−c_1",
+        "explanation": "The factor is e^(−j(2π/4)(1)(2)) = e^(−jπ) = −1."
+      },
+      {
+        "question": "x has period 4 and coefficients c_k. What are the coefficients of (−1)ⁿ x(n)?",
+        "options": [
+          "c_(k − 2)",
+          "−c_k",
+          "c_(k − 1)",
+          "c_k"
+        ],
+        "correctAnswer": "c_(k − 2)",
+        "explanation": "(−1)ⁿ = e^(j(2π/4)2n), so the coefficient sequence shifts by 2."
+      },
+      {
+        "question": "x and y have period N and coefficients a_k and b_k. What are the coefficients of their periodic convolution?",
+        "options": [
+          "N a_k b_k",
+          "a_k b_k",
+          "a_k + b_k",
+          "a_k b_k / N"
+        ],
+        "correctAnswer": "N a_k b_k",
+        "explanation": "With the 1/N analysis convention, convolution over one period gives the product scaled by N."
+      },
+      {
+        "question": "For an N-periodic x with coefficients c_k, which expression equals the sum of |c_k|² over one period?",
+        "options": [
+          "(1/N²) Σ over one period of |x(n)|",
+          "(1/N) Σ over one period of |x(n)|²",
+          "Σ over one period of |x(n)|²",
+          "N Σ over one period of |x(n)|²"
+        ],
+        "correctAnswer": "(1/N) Σ over one period of |x(n)|²",
+        "explanation": "Parseval's relation says the average power in time equals the total power of the coefficients."
+      },
+      {
+        "question": "The N-point DFT is X(k) = Σ from n = 0 to N−1 of x(n) e^(−j(2π/N)kn). How is it related to the series coefficients c_k?",
+        "options": [
+          "X(k) = N c_k",
+          "X(k) = c_k",
+          "X(k) = c_k / N",
+          "X(k) = 2π c_k"
+        ],
+        "correctAnswer": "X(k) = N c_k",
+        "explanation": "The DFT omits the factor 1/N, which appears instead in the inverse DFT."
+      },
+      {
+        "question": "A sequence of period N, with Fourier series coefficients a_k, drives a discrete-time LTI system. The output coefficients are which of these?",
+        "options": [
+          "a_k H(2π/N)",
+          "a_k H(k)",
+          "a_k H(2πk/N)",
+          "a_k + H(2πk/N)"
+        ],
+        "correctAnswer": "a_k H(2πk/N)",
+        "explanation": "The kth harmonic has frequency 2πk/N, so it is multiplied by H at that frequency."
+      },
+      {
+        "question": "Why does a DT Fourier series have no convergence problem for a periodic sequence with finite values?",
+        "options": [
+          "Its coefficients are always real numbers",
+          "Periodic sequences have finite total energy",
+          "Its coefficients become zero after k = N",
+          "It is a finite sum of only N terms"
+        ],
+        "correctAnswer": "It is a finite sum of only N terms",
+        "explanation": "Only N distinct harmonics exist, so no infinite series has to converge."
+      },
+      {
+        "question": "A periodic sequence is real and even. What is true of its Fourier series coefficients?",
+        "options": [
+          "They are real and even in k",
+          "They are imaginary and even in k",
+          "They are imaginary and odd in k",
+          "They are real and odd in k"
+        ],
+        "correctAnswer": "They are real and even in k",
+        "explanation": "Even symmetry carries over to the coefficients, and real input gives conjugate symmetry, so they are real."
+      },
+      {
+        "question": "For a real sequence of period 8, c_3 = 2 + j. What is c_5?",
+        "options": [
+          "−2 − j",
+          "2 + j",
+          "2 − j",
+          "−2 + j"
+        ],
+        "correctAnswer": "2 − j",
+        "explanation": "c_5 = c_(−3) because the period is 8, and for a real sequence c_(−3) = c_3*."
+      }
+    ],
+    "11": [
+      {
+        "question": "Which expression defines the discrete-time Fourier transform X(Ω) of a sequence x?",
+        "options": [
+          "Σ over all n of x(n) e^(−jΩn)",
+          "(1/2π) Σ over all n of x(n) e^(−jΩn)",
+          "Σ over all n of x(n) e^(jΩn)",
+          "Σ over all n of x(n) Ω^(−n)"
+        ],
+        "correctAnswer": "Σ over all n of x(n) e^(−jΩn)",
+        "explanation": "The forward transform is a sum with a negative exponent. The factor 1/(2π) belongs to the inverse."
+      },
+      {
+        "question": "What is the Fourier transform of x(n) = aⁿ u(n) with |a| < 1?",
+        "options": [
+          "1/(1 + a e^(−jΩ))",
+          "1/(1 − a e^(jΩ))",
+          "e^(−jΩ)/(1 − a)",
+          "1/(1 − a e^(−jΩ))"
+        ],
+        "correctAnswer": "1/(1 − a e^(−jΩ))",
+        "explanation": "It is a geometric series with ratio a e^(−jΩ), which converges because |a| < 1."
+      },
+      {
+        "question": "A sequence equals 1 at n = −1, 0 and 1 and is zero elsewhere. What is its Fourier transform?",
+        "options": [
+          "1 + cos Ω",
+          "1 + 2 cos Ω",
+          "1 + 2j sin Ω",
+          "3 cos Ω"
+        ],
+        "correctAnswer": "1 + 2 cos Ω",
+        "explanation": "The sum is e^(jΩ) + 1 + e^(−jΩ), which equals 1 + 2 cos Ω."
+      },
+      {
+        "question": "Every odd-indexed sample of x has its sign flipped, giving (−1)ⁿ x(n). If x has transform X(Ω), what is the new transform?",
+        "options": [
+          "X(Ω − π)",
+          "−X(Ω)",
+          "X(2Ω)",
+          "X(−Ω)"
+        ],
+        "correctAnswer": "X(Ω − π)",
+        "explanation": "(−1)ⁿ = e^(jπn), and multiplying by it shifts the spectrum by π."
+      },
+      {
+        "question": "y is x upsampled by 3, with zeros inserted between the samples. If x has transform X(Ω), what is Y(Ω)?",
+        "options": [
+          "3X(Ω)",
+          "X(Ω/3)",
+          "X(3Ω)",
+          "(1/3) X(3Ω)"
+        ],
+        "correctAnswer": "X(3Ω)",
+        "explanation": "Only n = 3m contribute, and each term is x(m) e^(−j3Ωm)."
+      },
+      {
+        "question": "For y(n) = x(2n), which formula gives Y(Ω)?",
+        "options": [
+          "2[X(Ω/2) + X((Ω − 2π)/2)]",
+          "X(2Ω)",
+          "(1/2) X(Ω/2)",
+          "(1/2)[X(Ω/2) + X((Ω − 2π)/2)]"
+        ],
+        "correctAnswer": "(1/2)[X(Ω/2) + X((Ω − 2π)/2)]",
+        "explanation": "Downsampling by M averages M shifted and stretched copies of the spectrum, which may alias."
+      },
+      {
+        "question": "What is the Fourier transform of x(n) − x(n − 1)?",
+        "options": [
+          "jΩ X(Ω)",
+          "(1 + e^(−jΩ)) X(Ω)",
+          "(1 − e^(−jΩ)) X(Ω)",
+          "X(Ω) − 1"
+        ],
+        "correctAnswer": "(1 − e^(−jΩ)) X(Ω)",
+        "explanation": "Apply linearity and the shift property to the delayed term."
+      },
+      {
+        "question": "x has transform X(Ω). Which sequence has the transform j dX(Ω)/dΩ?",
+        "options": [
+          "x(n)/n",
+          "n x(n)",
+          "x(n − 1)",
+          "−n x(n)"
+        ],
+        "correctAnswer": "n x(n)",
+        "explanation": "Differentiating e^(−jΩn) gives −jn, and multiplying by j leaves n."
+      },
+      {
+        "question": "A causal LTI system obeys y(n) − 0.5 y(n − 1) = x(n). What is its frequency response?",
+        "options": [
+          "1 − 0.5 e^(−jΩ)",
+          "1/(1 + 0.5 e^(−jΩ))",
+          "1/(1 − 0.5 e^(jΩ))",
+          "1/(1 − 0.5 e^(−jΩ))"
+        ],
+        "correctAnswer": "1/(1 − 0.5 e^(−jΩ))",
+        "explanation": "Transforming gives (1 − 0.5e^(−jΩ))Y = X."
+      },
+      {
+        "question": "A system has h(n) = [δ(n) + δ(n − 1)]/2. What kind of filtering does it perform?",
+        "options": [
+          "Allpass, with gain 1 at every frequency Ω",
+          "Highpass, with gain 0 at Ω = 0 and 1 at Ω = π",
+          "Bandpass, with gain 0 at both Ω = 0 and Ω = π",
+          "Lowpass, with gain 1 at Ω = 0 and 0 at Ω = π"
+        ],
+        "correctAnswer": "Lowpass, with gain 1 at Ω = 0 and 0 at Ω = π",
+        "explanation": "H(Ω) = (1 + e^(−jΩ))/2 has magnitude |cos(Ω/2)|."
+      },
+      {
+        "question": "x has Fourier transform X(Ω) = 1 for |Ω| < π/4 and 0 for π/4 ≤ |Ω| ≤ π. What is its energy?",
+        "options": [
+          "π/4",
+          "1/4",
+          "1/2",
+          "π/2"
+        ],
+        "correctAnswer": "1/4",
+        "explanation": "By Parseval, E = (1/2π) ∫ over one period of |X|² = (1/2π)(π/2) = 1/4."
+      },
+      {
+        "question": "x(n) is periodic with period N and Fourier series coefficients c_k. What does its Fourier transform consist of?",
+        "options": [
+          "Impulses of weight 2πc_k at Ω = 2πk/N",
+          "Impulses of weight 2πc_k at Ω = kN",
+          "Impulses of weight c_k/2π at Ω = 2πk",
+          "A smooth curve passing through the values c_k"
+        ],
+        "correctAnswer": "Impulses of weight 2πc_k at Ω = 2πk/N",
+        "explanation": "Each harmonic e^(j2πkn/N) transforms to a train of impulses, scaled by 2πc_k."
+      },
+      {
+        "question": "x is zero outside 0 ≤ n ≤ M−1. How is its M-point DFT X(k) related to its Fourier transform X(Ω)?",
+        "options": [
+          "X(k) is X(Ω) divided by M at Ω = 2πk",
+          "X(k) is X(Ω) sampled at Ω = k",
+          "X(k) is X(Ω) sampled at Ω = 2πk/M",
+          "X(k) is the integral of X(Ω) from 0 to 2πk/M"
+        ],
+        "correctAnswer": "X(k) is X(Ω) sampled at Ω = 2πk/M",
+        "explanation": "The DFT sum equals the transform sum evaluated at M equally spaced frequencies."
+      },
+      {
+        "question": "An LTI system has frequency response H(Ω). The input is cos(Ω0 n) and h is real. What is the output?",
+        "options": [
+          "|H(Ω0)| cos(Ω0 n)",
+          "|H(Ω0)| cos(Ω0 n + arg H(Ω0))",
+          "H(0) cos(Ω0 n)",
+          "cos(Ω0 n + |H(Ω0)|)"
+        ],
+        "correctAnswer": "|H(Ω0)| cos(Ω0 n + arg H(Ω0))",
+        "explanation": "For real h the response at −Ω0 is the conjugate, so the cosine is scaled and phase shifted."
+      },
+      {
+        "question": "Which condition is enough for the Fourier transform sum of a sequence x to converge uniformly?",
+        "options": [
+          "x is absolutely summable",
+          "x is bounded for all n",
+          "x(n) tends to zero",
+          "x is right sided"
+        ],
+        "correctAnswer": "x is absolutely summable",
+        "explanation": "If the sum of |x(n)| is finite, the transform sum converges for every Ω."
+      }
+    ],
+    "12": [
+      {
+        "question": "Which sum defines the bilateral z transform of x?",
+        "options": [
+          "Σ over n ≥ 0 of x(n) z^(−n)",
+          "Σ over all n of x(n) z^(n)",
+          "Σ over all n of x(n) z^(−n)",
+          "Σ over all n of x(n) e^(−zn)"
+        ],
+        "correctAnswer": "Σ over all n of x(n) z^(−n)",
+        "explanation": "The bilateral transform sums over every integer n. Starting at n = 0 gives the unilateral transform."
+      },
+      {
+        "question": "What is the z transform of −aⁿ u(−n − 1), including its region of convergence?",
+        "options": [
+          "−1/(1 − a z^(−1)) for |z| < |a|",
+          "1/(1 − a z^(−1)) for |z| < |a|",
+          "1/(1 + a z^(−1)) for |z| < |a|",
+          "1/(1 − a z^(−1)) for |z| > |a|"
+        ],
+        "correctAnswer": "1/(1 − a z^(−1)) for |z| < |a|",
+        "explanation": "This left-sided sequence shares its formula with aⁿ u(n), but converges inside the circle."
+      },
+      {
+        "question": "x(−1) = 2, x(0) = 1, x(2) = 3 and x is zero elsewhere. What is X(z)?",
+        "options": [
+          "2z + 1 + 3z^(−1)",
+          "2z^(−1) + 1 + 3z²",
+          "2z + 1 + 3z^(−2)",
+          "2z^(−1) + 1 + 3z^(−2)"
+        ],
+        "correctAnswer": "2z + 1 + 3z^(−2)",
+        "explanation": "Each sample x(n) contributes x(n) z^(−n)."
+      },
+      {
+        "question": "What is the region of convergence of the z transform of x(n) = (1/2)^|n|?",
+        "options": [
+          "|z| > 2",
+          "|z| > 1/2",
+          "|z| < 2",
+          "1/2 < |z| < 2"
+        ],
+        "correctAnswer": "1/2 < |z| < 2",
+        "explanation": "The right side needs |z| > 1/2 and the left side needs |z| < 2."
+      },
+      {
+        "question": "A right-sided sequence has X(z) with region |z| > 3. What is the region for y(n) = x(−n)?",
+        "options": [
+          "|z| < 3",
+          "|z| > 1/3",
+          "|z| > 3",
+          "|z| < 1/3"
+        ],
+        "correctAnswer": "|z| < 1/3",
+        "explanation": "Time reversal gives Y(z) = X(1/z), so |1/z| > 3, that is |z| < 1/3."
+      },
+      {
+        "question": "x has z transform X(z) with region R. What is the transform of aⁿ x(n), for nonzero a?",
+        "options": [
+          "X(z/a)",
+          "z^(−a) X(z)",
+          "a X(z)",
+          "X(az)"
+        ],
+        "correctAnswer": "X(z/a)",
+        "explanation": "aⁿ z^(−n) = (z/a)^(−n), and the region is scaled by |a|."
+      },
+      {
+        "question": "x has z transform X(z). Which transform belongs to n x(n)?",
+        "options": [
+          "−dX(z)/dz",
+          "z dX(z)/dz",
+          "−z dX(z)/dz",
+          "X(z)/(1 − z^(−1))"
+        ],
+        "correctAnswer": "−z dX(z)/dz",
+        "explanation": "Differentiating z^(−n) gives −n z^(−n−1), so multiplying by −z leaves n z^(−n)."
+      },
+      {
+        "question": "A causal sequence has X(z) = 2/((1 − z^(−1))(1 − 0.5z^(−1))). What is the limit of x(n) as n goes to infinity?",
+        "options": [
+          "1",
+          "4",
+          "0",
+          "2"
+        ],
+        "correctAnswer": "4",
+        "explanation": "Multiply by (1 − z^(−1)) and let z → 1: the result is 2/0.5 = 4."
+      },
+      {
+        "question": "X(z) = 1/(1 − 2z^(−1)) with region |z| < 2. What is x(n)?",
+        "options": [
+          "2ⁿ u(n)",
+          "−2ⁿ u(−n − 1)",
+          "2ⁿ u(−n − 1)",
+          "−2ⁿ u(n)"
+        ],
+        "correctAnswer": "−2ⁿ u(−n − 1)",
+        "explanation": "A region inside the pole means a left-sided sequence, which has a minus sign."
+      },
+      {
+        "question": "A causal LTI system has H(z) = 1/((1 − 0.5z^(−1))(1 − 2z^(−1))). Which statement is correct?",
+        "options": [
+          "Its region is 0.5 < |z| < 2, so it is BIBO stable",
+          "Its region is |z| > 0.5, so it is BIBO stable",
+          "Its region is |z| > 2, so it is not BIBO stable",
+          "Its region is |z| < 0.5, so it is not BIBO stable"
+        ],
+        "correctAnswer": "Its region is |z| > 2, so it is not BIBO stable",
+        "explanation": "Causality puts the region outside the outermost pole, |z| > 2, which excludes the unit circle."
+      },
+      {
+        "question": "A causal LTI system obeys y(n) = x(n) + K y(n − 1) with real K. For which K is it BIBO stable?",
+        "options": [
+          "K < 0",
+          "K < 1",
+          "|K| > 1",
+          "|K| < 1"
+        ],
+        "correctAnswer": "|K| < 1",
+        "explanation": "H(z) = 1/(1 − K z^(−1)) has a pole at z = K, which must lie inside the unit circle."
+      },
+      {
+        "question": "A causal system obeys y(n) = 0.3 y(n − 1) + x(n) − x(n − 1). What is H(z)?",
+        "options": [
+          "(1 − 0.3z^(−1))/(1 − z^(−1))",
+          "(1 − z^(−1))/(1 − 0.3z^(−1))",
+          "(1 + z^(−1))/(1 − 0.3z^(−1))",
+          "(1 − z^(−1))/(1 + 0.3z^(−1))"
+        ],
+        "correctAnswer": "(1 − z^(−1))/(1 − 0.3z^(−1))",
+        "explanation": "Collect Y(1 − 0.3z^(−1)) = X(1 − z^(−1)) and divide."
+      },
+      {
+        "question": "With the unilateral z transform, what is the transform of x(n − 1)?",
+        "options": [
+          "z^(−1) X(z) + x(−1)",
+          "z^(−1) X(z) + x(1)",
+          "z X(z) − z x(0)",
+          "z^(−1) X(z) − x(0)"
+        ],
+        "correctAnswer": "z^(−1) X(z) + x(−1)",
+        "explanation": "The delayed sequence brings the sample x(−1) into the range n ≥ 0 at position n = 0."
+      },
+      {
+        "question": "y(n) − 0.5 y(n − 1) = 0 for n ≥ 0, with y(−1) = 4. What is y(n) for n ≥ 0?",
+        "options": [
+          "4(0.5)ⁿ",
+          "2(−0.5)ⁿ",
+          "0.5ⁿ",
+          "2(0.5)ⁿ"
+        ],
+        "correctAnswer": "2(0.5)ⁿ",
+        "explanation": "y(0) = 0.5·4 = 2, and each later value is half of the one before."
+      },
+      {
+        "question": "X(z) = 1 + 2z^(−1) − z^(−3). What is x(1)?",
+        "options": [
+          "2",
+          "−1",
+          "1",
+          "0"
+        ],
+        "correctAnswer": "2",
+        "explanation": "In a power series in z^(−1), the coefficient of z^(−n) is x(n)."
+      }
+    ]
+  }
+}

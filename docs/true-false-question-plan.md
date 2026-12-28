@@ -11,7 +11,7 @@ The app already supports the **Quiz** type end to end: tab, flow, scoring, resul
 | Statements per level | 10 (exactly what one attempt shows) |
 | **Total** | **35 × 15 × 10 = 5,250** |
 | Already written | **5,250** drafted from concept banks (`generate-true-false.mjs`); still needs peer review of false statements |
-| Delivery | Bundled in the app (`src/data/true-false/` via `npm run sync:true-false`) — not seeded to Firestore |
+| Delivery | Bundled in the app (`src/data/true-false/` via `npm run sync:questions`) — not seeded to Firestore |
 | Source files | `tools/firestore-seed/data/true-false/<subjectId>.json` (one file per subject) |
 
 ## 1. File format
@@ -34,7 +34,7 @@ The app already supports the **Quiz** type end to end: tab, flow, scoring, resul
 - `subjectId` must match `data/subjects.json` exactly, e.g. `research-methodology`, not `research-methodology-statistics`.
 - `answer` is a JSON boolean: `true` or `false`, with no quotes.
 - An optional `"isActive": false` hides a statement without deleting it.
-- `sync-true-false-to-app.mjs` maps each statement to `{ question, options: ["True", "False"], correctAnswer: "True" | "False", explanation, level, order, isActive }`. Stable ids are `<subjectId>__tf__l<level>__q<nn>` (used in sessions/results).
+- `src/data/questionBank.ts` maps each statement to `{ question, options: ["True", "False"], correctAnswer: "True" | "False", explanation, level, order, isActive }`. Stable ids are `<subjectId>__tf__l<level>__q<nn>` (used in sessions/results).
 
 ## 2. What each level covers
 
@@ -105,7 +105,7 @@ Rough effort: about 1–1.5 hours per subject for editing plus 30 minutes for re
 4. **Electronic & Hardware**.
 5. **Project Management & Practice**. These subjects are practice-based (Internship, Thesis, Integrated Design Project), so test real knowledge: report structure, citation styles, research ethics, the design process and planning tools. Avoid opinions.
 
-Seed after each batch. The seed is idempotent, so `npm run seed -- --project <id>` can be re-run safely. Levels with fewer than 10 statements show "Not enough questions are available for this level yet" until they're filled.
+Run `npm run sync:questions` after each batch; the statements reach students with the next app build. Levels with fewer than 10 statements show "Not enough questions are available for this level yet" until they're filled.
 
 ## 7. Tracker
 

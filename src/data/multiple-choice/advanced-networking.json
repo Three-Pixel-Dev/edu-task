@@ -1,0 +1,1842 @@
+{
+  "subjectId": "advanced-networking",
+  "chapters": {
+    "1": [
+      {
+        "question": "In a three-layer campus design, which layer do end-user PCs, printers and IP phones normally plug into?",
+        "options": [
+          "Core layer",
+          "Access layer",
+          "Distribution layer",
+          "WAN edge layer"
+        ],
+        "correctAnswer": "Access layer",
+        "explanation": "The access layer is where end devices join the network, usually through switches. The distribution and core layers aggregate and carry that traffic."
+      },
+      {
+        "question": "What is the main job of the core layer in a campus network?",
+        "options": [
+          "To store user files and run the applications of each department",
+          "To provide a wall port and power for every user device on each floor",
+          "To assign each user PC to a VLAN as soon as it is plugged in",
+          "To move large amounts of traffic quickly between distribution blocks"
+        ],
+        "correctAnswer": "To move large amounts of traffic quickly between distribution blocks",
+        "explanation": "The core is the high-speed backbone. Device connections and most user policy are handled lower down."
+      },
+      {
+        "question": "A designer studies where users send traffic, for example to local servers or to the Internet. Why does this data-flow study matter?",
+        "options": [
+          "It shows which links need more capacity and where devices should be placed",
+          "It sets the MAC address range that each switch will use",
+          "It decides which IP address class the Internet provider must use",
+          "It removes the need to choose cable types for the building"
+        ],
+        "correctAnswer": "It shows which links need more capacity and where devices should be placed",
+        "explanation": "Knowing the traffic paths helps to size links and place servers and equipment so that bottlenecks are avoided."
+      },
+      {
+        "question": "A link of 2 km is needed between two buildings. Which medium is the most suitable?",
+        "options": [
+          "Category 5e shielded twisted-pair copper",
+          "A flat console rollover cable",
+          "Single-mode or suitable multimode optical fiber",
+          "Category 6 unshielded twisted-pair copper"
+        ],
+        "correctAnswer": "Single-mode or suitable multimode optical fiber",
+        "explanation": "Twisted-pair Ethernet is limited to about 100 m per segment. Fiber reaches kilometres and is not affected by electrical interference."
+      },
+      {
+        "question": "Which address block is a private IPv4 range defined for internal networks?",
+        "options": [
+          "169.254.0.0/16",
+          "172.16.0.0/12",
+          "192.169.0.0/16",
+          "172.32.0.0/12"
+        ],
+        "correctAnswer": "172.16.0.0/12",
+        "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. The 169.254.0.0/16 block is for link-local autoconfiguration."
+      },
+      {
+        "question": "A network 192.168.10.0/24 must be split into at least 5 equal subnets. Which prefix length gives the most hosts per subnet?",
+        "options": [
+          "/29",
+          "/28",
+          "/27",
+          "/26"
+        ],
+        "correctAnswer": "/27",
+        "explanation": "Three borrowed bits give 8 subnets (two bits give only 4). So the prefix is /24 + 3 = /27, with 30 usable hosts each."
+      },
+      {
+        "question": "A subnet must hold 50 hosts. What is the smallest subnet that fits?",
+        "options": [
+          "/26",
+          "/27",
+          "/25",
+          "/28"
+        ],
+        "correctAnswer": "/26",
+        "explanation": "A /26 has 6 host bits: 64 addresses minus network and broadcast leaves 62. A /27 offers only 30."
+      },
+      {
+        "question": "Which Cisco IOS interface command places a switch access port into VLAN 20?",
+        "options": [
+          "switchport access vlan 20",
+          "vlan access 20",
+          "ip vlan 20",
+          "switchport trunk vlan 20"
+        ],
+        "correctAnswer": "switchport access vlan 20",
+        "explanation": "On an access port, switchport access vlan sets the VLAN membership. It is usually used together with switchport mode access."
+      },
+      {
+        "question": "How does a static VLAN assign a device to a VLAN?",
+        "options": [
+          "By the username that the person types at logon",
+          "By the switch port that the device is connected to",
+          "By the IP subnet that the device chooses for itself",
+          "By the MAC address looked up on a central server"
+        ],
+        "correctAnswer": "By the switch port that the device is connected to",
+        "explanation": "Static VLANs are port based: the administrator configures each port. Dynamic VLANs use information such as the MAC address or user identity."
+      },
+      {
+        "question": "What does a switch add to an Ethernet frame when it sends it over an 802.1Q trunk for a non-native VLAN?",
+        "options": [
+          "A 4-byte tag that carries the VLAN ID",
+          "A 20-byte IP header that carries the VLAN ID",
+          "A new destination MAC address of the next switch",
+          "A 2-byte port number that names the sender"
+        ],
+        "correctAnswer": "A 4-byte tag that carries the VLAN ID",
+        "explanation": "802.1Q inserts a 4-byte tag into the frame. It contains the 0x8100 identifier, priority bits and a 12-bit VLAN ID."
+      },
+      {
+        "question": "PC-A is in VLAN 10 and PC-B is in VLAN 20 on the same switch. What is required for them to exchange IP packets?",
+        "options": [
+          "The same default gateway address configured on both PCs",
+          "A second Layer 2 switch that has both VLANs configured",
+          "A crossover cable between the two access ports of the PCs",
+          "Routing between the two VLANs by a router or multilayer switch"
+        ],
+        "correctAnswer": "Routing between the two VLANs by a router or multilayer switch",
+        "explanation": "Each VLAN is a separate broadcast domain and subnet, so traffic between them must pass through a Layer 3 device."
+      },
+      {
+        "question": "On a Cisco multilayer switch, what does the interface command no switchport do?",
+        "options": [
+          "It stops the switch from learning MAC addresses on any port",
+          "It removes the port from VLAN 1 and places it into a trunk",
+          "It turns a Layer 2 port into a routed port that can have an IP address",
+          "It disables the port so that no frames can be sent or received on it"
+        ],
+        "correctAnswer": "It turns a Layer 2 port into a routed port that can have an IP address",
+        "explanation": "A routed port behaves like a router interface. The ip address command can then be applied to it."
+      },
+      {
+        "question": "An administrator wants a multilayer switch to route between VLAN 10 and VLAN 20. Which pair of steps is needed?",
+        "options": [
+          "Enable spanning tree and give each access port an IP address",
+          "Enable CDP and give each VLAN a different native VLAN number",
+          "Enable ip routing and give each VLAN interface an IP address",
+          "Enable port security and give each trunk port a MAC address"
+        ],
+        "correctAnswer": "Enable ip routing and give each VLAN interface an IP address",
+        "explanation": "The switch needs IP routing turned on, plus a switched virtual interface (interface vlan) with an address in each subnet."
+      },
+      {
+        "question": "A host has the address 10.1.5.20/24. Which of these could be its default gateway?",
+        "options": [
+          "10.2.5.1",
+          "10.1.4.254",
+          "10.1.6.1",
+          "10.1.5.1"
+        ],
+        "correctAnswer": "10.1.5.1",
+        "explanation": "The gateway must be in the same subnet as the host, here 10.1.5.0/24, so that the host can reach it directly."
+      },
+      {
+        "question": "On a lab back-to-back serial link between two Cisco routers, which extra setting does the DCE end need?",
+        "options": [
+          "A VLAN tag",
+          "A clock rate",
+          "A MAC address",
+          "A duplex mode"
+        ],
+        "correctAnswer": "A clock rate",
+        "explanation": "The DCE side supplies the timing signal, set with the clock rate command. In real WANs the provider equipment normally gives the clock."
+      }
+    ],
+    "2": [
+      {
+        "question": "Which command creates a static route to 192.168.20.0/24 through the next-hop router 10.0.0.2?",
+        "options": [
+          "ip route 192.168.20.0 255.255.255.0 10.0.0.2",
+          "ip route 10.0.0.2 192.168.20.0 255.255.255.0",
+          "ip route 192.168.20.0 0.0.0.255 10.0.0.2",
+          "route ip 192.168.20.0/24 next-hop 10.0.0.2"
+        ],
+        "correctAnswer": "ip route 192.168.20.0 255.255.255.0 10.0.0.2",
+        "explanation": "The IOS form is ip route, destination network, subnet mask, then next hop or exit interface. A wildcard mask is not used here."
+      },
+      {
+        "question": "What is the gateway of last resort on a router?",
+        "options": [
+          "The router that holds a backup copy of the whole configuration file",
+          "The interface used to reach the router when all routing fails at boot",
+          "The neighbor with the lowest hop count to every known network",
+          "The next hop used when no more specific route matches a destination"
+        ],
+        "correctAnswer": "The next hop used when no more specific route matches a destination",
+        "explanation": "It comes from a default route. Packets that match nothing else are sent there instead of being dropped."
+      },
+      {
+        "question": "Which static route defines a default route?",
+        "options": [
+          "ip route 255.255.255.255 0.0.0.0 203.0.113.1",
+          "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+          "ip route 203.0.113.1 255.255.255.255 0.0.0.0",
+          "ip route 0.0.0.0 255.255.255.255 203.0.113.1"
+        ],
+        "correctAnswer": "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+        "explanation": "A destination and mask of all zeros match every address, with the lowest possible priority by prefix length."
+      },
+      {
+        "question": "What is the default administrative distance of a static route that points to a next-hop address on a Cisco router?",
+        "options": [
+          "90",
+          "0",
+          "120",
+          "1"
+        ],
+        "correctAnswer": "1",
+        "explanation": "Static routes have distance 1. Connected routes have 0, internal EIGRP 90 and RIP 120."
+      },
+      {
+        "question": "A router learns the same /24 network from RIP, OSPF and internal EIGRP. Which route is installed with default settings?",
+        "options": [
+          "The OSPF route",
+          "The EIGRP route",
+          "The RIP route",
+          "All three routes"
+        ],
+        "correctAnswer": "The EIGRP route",
+        "explanation": "The lowest administrative distance wins: EIGRP 90, then OSPF 110, then RIP 120."
+      },
+      {
+        "question": "A primary static route and a second route with \"ip route 10.5.0.0 255.255.0.0 10.2.2.2 200\" exist. What does the value 200 achieve?",
+        "options": [
+          "The second route is limited to a bandwidth of 200 kbps",
+          "The second route carries 200 percent more traffic than the first",
+          "The second route is used only if the primary route disappears",
+          "The second route expires after 200 seconds without any traffic"
+        ],
+        "correctAnswer": "The second route is used only if the primary route disappears",
+        "explanation": "The number is the administrative distance. A higher value makes a floating static route that acts as a backup."
+      },
+      {
+        "question": "Two static routes to the same network have equal administrative distance but different next hops. What happens?",
+        "options": [
+          "Only the route with the higher next-hop address is used",
+          "Both are rejected as a conflicting configuration",
+          "Both are installed and traffic is shared between them",
+          "Only the route typed last is installed and used"
+        ],
+        "correctAnswer": "Both are installed and traffic is shared between them",
+        "explanation": "Equal routes are both placed in the routing table, which gives load balancing as well as redundancy."
+      },
+      {
+        "question": "Which statement describes how a distance vector protocol learns routes?",
+        "options": [
+          "Each router asks one central server to calculate every path for it",
+          "Each router floods the state of its links so all can build the same map",
+          "Each router only uses routes that an administrator types by hand",
+          "Each router accepts its neighbors' routing information and adds its own cost"
+        ],
+        "correctAnswer": "Each router accepts its neighbors' routing information and adds its own cost",
+        "explanation": "Distance vector routers rely on what neighbors report: a direction and a distance for each network."
+      },
+      {
+        "question": "In RIP, what does a metric of 16 mean?",
+        "options": [
+          "The route is 16 seconds old",
+          "The network is unreachable",
+          "The network is 16 Mbps fast",
+          "The route has 16 equal paths"
+        ],
+        "correctAnswer": "The network is unreachable",
+        "explanation": "RIP allows at most 15 hops, so 16 is treated as infinity."
+      },
+      {
+        "question": "Path 1 to a network crosses two routers over slow links. Path 2 crosses three routers over fast links. Which does RIP choose?",
+        "options": [
+          "Path 1, because it has fewer hops",
+          "Path 2, because it has more bandwidth",
+          "Neither, until the metrics are equal",
+          "Path 2, because it has lower delay"
+        ],
+        "correctAnswer": "Path 1, because it has fewer hops",
+        "explanation": "RIP uses only hop count. Link speed is ignored."
+      },
+      {
+        "question": "Which is a real advantage of RIPv2 over RIPv1?",
+        "options": [
+          "Its updates are sent only over TCP connections",
+          "Its maximum hop count is raised to 255 hops",
+          "Its metric is based on link bandwidth and delay",
+          "Its updates include the subnet mask of each route"
+        ],
+        "correctAnswer": "Its updates include the subnet mask of each route",
+        "explanation": "RIPv2 is classless, so it supports VLSM. It still counts hops with a limit of 15."
+      },
+      {
+        "question": "Which configuration enables RIP version 2 for the directly connected network 172.16.0.0?",
+        "options": [
+          "router ripv2, then network 172.16.0.0 area 0",
+          "router rip, then version 2, then network 172.16.0.0",
+          "router rip 2, then network 172.16.0.0 0.0.255.255",
+          "ip rip version 2, then route 172.16.0.0 255.255.0.0"
+        ],
+        "correctAnswer": "router rip, then version 2, then network 172.16.0.0",
+        "explanation": "RIP is started with router rip. The version 2 and classful network statements are entered in that mode."
+      },
+      {
+        "question": "Subnets of 10.0.0.0 are split on both sides of another major network. Which RIPv2 command stops them from being summarized to 10.0.0.0/8?",
+        "options": [
+          "no auto-summary",
+          "no ip split-horizon",
+          "passive-interface default",
+          "no ip classless"
+        ],
+        "correctAnswer": "no auto-summary",
+        "explanation": "With auto-summary, subnets are advertised as the classful network at major boundaries. Disabling it sends the real subnets."
+      },
+      {
+        "question": "Which transport protocol and port does TFTP use to receive the first request?",
+        "options": [
+          "TCP port 69",
+          "UDP port 21",
+          "UDP port 69",
+          "TCP port 23"
+        ],
+        "correctAnswer": "UDP port 69",
+        "explanation": "TFTP is a simple file transfer protocol over UDP, with the server listening on port 69."
+      },
+      {
+        "question": "Which command saves a router's active configuration to a TFTP server?",
+        "options": [
+          "copy tftp running-config",
+          "copy startup-config flash",
+          "copy running-config tftp",
+          "show running-config tftp"
+        ],
+        "correctAnswer": "copy running-config tftp",
+        "explanation": "The copy command takes the source first and the destination second."
+      }
+    ],
+    "3": [
+      {
+        "question": "What does each router in one OSPF area use to calculate its best paths?",
+        "options": [
+          "A table of static paths downloaded from the designated router",
+          "A shared link state database and the shortest path first algorithm",
+          "The ARP caches of all routers and a count of the MAC addresses",
+          "The routing tables of its neighbors and a count of the hops"
+        ],
+        "correctAnswer": "A shared link state database and the shortest path first algorithm",
+        "explanation": "Routers in an area build the same database and each runs Dijkstra's SPF algorithm from its own position."
+      },
+      {
+        "question": "Which command advertises the 10.1.1.0/24 interface in OSPF area 0 under router ospf?",
+        "options": [
+          "network 10.1.1.0 255.255.255.0 area 0",
+          "network 10.1.1.0 0.0.0.255",
+          "network 10.1.1.0 0.0.0.255 area 0",
+          "neighbor 10.1.1.0 area 0"
+        ],
+        "correctAnswer": "network 10.1.1.0 0.0.0.255 area 0",
+        "explanation": "The OSPF network statement uses a wildcard mask and must name the area."
+      },
+      {
+        "question": "A router has no router-id command. Its interfaces are Loopback0 1.1.1.1 and Gi0/0 192.168.1.1, both up. What is its OSPF router ID?",
+        "options": [
+          "0.0.0.0",
+          "1.1.1.1",
+          "192.168.1.0",
+          "192.168.1.1"
+        ],
+        "correctAnswer": "1.1.1.1",
+        "explanation": "A configured router-id comes first, then the highest loopback address, then the highest active physical interface address."
+      },
+      {
+        "question": "With the default reference bandwidth of 100 Mbps, what OSPF cost does Cisco IOS give a 10 Mbps link?",
+        "options": [
+          "100",
+          "1",
+          "64",
+          "10"
+        ],
+        "correctAnswer": "10",
+        "explanation": "Cost = reference bandwidth / interface bandwidth = 100 / 10 = 10."
+      },
+      {
+        "question": "What identifies an IS-IS router in its configuration on Cisco IOS?",
+        "options": [
+          "A wildcard mask, such as 0.0.0.255",
+          "A NET address, such as 49.0001.1921.6800.1001.00",
+          "A route tag, such as RIP100",
+          "An autonomous system number, such as 65001"
+        ],
+        "correctAnswer": "A NET address, such as 49.0001.1921.6800.1001.00",
+        "explanation": "The net command sets the Network Entity Title, which holds the area, system ID and a selector of 00."
+      },
+      {
+        "question": "Which interface command enables IS-IS for IPv4 on a Cisco router interface?",
+        "options": [
+          "ip router isis",
+          "network isis",
+          "clns isis area 0",
+          "ip isis enable"
+        ],
+        "correctAnswer": "ip router isis",
+        "explanation": "After router isis and the net command, each participating interface is enabled with ip router isis."
+      },
+      {
+        "question": "Which metric components does EIGRP use by default?",
+        "options": [
+          "Reliability and MTU",
+          "Cost and hop count",
+          "Hop count and load",
+          "Bandwidth and delay"
+        ],
+        "correctAnswer": "Bandwidth and delay",
+        "explanation": "With default K values, only the lowest bandwidth on the path and the total delay are used."
+      },
+      {
+        "question": "In EIGRP, what is a feasible successor?",
+        "options": [
+          "A backup next hop that already meets the loop-free condition",
+          "The router elected to send updates for all others on a LAN",
+          "A neighbor that has not yet replied to a query message",
+          "The next hop with the best metric that is in the routing table"
+        ],
+        "correctAnswer": "A backup next hop that already meets the loop-free condition",
+        "explanation": "Its reported distance is lower than the current feasible distance, so it can take over immediately if the successor fails."
+      },
+      {
+        "question": "Which EIGRP command allows load balancing across paths with unequal metrics?",
+        "options": [
+          "variance",
+          "distance",
+          "passive-interface",
+          "maximum-metric"
+        ],
+        "correctAnswer": "variance",
+        "explanation": "variance n lets feasible successors with a metric below n times the best also be used. maximum-paths only limits the number."
+      },
+      {
+        "question": "OSPF routes are redistributed into RIP with no metric and no default-metric set. What is the result?",
+        "options": [
+          "The routes are advertised with a hop count of zero to all neighbors",
+          "The routes are advertised with their original OSPF costs as hop counts",
+          "The routes replace the connected routes in every RIP routing table",
+          "The routes are not advertised, because their metric is treated as infinite"
+        ],
+        "correctAnswer": "The routes are not advertised, because their metric is treated as infinite",
+        "explanation": "RIP cannot translate OSPF cost. A metric such as metric 3 must be given."
+      },
+      {
+        "question": "Which five values does the EIGRP redistribution metric require, in order?",
+        "options": [
+          "Bandwidth, hop count, delay, load, cost",
+          "Cost, bandwidth, delay, reliability, TTL",
+          "Bandwidth, delay, reliability, load, MTU",
+          "Delay, bandwidth, load, reliability, MTU"
+        ],
+        "correctAnswer": "Bandwidth, delay, reliability, load, MTU",
+        "explanation": "For example: redistribute ospf 1 metric 10000 100 255 1 1500."
+      },
+      {
+        "question": "In classic Cisco IOS, what does the subnets keyword do in \"redistribute eigrp 100 subnets\" under router ospf?",
+        "options": [
+          "It copies only the subnets that are directly connected",
+          "It converts every route into a single summary route",
+          "It includes subnetted networks, not only classful networks",
+          "It puts each redistributed subnet into its own OSPF area"
+        ],
+        "correctAnswer": "It includes subnetted networks, not only classful networks",
+        "explanation": "Without it, older IOS releases redistribute only classful major networks into OSPF."
+      },
+      {
+        "question": "By default, how does a route redistributed into OSPF appear on other routers?",
+        "options": [
+          "As an external type 1 route (O E1)",
+          "As an inter-area route (O IA)",
+          "As an intra-area route (O)",
+          "As an external type 2 route (O E2)"
+        ],
+        "correctAnswer": "As an external type 2 route (O E2)",
+        "explanation": "The default is type E2, whose metric does not add the internal cost along the path."
+      },
+      {
+        "question": "To which IPv4 address are OSPF Hello packets sent on a typical Ethernet LAN?",
+        "options": [
+          "224.0.0.5",
+          "224.0.0.9",
+          "255.255.255.255",
+          "224.0.0.10"
+        ],
+        "correctAnswer": "224.0.0.5",
+        "explanation": "224.0.0.5 is the all OSPF routers group. 224.0.0.9 is RIPv2 and 224.0.0.10 is EIGRP."
+      },
+      {
+        "question": "Two OSPF routers on one Ethernet link never become neighbors. R1 has hello interval 10 s and R2 has 30 s. What is the cause?",
+        "options": [
+          "Interface costs must be identical on both routers",
+          "Hello and dead intervals must match on both routers",
+          "Process numbers must be different on the two routers",
+          "Router IDs must be equal on both of the routers"
+        ],
+        "correctAnswer": "Hello and dead intervals must match on both routers",
+        "explanation": "Intervals, area ID and authentication are checked in Hello packets. Process numbers and costs need not match."
+      }
+    ],
+    "4": [
+      {
+        "question": "What does the Junos prompt \"admin@R1>\" show?",
+        "options": [
+          "The user is in operational mode",
+          "The router is in recovery boot mode",
+          "The user is in configuration mode",
+          "The user is editing an interface level"
+        ],
+        "correctAnswer": "The user is in operational mode",
+        "explanation": "The > prompt is operational mode, used to monitor the router. Configuration mode shows #."
+      },
+      {
+        "question": "Which command moves a Junos user from operational mode to configuration mode?",
+        "options": [
+          "config terminal",
+          "set mode edit",
+          "configure",
+          "enable"
+        ],
+        "correctAnswer": "configure",
+        "explanation": "Junos uses configure (often shortened to conf). enable and configure terminal are Cisco IOS habits."
+      },
+      {
+        "question": "What must be done before changes typed with set commands take effect in Junos?",
+        "options": [
+          "Run the commit command",
+          "Exit to operational mode",
+          "Run the write memory command",
+          "Restart the routing engine"
+        ],
+        "correctAnswer": "Run the commit command",
+        "explanation": "Junos edits a candidate configuration. It becomes active only after commit."
+      },
+      {
+        "question": "Which command shows a short one-line status of each interface and its addresses in operational mode?",
+        "options": [
+          "display interface short",
+          "show interfaces terse",
+          "show ip interface brief",
+          "show interfaces summary ip"
+        ],
+        "correctAnswer": "show interfaces terse",
+        "explanation": "show interfaces terse lists interfaces with their admin state, link state, protocol and address."
+      },
+      {
+        "question": "Which command sets the router name to Core1 in Junos?",
+        "options": [
+          "set system name Core1",
+          "hostname Core1",
+          "set system host-name Core1",
+          "set routing-options hostname Core1"
+        ],
+        "correctAnswer": "set system host-name Core1",
+        "explanation": "The host name lives in the system hierarchy."
+      },
+      {
+        "question": "Which command assigns 10.1.1.1/24 to logical unit 0 of interface ge-0/0/0?",
+        "options": [
+          "set interfaces ge-0/0/0 unit 0 family inet address 10.1.1.1/24",
+          "set interfaces ge-0/0/0 ip address 10.1.1.1 255.255.255.0",
+          "set protocols ge-0/0/0 unit 0 address 10.1.1.1/24",
+          "set interfaces ge-0/0/0 unit 0 family iso address 10.1.1.1/24"
+        ],
+        "correctAnswer": "set interfaces ge-0/0/0 unit 0 family inet address 10.1.1.1/24",
+        "explanation": "Junos puts addresses under a logical unit and a protocol family. inet means IPv4."
+      },
+      {
+        "question": "In the interface name ge-0/1/3, what do the letters ge indicate?",
+        "options": [
+          "The interface is for guest access only",
+          "The interface is Gigabit Ethernet",
+          "The interface is a generic serial port",
+          "The interface is a general loopback"
+        ],
+        "correctAnswer": "The interface is Gigabit Ethernet",
+        "explanation": "Junos names show the media type; the numbers give the slot (FPC), PIC and port."
+      },
+      {
+        "question": "Which command creates a Junos static default route through 192.168.1.254?",
+        "options": [
+          "set routing-instances default next-hop 192.168.1.254",
+          "set protocols static route 0.0.0.0/0 gateway 192.168.1.254",
+          "set ip route 0.0.0.0 0.0.0.0 192.168.1.254",
+          "set routing-options static route 0.0.0.0/0 next-hop 192.168.1.254"
+        ],
+        "correctAnswer": "set routing-options static route 0.0.0.0/0 next-hop 192.168.1.254",
+        "explanation": "Static routes are configured under routing-options."
+      },
+      {
+        "question": "Which command runs OSPF area 0 on interface ge-0/0/1.0?",
+        "options": [
+          "set interfaces ge-0/0/1.0 ip ospf 1 area 0",
+          "set routing-options ospf area 0 network ge-0/0/1.0",
+          "set protocols ospf network ge-0/0/1.0 0.0.0.255 area 0",
+          "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0"
+        ],
+        "correctAnswer": "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0",
+        "explanation": "Junos enables OSPF per interface inside an area under protocols ospf."
+      },
+      {
+        "question": "In Junos RIP configuration, where are the interfaces that run RIP listed?",
+        "options": [
+          "As units with family rip under each physical interface",
+          "As classful networks listed under protocols rip version 2",
+          "As neighbors inside a RIP group under protocols rip",
+          "As network statements under routing-options rip"
+        ],
+        "correctAnswer": "As neighbors inside a RIP group under protocols rip",
+        "explanation": "The form is set protocols rip group <name> neighbor <interface>."
+      },
+      {
+        "question": "Besides enabling IS-IS on interfaces under protocols isis, what does a Junos router need?",
+        "options": [
+          "A router-id in family inet6 and an area 0.0.0.0 statement",
+          "An ISO address on lo0 and family iso on the participating interfaces",
+          "An AS number under routing-options and a BGP group for the area",
+          "A network statement with a wildcard mask for each connected subnet"
+        ],
+        "correctAnswer": "An ISO address on lo0 and family iso on the participating interfaces",
+        "explanation": "IS-IS needs the ISO protocol family and a NET, normally placed on the loopback."
+      },
+      {
+        "question": "How does Junos redistribute static routes into OSPF?",
+        "options": [
+          "Enter redistribute static subnets under the OSPF protocol hierarchy",
+          "List each static next-hop address as an OSPF neighbor in area 0",
+          "Set a lower route preference for static routes than for OSPF routes",
+          "Write a routing policy that accepts them and apply it as an OSPF export"
+        ],
+        "correctAnswer": "Write a routing policy that accepts them and apply it as an OSPF export",
+        "explanation": "Junos has no redistribute command. A policy-statement is applied with set protocols ospf export <policy>."
+      },
+      {
+        "question": "Which default route preference does Junos give a static route?",
+        "options": [
+          "10",
+          "1",
+          "5",
+          "120"
+        ],
+        "correctAnswer": "5",
+        "explanation": "In Junos, direct routes are 0, static 5, OSPF internal 10 and RIP 100."
+      },
+      {
+        "question": "A Junos administrator wants to see the differences between the candidate and the active configuration. Which configuration mode command does this?",
+        "options": [
+          "show | changes",
+          "show | compare",
+          "commit check",
+          "rollback 0"
+        ],
+        "correctAnswer": "show | compare",
+        "explanation": "show | compare marks added lines with + and removed lines with -. commit check only validates."
+      },
+      {
+        "question": "An administrator has made bad uncommitted changes and wants to discard them. Which command is suitable?",
+        "options": [
+          "rollback 0",
+          "request system reboot",
+          "delete system",
+          "commit confirmed"
+        ],
+        "correctAnswer": "rollback 0",
+        "explanation": "rollback 0 reloads the active configuration into the candidate, removing uncommitted edits."
+      }
+    ],
+    "5": [
+      {
+        "question": "Which organization is the Regional Internet Registry that serves the Asia-Pacific region?",
+        "options": [
+          "RIPE NCC",
+          "APNIC",
+          "ARIN",
+          "LACNIC"
+        ],
+        "correctAnswer": "APNIC",
+        "explanation": "IANA gives address blocks to regional registries; APNIC serves Asia and the Pacific."
+      },
+      {
+        "question": "In what order are the messages exchanged when a new client gets a DHCP lease?",
+        "options": [
+          "Discover, Offer, Request, Acknowledge",
+          "Request, Offer, Discover, Acknowledge",
+          "Discover, Request, Offer, Acknowledge",
+          "Offer, Discover, Acknowledge, Request"
+        ],
+        "correctAnswer": "Discover, Offer, Request, Acknowledge",
+        "explanation": "The client discovers servers, a server offers an address, the client requests it and the server confirms."
+      },
+      {
+        "question": "Which UDP ports are used by DHCP for IPv4?",
+        "options": [
+          "Server 53 and client 53",
+          "Server 68 and client 67",
+          "Server 67 and client 68",
+          "Server 161 and client 162"
+        ],
+        "correctAnswer": "Server 67 and client 68",
+        "explanation": "Clients send to port 67 and receive on port 68."
+      },
+      {
+        "question": "A DHCP server is on a different subnet from the clients. Which router feature lets the clients reach it?",
+        "options": [
+          "ip nat inside on the router interface facing the DHCP server",
+          "ip helper-address on the router interface facing the clients",
+          "ip dhcp excluded-address on the interface facing the clients",
+          "ip domain-lookup on the router interface facing the DHCP server"
+        ],
+        "correctAnswer": "ip helper-address on the router interface facing the clients",
+        "explanation": "Routers block broadcasts. The helper address relays the client's request to the server as unicast."
+      },
+      {
+        "question": "In a Cisco DHCP pool, which command gives clients their default gateway?",
+        "options": [
+          "default-gateway",
+          "gateway-address",
+          "ip route",
+          "default-router"
+        ],
+        "correctAnswer": "default-router",
+        "explanation": "Inside ip dhcp pool, default-router sets the gateway option sent to clients."
+      },
+      {
+        "question": "Why is \"ip dhcp excluded-address\" used?",
+        "options": [
+          "To stop fixed addresses, such as the gateway's, from being leased to clients",
+          "To remove a subnet from the routing table once its leases have run out",
+          "To block certain clients, chosen by MAC address, from reaching the server",
+          "To force clients that use static addresses to request a new lease"
+        ],
+        "correctAnswer": "To stop fixed addresses, such as the gateway's, from being leased to clients",
+        "explanation": "Routers, servers and printers often have manual addresses, so these must not be handed out again."
+      },
+      {
+        "question": "Many inside hosts share one public IPv4 address at the same time. Which technique does this?",
+        "options": [
+          "Static one-to-one NAT",
+          "Port address translation",
+          "DHCP relay",
+          "Proxy ARP"
+        ],
+        "correctAnswer": "Port address translation",
+        "explanation": "PAT, or NAT overload, keeps sessions apart by their port numbers."
+      },
+      {
+        "question": "Which keyword turns a Cisco dynamic NAT statement into PAT?",
+        "options": [
+          "overload",
+          "pat-enable",
+          "static",
+          "extendable"
+        ],
+        "correctAnswer": "overload",
+        "explanation": "For example: ip nat inside source list 1 interface g0/1 overload."
+      },
+      {
+        "question": "An internal web server must always be reachable at the same public address. Which NAT type fits best?",
+        "options": [
+          "Static NAT",
+          "PAT on the outside interface",
+          "Dynamic NAT with a pool",
+          "DHCP with a long lease"
+        ],
+        "correctAnswer": "Static NAT",
+        "explanation": "Static NAT creates a permanent mapping, so outside users can start connections to the server."
+      },
+      {
+        "question": "A PC at 192.168.1.10 is translated to 203.0.113.5 when it goes to the Internet. In Cisco terms, what is 203.0.113.5?",
+        "options": [
+          "The inside local address",
+          "The outside local address",
+          "The outside global address",
+          "The inside global address"
+        ],
+        "correctAnswer": "The inside global address",
+        "explanation": "Inside local is the host's private address; inside global is how that inside host appears to the outside."
+      },
+      {
+        "question": "Which DNS record maps a host name to an IPv4 address?",
+        "options": [
+          "AAAA",
+          "MX",
+          "PTR",
+          "A"
+        ],
+        "correctAnswer": "A",
+        "explanation": "An A record holds an IPv4 address; AAAA holds IPv6."
+      },
+      {
+        "question": "Which DNS record type is used for reverse lookups, from an IP address to a name?",
+        "options": [
+          "NS",
+          "SOA",
+          "PTR",
+          "CNAME"
+        ],
+        "correctAnswer": "PTR",
+        "explanation": "PTR records in reverse zones such as in-addr.arpa give the name for an address."
+      },
+      {
+        "question": "A domain has two MX records with preference 10 and 20. Which mail server is tried first?",
+        "options": [
+          "The one with preference 20",
+          "Both at the same moment",
+          "The one with preference 10",
+          "The one listed last"
+        ],
+        "correctAnswer": "The one with preference 10",
+        "explanation": "A lower MX preference value means a higher priority. The other server is a backup."
+      },
+      {
+        "question": "Which is the correct order of the DNS hierarchy from the top for www.example.edu.mm?",
+        "options": [
+          "Root, example, edu, mm, www",
+          "Root, www, example, edu, mm",
+          "Root, mm, edu, example, www",
+          "Root, edu, mm, example, www"
+        ],
+        "correctAnswer": "Root, mm, edu, example, www",
+        "explanation": "A domain name is read from right to left, starting at the root."
+      },
+      {
+        "question": "A client can ping 8.8.8.8 but cannot open a site by its name. What should be checked first?",
+        "options": [
+          "The subnet mask and the local VLAN",
+          "The DNS server setting and name resolution",
+          "The default gateway and its ARP entry",
+          "The Ethernet cable and the link light"
+        ],
+        "correctAnswer": "The DNS server setting and name resolution",
+        "explanation": "Reaching an outside IP address shows that connectivity and routing work, so the problem is likely name resolution."
+      }
+    ],
+    "6": [
+      {
+        "question": "Which three segments, in order, open a TCP connection?",
+        "options": [
+          "SYN, then SYN-ACK, then ACK",
+          "SYN-ACK, then SYN, then ACK",
+          "ACK, then SYN, then SYN-ACK",
+          "SYN, then ACK, then FIN-ACK"
+        ],
+        "correctAnswer": "SYN, then SYN-ACK, then ACK",
+        "explanation": "The client sends SYN, the server replies SYN-ACK and the client confirms with ACK."
+      },
+      {
+        "question": "A capture shows a client's SYN to port 80 answered at once by a segment with RST set. What does this most likely mean?",
+        "options": [
+          "The connection was opened and data can now flow",
+          "The client's IP address was renewed by DHCP",
+          "No service is accepting connections on that port",
+          "The server is asking the client to send its password"
+        ],
+        "correctAnswer": "No service is accepting connections on that port",
+        "explanation": "A host normally answers a SYN to a closed port with a reset."
+      },
+      {
+        "question": "How is an ARP request sent on an Ethernet LAN?",
+        "options": [
+          "As a unicast to the DNS server of the network",
+          "As a multicast to all routers on the Internet",
+          "As a TCP segment to the default gateway",
+          "As a broadcast to every host in the VLAN"
+        ],
+        "correctAnswer": "As a broadcast to every host in the VLAN",
+        "explanation": "The sender does not know the target MAC address yet, so it broadcasts. The reply is normally unicast."
+      },
+      {
+        "question": "A host with 192.168.1.10/24 wants to reach 8.8.8.8. Whose MAC address does it ask for with ARP?",
+        "options": [
+          "That of its default gateway",
+          "That of the nearest switch",
+          "That of the local DNS server",
+          "That of the server 8.8.8.8"
+        ],
+        "correctAnswer": "That of its default gateway",
+        "explanation": "The destination is on another network, so the frame goes to the gateway. ARP works only on the local link."
+      },
+      {
+        "question": "Which ICMP message does a successful ping receive from the target?",
+        "options": [
+          "Time exceeded",
+          "Echo reply",
+          "Echo request",
+          "Redirect"
+        ],
+        "correctAnswer": "Echo reply",
+        "explanation": "Ping sends echo request (type 8) and expects echo reply (type 0)."
+      },
+      {
+        "question": "Which ICMP message allows traceroute to discover the routers on a path?",
+        "options": [
+          "Echo reply only",
+          "Source quench",
+          "Time exceeded",
+          "Timestamp reply"
+        ],
+        "correctAnswer": "Time exceeded",
+        "explanation": "Probes are sent with increasing TTL. Each router where TTL reaches zero returns time exceeded."
+      },
+      {
+        "question": "Which Wireshark display filter shows packets sent to or from the host 10.1.1.5?",
+        "options": [
+          "show ip 10.1.1.5",
+          "ip.addr == 10.1.1.5",
+          "ip.host: 10.1.1.5",
+          "host = 10.1.1.5"
+        ],
+        "correctAnswer": "ip.addr == 10.1.1.5",
+        "explanation": "ip.addr matches either source or destination. \"host 10.1.1.5\" is capture filter syntax."
+      },
+      {
+        "question": "Which is a valid Wireshark capture filter for web traffic on TCP port 80?",
+        "options": [
+          "tcp port 80",
+          "port.tcp = 80",
+          "filter tcp 80",
+          "tcp.port == 80"
+        ],
+        "correctAnswer": "tcp port 80",
+        "explanation": "Capture filters use BPF syntax. tcp.port == 80 is a display filter."
+      },
+      {
+        "question": "A technician needs a switch to send a copy of the traffic of one port to the port where an analyzer is connected. What should be configured?",
+        "options": [
+          "A trunk with a native VLAN",
+          "An EtherChannel bundle",
+          "A port security sticky MAC",
+          "A SPAN (port mirroring) session"
+        ],
+        "correctAnswer": "A SPAN (port mirroring) session",
+        "explanation": "A switch forwards unicast frames only where needed, so mirroring is required to see another port's traffic."
+      },
+      {
+        "question": "In SNMP, what is the MIB?",
+        "options": [
+          "The program on the management station that draws traffic graphs",
+          "The message that an agent sends when a serious event happens",
+          "A structured set of objects that describe what can be managed on a device",
+          "The password that a manager sends to read values from a device"
+        ],
+        "correctAnswer": "A structured set of objects that describe what can be managed on a device",
+        "explanation": "The Management Information Base organizes objects in a tree, each identified by an OID."
+      },
+      {
+        "question": "Which SNMP message does an agent send by itself to report an event?",
+        "options": [
+          "Trap",
+          "GetRequest",
+          "GetNextRequest",
+          "SetRequest"
+        ],
+        "correctAnswer": "Trap",
+        "explanation": "Traps go from the agent to the manager, normally on UDP port 162, without being asked."
+      },
+      {
+        "question": "Which command allows SNMP read-only access with the community string campus on a Cisco router?",
+        "options": [
+          "snmp-server host campus RO",
+          "snmp-server community campus RO",
+          "snmp community campus read",
+          "ip snmp password campus RO"
+        ],
+        "correctAnswer": "snmp-server community campus RO",
+        "explanation": "snmp-server community sets the string and RO limits it to reading."
+      },
+      {
+        "question": "Which set of values does traditional NetFlow use to group packets into one flow?",
+        "options": [
+          "TTL, checksum, fragment offset and header length only",
+          "MAC addresses, VLAN ID, frame length and cable type only",
+          "Addresses, ports, protocol, type of service and input interface",
+          "Host names, user name, file size and time of day only"
+        ],
+        "correctAnswer": "Addresses, ports, protocol, type of service and input interface",
+        "explanation": "Packets that share these key fields are counted as one flow in one direction."
+      },
+      {
+        "question": "What is the role of a NetFlow collector?",
+        "options": [
+          "To block flows that use more bandwidth than the policy allows",
+          "To capture every full packet payload on each switch port",
+          "To assign IP addresses to the devices that create flows",
+          "To receive exported flow records and store them for analysis"
+        ],
+        "correctAnswer": "To receive exported flow records and store them for analysis",
+        "explanation": "Routers export flow summaries, and the collector gathers them for reports."
+      },
+      {
+        "question": "A network engineer captures an FTP login. Why is this a security concern?",
+        "options": [
+          "The password is replaced by a random value on each packet",
+          "The username and password can be read in plain text",
+          "The capture stops the FTP server from accepting other users",
+          "The data is encrypted, so faults cannot be analyzed at all"
+        ],
+        "correctAnswer": "The username and password can be read in plain text",
+        "explanation": "FTP does not encrypt the control connection, so SFTP or FTPS should be used instead."
+      }
+    ],
+    "7": [
+      {
+        "question": "What makes a distributed denial of service attack different from a simple denial of service attack?",
+        "options": [
+          "The attacker must first steal the administrator password",
+          "Traffic comes from many compromised systems at once",
+          "Only encrypted traffic is used to reach the victim",
+          "The target is always a switch inside the local VLAN"
+        ],
+        "correctAnswer": "Traffic comes from many compromised systems at once",
+        "explanation": "A DDoS uses many sources, often a botnet, which makes it larger and harder to block."
+      },
+      {
+        "question": "How does a SYN flood harm a server?",
+        "options": [
+          "It overwrites the server's files with random data",
+          "It fills the table of half-open TCP connections",
+          "It decrypts the passwords stored on the server",
+          "It changes the server's MAC address on the switch"
+        ],
+        "correctAnswer": "It fills the table of half-open TCP connections",
+        "explanation": "The attacker sends many SYNs and never completes the handshakes, so real users cannot connect."
+      },
+      {
+        "question": "What is the main advantage of a stateful firewall over a simple packet filter?",
+        "options": [
+          "It encrypts every packet that passes between two networks",
+          "It tracks connections and allows the matching return traffic",
+          "It removes the need to define any security policy at all",
+          "It reads only the source address, so it works much faster"
+        ],
+        "correctAnswer": "It tracks connections and allows the matching return traffic",
+        "explanation": "A state table lets it judge packets in the context of a session."
+      },
+      {
+        "question": "A standard IPv4 access list filters packets on which field?",
+        "options": [
+          "Source IP address",
+          "Destination port number",
+          "Application username",
+          "Destination MAC address"
+        ],
+        "correctAnswer": "Source IP address",
+        "explanation": "Standard lists (numbers 1-99 and 1300-1999) match only the source address."
+      },
+      {
+        "question": "Which extended ACL entry permits web traffic from 192.168.1.0/24 to any destination?",
+        "options": [
+          "access-list 101 permit tcp 192.168.1.0 0.0.0.255 any eq 80",
+          "access-list 101 permit tcp any 192.168.1.0 0.0.0.255 eq 80",
+          "access-list 10 permit tcp 192.168.1.0 0.0.0.255 any eq 80",
+          "access-list 101 permit ip 192.168.1.0 255.255.255.0 any eq 80"
+        ],
+        "correctAnswer": "access-list 101 permit tcp 192.168.1.0 0.0.0.255 any eq 80",
+        "explanation": "Numbers 100-199 are extended. The order is protocol, source with wildcard, destination, then port."
+      },
+      {
+        "question": "An ACL contains only \"access-list 1 deny host 10.0.0.5\" and is applied inbound. What happens to a packet from 10.0.0.9?",
+        "options": [
+          "It is forwarded and written to the log",
+          "It is dropped by the implicit deny at the end",
+          "It is permitted because it was not listed",
+          "It is held until a permit entry is added"
+        ],
+        "correctAnswer": "It is dropped by the implicit deny at the end",
+        "explanation": "Every ACL ends with an implicit deny all, so at least one permit entry is needed."
+      },
+      {
+        "question": "Which command limits which addresses may open a remote session to the router, when applied under line vty?",
+        "options": [
+          "ip access-group 10 in",
+          "access-list 10 vty",
+          "access-class 10 in",
+          "ip access-class in 10"
+        ],
+        "correctAnswer": "access-class 10 in",
+        "explanation": "Interfaces use ip access-group; terminal lines use access-class."
+      },
+      {
+        "question": "Why is SSH preferred to Telnet for managing a router?",
+        "options": [
+          "SSH needs no username or password to log in",
+          "SSH uses UDP, so it never loses a command",
+          "SSH works when the router has no IP address",
+          "SSH encrypts the session, including the password"
+        ],
+        "correctAnswer": "SSH encrypts the session, including the password",
+        "explanation": "Telnet sends everything in clear text."
+      },
+      {
+        "question": "On a Cisco switch port with port security enabled and default settings, what happens when a second MAC address appears?",
+        "options": [
+          "The port is shut down as err-disabled",
+          "Frames are flooded to every other port",
+          "The new address replaces the old one",
+          "The port changes into a trunk port"
+        ],
+        "correctAnswer": "The port is shut down as err-disabled",
+        "explanation": "The default maximum is one address and the default violation mode is shutdown."
+      },
+      {
+        "question": "Which feature lets a switch drop DHCP server messages that arrive on untrusted ports?",
+        "options": [
+          "DHCP relay",
+          "Port mirroring",
+          "DHCP snooping",
+          "Spanning tree PortFast"
+        ],
+        "correctAnswer": "DHCP snooping",
+        "explanation": "Only trusted ports may send offers and acknowledgments, which blocks rogue DHCP servers."
+      },
+      {
+        "question": "Which wireless security choice is the strongest of these for a new network?",
+        "options": [
+          "WEP with a 104-bit key",
+          "WPA with TKIP",
+          "WPA3",
+          "Open network with a hidden SSID"
+        ],
+        "correctAnswer": "WPA3",
+        "explanation": "WEP and TKIP have known weaknesses, and hiding the SSID gives no real protection."
+      },
+      {
+        "question": "In enterprise wireless security with 802.1X, which server usually checks each user's identity?",
+        "options": [
+          "A RADIUS server",
+          "A DNS server",
+          "A syslog server",
+          "A TFTP server"
+        ],
+        "correctAnswer": "A RADIUS server",
+        "explanation": "The access point passes authentication to a RADIUS server, so each user has individual credentials."
+      },
+      {
+        "question": "Which IPsec protocol provides encryption of the data?",
+        "options": [
+          "ARP",
+          "GRE",
+          "AH",
+          "ESP"
+        ],
+        "correctAnswer": "ESP",
+        "explanation": "Encapsulating Security Payload encrypts and can authenticate. AH authenticates but does not encrypt."
+      },
+      {
+        "question": "On a Cisco GRE tunnel interface, what do \"tunnel source\" and \"tunnel destination\" define?",
+        "options": [
+          "The usernames of the two administrators who manage the tunnel ends",
+          "The private subnets that are allowed to send traffic into the tunnel",
+          "The encryption keys that protect the packets on the public network",
+          "The outer addresses or interface used to carry the encapsulated packets"
+        ],
+        "correctAnswer": "The outer addresses or interface used to carry the encapsulated packets",
+        "explanation": "The original packet is wrapped in a new IP header with these endpoint addresses."
+      },
+      {
+        "question": "A GRE tunnel interface is configured, but its line protocol stays down. What is a likely cause?",
+        "options": [
+          "The LAN hosts use private rather than public addresses",
+          "The routers have different host names configured",
+          "The router has no route to the tunnel destination",
+          "The tunnel number differs between the two routers"
+        ],
+        "correctAnswer": "The router has no route to the tunnel destination",
+        "explanation": "The tunnel needs a reachable destination. Tunnel interface numbers and host names are only local."
+      }
+    ],
+    "8": [
+      {
+        "question": "How long is an IPv6 address?",
+        "options": [
+          "64 bits",
+          "256 bits",
+          "128 bits",
+          "32 bits"
+        ],
+        "correctAnswer": "128 bits",
+        "explanation": "IPv6 addresses are 128 bits, written as 32 hexadecimal digits."
+      },
+      {
+        "question": "Which field in the IPv4 header is not present in the IPv6 header?",
+        "options": [
+          "Source address",
+          "Version",
+          "Header checksum",
+          "Destination address"
+        ],
+        "correctAnswer": "Header checksum",
+        "explanation": "IPv6 drops the header checksum, so routers do not recalculate it at each hop."
+      },
+      {
+        "question": "Which is the correct shortest form of 2001:0DB8:0000:0000:0000:00AB:0000:0001?",
+        "options": [
+          "2001:DB8:0:AB::1",
+          "2001:DB8::AB:0:1",
+          "21:DB8::AB:0:1",
+          "2001:DB8::AB::1"
+        ],
+        "correctAnswer": "2001:DB8::AB:0:1",
+        "explanation": "Leading zeros are dropped, and :: replaces one run of zero groups, here the longest one."
+      },
+      {
+        "question": "How many groups of zeros does :: stand for in 1234:5678::AFBC?",
+        "options": [
+          "8",
+          "5",
+          "6",
+          "3"
+        ],
+        "correctAnswer": "5",
+        "explanation": "An address has 8 groups. Three are written (1234, 5678, AFBC), so :: stands for 5."
+      },
+      {
+        "question": "How is the IPv4 address 192.168.5.20 written in hexadecimal as two 16-bit groups?",
+        "options": [
+          "C0A8:0514",
+          "C1A8:0514",
+          "C0A8:0520",
+          "A8C0:1405"
+        ],
+        "correctAnswer": "C0A8:0514",
+        "explanation": "192 = C0, 168 = A8, 5 = 05 and 20 = 14."
+      },
+      {
+        "question": "Which prefix identifies IPv6 multicast addresses?",
+        "options": [
+          "FF00::/8",
+          "FE80::/10",
+          "FD00::/8",
+          "2000::/3"
+        ],
+        "correctAnswer": "FF00::/8",
+        "explanation": "All multicast addresses start with FF. FE80 is link-local and FD is unique local."
+      },
+      {
+        "question": "To which interface is a packet sent for an anycast address delivered?",
+        "options": [
+          "The member that has the lowest MAC address",
+          "The nearest member of the group, as judged by routing",
+          "Each member in turn, using a round-robin list",
+          "Every member of the group at the same moment"
+        ],
+        "correctAnswer": "The nearest member of the group, as judged by routing",
+        "explanation": "Several interfaces share one anycast address, and routing delivers to the closest."
+      },
+      {
+        "question": "A site receives the prefix 2001:DB8:AA::/48 and uses /64 subnets. How many subnets can it create?",
+        "options": [
+          "256",
+          "65,536",
+          "16",
+          "4,096"
+        ],
+        "correctAnswer": "65,536",
+        "explanation": "The subnet field has 64 - 48 = 16 bits, and 2^16 = 65,536."
+      },
+      {
+        "question": "An interface has MAC address 00:0C:29:1C:F2:F7. What is its modified EUI-64 interface identifier?",
+        "options": [
+          "020C:291C:F2F7:FFFE",
+          "000C:29FF:FE1C:F2F7",
+          "020C:29FF:FF1C:F2F7",
+          "020C:29FF:FE1C:F2F7"
+        ],
+        "correctAnswer": "020C:29FF:FE1C:F2F7",
+        "explanation": "Insert FFFE in the middle of the MAC address and invert the seventh bit, changing 00 to 02."
+      },
+      {
+        "question": "Which message does an IPv6 host send to ask routers to advertise right away?",
+        "options": [
+          "DHCPv6 Reply",
+          "Router Advertisement",
+          "Router Solicitation",
+          "Neighbor Advertisement"
+        ],
+        "correctAnswer": "Router Solicitation",
+        "explanation": "A Router Solicitation asks for an immediate Router Advertisement instead of waiting for the next periodic one."
+      },
+      {
+        "question": "What is the purpose of Duplicate Address Detection?",
+        "options": [
+          "To find two hosts that share the same DNS name on the network",
+          "To remove repeated routes from the router's IPv6 routing table",
+          "To stop a router from sending the same advertisement two times",
+          "To check that no other node on the link already uses the address"
+        ],
+        "correctAnswer": "To check that no other node on the link already uses the address",
+        "explanation": "The node sends a Neighbor Solicitation for its tentative address; no answer means it is free."
+      },
+      {
+        "question": "Which global configuration command makes a Cisco router forward IPv6 unicast packets?",
+        "options": [
+          "ipv6 unicast-routing",
+          "ipv6 forwarding on",
+          "ip routing ipv6",
+          "ipv6 enable"
+        ],
+        "correctAnswer": "ipv6 unicast-routing",
+        "explanation": "ipv6 unicast-routing enables forwarding. ipv6 enable only turns IPv6 on for one interface."
+      },
+      {
+        "question": "Which command configures RIPng process LAB on an interface?",
+        "options": [
+          "ipv6 rip LAB enable",
+          "ip rip LAB version 6",
+          "ipv6 router rip LAB",
+          "network LAB ipv6"
+        ],
+        "correctAnswer": "ipv6 rip LAB enable",
+        "explanation": "RIPng is enabled per interface. ipv6 router rip is the global command for the process."
+      },
+      {
+        "question": "Which IPv6 multicast address is used by RIPng for its updates?",
+        "options": [
+          "FF02::A",
+          "FF02::1",
+          "FF02::9",
+          "FF02::5"
+        ],
+        "correctAnswer": "FF02::9",
+        "explanation": "FF02::9 is for RIPng, FF02::5 for OSPFv3 routers, FF02::A for EIGRP and FF02::1 for all nodes."
+      },
+      {
+        "question": "An interface is configured with \"ipv6 address 2001:DB8:1:1::/64 eui-64\". How is the interface identifier chosen?",
+        "options": [
+          "The router copies it from the IPv4 address of the port",
+          "The router takes it from a DHCPv6 server on the link",
+          "The router uses all zeros until a host sends a request",
+          "The router builds it from the interface's EUI-64 value"
+        ],
+        "correctAnswer": "The router builds it from the interface's EUI-64 value",
+        "explanation": "With eui-64 the administrator gives the 64-bit prefix and the router fills in the last 64 bits from the MAC address."
+      }
+    ],
+    "9": [
+      {
+        "question": "Which command creates a new user account named student on Linux?",
+        "options": [
+          "su student",
+          "chown student",
+          "useradd student",
+          "passwd -new student"
+        ],
+        "correctAnswer": "useradd student",
+        "explanation": "useradd creates the account; passwd student then sets its password."
+      },
+      {
+        "question": "Which command lists all files in a directory, including hidden ones, with details?",
+        "options": [
+          "cat -a",
+          "ls -la",
+          "ls -R",
+          "dir /all"
+        ],
+        "correctAnswer": "ls -la",
+        "explanation": "-l gives the long listing and -a includes names that start with a dot."
+      },
+      {
+        "question": "A file has permissions -rw-r-----. Who can read it?",
+        "options": [
+          "The owner and members of the file's group",
+          "Only the owner of the file",
+          "Only members of the file's group",
+          "Every user on the system"
+        ],
+        "correctAnswer": "The owner and members of the file's group",
+        "explanation": "The owner has rw-, the group r-- and others have no rights."
+      },
+      {
+        "question": "What permissions does \"chmod 754 run.sh\" set?",
+        "options": [
+          "rwxrw-r--",
+          "rwxr--r-x",
+          "rw-r-xr--",
+          "rwxr-xr--"
+        ],
+        "correctAnswer": "rwxr-xr--",
+        "explanation": "7 = rwx for the owner, 5 = r-x for the group and 4 = r-- for others."
+      },
+      {
+        "question": "Which command changes the owner of the file report.txt to the user aung?",
+        "options": [
+          "chgrp aung report.txt",
+          "usermod aung report.txt",
+          "chmod aung report.txt",
+          "chown aung report.txt"
+        ],
+        "correctAnswer": "chown aung report.txt",
+        "explanation": "chown changes ownership; chmod changes permissions and chgrp changes the group."
+      },
+      {
+        "question": "Which command displays the documentation page for the ps command?",
+        "options": [
+          "help -p ps",
+          "man ps",
+          "info --ps",
+          "ps man"
+        ],
+        "correctAnswer": "man ps",
+        "explanation": "man shows the manual page of a command."
+      },
+      {
+        "question": "A user wants to see all processes running on the system. Which command is suitable?",
+        "options": [
+          "df -h",
+          "ls -p",
+          "who -a",
+          "ps aux"
+        ],
+        "correctAnswer": "ps aux",
+        "explanation": "ps aux lists processes of all users with their process IDs and resource use."
+      },
+      {
+        "question": "What is the difference between \"su\" and \"su -\" when switching to root?",
+        "options": [
+          "\"su -\" also loads the target user's login environment",
+          "\"su -\" removes the root account after the session ends",
+          "\"su -\" runs only one command and then stops",
+          "\"su -\" needs no password on any Linux system"
+        ],
+        "correctAnswer": "\"su -\" also loads the target user's login environment",
+        "explanation": "The dash starts a login shell, with root's home directory and PATH."
+      },
+      {
+        "question": "Which command shuts a Linux system down immediately and powers it off?",
+        "options": [
+          "shutdown -r now",
+          "umount -a",
+          "logout -h",
+          "shutdown -h now"
+        ],
+        "correctAnswer": "shutdown -h now",
+        "explanation": "-h halts and normally powers off; -r reboots."
+      },
+      {
+        "question": "What is the purpose of the mount command?",
+        "options": [
+          "To attach a filesystem to a directory so its files can be used",
+          "To add a network card driver to the running kernel",
+          "To install a new application package from a network server",
+          "To copy all files of one user into another user's directory"
+        ],
+        "correctAnswer": "To attach a filesystem to a directory so its files can be used",
+        "explanation": "Storage such as a USB drive becomes accessible at a mount point."
+      },
+      {
+        "question": "Which command opens a secure remote shell to 10.0.0.5 as user admin?",
+        "options": [
+          "telnet admin@10.0.0.5",
+          "ssh admin@10.0.0.5",
+          "ftp -s admin 10.0.0.5",
+          "ssh 10.0.0.5:admin"
+        ],
+        "correctAnswer": "ssh admin@10.0.0.5",
+        "explanation": "ssh takes user@host and encrypts the session."
+      },
+      {
+        "question": "On a traditional Linux configuration, which file lists the DNS servers used by the resolver?",
+        "options": [
+          "/etc/resolv.conf",
+          "/etc/passwd",
+          "/etc/hosts",
+          "/etc/fstab"
+        ],
+        "correctAnswer": "/etc/resolv.conf",
+        "explanation": "resolv.conf holds nameserver lines. On some systems it is generated by another service. /etc/hosts holds static name mappings."
+      },
+      {
+        "question": "On a systemd-based Linux, which command makes the SSH service start automatically at boot? (The unit is named sshd.)",
+        "options": [
+          "systemctl status sshd",
+          "systemctl start sshd",
+          "systemctl enable sshd",
+          "service sshd boot"
+        ],
+        "correctAnswer": "systemctl enable sshd",
+        "explanation": "enable sets it to start at boot; start only starts it now."
+      },
+      {
+        "question": "Which command shows the listening TCP and UDP ports with numeric addresses?",
+        "options": [
+          "route -n",
+          "netstat -tuln",
+          "ping -l localhost",
+          "ifconfig -a"
+        ],
+        "correctAnswer": "netstat -tuln",
+        "explanation": "t = TCP, u = UDP, l = listening and n = numeric. ss -tuln is the newer equivalent."
+      },
+      {
+        "question": "Which command shows the disk space used and free on each mounted filesystem?",
+        "options": [
+          "ls -h",
+          "ps -h",
+          "df -h",
+          "man -h"
+        ],
+        "correctAnswer": "df -h",
+        "explanation": "df reports filesystem usage and -h prints readable units."
+      }
+    ],
+    "10": [
+      {
+        "question": "Which protocol is used to exchange routes between autonomous systems on the Internet?",
+        "options": [
+          "OSPF",
+          "RIPv2",
+          "BGP",
+          "EIGRP"
+        ],
+        "correctAnswer": "BGP",
+        "explanation": "BGP is the exterior gateway protocol of the Internet. The others are used inside an organization."
+      },
+      {
+        "question": "What is an autonomous system?",
+        "options": [
+          "A LAN that uses only private addresses and no default gateway",
+          "A group of networks under one administration with a common routing policy",
+          "A server that gives IP addresses to customers without any DHCP",
+          "A single router that can configure itself without an administrator"
+        ],
+        "correctAnswer": "A group of networks under one administration with a common routing policy",
+        "explanation": "Each AS has its own number and decides its own routing policy."
+      },
+      {
+        "question": "Which transport does BGP use between neighbors?",
+        "options": [
+          "TCP port 89",
+          "UDP port 520",
+          "UDP port 179",
+          "TCP port 179"
+        ],
+        "correctAnswer": "TCP port 179",
+        "explanation": "BGP relies on TCP for reliable delivery. Port 520 belongs to RIP and 89 is OSPF's protocol number."
+      },
+      {
+        "question": "Router R1 is in AS 65001. Which command defines its neighbor 203.0.113.2 in AS 65002?",
+        "options": [
+          "router bgp 65002 neighbor 203.0.113.2",
+          "neighbor 203.0.113.2 remote-as 65001",
+          "neighbor 203.0.113.2 remote-as 65002",
+          "network 203.0.113.2 remote-as 65002"
+        ],
+        "correctAnswer": "neighbor 203.0.113.2 remote-as 65002",
+        "explanation": "Under router bgp 65001, remote-as gives the neighbor's AS number."
+      },
+      {
+        "question": "What is required for the command \"network 198.51.100.0 mask 255.255.255.0\" under router bgp to advertise the prefix?",
+        "options": [
+          "A BGP neighbor must have an address inside that network",
+          "A matching route with that mask must exist in the routing table",
+          "An interface must be configured with the address 198.51.100.0",
+          "The prefix must first be learned from another BGP neighbor"
+        ],
+        "correctAnswer": "A matching route with that mask must exist in the routing table",
+        "explanation": "BGP only originates a network statement that exactly matches an existing route."
+      },
+      {
+        "question": "When is a BGP session called eBGP?",
+        "options": [
+          "When the two neighbors use only IPv6 addresses",
+          "When the two neighbors are in the same autonomous system",
+          "When the two neighbors are linked by a tunnel",
+          "When the two neighbors are in different autonomous systems"
+        ],
+        "correctAnswer": "When the two neighbors are in different autonomous systems",
+        "explanation": "External BGP runs between different ASes; internal BGP runs within one."
+      },
+      {
+        "question": "Which range of 16-bit AS numbers is reserved for private use?",
+        "options": [
+          "49152 to 64511",
+          "32768 to 49151",
+          "1 to 1023",
+          "64512 to 65534"
+        ],
+        "correctAnswer": "64512 to 65534",
+        "explanation": "Private AS numbers are not advertised to the public Internet."
+      },
+      {
+        "question": "What does the BGP state \"Established\" mean?",
+        "options": [
+          "The neighbor was configured but is shut down",
+          "An OPEN message has been sent but not answered",
+          "The session is up and route updates can be exchanged",
+          "The TCP connection is still being attempted"
+        ],
+        "correctAnswer": "The session is up and route updates can be exchanged",
+        "explanation": "Established is the final, working state. Idle, Connect, Active and OpenSent come before it."
+      },
+      {
+        "question": "On a Cisco router, two BGP paths have equal weight. Path A has local preference 200 and path B 100. Which is chosen?",
+        "options": [
+          "Path A, the higher local preference",
+          "Both, shared equally by default",
+          "The path with the higher MED value",
+          "Path B, the lower local preference"
+        ],
+        "correctAnswer": "Path A, the higher local preference",
+        "explanation": "Local preference is compared before AS path length, and higher is better."
+      },
+      {
+        "question": "Two paths are equal in weight, local preference and origination. Path X has AS path \"65010 65020\" and path Y \"65030 65040 65020\". Which is preferred?",
+        "options": [
+          "Neither, until the origins differ",
+          "Path X, with the shorter AS path",
+          "Path Y, with the longer AS path",
+          "Path Y, with the higher AS numbers"
+        ],
+        "correctAnswer": "Path X, with the shorter AS path",
+        "explanation": "With earlier attributes equal, fewer AS hops wins: two against three."
+      },
+      {
+        "question": "Which attribute is Cisco-specific, local to one router and checked first in best path selection?",
+        "options": [
+          "Weight",
+          "AS path",
+          "Origin",
+          "MED"
+        ],
+        "correctAnswer": "Weight",
+        "explanation": "Weight is not sent to neighbors, and the highest value wins."
+      },
+      {
+        "question": "What is the main benefit of connecting an organization to two different Internet providers?",
+        "options": [
+          "No firewall is needed at the edge of the network",
+          "Service can continue if one provider or link fails",
+          "Every packet travels twice as fast through each link",
+          "The organization no longer needs any public addresses"
+        ],
+        "correctAnswer": "Service can continue if one provider or link fails",
+        "explanation": "Multihoming gives redundancy, and BGP can control which path is used."
+      },
+      {
+        "question": "A small site has one link to one ISP. What is usually the simplest way to reach the Internet?",
+        "options": [
+          "A static default route toward the ISP",
+          "A host route for every web server",
+          "An IS-IS area shared with the ISP",
+          "Full BGP tables from the provider"
+        ],
+        "correctAnswer": "A static default route toward the ISP",
+        "explanation": "With only one exit there is no path choice, so a default route is enough."
+      },
+      {
+        "question": "Which command family is used in Cisco IOS to exchange IPv6 prefixes with BGP?",
+        "options": [
+          "ipv6 router bgp",
+          "network-type ipv6",
+          "address-family ipv6",
+          "router bgp ipv6"
+        ],
+        "correctAnswer": "address-family ipv6",
+        "explanation": "Multiprotocol BGP carries IPv6 routes under the IPv6 address family, where the neighbor is activated."
+      },
+      {
+        "question": "In Junos, how is the local AS number set?",
+        "options": [
+          "set routing-options autonomous-system 65001",
+          "set system autonomous-system bgp 65001",
+          "set interfaces lo0 peer-as 65001",
+          "set protocols bgp local-number 65001"
+        ],
+        "correctAnswer": "set routing-options autonomous-system 65001",
+        "explanation": "The AS number is under routing-options; peer-as under protocols bgp gives the neighbor's AS."
+      }
+    ],
+    "11": [
+      {
+        "question": "What does Voice over IP do with a telephone conversation?",
+        "options": [
+          "Reserves a copper circuit from end to end",
+          "Stores the whole call and emails it afterwards",
+          "Sends the analog signal directly over fiber",
+          "Digitizes the voice and sends it as IP packets"
+        ],
+        "correctAnswer": "Digitizes the voice and sends it as IP packets",
+        "explanation": "Voice is sampled, encoded and carried in packets over a data network."
+      },
+      {
+        "question": "Which codec uses 64 kbps for the voice stream?",
+        "options": [
+          "G.729",
+          "GSM full rate",
+          "G.711",
+          "G.723.1"
+        ],
+        "correctAnswer": "G.711",
+        "explanation": "G.711 takes 8,000 samples per second at 8 bits each. G.729 uses 8 kbps."
+      },
+      {
+        "question": "A G.711 stream sends one packet every 20 ms. How many bytes of voice are in each packet?",
+        "options": [
+          "64 bytes",
+          "160 bytes",
+          "1,280 bytes",
+          "20 bytes"
+        ],
+        "correctAnswer": "160 bytes",
+        "explanation": "64,000 bit/s x 0.02 s = 1,280 bits, which is 160 bytes."
+      },
+      {
+        "question": "A G.711 call sends 50 packets per second, each with 160 bytes of voice and 40 bytes of IP, UDP and RTP headers. What is the rate, without Layer 2 overhead?",
+        "options": [
+          "96 kbps",
+          "200 kbps",
+          "80 kbps",
+          "64 kbps"
+        ],
+        "correctAnswer": "80 kbps",
+        "explanation": "(160 + 40) bytes x 8 x 50 = 80,000 bit/s."
+      },
+      {
+        "question": "Which protocol normally carries the voice samples of a VoIP call?",
+        "options": [
+          "RTP over UDP",
+          "FTP over TCP",
+          "SNMP over UDP",
+          "SIP over TCP"
+        ],
+        "correctAnswer": "RTP over UDP",
+        "explanation": "RTP adds sequence numbers and timestamps. SIP is used for signaling, not for the audio."
+      },
+      {
+        "question": "What is the role of SIP in a VoIP system?",
+        "options": [
+          "To give IP addresses to phones",
+          "To set up, change and end calls",
+          "To encrypt every Ethernet frame",
+          "To compress the voice samples"
+        ],
+        "correctAnswer": "To set up, change and end calls",
+        "explanation": "SIP is a signaling protocol."
+      },
+      {
+        "question": "An organization keeps its old PBXs but replaces the leased tie line between two sites. What is used instead?",
+        "options": [
+          "A second analog trunk from the same telephone company",
+          "A wireless access point placed beside each PBX",
+          "An extra console cable between the two PBX systems",
+          "The IP data network, through voice gateways"
+        ],
+        "correctAnswer": "The IP data network, through voice gateways",
+        "explanation": "Calls between sites are converted to IP and share the data WAN."
+      },
+      {
+        "question": "What is jitter?",
+        "options": [
+          "The total time for a packet to cross the network",
+          "The echo heard from the far telephone set",
+          "Variation in the delay between arriving packets",
+          "The percentage of packets lost on the way"
+        ],
+        "correctAnswer": "Variation in the delay between arriving packets",
+        "explanation": "Uneven arrival is smoothed by a jitter buffer."
+      },
+      {
+        "question": "What is the ITU-T G.114 guidance for one-way delay that gives good voice quality?",
+        "options": [
+          "No more than about 2 seconds",
+          "No more than about 5 ms",
+          "No more than about 150 ms",
+          "No more than about 500 ms"
+        ],
+        "correctAnswer": "No more than about 150 ms",
+        "explanation": "Above about 150 ms, conversation becomes increasingly awkward."
+      },
+      {
+        "question": "Which queuing method gives voice a strict priority queue together with class-based guarantees for other traffic?",
+        "options": [
+          "First in, first out (FIFO)",
+          "Round robin with no classes",
+          "Tail drop on a single queue",
+          "Low latency queuing (LLQ)"
+        ],
+        "correctAnswer": "Low latency queuing (LLQ)",
+        "explanation": "LLQ adds a priority queue to class-based weighted fair queuing."
+      },
+      {
+        "question": "Which DSCP marking is normally used for voice media packets?",
+        "options": [
+          "AF11 (10)",
+          "EF (46)",
+          "Default (0)",
+          "CS1 (8)"
+        ],
+        "correctAnswer": "EF (46)",
+        "explanation": "Expedited Forwarding is the usual class for voice."
+      },
+      {
+        "question": "Which switch port command puts an attached IP phone's traffic into voice VLAN 110?",
+        "options": [
+          "switchport access voice 110",
+          "voip vlan 110",
+          "switchport trunk voice 110",
+          "switchport voice vlan 110"
+        ],
+        "correctAnswer": "switchport voice vlan 110",
+        "explanation": "The PC behind the phone can stay in the data VLAN while the phone uses the voice VLAN."
+      },
+      {
+        "question": "An analyst has captured an unencrypted VoIP call in Wireshark. What can usually be done?",
+        "options": [
+          "Nothing, because voice packets cannot be captured",
+          "The audio can be rebuilt and played from the RTP packets",
+          "Only the Ethernet addresses can be seen, never the call",
+          "The call can be viewed only as the callers' passwords"
+        ],
+        "correctAnswer": "The audio can be rebuilt and played from the RTP packets",
+        "explanation": "Wireshark's telephony tools list VoIP calls and can play supported codecs."
+      },
+      {
+        "question": "Which measure protects the voice content of a call from eavesdropping?",
+        "options": [
+          "SRTP",
+          "A longer hold time",
+          "A lower-rate codec",
+          "A jitter buffer"
+        ],
+        "correctAnswer": "SRTP",
+        "explanation": "Secure RTP encrypts and authenticates the media."
+      },
+      {
+        "question": "Calls have gaps and poor sound only when large file transfers are running over the WAN link. What is the best fix?",
+        "options": [
+          "Apply QoS that gives priority to voice on that link",
+          "Change the phones to use longer telephone numbers",
+          "Move the file server into the same VLAN as the phones",
+          "Turn off the jitter buffer in each of the IP phones"
+        ],
+        "correctAnswer": "Apply QoS that gives priority to voice on that link",
+        "explanation": "Congestion delays and drops voice packets; prioritizing them protects the calls."
+      }
+    ]
+  }
+}

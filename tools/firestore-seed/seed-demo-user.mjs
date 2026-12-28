@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TRUE_FALSE_DIR = path.join(here, 'data', 'true-false');
+const DATA_DIR = path.join(here, 'data');
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -168,49 +168,21 @@ async function ensureAuthUser(auth) {
   }
 }
 
-async function loadQuestionsByChapter(db, collectionName = 'questions') {
-  const snap = await db.collection(collectionName).where('isActive', '==', true).get();
+/**
+ * Chapter pools from local data/ (questions ship in the app, not in Firestore).
+ * `toContent` turns one item into { question, options, correctAnswer }.
+ */
+async function loadByChapter(folder, idPrefix, toContent) {
   const map = new Map();
-  for (const doc of snap.docs) {
-    const data = doc.data();
-    if (data.chapter === undefined) continue; // level question
-    const key = `${data.subjectId}::${data.chapter}`;
-    const list = map.get(key) ?? [];
-    list.push({
-      id: doc.id,
-      question: data.question,
-      options: data.options ?? [],
-      correctAnswer: data.correctAnswer,
-    });
-    map.set(key, list);
-  }
-  return map;
-}
-
-/** Quiz (True / False) pools from local data/true-false/*.json (not Firestore). */
-async function loadTrueFalseByChapter() {
-  const map = new Map();
-  let files;
-  try {
-    files = (await readdir(TRUE_FALSE_DIR)).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
-  } catch {
-    return map;
-  }
-  for (const file of files) {
-    const raw = JSON.parse(await readFile(path.join(TRUE_FALSE_DIR, file), 'utf8'));
-    const subjectId = raw.subjectId ?? file.replace(/\.json$/, '');
-    for (const [chapterKey, list] of Object.entries(raw.chapters ?? {})) {
-      const chapter = Number(chapterKey);
-      const key = `${subjectId}::${chapter}`;
-      const pool = (Array.isArray(list) ? list : [])
-        .filter((item) => item && item.isActive !== false)
-        .map((item, i) => ({
-          id: `${subjectId}__tf__c${chapter}__q${String(i + 1).padStart(2, '0')}`,
-          question: String(item.statement ?? '').trim(),
-          options: ['True', 'False'],
-          correctAnswer: item.answer ? 'True' : 'False',
-        }));
-      map.set(key, pool);
+  const dir = path.join(DATA_DIR, folder);
+  for (const file of (await readdir(dir)).filter((f) => f.endsWith('.json') && !f.startsWith('_'))) {
+    const { subjectId, chapters = {} } = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
+    for (const [chapter, list] of Object.entries(chapters)) {
+      const pool = list
+        .map((item, i) => ({ item, id: `${subjectId}__${idPrefix}c${chapter}__q${String(i + 1).padStart(2, '0')}` }))
+        .filter(({ item }) => item.isActive !== false)
+        .map(({ item, id }) => ({ id, ...toContent(item) }));
+      map.set(`${subjectId}::${chapter}`, pool);
     }
   }
   return map;
@@ -363,8 +335,12 @@ async function main() {
 
   await clearPreviousDemoData(db, uid);
 
-  const questionMap = await loadQuestionsByChapter(db);
-  const trueFalseMap = await loadTrueFalseByChapter();
+  const questionMap = await loadByChapter('questions', '', ({ question, options, correctAnswer }) => ({ question, options, correctAnswer }));
+  const trueFalseMap = await loadByChapter('true-false', 'tf__', ({ statement, answer }) => ({
+    question: statement.trim(),
+    options: ['True', 'False'],
+    correctAnswer: answer ? 'True' : 'False',
+  }));
   console.log(`Loaded question pools for ${questionMap.size} multiple choice and ${trueFalseMap.size} quiz (local true/false) subject/chapter pairs`);
 
   // Quiz results

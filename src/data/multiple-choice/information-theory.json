@@ -1,0 +1,2613 @@
+{
+  "subjectId": "information-theory",
+  "chapters": {
+    "1": [
+      {
+        "question": "In information theory, which quantity gives the ultimate limit of lossless data compression for a source?",
+        "options": [
+          "The capacity C of the channel",
+          "The alphabet size of the source",
+          "The entropy H of the source",
+          "The bandwidth of the link"
+        ],
+        "correctAnswer": "The entropy H of the source",
+        "explanation": "Entropy is the smallest average number of bits per symbol needed to describe the source. Capacity is the limit for transmission instead."
+      },
+      {
+        "question": "A random variable is uniformly distributed over 32 outcomes. What is its entropy?",
+        "options": [
+          "6 bits",
+          "5 bits",
+          "32 bits",
+          "16 bits"
+        ],
+        "correctAnswer": "5 bits",
+        "explanation": "For a uniform variable the entropy is log2 of the number of outcomes, and log2 32 = 5."
+      },
+      {
+        "question": "What does the channel capacity of a noisy channel tell us?",
+        "options": [
+          "The number of errors the channel makes per second of use",
+          "The highest rate at which no single bit is ever corrupted",
+          "The smallest number of bits needed to describe the input",
+          "The highest rate with arbitrarily small error probability"
+        ],
+        "correctAnswer": "The highest rate with arbitrarily small error probability",
+        "explanation": "Below capacity, long codes can make the error probability as small as we like. It does not promise zero errors in every case."
+      },
+      {
+        "question": "A binary symmetric channel flips each bit with probability p = 0.5. What is its capacity in bits per use?",
+        "options": [
+          "0",
+          "0.25",
+          "0.5",
+          "1"
+        ],
+        "correctAnswer": "0",
+        "explanation": "C = 1 - H(p) and H(0.5) = 1, so C = 0. The output is independent of the input."
+      },
+      {
+        "question": "How is the Kolmogorov complexity of a binary string defined?",
+        "options": [
+          "The running time of the fastest program that prints it",
+          "The number of times the bit pattern changes in the string",
+          "The memory used by the smallest circuit that reads it",
+          "The length of the shortest program that prints the string"
+        ],
+        "correctAnswer": "The length of the shortest program that prints the string",
+        "explanation": "It is a descriptive complexity: the length of the shortest computer program that outputs the string."
+      },
+      {
+        "question": "For a long random sequence drawn i.i.d. from a distribution with entropy H, how does its Kolmogorov complexity per symbol behave?",
+        "options": [
+          "It grows without bound with the length",
+          "It is approximately equal to H",
+          "It is approximately equal to 1/H",
+          "It falls to zero for every source"
+        ],
+        "correctAnswer": "It is approximately equal to H",
+        "explanation": "Shortest descriptions of typical random data need about H bits per symbol, which links the two theories."
+      },
+      {
+        "question": "Mutual information I(X; Y) is best described as which of the following?",
+        "options": [
+          "The reduction in uncertainty about X from knowing Y",
+          "The number of values that X and Y have in common",
+          "The total uncertainty of X and Y taken together",
+          "The uncertainty left in X after Y has been observed"
+        ],
+        "correctAnswer": "The reduction in uncertainty about X from knowing Y",
+        "explanation": "I(X; Y) = H(X) - H(X|Y): the uncertainty about X that is removed by observing Y."
+      },
+      {
+        "question": "Which statement best describes the key method used to show that rates below capacity are achievable?",
+        "options": [
+          "Repeating each bit a fixed number of times at the sender",
+          "Listing every possible code and testing each one by computer",
+          "Raising the signal power until noise has no more effect",
+          "Choosing codewords at random and analysing the average error"
+        ],
+        "correctAnswer": "Choosing codewords at random and analysing the average error",
+        "explanation": "A randomly generated code is easy to analyse. If the average over codes is good, some particular code is good."
+      },
+      {
+        "question": "Four symbols have probabilities 1/2, 1/4, 1/8 and 1/8. What is the entropy of this source in bits?",
+        "options": [
+          "2.25",
+          "1.5",
+          "1.75",
+          "2"
+        ],
+        "correctAnswer": "1.75",
+        "explanation": "H = 1/2·1 + 1/4·2 + 1/8·3 + 1/8·3 = 1.75 bits."
+      }
+    ],
+    "2": [
+      {
+        "question": "A discrete random variable X takes the value 1 with probability p. At which p is its entropy largest?",
+        "options": [
+          "p = 0",
+          "p = 0.25",
+          "p = 0.5",
+          "p = 1"
+        ],
+        "correctAnswer": "p = 0.5",
+        "explanation": "The binary entropy H(p) is concave, zero at p = 0 and p = 1, and reaches 1 bit at p = 0.5."
+      },
+      {
+        "question": "Which expression is the chain rule for the joint entropy of two discrete random variables?",
+        "options": [
+          "H(X, Y) = H(X|Y) + H(Y|X)",
+          "H(X, Y) = H(X) - H(Y|X)",
+          "H(X, Y) = H(X) + H(Y|X)",
+          "H(X, Y) = H(X) + H(X|Y)"
+        ],
+        "correctAnswer": "H(X, Y) = H(X) + H(Y|X)",
+        "explanation": "First describe X, then describe Y given X. The two uncertainties add."
+      },
+      {
+        "question": "X and Y are discrete with H(X) = 3, H(Y) = 2 and H(X, Y) = 4 bits. What is I(X; Y)?",
+        "options": [
+          "5 bits",
+          "2 bits",
+          "0 bits",
+          "1 bit"
+        ],
+        "correctAnswer": "1 bit",
+        "explanation": "I(X; Y) = H(X) + H(Y) - H(X, Y) = 3 + 2 - 4 = 1 bit."
+      },
+      {
+        "question": "X and Y are discrete with H(X, Y) = 5 bits and H(Y) = 2 bits. What is H(X|Y)?",
+        "options": [
+          "2.5 bits",
+          "3 bits",
+          "2 bits",
+          "7 bits"
+        ],
+        "correctAnswer": "3 bits",
+        "explanation": "By the chain rule H(X|Y) = H(X, Y) - H(Y) = 5 - 2 = 3 bits."
+      },
+      {
+        "question": "If Y = g(X) is a function of a discrete random variable X, which relation always holds?",
+        "options": [
+          "H(Y) = H(X)",
+          "H(X|Y) = 0",
+          "H(Y) ≥ H(X)",
+          "H(Y) ≤ H(X)"
+        ],
+        "correctAnswer": "H(Y) ≤ H(X)",
+        "explanation": "A function cannot create uncertainty. Equality holds when g is one-to-one on values with positive probability."
+      },
+      {
+        "question": "Which property does the relative entropy D(p||q) have?",
+        "options": [
+          "It is symmetric, so D(p||q) equals D(q||p)",
+          "It is nonnegative and zero only when p = q",
+          "It is bounded above by log2 of the alphabet size",
+          "It obeys the triangle inequality like a metric"
+        ],
+        "correctAnswer": "It is nonnegative and zero only when p = q",
+        "explanation": "D(p||q) ≥ 0 with equality only for p = q. It is not symmetric and can even be infinite."
+      },
+      {
+        "question": "Distribution p is (1/2, 1/2) and q is (1/4, 3/4). What is D(p||q) in bits, approximately?",
+        "options": [
+          "1.00",
+          "0.19",
+          "0.50",
+          "0.21"
+        ],
+        "correctAnswer": "0.21",
+        "explanation": "D = 0.5 log2 2 + 0.5 log2(2/3) = 0.5 - 0.2925 ≈ 0.21 bits."
+      },
+      {
+        "question": "Mutual information I(X; Y) equals the relative entropy between which two distributions?",
+        "options": [
+          "p(x|y) and p(y|x) for each pair",
+          "p(x, y) and the conditional p(y|x)",
+          "p(x, y) and the product p(x)p(y)",
+          "p(x) and p(y) on a common alphabet"
+        ],
+        "correctAnswer": "p(x, y) and the product p(x)p(y)",
+        "explanation": "It measures how far the joint distribution is from what it would be if X and Y were independent."
+      },
+      {
+        "question": "If X → Y → Z forms a Markov chain, what does the data-processing inequality state?",
+        "options": [
+          "I(X; Y) = I(Y; Z)",
+          "I(X; Z) ≥ I(X; Y)",
+          "I(X; Y) ≥ I(X; Z)",
+          "H(X) ≤ H(Z)"
+        ],
+        "correctAnswer": "I(X; Y) ≥ I(X; Z)",
+        "explanation": "Processing Y to get Z cannot increase the information about X."
+      },
+      {
+        "question": "Which condition makes a statistic T(X) sufficient for the parameter θ?",
+        "options": [
+          "I(θ; T(X)) = I(θ; X)",
+          "I(X; T(X)) = 0 for each θ",
+          "T(X) is independent of θ",
+          "H(T(X)) = H(X) for each θ"
+        ],
+        "correctAnswer": "I(θ; T(X)) = I(θ; X)",
+        "explanation": "A sufficient statistic keeps all the information that the sample X carries about θ."
+      },
+      {
+        "question": "X is uniform on 8 values. We estimate X from Y with error probability Pe. Which is Fano's inequality, in bits?",
+        "options": [
+          "Pe ≥ H(X|Y) / log2 7",
+          "H(Pe) + Pe log2 7 ≤ H(X|Y)",
+          "H(Pe) ≥ H(X) + Pe log2 8",
+          "H(Pe) + Pe log2 7 ≥ H(X|Y)"
+        ],
+        "correctAnswer": "H(Pe) + Pe log2 7 ≥ H(X|Y)",
+        "explanation": "Fano: H(Pe) + Pe log(|X| - 1) ≥ H(X|Y). Small conditional entropy is needed for a small error."
+      },
+      {
+        "question": "X and Y are independent fair bits and Z = X + Y (ordinary addition). What is I(X; Y|Z)?",
+        "options": [
+          "0.5 bit",
+          "1 bit",
+          "0 bits",
+          "1.5 bits"
+        ],
+        "correctAnswer": "0.5 bit",
+        "explanation": "Only Z = 1 leaves X uncertain (1 bit), and it has probability 1/2. Conditioning here creates dependence."
+      },
+      {
+        "question": "A fair coin is tossed until the first head, and X is the number of tosses. What is H(X) in bits?",
+        "options": [
+          "4",
+          "2",
+          "1.5",
+          "1"
+        ],
+        "correctAnswer": "2",
+        "explanation": "P(X = k) = 2^-k, so H(X) is the sum of k·2^-k, which equals 2 bits."
+      },
+      {
+        "question": "Why is the relation H(X|Y) ≤ H(X) described as \"conditioning reduces entropy\" only on average?",
+        "options": [
+          "The relation holds only for variables with two values",
+          "A particular value Y = y can give H(X|Y = y) > H(X)",
+          "H(X|Y) can be negative for some discrete variables",
+          "The relation reverses whenever X and Y are independent"
+        ],
+        "correctAnswer": "A particular value Y = y can give H(X|Y = y) > H(X)",
+        "explanation": "H(X|Y) averages over y. One specific observation may increase uncertainty, but the average cannot."
+      },
+      {
+        "question": "The quantity 2^-H(p) gives a lower bound on which probability, for X and X' i.i.d. with distribution p?",
+        "options": [
+          "Pr(X = X')",
+          "Pr(X > X')",
+          "Pr(X = 0)",
+          "Pr(X ≠ X')"
+        ],
+        "correctAnswer": "Pr(X = X')",
+        "explanation": "By Jensen's inequality the collision probability satisfies Pr(X = X') ≥ 2^-H(X), with equality for uniform p."
+      }
+    ],
+    "3": [
+      {
+        "question": "For i.i.d. discrete variables X1, ..., Xn with entropy H, what does the AEP say about -(1/n) log p(X1, ..., Xn)?",
+        "options": [
+          "It converges to H in probability",
+          "It equals H for every single sequence",
+          "It converges to log of the alphabet size",
+          "It converges to 0 in probability"
+        ],
+        "correctAnswer": "It converges to H in probability",
+        "explanation": "This is the weak law of large numbers applied to the i.i.d. terms -log p(Xi)."
+      },
+      {
+        "question": "Which basic result of probability theory is the AEP a direct consequence of?",
+        "options": [
+          "The union bound on events",
+          "The weak law of large numbers",
+          "Bayes' rule for conditioning",
+          "The central limit theorem"
+        ],
+        "correctAnswer": "The weak law of large numbers",
+        "explanation": "The sample average of -log p(Xi) approaches its expected value, which is H(X)."
+      },
+      {
+        "question": "Roughly what is the probability of each sequence in the typical set of an i.i.d. source with entropy H (bits)?",
+        "options": [
+          "About 2^-n",
+          "About 2^nH",
+          "About 1/(nH)",
+          "About 2^-nH"
+        ],
+        "correctAnswer": "About 2^-nH",
+        "explanation": "Every typical sequence has probability within 2^-n(H+ε) and 2^-n(H-ε)."
+      },
+      {
+        "question": "Which upper bound holds for the number of sequences in the typical set A with parameter ε?",
+        "options": [
+          "2^n(H + ε)",
+          "2^(H + ε)",
+          "2^n(H - ε)",
+          "n(H + ε)"
+        ],
+        "correctAnswer": "2^n(H + ε)",
+        "explanation": "Each typical sequence has probability at least 2^-n(H+ε), and the probabilities sum to at most 1."
+      },
+      {
+        "question": "A source is i.i.d. Bernoulli with P(1) = 0.9. What is the single most likely sequence of length n?",
+        "options": [
+          "A sequence with half 1s and half 0s",
+          "Each sequence is equally likely",
+          "A sequence with exactly 90% 1s",
+          "The sequence of all 1s"
+        ],
+        "correctAnswer": "The sequence of all 1s",
+        "explanation": "Changing any 1 to 0 lowers the probability. Yet for large n this sequence is not typical."
+      },
+      {
+        "question": "In the two-part compression scheme based on typical sets, what is the job of the first bit of each codeword?",
+        "options": [
+          "To store the first symbol of the source sequence",
+          "To show whether the sequence is typical or not",
+          "To mark the end of the previous codeword block",
+          "To give the parity of the bits in the codeword"
+        ],
+        "correctAnswer": "To show whether the sequence is typical or not",
+        "explanation": "The flag tells the decoder which of the two index lengths follows: the short typical one or the long brute-force one."
+      },
+      {
+        "question": "An i.i.d. source has entropy 0.5 bit per symbol. About how many bits on average describe a long block of 1000 symbols?",
+        "options": [
+          "About 50",
+          "About 1000",
+          "About 500",
+          "About 2000"
+        ],
+        "correctAnswer": "About 500",
+        "explanation": "Typical-set coding needs about nH bits per block, here 1000 × 0.5 = 500."
+      },
+      {
+        "question": "How large is the smallest set of sequences having probability at least 1 - δ (δ < 1/2), to first order in the exponent?",
+        "options": [
+          "About 2^n sequences",
+          "About 2^nH sequences",
+          "About nH sequences",
+          "About δ·2^n sequences"
+        ],
+        "correctAnswer": "About 2^nH sequences",
+        "explanation": "The smallest high-probability set and the typical set have the same size to first order in the exponent."
+      },
+      {
+        "question": "The notation an ≐ bn (equal to first order in the exponent) means which of the following?",
+        "options": [
+          "an / bn → 1 as n grows",
+          "an - bn → 0",
+          "(1/n) log(an/bn) → 0",
+          "log an - log bn → 0"
+        ],
+        "correctAnswer": "(1/n) log(an/bn) → 0",
+        "explanation": "It compares only exponential growth rates, so factors that grow slower than exponentially are ignored."
+      }
+    ],
+    "4": [
+      {
+        "question": "When is a discrete stochastic process called stationary?",
+        "options": [
+          "Its variables are independent of one another over time",
+          "Its joint distributions do not change under time shifts",
+          "Its next state depends only on the current state",
+          "Its variables all have a uniform distribution"
+        ],
+        "correctAnswer": "Its joint distributions do not change under time shifts",
+        "explanation": "Stationarity means any block has the same joint distribution after shifting all time indices. It does not require independence."
+      },
+      {
+        "question": "How is the entropy rate of a stochastic process defined, when the limit exists?",
+        "options": [
+          "The limit of H(Xn) - H(Xn-1)/n",
+          "The limit of H(X1, ..., Xn) itself",
+          "The entropy H(X1) of the first symbol",
+          "The limit of (1/n) H(X1, ..., Xn)"
+        ],
+        "correctAnswer": "The limit of (1/n) H(X1, ..., Xn)",
+        "explanation": "The entropy rate is the per-symbol growth of the joint entropy as n grows."
+      },
+      {
+        "question": "For a stationary process, how does H(Xn | Xn-1, ..., X1) behave as n increases?",
+        "options": [
+          "It does not increase, and it converges to a limit",
+          "It stays equal to H(X1) for every value of n",
+          "It oscillates and need not converge to any value",
+          "It does not decrease, and it grows without bound"
+        ],
+        "correctAnswer": "It does not increase, and it converges to a limit",
+        "explanation": "More conditioning cannot raise entropy, and the sequence is nonnegative, so it has a limit equal to the entropy rate."
+      },
+      {
+        "question": "A stationary Markov chain has stationary distribution μ and transition matrix P. What is its entropy rate?",
+        "options": [
+          "-Σ μi log μi, summed over all states i",
+          "-Σ μi Pij log Pij, summed over i and j",
+          "-Σ μi Pij log μj, summed over i and j",
+          "-Σ Pij log Pij, summed over i and j"
+        ],
+        "correctAnswer": "-Σ μi Pij log Pij, summed over i and j",
+        "explanation": "It is H(X2|X1): the entropy of each row of P, weighted by how often that state occurs."
+      },
+      {
+        "question": "A two-state chain moves from state 0 to 1 with probability 0.1, and from 1 to 0 with probability 0.3. What is the stationary probability of state 0?",
+        "options": [
+          "0.50",
+          "0.90",
+          "0.75",
+          "0.25"
+        ],
+        "correctAnswer": "0.75",
+        "explanation": "Balance requires μ0 × 0.1 = μ1 × 0.3, so μ0 = 0.3/(0.1 + 0.3) = 0.75."
+      },
+      {
+        "question": "For that kind of chain, let μ = (0.75, 0.25), with row entropies H(0.1) = 0.469 and H(0.3) = 0.881 bits. What is the entropy rate?",
+        "options": [
+          "About 0.68 bit",
+          "About 1.35 bits",
+          "About 0.57 bit",
+          "About 0.81 bit"
+        ],
+        "correctAnswer": "About 0.57 bit",
+        "explanation": "0.75 × 0.469 + 0.25 × 0.881 ≈ 0.57 bit per symbol."
+      },
+      {
+        "question": "In a random walk on a connected undirected weighted graph, the stationary probability of a node is proportional to what?",
+        "options": [
+          "The distance of the node from the start node",
+          "The number of nodes in the whole graph",
+          "The total weight of edges at that node",
+          "The square of the node's smallest edge weight"
+        ],
+        "correctAnswer": "The total weight of edges at that node",
+        "explanation": "μi = Wi / (2W), where Wi is the weight of the edges at node i and W is the total edge weight."
+      },
+      {
+        "question": "A rook on an empty 8×8 board picks one of its legal moves uniformly at random each step. What is the entropy rate of its walk?",
+        "options": [
+          "log2 27 bits",
+          "log2 8 bits",
+          "log2 64 bits",
+          "log2 14 bits"
+        ],
+        "correctAnswer": "log2 14 bits",
+        "explanation": "From every square a rook has exactly 14 moves, so each step has log2 14 bits of uncertainty."
+      },
+      {
+        "question": "For two distributions of the same Markov chain at time n, what happens to the relative entropy between them as n grows?",
+        "options": [
+          "It stays constant",
+          "It doubles each step",
+          "It never increases",
+          "It never decreases"
+        ],
+        "correctAnswer": "It never increases",
+        "explanation": "D(μn || μ'n) is non-increasing: the two distributions can only become harder to tell apart."
+      },
+      {
+        "question": "Under which condition is the entropy H(Xn) of a Markov chain guaranteed to be non-decreasing from any starting distribution?",
+        "options": [
+          "The stationary distribution is uniform",
+          "The transition matrix has no zeros",
+          "The initial state is chosen uniformly",
+          "The chain has only two states"
+        ],
+        "correctAnswer": "The stationary distribution is uniform",
+        "explanation": "With a uniform stationary distribution, such as for a doubly stochastic matrix, D(μn||μ) = log |X| - H(Xn) decreases."
+      },
+      {
+        "question": "A square transition matrix is doubly stochastic. What is a stationary distribution of the chain?",
+        "options": [
+          "The uniform distribution",
+          "A point mass on one state",
+          "The diagonal of the matrix",
+          "The first row of the matrix"
+        ],
+        "correctAnswer": "The uniform distribution",
+        "explanation": "Columns as well as rows sum to 1, so a uniform vector is unchanged by the matrix."
+      },
+      {
+        "question": "Yi = φ(Xi) is a function of a stationary Markov chain Xi. Which quantity is a lower bound on the entropy rate of Y?",
+        "options": [
+          "H(Yn | Yn-1, ..., Y1)",
+          "H(Yn)",
+          "H(Yn | Y1)",
+          "H(Yn | Yn-1, ..., Y1, X1)"
+        ],
+        "correctAnswer": "H(Yn | Yn-1, ..., Y1, X1)",
+        "explanation": "Conditioning on the underlying state X1 gives a lower bound. Without X1 the conditional entropy is an upper bound."
+      },
+      {
+        "question": "A binary sequence may not contain two 1s in a row. The number of valid strings of length n grows about like λⁿ. What is λ?",
+        "options": [
+          "√2 ≈ 1.41",
+          "3/2 = 1.50",
+          "2",
+          "(1 + √5)/2 ≈ 1.62"
+        ],
+        "correctAnswer": "(1 + √5)/2 ≈ 1.62",
+        "explanation": "The counts satisfy N(n) = N(n-1) + N(n-2), like Fibonacci numbers, so λ is the golden ratio."
+      },
+      {
+        "question": "For i.i.d. variables with entropy H(X1), what is the entropy rate of the process?",
+        "options": [
+          "n·H(X1)",
+          "H(X1)",
+          "0",
+          "H(X1)/n"
+        ],
+        "correctAnswer": "H(X1)",
+        "explanation": "The joint entropy is n·H(X1), so dividing by n gives H(X1)."
+      },
+      {
+        "question": "What describes a hidden Markov model?",
+        "options": [
+          "Noisy observations of the states of a Markov chain",
+          "A process in which every state is visited only once",
+          "A Markov chain whose transition matrix is unknown",
+          "Independent symbols drawn from a single distribution"
+        ],
+        "correctAnswer": "Noisy observations of the states of a Markov chain",
+        "explanation": "Each observation depends only on the current hidden state. The observed sequence itself is generally not Markov."
+      }
+    ],
+    "5": [
+      {
+        "question": "What defines a prefix (instantaneous) code?",
+        "options": [
+          "Each codeword ends with the same symbol",
+          "All codewords have exactly the same length",
+          "No codeword is the start of another codeword",
+          "No two symbols share the same probability"
+        ],
+        "correctAnswer": "No codeword is the start of another codeword",
+        "explanation": "With this property a decoder knows where each codeword ends as soon as it has read it."
+      },
+      {
+        "question": "Which set of binary codeword lengths cannot belong to any prefix code?",
+        "options": [
+          "1, 3, 3, 3",
+          "1, 2, 3, 3",
+          "2, 2, 2, 2",
+          "1, 2, 2, 3"
+        ],
+        "correctAnswer": "1, 2, 2, 3",
+        "explanation": "The Kraft sum is 1/2 + 1/4 + 1/4 + 1/8 = 1.125, which is greater than 1."
+      },
+      {
+        "question": "What does the Kraft inequality require for the lengths li of a D-ary prefix code?",
+        "options": [
+          "Σ D^(-li) ≤ 1",
+          "Σ li·D^(-1) ≤ 1",
+          "Σ D^(-li) ≥ 1",
+          "Σ D^(li) ≤ 1"
+        ],
+        "correctAnswer": "Σ D^(-li) ≤ 1",
+        "explanation": "Each codeword uses up a fraction D^(-li) of the code tree, and these fractions cannot exceed the whole."
+      },
+      {
+        "question": "What does McMillan's theorem tell us about uniquely decodable codes?",
+        "options": [
+          "They must all be prefix codes to be decodable",
+          "Their lengths can break the Kraft bound slightly",
+          "Their average length can be below the entropy",
+          "Their lengths also satisfy the Kraft inequality"
+        ],
+        "correctAnswer": "Their lengths also satisfy the Kraft inequality",
+        "explanation": "Allowing non-prefix uniquely decodable codes gives no better set of lengths than prefix codes already offer."
+      },
+      {
+        "question": "For a D-ary prefix code for X, which lower bound on the expected length L holds for every such code?",
+        "options": [
+          "The entropy of X in bits times D",
+          "The entropy of X measured in base D",
+          "The entropy of X in bits plus D",
+          "The base-2 logarithm of the alphabet size"
+        ],
+        "correctAnswer": "The entropy of X measured in base D",
+        "explanation": "L - H_D(X) equals a relative entropy plus a nonnegative term, so L ≥ H_D(X)."
+      },
+      {
+        "question": "A Shannon code assigns a symbol with probability p what binary codeword length?",
+        "options": [
+          "⌈1/p⌉",
+          "⌊log2(1/p)⌋",
+          "⌈log2(1/p)⌉ + 2",
+          "⌈log2(1/p)⌉"
+        ],
+        "correctAnswer": "⌈log2(1/p)⌉",
+        "explanation": "Rounding log2(1/p) up satisfies the Kraft inequality and gives H ≤ L < H + 1."
+      },
+      {
+        "question": "Symbols have probabilities 0.4, 0.2, 0.2, 0.1 and 0.1. What is the expected length of a binary Huffman code?",
+        "options": [
+          "2.2 bits",
+          "2.6 bits",
+          "2.0 bits",
+          "2.4 bits"
+        ],
+        "correctAnswer": "2.2 bits",
+        "explanation": "Adding the merged node weights 0.2 + 0.4 + 0.6 + 1.0 gives 2.2 bits."
+      },
+      {
+        "question": "What is the basic step of the binary Huffman algorithm?",
+        "options": [
+          "Split the symbols into two equally likely halves",
+          "Merge the two least probable symbols into one",
+          "Give the most probable symbol the longest word",
+          "Sort symbols by name and number them in binary"
+        ],
+        "correctAnswer": "Merge the two least probable symbols into one",
+        "explanation": "The two rarest symbols become siblings with combined probability, and the procedure repeats."
+      },
+      {
+        "question": "A source is coded with lengths designed for distribution q, but the true distribution is p. About what is the extra cost per symbol in bits?",
+        "options": [
+          "The mutual information of p and q",
+          "The relative entropy D(p||q)",
+          "The entropy H(q) of the model",
+          "The difference H(p) - H(q)"
+        ],
+        "correctAnswer": "The relative entropy D(p||q)",
+        "explanation": "With l = ⌈log 1/q⌉ the expected length lies between H(p) + D(p||q) and that value plus 1."
+      },
+      {
+        "question": "Source symbols are coded in blocks of n i.i.d. symbols with an optimal code. Within what margin of the entropy is the expected length per symbol?",
+        "options": [
+          "log2 n bits",
+          "1 bit",
+          "1/n bit",
+          "n bits"
+        ],
+        "correctAnswer": "1/n bit",
+        "explanation": "The at most 1 bit of rounding overhead is shared by the n symbols of the block."
+      },
+      {
+        "question": "In the Shannon-Fano-Elias code, what length is used for a symbol of probability p?",
+        "options": [
+          "⌈log2(1/p)⌉ + 1",
+          "2·⌈log2(1/p)⌉",
+          "⌈log2(1/p)⌉ - 1",
+          "⌈log2(1/p)⌉"
+        ],
+        "correctAnswer": "⌈log2(1/p)⌉ + 1",
+        "explanation": "The codeword truncates the midpoint of the symbol's CDF step, and one extra bit keeps the code prefix-free."
+      },
+      {
+        "question": "When does a binary prefix code achieve expected length exactly equal to the entropy?",
+        "options": [
+          "When the symbols are listed in sorted order",
+          "When one symbol has probability above 1/2",
+          "When each probability is a power of 1/2",
+          "When the number of symbols is a power of 2"
+        ],
+        "correctAnswer": "When each probability is a power of 1/2",
+        "explanation": "Then log2(1/p) is an integer for every symbol and can be used as its length. Such distributions are called dyadic."
+      },
+      {
+        "question": "Using fair coin flips, about how many flips on average does the best algorithm need to generate a discrete X?",
+        "options": [
+          "Exactly H(X) for every distribution of X",
+          "Fewer than H(X) for skewed distributions",
+          "At least H(X) and fewer than H(X) + 2",
+          "At least log2 of the number of values times 2"
+        ],
+        "correctAnswer": "At least H(X) and fewer than H(X) + 2",
+        "explanation": "H(X) ≤ E[T] < H(X) + 2, so entropy also measures the randomness needed to simulate X."
+      },
+      {
+        "question": "A binary code is {0, 01, 11}. Which description is correct?",
+        "options": [
+          "A prefix code and uniquely decodable",
+          "Singular, so it cannot be decoded",
+          "Nonsingular but not uniquely decodable",
+          "Uniquely decodable but not a prefix code"
+        ],
+        "correctAnswer": "Uniquely decodable but not a prefix code",
+        "explanation": "0 is a prefix of 01, so it is not instantaneous. Reading backwards, the codewords are suffix-free, so decoding is unique."
+      },
+      {
+        "question": "The Shannon code is called competitively optimal. What does this mean?",
+        "options": [
+          "It encodes faster than any competing method",
+          "Another code is rarely shorter by many bits",
+          "Every codeword is shorter than in other codes",
+          "Its expected length is below that of Huffman"
+        ],
+        "correctAnswer": "Another code is rarely shorter by many bits",
+        "explanation": "The chance that it is longer than another uniquely decodable code by c or more bits is at most 1/2^(c-1)."
+      }
+    ],
+    "6": [
+      {
+        "question": "In a horse race with odds oi-for-1, a gambler reinvests all wealth, putting fraction bi on horse i. What is the doubling rate?",
+        "options": [
+          "Σ pi log2(bi oi)",
+          "Σ bi log2(pi oi)",
+          "log2(Σ pi bi oi)",
+          "Σ pi bi oi"
+        ],
+        "correctAnswer": "Σ pi log2(bi oi)",
+        "explanation": "It is the expected log2 of the wealth factor b(X)o(X), and wealth grows about as 2^(nW)."
+      },
+      {
+        "question": "Which betting strategy maximizes the doubling rate when all money is bet on the horses?",
+        "options": [
+          "Bet all money on the horse with the best chance to win",
+          "Bet on each horse in proportion to its win probability",
+          "Bet all money on the horse with the largest p × odds",
+          "Bet an equal amount of money on each of the horses"
+        ],
+        "correctAnswer": "Bet on each horse in proportion to its win probability",
+        "explanation": "Proportional (Kelly) betting b = p is log-optimal, whatever the odds are."
+      },
+      {
+        "question": "For uniform fair odds with m horses, what is the relation between the optimal doubling rate W* and the entropy H(p)?",
+        "options": [
+          "W* - H(p) = log2 m",
+          "W* + H(p) = log2 m",
+          "W* = H(p)",
+          "W* × H(p) = log2 m"
+        ],
+        "correctAnswer": "W* + H(p) = log2 m",
+        "explanation": "This conservation law says that each bit of entropy removed doubles the gambler's wealth once more."
+      },
+      {
+        "question": "Two horses have win probabilities 0.75 and 0.25 with 2-for-1 odds. With H(0.25) = 0.811, what is the optimal doubling rate?",
+        "options": [
+          "About 1.81",
+          "About 0.81",
+          "About 0.50",
+          "About 0.19"
+        ],
+        "correctAnswer": "About 0.19",
+        "explanation": "W* = log2 2 - H(p) = 1 - 0.811 = 0.189."
+      },
+      {
+        "question": "Three horses have 3-for-1 odds and win probabilities 1/2, 1/4, 1/4. What is the optimal doubling rate?",
+        "options": [
+          "1.5",
+          "log2 3 ≈ 1.585",
+          "0.5",
+          "log2 3 - 1.5 ≈ 0.085"
+        ],
+        "correctAnswer": "log2 3 - 1.5 ≈ 0.085",
+        "explanation": "The odds are uniform and fair, so W* = log2 3 - H(p), and H(p) = 1.5 bits."
+      },
+      {
+        "question": "In a horse race X, how much does side information Y increase the optimal doubling rate?",
+        "options": [
+          "By the mutual information I(X; Y)",
+          "By the joint entropy H(X, Y)",
+          "By the conditional entropy H(X|Y)",
+          "By the entropy H(Y) of the information"
+        ],
+        "correctAnswer": "By the mutual information I(X; Y)",
+        "explanation": "ΔW = H(X) - H(X|Y) = I(X; Y). Information independent of the race is worth nothing."
+      },
+      {
+        "question": "In a sequence of dependent races with m-for-1 odds, what should a log-optimal gambler bet on the next race?",
+        "options": [
+          "The conditional probabilities given past outcomes",
+          "The unconditional win probability of each horse",
+          "Equal fractions on every horse in every race",
+          "All wealth on the winner of the previous race"
+        ],
+        "correctAnswer": "The conditional probabilities given past outcomes",
+        "explanation": "Proportional betting on p(x_k | past) gives the best growth, with W* = log m - H(X_k | past)."
+      },
+      {
+        "question": "Cards are drawn without replacement from 26 red and 26 black. With 2-for-1 odds and optimal betting, what is the final wealth factor?",
+        "options": [
+          "2^26 for every ordering",
+          "2^52 divided by C(52, 26)",
+          "2^52 times C(52, 26)",
+          "1, because odds are fair"
+        ],
+        "correctAnswer": "2^52 divided by C(52, 26)",
+        "explanation": "Spreading money over all C(52,26) equally likely orderings returns 2^52 / C(52,26), about 9, with certainty."
+      },
+      {
+        "question": "A gambler's betting scheme is used to compress a sequence. What links the achievable saving in bits to the gambling result?",
+        "options": [
+          "The saving is the square of the doubling rate",
+          "The saving equals the number of races the gambler lost",
+          "The saving is the base-2 log of the wealth factor",
+          "The saving equals the final wealth factor itself"
+        ],
+        "correctAnswer": "The saving is the base-2 log of the wealth factor",
+        "explanation": "With fair 2-for-1 odds on bits, n bits with final wealth S can be described in about n - log2 S bits."
+      },
+      {
+        "question": "For an English alphabet of 26 letters plus space, what is the entropy per symbol if all symbols are independent and uniform?",
+        "options": [
+          "About 4.03 bits",
+          "log2 26 ≈ 4.70 bits",
+          "About 1.3 bits",
+          "log2 27 ≈ 4.75 bits"
+        ],
+        "correctAnswer": "log2 27 ≈ 4.75 bits",
+        "explanation": "A zeroth-order uniform model over 27 symbols gives log2 27 bits. Real English statistics lower it greatly."
+      },
+      {
+        "question": "Roughly what value did Shannon-style human prediction experiments give for the entropy of English?",
+        "options": [
+          "About 1.3 bits per letter",
+          "About 4.7 bits per letter",
+          "About 8 bits per letter",
+          "About 0.1 bit per letter"
+        ],
+        "correctAnswer": "About 1.3 bits per letter",
+        "explanation": "Humans exploit long-range structure, so the estimate is far below the 4.75 bits of a uniform model."
+      },
+      {
+        "question": "What happens to estimated entropy per letter when a model of English uses a longer context?",
+        "options": [
+          "It stays at log2 27",
+          "It drops to zero at once",
+          "It tends to decrease",
+          "It tends to increase"
+        ],
+        "correctAnswer": "It tends to decrease",
+        "explanation": "Conditioning reduces entropy on average, so higher-order models predict better."
+      },
+      {
+        "question": "A race has odds that are \"subfair\", meaning Σ 1/oi > 1. What can a log-optimal gambler do that may help?",
+        "options": [
+          "Bet the same amount on every horse",
+          "Bet more than the total wealth",
+          "Keep part of the wealth as cash",
+          "Put all of the money on the favourite"
+        ],
+        "correctAnswer": "Keep part of the wealth as cash",
+        "explanation": "When the track takes a cut, it is often optimal to bet only on favourable horses and hold the rest."
+      },
+      {
+        "question": "In the doubling rate formula W(b, p), if ri = 1/oi is read as the bookie's implied distribution (Σ ri = 1), what is W(b, p)?",
+        "options": [
+          "D(p||b) - D(p||r)",
+          "H(p) - D(b||r)",
+          "D(b||r) - D(b||p)",
+          "D(p||r) - D(p||b)"
+        ],
+        "correctAnswer": "D(p||r) - D(p||b)",
+        "explanation": "The gambler makes money only if the bets b are closer to the truth p than the bookie's r is."
+      },
+      {
+        "question": "Four equally likely horses run at 4-for-1. Before betting, the gambler is told which pair of horses contains the winner. How much does W* rise?",
+        "options": [
+          "4 bits",
+          "0.5 bit",
+          "1 bit",
+          "2 bits"
+        ],
+        "correctAnswer": "1 bit",
+        "explanation": "The uncertainty falls from 2 bits to 1 bit, so I(X; Y) = 1 and the doubling rate rises by 1."
+      }
+    ],
+    "7": [
+      {
+        "question": "How is the capacity of a discrete memoryless channel defined?",
+        "options": [
+          "The maximum of H(Y) over output alphabets of a given size",
+          "The maximum of I(X; Y) over channel matrices p(y|x)",
+          "The minimum of H(Y|X) over input distributions p(x)",
+          "The maximum of I(X; Y) over input distributions p(x)"
+        ],
+        "correctAnswer": "The maximum of I(X; Y) over input distributions p(x)",
+        "explanation": "The channel p(y|x) is given. We may only choose how inputs are used, so we maximize over p(x)."
+      },
+      {
+        "question": "A binary erasure channel erases each bit with probability 0.2. What is its capacity in bits per use?",
+        "options": [
+          "1.0",
+          "0.64",
+          "0.2",
+          "0.8"
+        ],
+        "correctAnswer": "0.8",
+        "explanation": "C = 1 - α for erasure probability α. A fraction α of the bits is lost."
+      },
+      {
+        "question": "A noisy typewriter has 26 keys. Each key is printed as itself or the next letter, each with probability 1/2. What is its capacity?",
+        "options": [
+          "log2 26 bits",
+          "1 bit",
+          "log2 13 bits",
+          "log2 25 bits"
+        ],
+        "correctAnswer": "log2 13 bits",
+        "explanation": "H(Y) is at most log 26 and H(Y|X) = 1, so C = log2 26 - 1 = log2 13. Using every other key gives no errors."
+      },
+      {
+        "question": "A symmetric channel has 3 inputs and 3 outputs, and each row is a permutation of (0.5, 0.25, 0.25). What is its capacity?",
+        "options": [
+          "log2 3 - 1.5 ≈ 0.085 bit",
+          "0.5 bit",
+          "log2 3 ≈ 1.585 bits",
+          "1.5 bits"
+        ],
+        "correctAnswer": "log2 3 - 1.5 ≈ 0.085 bit",
+        "explanation": "For a symmetric channel C = log |Y| - H(row), reached by uniform inputs. Here H(row) = 1.5 bits."
+      },
+      {
+        "question": "Which bound on the capacity C of a discrete channel always holds?",
+        "options": [
+          "C ≤ log |X| - log |Y|",
+          "C ≥ max(log |X|, log |Y|)",
+          "C ≤ min(log |X|, log |Y|)",
+          "C ≥ H(Y|X) for every input"
+        ],
+        "correctAnswer": "C ≤ min(log |X|, log |Y|)",
+        "explanation": "I(X; Y) is at most H(X) and at most H(Y), and each is bounded by the log of its alphabet size."
+      },
+      {
+        "question": "In a (M, n) channel code, what is M and what is n?",
+        "options": [
+          "M errors corrected among n received bits",
+          "M messages, sent using n channel uses each",
+          "M output symbols and n input symbols",
+          "M channel uses, to send n different messages"
+        ],
+        "correctAnswer": "M messages, sent using n channel uses each",
+        "explanation": "The code maps each of M indices to a codeword of length n, so its rate is (log2 M)/n."
+      },
+      {
+        "question": "A code sends 16 messages using 7 channel uses. What is its rate in bits per channel use?",
+        "options": [
+          "16/7",
+          "7/4",
+          "7/16",
+          "4/7"
+        ],
+        "correctAnswer": "4/7",
+        "explanation": "R = log2(M)/n = log2(16)/7 = 4/7."
+      },
+      {
+        "question": "What does the channel coding theorem say for a discrete memoryless channel when the rate R is below C?",
+        "options": [
+          "A code of fixed short length can achieve zero error",
+          "Codes exist whose maximal error probability tends to 0",
+          "The error probability stays above a positive constant",
+          "Every code of rate R has error probability tending to 0"
+        ],
+        "correctAnswer": "Codes exist whose maximal error probability tends to 0",
+        "explanation": "It is an existence result for long block codes. A badly chosen code can still perform poorly."
+      },
+      {
+        "question": "If two sequences of length n are drawn independently with the marginals of p(x, y), about how likely are they to look jointly typical?",
+        "options": [
+          "About 2^(-n I(X;Y))",
+          "About 2^(-n H(X,Y))",
+          "About 2^(n I(X;Y))",
+          "About 1 - 2^(-n)"
+        ],
+        "correctAnswer": "About 2^(-n I(X;Y))",
+        "explanation": "This small probability is why about 2^(nI) codewords can be told apart by joint typicality decoding."
+      },
+      {
+        "question": "Which tool is central in proving that rates above capacity cannot be achieved reliably?",
+        "options": [
+          "Kraft's inequality",
+          "Fano's inequality",
+          "Random coding",
+          "Huffman's algorithm"
+        ],
+        "correctAnswer": "Fano's inequality",
+        "explanation": "Fano links error probability to H(W|estimate); with data processing it gives R ≤ C plus terms that vanish."
+      },
+      {
+        "question": "How many errors can the binary (7,4) Hamming code always correct in a 7-bit block?",
+        "options": [
+          "Two",
+          "Three",
+          "One",
+          "Four"
+        ],
+        "correctAnswer": "One",
+        "explanation": "Its minimum distance is 3, so every single-bit error has a distinct nonzero syndrome."
+      },
+      {
+        "question": "A Hamming decoder computes the syndrome s = Hr of the received word r. If s is not zero and one bit is wrong, what does s show?",
+        "options": [
+          "How many messages the code can carry",
+          "Which position of the word is in error",
+          "The original message without decoding",
+          "The noise level of the channel used"
+        ],
+        "correctAnswer": "Which position of the word is in error",
+        "explanation": "The syndrome equals the column of H at the erroneous position, so flipping that bit repairs the word."
+      },
+      {
+        "question": "What is the effect of perfect output feedback on the capacity of a discrete memoryless channel?",
+        "options": [
+          "The capacity stays the same",
+          "The capacity becomes doubled",
+          "The capacity rises to log |X|",
+          "The capacity becomes smaller"
+        ],
+        "correctAnswer": "The capacity stays the same",
+        "explanation": "C with feedback equals C, though feedback can make coding much simpler, as on the erasure channel."
+      },
+      {
+        "question": "A source with entropy rate H (bits per channel use) satisfies the AEP. When can it be sent reliably over a channel of capacity C?",
+        "options": [
+          "When H < C",
+          "When H = 2C",
+          "When H > C",
+          "When C < 1"
+        ],
+        "correctAnswer": "When H < C",
+        "explanation": "Compress the source to about H bits per symbol, then use a channel code of rate below C."
+      },
+      {
+        "question": "A statistician processes the channel output Y into g(Y) before decoding. What can happen to capacity?",
+        "options": [
+          "It must increase",
+          "It doubles if g is random",
+          "It cannot increase",
+          "It becomes log |X|"
+        ],
+        "correctAnswer": "It cannot increase",
+        "explanation": "X → Y → g(Y) is a Markov chain, so I(X; g(Y)) ≤ I(X; Y)."
+      }
+    ],
+    "8": [
+      {
+        "question": "How is the differential entropy of a continuous random variable with density f defined?",
+        "options": [
+          "∫ f(x)² dx over the support of f",
+          "-Σ f(x) log f(x) over integer points only",
+          "-∫ f(x) log f(x) dx over the support of f",
+          "-log of the largest value of the density f"
+        ],
+        "correctAnswer": "-∫ f(x) log f(x) dx over the support of f",
+        "explanation": "It is the continuous analogue of entropy, with an integral of the density replacing the sum."
+      },
+      {
+        "question": "X is uniform on the interval [0, 1/2]. What is h(X) in bits?",
+        "options": [
+          "0.5",
+          "-1",
+          "1",
+          "0"
+        ],
+        "correctAnswer": "-1",
+        "explanation": "For a uniform density on [0, a], h = log2 a, and log2(1/2) = -1."
+      },
+      {
+        "question": "If h(X) = 3 bits, what is h(4X) in bits?",
+        "options": [
+          "3",
+          "7",
+          "12",
+          "5"
+        ],
+        "correctAnswer": "5",
+        "explanation": "h(aX) = h(X) + log2|a| = 3 + 2 = 5 bits."
+      },
+      {
+        "question": "What is the differential entropy of a normal variable with variance σ²?",
+        "options": [
+          "(1/2) log(1 + σ²)",
+          "(1/2) log(σ²)",
+          "log(2πσ²)",
+          "(1/2) log(2πeσ²)"
+        ],
+        "correctAnswer": "(1/2) log(2πeσ²)",
+        "explanation": "It depends only on the variance, not on the mean."
+      },
+      {
+        "question": "A continuous X with density is quantized into bins of width 2^-n. About what is the entropy of the result in bits (Riemann-integrable density)?",
+        "options": [
+          "h(X) + n",
+          "n·h(X)",
+          "h(X)/n",
+          "h(X) - n"
+        ],
+        "correctAnswer": "h(X) + n",
+        "explanation": "H(X_Δ) ≈ h(X) - log2 Δ, and -log2 2^-n = n."
+      },
+      {
+        "question": "For the typical set of n i.i.d. continuous variables, what plays the role that the number of elements plays in the discrete case?",
+        "options": [
+          "Its number of points, about 2^(n h(X))",
+          "Its volume, about 2^(n h(X))",
+          "Its largest density, about 2^(n h(X))",
+          "Its diameter, about n·h(X)"
+        ],
+        "correctAnswer": "Its volume, about 2^(n h(X))",
+        "explanation": "A continuous typical set has uncountably many points, so its size is measured by volume."
+      },
+      {
+        "question": "Among all random vectors with a given covariance matrix K, which distribution has the largest differential entropy?",
+        "options": [
+          "The multivariate normal",
+          "The Laplace product law",
+          "The uniform on a cube",
+          "The multivariate exponential"
+        ],
+        "correctAnswer": "The multivariate normal",
+        "explanation": "h(X) ≤ (1/2) log((2πe)^n |K|), with equality for the Gaussian."
+      },
+      {
+        "question": "(X, Y) are jointly Gaussian with correlation coefficient ρ. What is I(X; Y)?",
+        "options": [
+          "-(1/2) log(1 + ρ²)",
+          "ρ² log(1 - ρ)",
+          "-(1/2) log(1 - ρ²)",
+          "(1/2) log(2πeρ²)"
+        ],
+        "correctAnswer": "-(1/2) log(1 - ρ²)",
+        "explanation": "It is zero when ρ = 0 and becomes infinite as |ρ| approaches 1."
+      },
+      {
+        "question": "Which property holds for both discrete entropy and differential entropy?",
+        "options": [
+          "Conditioning does not increase it",
+          "It is never negative in value",
+          "It is unchanged by any one-to-one map",
+          "It is unchanged by rescaling X"
+        ],
+        "correctAnswer": "Conditioning does not increase it",
+        "explanation": "h(X|Y) ≤ h(X). The other three can fail for differential entropy."
+      },
+      {
+        "question": "The estimation bound E(X - g)² ≥ e^(2h(X)) / (2πe), with h in nats, becomes an equality for which case?",
+        "options": [
+          "Any X when g equals its median",
+          "X exponential and g equal to zero",
+          "X uniform and g equal to its midpoint",
+          "X Gaussian and g equal to its mean"
+        ],
+        "correctAnswer": "X Gaussian and g equal to its mean",
+        "explanation": "The bound follows from the Gaussian being maximum entropy for a given variance."
+      }
+    ],
+    "9": [
+      {
+        "question": "Which model describes the discrete-time Gaussian channel?",
+        "options": [
+          "Y = X × Z with Z normal and independent of X",
+          "Y = X + Z with Z normal and independent of X",
+          "Y = X + Z with Z uniform and dependent on X",
+          "Y = sign(X) with random sign flips at the output"
+        ],
+        "correctAnswer": "Y = X + Z with Z normal and independent of X",
+        "explanation": "The output is the input plus additive Gaussian noise of variance N."
+      },
+      {
+        "question": "A Gaussian channel has power constraint P and noise variance N. What is its capacity per transmission?",
+        "options": [
+          "(1/2) log(1 + P/N)",
+          "log(1 + P/N)",
+          "(1/2) log(1 + N/P)",
+          "(1/2) log(2πe(P + N))"
+        ],
+        "correctAnswer": "(1/2) log(1 + P/N)",
+        "explanation": "It is the maximum of h(Y) - h(Z), reached by a Gaussian input of variance P."
+      },
+      {
+        "question": "A real Gaussian channel has P/N = 15. What is its capacity in bits per transmission?",
+        "options": [
+          "2",
+          "4",
+          "15",
+          "8"
+        ],
+        "correctAnswer": "2",
+        "explanation": "C = 0.5 × log2(1 + 15) = 0.5 × 4 = 2 bits."
+      },
+      {
+        "question": "Why is a power constraint needed for the Gaussian channel to be meaningful?",
+        "options": [
+          "Without it the noise is not Gaussian",
+          "Without it the capacity is zero",
+          "Without it the capacity is infinite",
+          "Without it decoding is impossible"
+        ],
+        "correctAnswer": "Without it the capacity is infinite",
+        "explanation": "Inputs could be spaced arbitrarily far apart and would be distinguished with almost no error."
+      },
+      {
+        "question": "A band-limited channel has W = 3000 Hz and signal-to-noise ratio P/(N0 W) = 15. What is its capacity?",
+        "options": [
+          "45000 bits per second",
+          "6000 bits per second",
+          "12000 bits per second",
+          "24000 bits per second"
+        ],
+        "correctAnswer": "12000 bits per second",
+        "explanation": "C = W log2(1 + P/(N0 W)) = 3000 × log2 16 = 12000 bit/s."
+      },
+      {
+        "question": "As the bandwidth W grows without limit, with power P and noise density N0/2 fixed, what does the capacity approach?",
+        "options": [
+          "log2(P/N0) bits per second",
+          "P/(N0 ln 2) bits per second",
+          "Zero bits per second",
+          "Infinity, growing linearly with W"
+        ],
+        "correctAnswer": "P/(N0 ln 2) bits per second",
+        "explanation": "W log2(1 + P/(N0 W)) tends to (P/N0) log2 e, so power then limits the rate."
+      },
+      {
+        "question": "In water-filling over parallel Gaussian channels, which channels get more power?",
+        "options": [
+          "All get equal power",
+          "Only the noisiest one",
+          "Those with higher noise",
+          "Those with lower noise"
+        ],
+        "correctAnswer": "Those with lower noise",
+        "explanation": "Power P_i = (ν - N_i)+ fills up to a common level ν, so quieter channels receive more."
+      },
+      {
+        "question": "Parallel channels have noise variances 1, 2 and 5, and total power is 3. What is the optimal power allocation?",
+        "options": [
+          "(0, 1, 2)",
+          "(2, 1, 0)",
+          "(1, 1, 1)",
+          "(3, 0, 0)"
+        ],
+        "correctAnswer": "(2, 1, 0)",
+        "explanation": "With water level ν = 3 the powers are 3 - 1 = 2, 3 - 2 = 1, and none for the channel at noise 5."
+      },
+      {
+        "question": "For colored Gaussian noise with covariance matrix K_Z, over what quantities is water-filling carried out?",
+        "options": [
+          "The diagonal trace of the input",
+          "The rows of the identity matrix",
+          "The means of the noise samples",
+          "The eigenvalues of K_Z"
+        ],
+        "correctAnswer": "The eigenvalues of K_Z",
+        "explanation": "Rotating to the eigenvector basis gives independent parallel channels with noise variances equal to the eigenvalues."
+      },
+      {
+        "question": "In the sphere-packing view, about how many distinguishable codewords of length n fit in the received space?",
+        "options": [
+          "(1 + P/N)^n",
+          "(1 + P/N)^(n/2)",
+          "n(1 + P/N)/2",
+          "(P + N)^(n/2)"
+        ],
+        "correctAnswer": "(1 + P/N)^(n/2)",
+        "explanation": "The large sphere of radius √(n(P+N)) divided by noise spheres of radius √(nN) gives this ratio of volumes."
+      },
+      {
+        "question": "By how much can feedback raise the capacity of a Gaussian channel with colored noise, at most?",
+        "options": [
+          "By half a bit per transmission",
+          "By two bits per transmission",
+          "By a factor of ten",
+          "By an unbounded amount"
+        ],
+        "correctAnswer": "By half a bit per transmission",
+        "explanation": "C_FB ≤ C + 1/2, and also C_FB ≤ 2C. Feedback helps, but not much."
+      },
+      {
+        "question": "In the random coding argument for the Gaussian channel, why are codewords drawn with variance P - ε instead of P?",
+        "options": [
+          "So the codewords become orthogonal to each other",
+          "So the channel noise is reduced by a small amount",
+          "So they meet the power limit with high probability",
+          "So the decoder can skip the typicality test"
+        ],
+        "correctAnswer": "So they meet the power limit with high probability",
+        "explanation": "By the law of large numbers, their average power then stays below P for large n."
+      },
+      {
+        "question": "Which output distribution makes h(Y) largest when E[Y²] ≤ P + N?",
+        "options": [
+          "Normal with variance P",
+          "Uniform with variance P + N",
+          "Two points at ±√(P + N)",
+          "Normal with variance P + N"
+        ],
+        "correctAnswer": "Normal with variance P + N",
+        "explanation": "The normal maximizes differential entropy under a second moment bound, which gives the capacity upper bound."
+      },
+      {
+        "question": "A real Gaussian channel has SNR P/N = 15. What happens to capacity if P is raised so that P/N = 255?",
+        "options": [
+          "It rises from 4 to 8 bits",
+          "It rises from 2 to 3 bits",
+          "It rises from 2 to 32 bits",
+          "It rises from 2 to 4 bits"
+        ],
+        "correctAnswer": "It rises from 2 to 4 bits",
+        "explanation": "0.5 log2 16 = 2 and 0.5 log2 256 = 4. Capacity grows only logarithmically with power."
+      },
+      {
+        "question": "If only binary inputs ±√P are used on a Gaussian channel and the receiver keeps just the sign, what channel results?",
+        "options": [
+          "A binary erasure channel",
+          "A noiseless binary channel",
+          "A binary symmetric channel",
+          "A Gaussian channel again"
+        ],
+        "correctAnswer": "A binary symmetric channel",
+        "explanation": "The noise flips the sign with the same probability for both inputs. This hard decision loses some capacity."
+      }
+    ],
+    "10": [
+      {
+        "question": "How is the rate distortion function R(D) of an i.i.d. source defined in information terms?",
+        "options": [
+          "Minimum of H(X̂) with expected distortion ≥ D",
+          "Maximum of H(X|X̂) with expected distortion ≥ D",
+          "Minimum of I(X; X̂) with expected distortion ≤ D",
+          "Maximum of I(X; X̂) with expected distortion ≤ D"
+        ],
+        "correctAnswer": "Minimum of I(X; X̂) with expected distortion ≤ D",
+        "explanation": "The minimum is over test channels p(x̂|x) meeting the distortion limit."
+      },
+      {
+        "question": "Which distortion measure counts the fraction of symbols that are reproduced wrongly?",
+        "options": [
+          "Squared error distortion",
+          "Hamming distortion",
+          "Absolute error distortion",
+          "Itakura-Saito distortion"
+        ],
+        "correctAnswer": "Hamming distortion",
+        "explanation": "Hamming distortion is 0 when x̂ = x and 1 otherwise, so its expectation is the error probability."
+      },
+      {
+        "question": "What is R(D) for a Bernoulli(p) source with Hamming distortion, when 0 ≤ D ≤ min(p, 1 - p)?",
+        "options": [
+          "H(p) - H(D)",
+          "H(p) × (1 - D)",
+          "1 - H(p + D)",
+          "H(D) - H(p)"
+        ],
+        "correctAnswer": "H(p) - H(D)",
+        "explanation": "Here H is the binary entropy. For larger D the rate needed is zero."
+      },
+      {
+        "question": "A Bernoulli(0.2) source is described with Hamming distortion D = 0.3. What is R(D)?",
+        "options": [
+          "0",
+          "H(0.2)",
+          "H(0.2) - H(0.1)",
+          "H(0.3) - H(0.2)"
+        ],
+        "correctAnswer": "0",
+        "explanation": "Always guessing 0 gives error 0.2 ≤ 0.3, so no bits are needed."
+      },
+      {
+        "question": "For a Gaussian source with variance σ² and squared error, what is R(D) for 0 < D ≤ σ²?",
+        "options": [
+          "log(σ²/D)",
+          "(1/2) log(1 + σ²/D)",
+          "(1/2) log(D/σ²)",
+          "(1/2) log(σ²/D)"
+        ],
+        "correctAnswer": "(1/2) log(σ²/D)",
+        "explanation": "Equivalently D(R) = σ²·2^(-2R) with rate in bits."
+      },
+      {
+        "question": "A Gaussian source has variance 16. How many bits per sample does the rate distortion function require for mean squared error 1?",
+        "options": [
+          "2",
+          "8",
+          "4",
+          "16"
+        ],
+        "correctAnswer": "2",
+        "explanation": "R = 0.5 × log2(16/1) = 2 bits."
+      },
+      {
+        "question": "At high resolution, by how much does one extra bit per sample reduce the mean squared error for a Gaussian source on the R(D) curve?",
+        "options": [
+          "By a factor of 4",
+          "By a fixed amount σ²/2",
+          "By a factor of 8",
+          "By a factor of 2"
+        ],
+        "correctAnswer": "By a factor of 4",
+        "explanation": "D = σ²·2^(-2R), so each bit divides D by 4, about 6 dB."
+      },
+      {
+        "question": "A zero-mean Gaussian sample with variance σ² is quantized to 1 bit, optimally for squared error. Which are the two reproduction values?",
+        "options": [
+          "±σ/2",
+          "±σ",
+          "±σ·√(2/π)",
+          "±2σ"
+        ],
+        "correctAnswer": "±σ·√(2/π)",
+        "explanation": "Each value is the conditional mean of its half line, E[X | X > 0] = σ√(2/π)."
+      },
+      {
+        "question": "Which two conditions does an optimal scalar quantizer for squared error satisfy (Lloyd algorithm)?",
+        "options": [
+          "Equal-width regions and midpoint reproduction points",
+          "Nearest-point regions and centroid reproduction points",
+          "Equal-probability regions and median-free points",
+          "Nested regions and integer reproduction points"
+        ],
+        "correctAnswer": "Nearest-point regions and centroid reproduction points",
+        "explanation": "Lloyd's algorithm alternates between these two steps to reduce distortion."
+      },
+      {
+        "question": "Independent Gaussian components have variances 4 and 1, and the total squared error allowed is 3. How does reverse water-filling split it?",
+        "options": [
+          "D1 = 3 and D2 = 0",
+          "D1 = 2.4 and D2 = 0.6",
+          "D1 = 1.5 and D2 = 1.5",
+          "D1 = 2 and D2 = 1"
+        ],
+        "correctAnswer": "D1 = 2 and D2 = 1",
+        "explanation": "The water level is 2, above variance 1, so the second component gets D2 = 1 and no bits, leaving D1 = 2."
+      },
+      {
+        "question": "In reverse water-filling, what happens to a Gaussian component whose variance is below the water level λ?",
+        "options": [
+          "It is removed from the error sum",
+          "It is given the most bits",
+          "It is given exactly one bit",
+          "It is given no bits"
+        ],
+        "correctAnswer": "It is given no bits",
+        "explanation": "Its distortion equals its variance: it is reproduced by its mean."
+      },
+      {
+        "question": "Which statement correctly describes the shape of R(D)?",
+        "options": [
+          "It is nonincreasing and concave in D",
+          "It is nonincreasing and convex in D",
+          "It is nondecreasing and concave in D",
+          "It is constant for every value of D"
+        ],
+        "correctAnswer": "It is nonincreasing and convex in D",
+        "explanation": "Allowing more distortion can only reduce the needed rate, and time-sharing arguments give convexity."
+      },
+      {
+        "question": "In the achievability proof, how is a source sequence encoded with a random codebook of 2^(nR) reproduction words?",
+        "options": [
+          "By its own symbols with half of them deleted",
+          "By the index of the word with the highest weight",
+          "By the index of a word jointly typical with it",
+          "By the parity bits of a fixed linear code"
+        ],
+        "correctAnswer": "By the index of a word jointly typical with it",
+        "explanation": "If R > I(X; X̂), such a word exists with high probability, and the average distortion is close to D."
+      },
+      {
+        "question": "When can a source be sent over a discrete memoryless channel with distortion D?",
+        "options": [
+          "Only when its entropy H is below the value D",
+          "Roughly when its rate R(D) is above capacity C",
+          "Roughly when its rate R(D) is below capacity C",
+          "Only when the capacity C is equal to D"
+        ],
+        "correctAnswer": "Roughly when its rate R(D) is below capacity C",
+        "explanation": "Compress to R(D) bits and send them with a channel code of rate below C."
+      },
+      {
+        "question": "What does the Blahut-Arimoto algorithm compute, and how?",
+        "options": [
+          "Hamming codes, by solving parity checks",
+          "Shortest programs, by exhaustive search",
+          "Huffman codes, by merging two symbols",
+          "C or R(D), by alternating optimization"
+        ],
+        "correctAnswer": "C or R(D), by alternating optimization",
+        "explanation": "It alternately optimizes two distributions until it converges to capacity or the rate distortion value."
+      }
+    ],
+    "11": [
+      {
+        "question": "What is the type of a sequence of symbols?",
+        "options": [
+          "Its probability under the true source model",
+          "Its position in the sorted list of all sequences",
+          "Its empirical distribution of symbol frequencies",
+          "Its length together with its first symbol"
+        ],
+        "correctAnswer": "Its empirical distribution of symbol frequencies",
+        "explanation": "The type records the proportion of each alphabet symbol, ignoring order."
+      },
+      {
+        "question": "How many distinct sequences have the same type as the sequence 11321?",
+        "options": [
+          "5",
+          "60",
+          "120",
+          "20"
+        ],
+        "correctAnswer": "20",
+        "explanation": "The count is 5!/(3!·1!·1!) = 20."
+      },
+      {
+        "question": "How does the number of types for sequences of length n over a finite alphabet grow with n?",
+        "options": [
+          "Like n factorial",
+          "At most polynomially",
+          "It stays at 2",
+          "Exponentially in n"
+        ],
+        "correctAnswer": "At most polynomially",
+        "explanation": "There are at most (n+1)^|X| types, while the number of sequences is exponential."
+      },
+      {
+        "question": "Under i.i.d. Q, what is the probability of a single sequence x with type P (bits)?",
+        "options": [
+          "2^(-n·D(P||Q))",
+          "2^(-n[H(P) + D(P||Q)])",
+          "2^(-n·H(P))",
+          "2^(-n[H(Q) - D(P||Q)])"
+        ],
+        "correctAnswer": "2^(-n[H(P) + D(P||Q)])",
+        "explanation": "The probability depends on x only through its type."
+      },
+      {
+        "question": "About what is the total probability, under i.i.d. Q, of the whole type class of P?",
+        "options": [
+          "2^(-n H(P))",
+          "2^(-n D(P||Q))",
+          "2^(n H(P))",
+          "1 - D(P||Q)"
+        ],
+        "correctAnswer": "2^(-n D(P||Q))",
+        "explanation": "There are about 2^(nH(P)) sequences, each with probability 2^(-n(H(P)+D(P||Q)))."
+      },
+      {
+        "question": "What does Sanov's theorem give?",
+        "options": [
+          "The variance of the best unbiased estimator",
+          "The shortest code length for a single random symbol",
+          "The exponent of the probability of a rare empirical type",
+          "The capacity of a channel with unknown noise"
+        ],
+        "correctAnswer": "The exponent of the probability of a rare empirical type",
+        "explanation": "Q^n(E) behaves like 2^(-n D(P*||Q)), where P* is the distribution in E closest to Q."
+      },
+      {
+        "question": "A fair coin is tossed n times. The chance of at least 75% heads is about 2^(-n E). What is E?",
+        "options": [
+          "0.75",
+          "H(0.75) ≈ 0.81",
+          "0.25",
+          "1 - H(0.75) ≈ 0.19"
+        ],
+        "correctAnswer": "1 - H(0.75) ≈ 0.19",
+        "explanation": "E = D((0.75, 0.25)||(0.5, 0.5)) = 1 - H(0.75)."
+      },
+      {
+        "question": "What is the form of the optimal test between two simple hypotheses P1 and P2 (Neyman-Pearson)?",
+        "options": [
+          "Accept the hypothesis with the larger entropy",
+          "Compare the sample mean with the sample median",
+          "Compare the sequence length with a threshold",
+          "Compare the likelihood ratio with a threshold"
+        ],
+        "correctAnswer": "Compare the likelihood ratio with a threshold",
+        "explanation": "Accept P1 when P1(x)/P2(x) exceeds T. No other test is better in both error probabilities."
+      },
+      {
+        "question": "In Chernoff-Stein, one error probability is held below ε. What is the best exponent of the other error?",
+        "options": [
+          "H(P1) - H(P2)",
+          "max of H(P1), H(P2)",
+          "D(P1||P2)/n",
+          "D(P1||P2)"
+        ],
+        "correctAnswer": "D(P1||P2)",
+        "explanation": "If the error under P1 stays below ε, the chance of deciding P1 when P2 is true decays like 2^(-n D(P1||P2))."
+      },
+      {
+        "question": "What does the Chernoff information describe?",
+        "options": [
+          "The largest rate of a universal code over all sources",
+          "The entropy of the mixture of the two hypotheses",
+          "The best error exponent of Bayesian hypothesis testing",
+          "The smallest variance of any unbiased estimator"
+        ],
+        "correctAnswer": "The best error exponent of Bayesian hypothesis testing",
+        "explanation": "It is the best exponent of the average error, and it does not depend on the nonzero priors."
+      },
+      {
+        "question": "What is the Fisher information of one Bernoulli(θ) observation?",
+        "options": [
+          "1/(θ(1 - θ))",
+          "θ(1 - θ)",
+          "-θ log θ",
+          "1/θ²"
+        ],
+        "correctAnswer": "1/(θ(1 - θ))",
+        "explanation": "It is the variance of the score, the derivative of ln p(x; θ) with respect to θ."
+      },
+      {
+        "question": "n i.i.d. normal samples have known variance σ². What is the Cramér-Rao lower bound on the variance of an unbiased estimator of the mean?",
+        "options": [
+          "σ²/n",
+          "n/σ²",
+          "σ/n²",
+          "σ²"
+        ],
+        "correctAnswer": "σ²/n",
+        "explanation": "The Fisher information is n/σ² and the bound is its inverse. The sample mean attains it."
+      },
+      {
+        "question": "E is a closed convex set of distributions not containing Q, and P* is its closest point to Q. Which holds for P in E?",
+        "options": [
+          "D(P||Q) ≤ D(P*||Q) for all such P",
+          "D(P||Q) ≥ D(P||P*) + D(P*||Q)",
+          "D(P||Q) ≤ D(P||P*) - D(P*||Q)",
+          "D(P||Q) = D(P*||P) × D(P*||Q)"
+        ],
+        "correctAnswer": "D(P||Q) ≥ D(P||P*) + D(P*||Q)",
+        "explanation": "This is the Pythagorean inequality: relative entropy behaves like a squared distance here."
+      },
+      {
+        "question": "Given that the type of an i.i.d. Q sample lies in a closed convex rare set E, how does one symbol's distribution behave as n grows?",
+        "options": [
+          "It stays equal to Q despite the condition",
+          "It tends to the uniform distribution on X",
+          "It tends to P*, the closest point of E to Q",
+          "It tends to the point of E farthest from Q"
+        ],
+        "correctAnswer": "It tends to P*, the closest point of E to Q",
+        "explanation": "This is the conditional limit theorem."
+      },
+      {
+        "question": "A universal source code of rate R works for an unknown i.i.d. source Q. When does its error probability tend to 0?",
+        "options": [
+          "When H(Q) < R",
+          "When H(Q) > R",
+          "When D(Q||Q) > R",
+          "When R = 0 exactly"
+        ],
+        "correctAnswer": "When H(Q) < R",
+        "explanation": "It encodes all sequences whose type has entropy below about R, without knowing Q."
+      }
+    ],
+    "12": [
+      {
+        "question": "What form does the maximum entropy density take under constraints E[ri(X)] = αi, when it exists?",
+        "options": [
+          "λ0 + Σ λi ri(x) on the support set",
+          "1 / (λ0 + Σ λi ri(x)) on the support set",
+          "log(λ0 + Σ λi ri(x)) on the support set",
+          "exp(λ0 + Σ λi ri(x)) on the support set"
+        ],
+        "correctAnswer": "exp(λ0 + Σ λi ri(x)) on the support set",
+        "explanation": "The constants λi are chosen so that the density integrates to 1 and meets the constraints."
+      },
+      {
+        "question": "Which density on [0, ∞) has maximum differential entropy for a given mean?",
+        "options": [
+          "Exponential",
+          "Normal",
+          "Uniform",
+          "Cauchy"
+        ],
+        "correctAnswer": "Exponential",
+        "explanation": "The single constraint E[X] gives f(x) proportional to e^(λx) with λ < 0."
+      },
+      {
+        "question": "Which density on the whole real line has maximum differential entropy when only E|X| is fixed?",
+        "options": [
+          "Normal",
+          "Cauchy",
+          "Uniform",
+          "Laplace"
+        ],
+        "correctAnswer": "Laplace",
+        "explanation": "The constraint on |x| gives a density proportional to e^(-λ|x|)."
+      },
+      {
+        "question": "A variable is known only to lie in [a, b]. Which density has the largest differential entropy?",
+        "options": [
+          "Two point masses at a and b",
+          "Normal cut off to [a, b]",
+          "Uniform on [a, b]",
+          "Triangular on [a, b]"
+        ],
+        "correctAnswer": "Uniform on [a, b]",
+        "explanation": "With no moment constraints the exponential form is constant."
+      },
+      {
+        "question": "A die's long-run average is constrained to 4.5. What form does the maximum entropy distribution of its faces take?",
+        "options": [
+          "p_i equal to zero for faces below 4.5",
+          "p_i proportional to i with no constant",
+          "p_i proportional to e^(λi) with λ > 0",
+          "p_i equal to 1/6 for each of the faces"
+        ],
+        "correctAnswer": "p_i proportional to e^(λi) with λ > 0",
+        "explanation": "The mean constraint gives an exponential family; a mean above 3.5 tilts weight toward high faces."
+      },
+      {
+        "question": "Why does the maximum entropy velocity distribution arise for a gas at a given temperature?",
+        "options": [
+          "That macrostate corresponds to the most microstates",
+          "Molecules choose speeds to minimize their entropy",
+          "Temperature fixes each molecule's exact velocity",
+          "All molecules must move with the same speed"
+        ],
+        "correctAnswer": "That macrostate corresponds to the most microstates",
+        "explanation": "With equally likely microstates, the macrostate with the most of them is overwhelmingly probable."
+      },
+      {
+        "question": "Constraints fix E[X], E[X²] and E[X³] on the real line, with a third moment unlike a Gaussian's. What can happen?",
+        "options": [
+          "A supremum exists but no density attains it",
+          "No density can satisfy the constraints",
+          "The entropy becomes unbounded above",
+          "The maximum is always the uniform density"
+        ],
+        "correctAnswer": "A supremum exists but no density attains it",
+        "explanation": "One can get arbitrarily close to the Gaussian entropy by adding a tiny far-away bump, but cannot reach it."
+      },
+      {
+        "question": "A stationary process has given autocorrelations R0, ..., Rp. Which process maximizes the entropy rate?",
+        "options": [
+          "An i.i.d. process with variance Rp",
+          "A pth-order Gauss-Markov process",
+          "A binary Markov chain of order p",
+          "A moving average of order p - 1"
+        ],
+        "correctAnswer": "A pth-order Gauss-Markov process",
+        "explanation": "This is Burg's theorem."
+      },
+      {
+        "question": "Which equations connect the autocorrelations of an autoregressive process to its coefficients?",
+        "options": [
+          "The Cramér-Rao equations",
+          "The Yule-Walker equations",
+          "The Fokker-Planck equations",
+          "The Kuhn-Tucker equations"
+        ],
+        "correctAnswer": "The Yule-Walker equations",
+        "explanation": "These linear equations are solved for the coefficients and the noise variance, for example by Levinson-Durbin."
+      },
+      {
+        "question": "A zero-mean stationary process is only known to have E[X²] = R0. What is the maximum entropy rate process?",
+        "options": [
+          "A constant drawn once with variance R0",
+          "A first-order chain with correlation 1",
+          "i.i.d. normal with variance R0",
+          "i.i.d. uniform with variance R0"
+        ],
+        "correctAnswer": "i.i.d. normal with variance R0",
+        "explanation": "Without correlation constraints beyond lag 0, independence and Gaussianity maximize the rate."
+      },
+      {
+        "question": "For a stationary Gaussian process, its entropy rate is determined by which property?",
+        "options": [
+          "The integral of its power spectrum itself",
+          "The mean value of the first sample only",
+          "The largest value of its autocorrelation",
+          "The integral of the log of its power spectrum"
+        ],
+        "correctAnswer": "The integral of the log of its power spectrum",
+        "explanation": "h = (1/2) log(2πe) + (1/4π)∫ log S(λ) dλ over -π to π."
+      }
+    ],
+    "13": [
+      {
+        "question": "What is the main goal of universal source coding?",
+        "options": [
+          "To correct errors introduced by a noisy channel",
+          "To compress one known distribution as fast as possible",
+          "To compress well without knowing the source distribution",
+          "To encrypt data so that only one receiver can read it"
+        ],
+        "correctAnswer": "To compress well without knowing the source distribution",
+        "explanation": "A universal code performs nearly as well as the best code designed for the true source in a given class."
+      },
+      {
+        "question": "If the true distribution is p but code lengths are log(1/q(x)), what is the redundancy compared with H(p)?",
+        "options": [
+          "H(q) bits",
+          "D(q||p) - H(q) bits",
+          "D(p||q) bits",
+          "H(p) + H(q) bits"
+        ],
+        "correctAnswer": "D(p||q) bits",
+        "explanation": "The expected length is Ep log(1/q) = H(p) + D(p||q)."
+      },
+      {
+        "question": "The minimax redundancy over a family of distributions pθ equals which quantity?",
+        "options": [
+          "The average of H(pθ) over the family",
+          "The entropy of the least likely pθ in it",
+          "The distortion rate value at zero rate",
+          "The capacity of the channel from θ to X"
+        ],
+        "correctAnswer": "The capacity of the channel from θ to X",
+        "explanation": "min over q of max over θ of D(pθ||q) equals max over priors of I(θ; X): the redundancy-capacity theorem."
+      },
+      {
+        "question": "For i.i.d. binary sequences with unknown parameter, about how large is the minimax redundancy for block length n?",
+        "options": [
+          "√n bits",
+          "(1/2) log n bits",
+          "log n bits squared",
+          "n/2 bits"
+        ],
+        "correctAnswer": "(1/2) log n bits",
+        "explanation": "It grows as half of log n, the cost of learning one parameter, so per symbol it tends to 0."
+      },
+      {
+        "question": "A two-stage code for a binary sequence of length n first sends the number of ones k. What does it send next?",
+        "options": [
+          "The positions of all zeros as separate integers",
+          "The Huffman tree of the two source symbols",
+          "The probability k/n as a floating point number",
+          "The index among sequences with exactly k ones"
+        ],
+        "correctAnswer": "The index among sequences with exactly k ones",
+        "explanation": "There are C(n, k) such sequences, so the index takes about log C(n, k) ≈ nH(k/n) bits."
+      },
+      {
+        "question": "What does arithmetic coding represent a whole source sequence by?",
+        "options": [
+          "A list of pointers to earlier repeated blocks",
+          "A leaf of a Huffman tree built for one symbol",
+          "A fixed-length index into a table of phrases",
+          "A subinterval of [0, 1) of width p(sequence)"
+        ],
+        "correctAnswer": "A subinterval of [0, 1) of width p(sequence)",
+        "explanation": "The interval is refined symbol by symbol, and about log(1/p) bits identify a point inside it."
+      },
+      {
+        "question": "Why does arithmetic coding work well with adaptive probability models?",
+        "options": [
+          "It reads the whole file twice before coding",
+          "It requires no probabilities of any kind at all",
+          "It only needs the next conditional probability",
+          "It gives each symbol a whole number of bits"
+        ],
+        "correctAnswer": "It only needs the next conditional probability",
+        "explanation": "Encoder and decoder can update the same model from past symbols and refine the interval step by step."
+      },
+      {
+        "question": "In sliding-window Lempel-Ziv (LZ77), how is a repeated string usually described?",
+        "options": [
+          "By its probability under a fixed Markov model",
+          "By a match position in the window and a length",
+          "By the index of its node in a Huffman tree",
+          "By its number in a dictionary sent in advance"
+        ],
+        "correctAnswer": "By a match position in the window and a length",
+        "explanation": "The encoder points back to an earlier occurrence; unmatched symbols are sent literally."
+      },
+      {
+        "question": "Using tree-structured LZ78 parsing, how is the string 1011010100010 divided into phrases?",
+        "options": [
+          "1, 01, 1, 01, 01, 00, 010",
+          "10, 11, 01, 01, 00, 01, 0",
+          "1, 0, 1, 10, 101, 000, 10",
+          "1, 0, 11, 01, 010, 00, 10"
+        ],
+        "correctAnswer": "1, 0, 11, 01, 010, 00, 10",
+        "explanation": "Each phrase is the shortest string not seen as a phrase before."
+      },
+      {
+        "question": "In LZ78 with c(n) phrases, about how many bits does the compressed binary string need?",
+        "options": [
+          "c(n) + n·log c(n)",
+          "n·log n / c(n)",
+          "c(n)·(log c(n) + 1)",
+          "n / c(n) + log n"
+        ],
+        "correctAnswer": "c(n)·(log c(n) + 1)",
+        "explanation": "Each phrase is sent as a pointer to its prefix (log c bits) plus one new bit."
+      },
+      {
+        "question": "For a stationary ergodic source, what limit does LZ78's compressed length per symbol satisfy?",
+        "options": [
+          "It tends to the entropy of a single symbol",
+          "It is at most the entropy rate asymptotically",
+          "It is exactly one bit for every source file",
+          "It tends to zero for every possible source"
+        ],
+        "correctAnswer": "It is at most the entropy rate asymptotically",
+        "explanation": "LZ78 is asymptotically optimal, with probability 1, without knowing the source statistics."
+      },
+      {
+        "question": "In recurrence-time coding, (1/n) log Rn(X1, ..., Xn) tends to which value for a stationary ergodic source?",
+        "options": [
+          "The alphabet size",
+          "The entropy rate H",
+          "The value log n / n",
+          "The reciprocal 1/H"
+        ],
+        "correctAnswer": "The entropy rate H",
+        "explanation": "A block of probability about 2^(-nH) recurs after about 2^(nH) steps."
+      },
+      {
+        "question": "Kac's lemma says that for a stationary ergodic process, the expected recurrence time of a pattern with probability p is what?",
+        "options": [
+          "1/p",
+          "1 - p",
+          "p",
+          "log(1/p)"
+        ],
+        "correctAnswer": "1/p",
+        "explanation": "Rare patterns take longer to reappear, on average in inverse proportion to their probability."
+      },
+      {
+        "question": "Ziv's inequality is used in the LZ78 optimality proof to relate phrase counts to what?",
+        "options": [
+          "The probability of the sequence",
+          "The size of the source alphabet",
+          "The capacity of the channel used",
+          "The distortion of the decoder"
+        ],
+        "correctAnswer": "The probability of the sequence",
+        "explanation": "It bounds log p(sequence) by about -c log c for distinct parsings."
+      },
+      {
+        "question": "How does Tunstall coding differ from Huffman coding?",
+        "options": [
+          "It maps variable-length phrases to fixed-length words",
+          "It loses some information to reach a lower rate",
+          "It maps fixed-length symbols to variable-length words",
+          "It needs no probability model for the source at all"
+        ],
+        "correctAnswer": "It maps variable-length phrases to fixed-length words",
+        "explanation": "Huffman is fixed-to-variable; Tunstall is variable-to-fixed."
+      }
+    ],
+    "14": [
+      {
+        "question": "How is K_U(x), the Kolmogorov complexity of x for a universal computer U, defined?",
+        "options": [
+          "Running time of the fastest program that prints x",
+          "Length of x after removing each repeated symbol",
+          "Number of states of U used while reading x",
+          "Length of the shortest program that makes U print x"
+        ],
+        "correctAnswer": "Length of the shortest program that makes U print x",
+        "explanation": "It measures the shortest description, with no limit on running time."
+      },
+      {
+        "question": "What does the universality (invariance) theorem state about a universal computer U and another computer A?",
+        "options": [
+          "K_U(x) ≤ K_A(x) + c, with c independent of x",
+          "K_U(x) = K_A(x) for every string x exactly",
+          "K_A(x) ≤ K_U(x) - c for every long x",
+          "K_U(x) ≤ c·K_A(x), where c grows with x"
+        ],
+        "correctAnswer": "K_U(x) ≤ K_A(x) + c, with c independent of x",
+        "explanation": "U can simulate A after a fixed-length prefix, so the choice of universal machine changes K by a constant only."
+      },
+      {
+        "question": "Which is the tightest valid upper bound listed for the conditional complexity K(x | l(x)) of a string of length l(x)?",
+        "options": [
+          "log l(x) + c",
+          "l(x) + c",
+          "2·l(x) - c",
+          "l(x)/2 + c"
+        ],
+        "correctAnswer": "l(x) + c",
+        "explanation": "The program can simply contain the string and print it."
+      },
+      {
+        "question": "Without being told the length, what is the tightest valid bound listed for K(x) ≤ K(x | l(x)) + ... ?",
+        "options": [
+          "a constant c only",
+          "l(x) + c",
+          "2 log l(x) + c",
+          "√l(x) + c"
+        ],
+        "correctAnswer": "2 log l(x) + c",
+        "explanation": "The length must also be described in a self-delimiting way, which costs about 2 log l(x) bits."
+      },
+      {
+        "question": "At most how many binary strings can have complexity less than k?",
+        "options": [
+          "Infinitely many",
+          "Exactly k",
+          "About k²",
+          "Fewer than 2^k"
+        ],
+        "correctAnswer": "Fewer than 2^k",
+        "explanation": "There are only 2^k - 1 binary programs shorter than k bits."
+      },
+      {
+        "question": "For a fair-coin string of length n, what is the smallest guaranteed upper bound listed for the probability that K(x | n) < n - 10?",
+        "options": [
+          "1/10",
+          "1 - 2^-10",
+          "2^-10",
+          "10·2^-n"
+        ],
+        "correctAnswer": "2^-10",
+        "explanation": "Pr(K(x|n) < n - k) is below 2^-k, so compressing by many bits is very rare."
+      },
+      {
+        "question": "What is the relation between expected complexity and entropy for i.i.d. finite-alphabet X?",
+        "options": [
+          "E K(X^n | n) tends to H(X)",
+          "(1/n)·E K(X^n | n) tends to H(X)",
+          "E K(X^n | n) equals 2^(n H(X))",
+          "(1/n)·E K(X^n | n) tends to 0"
+        ],
+        "correctAnswer": "(1/n)·E K(X^n | n) tends to H(X)",
+        "explanation": "The shortest program behaves like an optimal code that needs no knowledge of the distribution."
+      },
+      {
+        "question": "A string of n zeros has conditional complexity K(x | n) of about what size?",
+        "options": [
+          "A constant c",
+          "log n + c",
+          "n + c",
+          "n/2 + c"
+        ],
+        "correctAnswer": "A constant c",
+        "explanation": "The program \"print n zeros\" has fixed length when n is given."
+      },
+      {
+        "question": "Which binary string of length n is called algorithmically random?",
+        "options": [
+          "One with K(x | n) ≥ n",
+          "One with equal numbers of 01 and 10 pairs only",
+          "One with K(x | n) ≤ log n",
+          "One produced by a pseudo-random routine"
+        ],
+        "correctAnswer": "One with K(x | n) ≥ n",
+        "explanation": "It has no description shorter than itself. The digits of a short random number generator are not random in this sense."
+      },
+      {
+        "question": "Why can no program compute K(x) for every string x?",
+        "options": [
+          "It would require storing infinitely long inputs",
+          "It would require knowing the source entropy",
+          "It would require solving the halting problem",
+          "It would require a computer faster than light"
+        ],
+        "correctAnswer": "It would require solving the halting problem",
+        "explanation": "One cannot tell in general whether a short candidate program will ever halt, so K is not computable."
+      },
+      {
+        "question": "What is the universal probability P_U(x)?",
+        "options": [
+          "The chance that x appears in the digits of U's memory",
+          "The chance that U halts on the input string x",
+          "The chance that random-bit programs make U print x",
+          "The frequency of x in all English text files"
+        ],
+        "correctAnswer": "The chance that random-bit programs make U print x",
+        "explanation": "P_U(x) is the sum of 2^-l(p) over all programs p with U(p) = x."
+      },
+      {
+        "question": "How are the universal probability and complexity related?",
+        "options": [
+          "P_U(x) is about 1 - 2^-K(x) for long strings",
+          "P_U(x) is about 2^K(x), within a constant factor",
+          "P_U(x) is about K(x) divided by the length of x",
+          "P_U(x) is about 2^-K(x), within a constant factor"
+        ],
+        "correctAnswer": "P_U(x) is about 2^-K(x), within a constant factor",
+        "explanation": "This assumes prefix-free programs: the shortest program dominates the sum up to a constant."
+      },
+      {
+        "question": "What is Chaitin's number Ω?",
+        "options": [
+          "The probability that a random program halts",
+          "The number of programs that print nothing",
+          "The largest complexity of any finite string",
+          "The shortest program for the digits of π"
+        ],
+        "correctAnswer": "The probability that a random program halts",
+        "explanation": "Ω = Σ 2^-l(p) over halting programs of a prefix-free universal computer. It is not computable."
+      },
+      {
+        "question": "What does the minimum description length principle choose?",
+        "options": [
+          "The model minimizing the data bits and nothing else",
+          "The model with the smallest training set size",
+          "The model with the largest number of parameters",
+          "The model minimizing model bits plus data bits"
+        ],
+        "correctAnswer": "The model minimizing model bits plus data bits",
+        "explanation": "A two-part description penalizes models that are complex as well as models that fit badly."
+      },
+      {
+        "question": "What does the Kolmogorov sufficient statistic of a string aim to separate?",
+        "options": [
+          "Its first half from its second half of bits",
+          "Its structure from its remaining random part",
+          "Its zeros from its ones in sorted order",
+          "Its encoder from its decoder program code"
+        ],
+        "correctAnswer": "Its structure from its remaining random part",
+        "explanation": "It finds the simplest set containing x in which x is a typical, essentially random, member."
+      }
+    ],
+    "15": [
+      {
+        "question": "Which channel model has several senders and one common receiver?",
+        "options": [
+          "Broadcast channel",
+          "Point-to-point channel",
+          "Multiple-access channel",
+          "Relay channel"
+        ],
+        "correctAnswer": "Multiple-access channel",
+        "explanation": "Examples are many ground stations sending to one satellite."
+      },
+      {
+        "question": "A broadcast channel describes which situation?",
+        "options": [
+          "Two users each sending and receiving at once",
+          "Several senders transmitting to one receiver",
+          "One sender helped by an intermediate node",
+          "One sender transmitting to several receivers"
+        ],
+        "correctAnswer": "One sender transmitting to several receivers",
+        "explanation": "A TV station serving many viewers is the typical example."
+      },
+      {
+        "question": "For a two-user multiple-access channel with a fixed product input p(x1)p(x2), what is the tightest bound on the sum rate R1 + R2?",
+        "options": [
+          "I(X1, X2; Y)",
+          "I(X1; Y) + I(X2; Y)",
+          "I(X1; X2 | Y)",
+          "H(X1) + H(X2)"
+        ],
+        "correctAnswer": "I(X1, X2; Y)",
+        "explanation": "Together with R1 ≤ I(X1;Y|X2) and R2 ≤ I(X2;Y|X1), this gives a pentagon."
+      },
+      {
+        "question": "For the binary adder channel Y = X1 + X2 (ordinary sum, binary inputs, no noise), what is the maximum sum rate?",
+        "options": [
+          "2 bits",
+          "1.5 bits",
+          "log2 3 bits",
+          "1 bit"
+        ],
+        "correctAnswer": "1.5 bits",
+        "explanation": "With uniform independent inputs, Y has probabilities 1/4, 1/2, 1/4, whose entropy is 1.5 bits."
+      },
+      {
+        "question": "A Gaussian multiple-access channel has P1 = P2 = 3 and noise N = 1. About what is the maximum sum rate in bits per use?",
+        "options": [
+          "1.00",
+          "2.00",
+          "2.81",
+          "1.40"
+        ],
+        "correctAnswer": "1.40",
+        "explanation": "R1 + R2 ≤ 0.5·log2(1 + 6/1) = 0.5·log2 7 ≈ 1.40."
+      },
+      {
+        "question": "In successive cancellation on a multiple-access channel, what does the receiver do after decoding the first user?",
+        "options": [
+          "Discards the second user's signal as noise",
+          "Subtracts that codeword and decodes the other",
+          "Asks the second user to transmit a second time",
+          "Averages the two codewords before decoding"
+        ],
+        "correctAnswer": "Subtracts that codeword and decodes the other",
+        "explanation": "The first user is decoded with the other treated as noise; removing it leaves a clean channel for the other."
+      },
+      {
+        "question": "Slepian-Wolf: X and Y are correlated, encoded separately and decoded jointly. What is the smallest sufficient sum rate?",
+        "options": [
+          "H(X) + H(Y)",
+          "I(X; Y)",
+          "H(X, Y)",
+          "H(X|Y) + I(X; Y)"
+        ],
+        "correctAnswer": "H(X, Y)",
+        "explanation": "Separate encoders can do as well in total as a joint encoder, provided R1 ≥ H(X|Y) and R2 ≥ H(Y|X) too."
+      },
+      {
+        "question": "In Slepian-Wolf coding, what is the smallest rate for X if Y is fully known at the decoder?",
+        "options": [
+          "H(X|Y)",
+          "H(Y|X)",
+          "I(X; Y)",
+          "H(X)"
+        ],
+        "correctAnswer": "H(X|Y)",
+        "explanation": "This holds even though the encoder of X does not see Y."
+      },
+      {
+        "question": "X is a fair bit and Y = X XOR Z, where Z is independent with H(Z) = 0.5 bit. What is the minimum Slepian-Wolf sum rate?",
+        "options": [
+          "2.0 bits",
+          "1.0 bit",
+          "1.5 bits",
+          "0.5 bit"
+        ],
+        "correctAnswer": "1.5 bits",
+        "explanation": "H(X, Y) = H(X) + H(Y|X) = 1 + 0.5 = 1.5 bits."
+      },
+      {
+        "question": "What proof technique is used to show the Slepian-Wolf achievability result?",
+        "options": [
+          "Huffman coding of each separate symbol",
+          "Random binning of source sequences",
+          "Water-filling over the two sources",
+          "Sphere packing in the channel output"
+        ],
+        "correctAnswer": "Random binning of source sequences",
+        "explanation": "Each encoder sends only a random bin index; the decoder finds the unique jointly typical pair in those bins."
+      },
+      {
+        "question": "In a degraded broadcast channel X → Y1 → Y2, which coding idea achieves the capacity region?",
+        "options": [
+          "Sending only to the weaker receiver",
+          "Superposition coding with an auxiliary U",
+          "Retransmission of each lost symbol",
+          "Separate Huffman codes for each user"
+        ],
+        "correctAnswer": "Superposition coding with an auxiliary U",
+        "explanation": "A coarse cloud center carries the weak user's message and a fine satellite codeword carries the strong user's."
+      },
+      {
+        "question": "For the physically degraded relay channel, capacity is the maximum over p(x, x1) of the minimum of which two terms?",
+        "options": [
+          "H(Y) and H(Y1 | X1)",
+          "I(X; X1) and I(Y; Y1)",
+          "I(X; Y) and I(X1; Y | X)",
+          "I(X, X1; Y) and I(X; Y1 | X1)"
+        ],
+        "correctAnswer": "I(X, X1; Y) and I(X; Y1 | X1)",
+        "explanation": "One term limits what the sender and relay together deliver; the other what the relay can learn from the sender."
+      },
+      {
+        "question": "What does the cut-set bound say for a general network?",
+        "options": [
+          "Flow across any cut is bounded by an information term",
+          "Interference can always be removed by any decoder",
+          "Each link can carry at most one bit per channel use",
+          "The network capacity equals that of its best link"
+        ],
+        "correctAnswer": "Flow across any cut is bounded by an information term",
+        "explanation": "For every split of nodes, the total rate crossing it is at most a conditional mutual information. It is an outer bound."
+      },
+      {
+        "question": "In source coding of X with rate-limited side information from Y (decoder wants only X), which rate region does the theorem give, with X → Y → U?",
+        "options": [
+          "R1 ≥ H(U|X) and R2 ≥ H(Y)",
+          "R1 ≥ I(X; U) and R2 ≥ H(U|Y)",
+          "R1 ≥ H(X|U) and R2 ≥ I(Y; U)",
+          "R1 ≥ H(X) and R2 ≥ H(Y|X)"
+        ],
+        "correctAnswer": "R1 ≥ H(X|U) and R2 ≥ I(Y; U)",
+        "explanation": "Y is described roughly by U, and X is then binned down to H(X|U) bits."
+      },
+      {
+        "question": "Why is time sharing used to describe capacity regions?",
+        "options": [
+          "It shows the region of achievable rates is convex",
+          "It removes the noise from the shared channel",
+          "It lets the decoder ignore one of the senders",
+          "It doubles each user's rate at the same power"
+        ],
+        "correctAnswer": "It shows the region of achievable rates is convex",
+        "explanation": "Alternating between two schemes achieves any weighted average of their rate pairs."
+      }
+    ],
+    "16": [
+      {
+        "question": "In a model of the stock market, what is the price relative Xi of stock i for one day?",
+        "options": [
+          "The stock's share of all money invested",
+          "Opening price divided by closing price",
+          "Closing price divided by opening price",
+          "Closing price minus the opening price"
+        ],
+        "correctAnswer": "Closing price divided by opening price",
+        "explanation": "A value of 1.03 means the stock rose by 3 percent that day."
+      },
+      {
+        "question": "With portfolio b and price relative vector X, by what factor is wealth multiplied in one day?",
+        "options": [
+          "The largest of the bi·Xi",
+          "The sum of all the Xi",
+          "The inner product b·X",
+          "The product of the bi·Xi"
+        ],
+        "correctAnswer": "The inner product b·X",
+        "explanation": "A fraction bi of the wealth is in stock i and grows by Xi, so the factor is Σ bi Xi."
+      },
+      {
+        "question": "What does the log-optimal portfolio maximize?",
+        "options": [
+          "The expected value of b·X itself",
+          "The expected logarithm of b·X",
+          "The variance of the value of b·X",
+          "The smallest possible value of b·X"
+        ],
+        "correctAnswer": "The expected logarithm of b·X",
+        "explanation": "E[log b·X] is the exponential growth rate of wealth under repeated independent investment."
+      },
+      {
+        "question": "For an i.i.d. market, what does (1/n) log S*n of the log-optimal investor tend to with probability 1?",
+        "options": [
+          "The logarithm of E[Sn]",
+          "The optimal growth rate W*",
+          "The largest daily price relative",
+          "The entropy of the market"
+        ],
+        "correctAnswer": "The optimal growth rate W*",
+        "explanation": "By the law of large numbers the average daily log return converges to its expectation."
+      },
+      {
+        "question": "Kuhn-Tucker condition: at a log-optimal b*, what is E[Xi / (b*·X)] for a stock with b*i > 0?",
+        "options": [
+          "Equal to b*i",
+          "Above 1",
+          "Equal to 1",
+          "Equal to 0"
+        ],
+        "correctAnswer": "Equal to 1",
+        "explanation": "For held stocks it equals 1, and for stocks not held it is at most 1."
+      },
+      {
+        "question": "A stock doubles or halves with equal probability each day; the other asset is cash. Which fraction in the stock maximizes growth?",
+        "options": [
+          "1/2",
+          "1",
+          "1/4",
+          "0"
+        ],
+        "correctAnswer": "1/2",
+        "explanation": "W(b) = 0.5 log(1+b) + 0.5 log(1 - b/2) is maximized at b = 1/2."
+      },
+      {
+        "question": "In the doubling-or-halving stock with cash, what is the growth rate when everything stays in the stock?",
+        "options": [
+          "-0.5",
+          "0.25",
+          "1",
+          "0"
+        ],
+        "correctAnswer": "0",
+        "explanation": "0.5·log2 2 + 0.5·log2 0.5 = 0, although the expected daily wealth factor is 1.25."
+      },
+      {
+        "question": "How does the growth rate W(b, F) depend on the portfolio b and the distribution F?",
+        "options": [
+          "Convex in b and concave in F",
+          "Convex in both b and F",
+          "Linear in b and convex in F",
+          "Concave in b and linear in F"
+        ],
+        "correctAnswer": "Concave in b and linear in F",
+        "explanation": "The log of a linear function of b is concave, and an expectation is linear in F. So W*(F) is convex."
+      },
+      {
+        "question": "An investor uses the portfolio optimal for distribution g while the truth is f. What bounds the loss in growth rate?",
+        "options": [
+          "The relative entropy D(f||g)",
+          "The number of stocks held",
+          "The difference H(f) - H(g)",
+          "The entropy H(g) of the belief"
+        ],
+        "correctAnswer": "The relative entropy D(f||g)",
+        "explanation": "The increase in growth from knowing the truth is at most D(f||g)."
+      },
+      {
+        "question": "What is the most that side information Y can increase the growth rate of a market X?",
+        "options": [
+          "H(Y)",
+          "H(X|Y)",
+          "H(X)",
+          "I(X; Y)"
+        ],
+        "correctAnswer": "I(X; Y)",
+        "explanation": "ΔW ≤ I(X;Y), with equality in the horse race case."
+      },
+      {
+        "question": "When is a horse race a special case of the stock market?",
+        "options": [
+          "When each day one Xi equals the odds and the rest 0",
+          "When all of the Xi are equal to one every day",
+          "When the Xi are independent normal variables",
+          "When the investor may only hold one stock"
+        ],
+        "correctAnswer": "When each day one Xi equals the odds and the rest 0",
+        "explanation": "Only the winning horse pays, so log-optimal investing reduces to proportional betting."
+      },
+      {
+        "question": "What is a constant rebalanced portfolio?",
+        "options": [
+          "One that holds only the best stock of yesterday",
+          "One that buys stocks once and never trades",
+          "One with equal numbers of shares of each stock",
+          "One restored to the same fractions each day"
+        ],
+        "correctAnswer": "One restored to the same fractions each day",
+        "explanation": "The investor trades daily so that the proportions of wealth stay fixed."
+      },
+      {
+        "question": "What benchmark does a universal portfolio try to match, without knowing the future or the distribution?",
+        "options": [
+          "The best constant rebalanced portfolio in hindsight",
+          "The return of holding only cash for the whole period",
+          "The average return of a randomly chosen investor",
+          "The best sequence of daily stock picks in hindsight"
+        ],
+        "correctAnswer": "The best constant rebalanced portfolio in hindsight",
+        "explanation": "Its wealth falls short of that benchmark by only a factor polynomial in n, so the exponent is the same."
+      },
+      {
+        "question": "For two stocks over n days, the universal portfolio's wealth is within about what factor of the best constant rebalanced portfolio?",
+        "options": [
+          "A factor of order 2^n",
+          "A factor of order n!",
+          "A factor of order √n",
+          "A factor of exactly 1"
+        ],
+        "correctAnswer": "A factor of order √n",
+        "explanation": "The guarantee is like 1/(2√(n+1)), which costs nothing in the exponential growth rate."
+      },
+      {
+        "question": "What does the Shannon-McMillan-Breiman theorem state for a stationary ergodic process?",
+        "options": [
+          "-(1/n) log p(X^n) tends to the entropy H(X1)",
+          "-(1/n) log p(X^n) tends to the entropy rate",
+          "(1/n) Σ Xi tends to zero with probability 1",
+          "p(X^n) tends to 1 as the length n grows"
+        ],
+        "correctAnswer": "-(1/n) log p(X^n) tends to the entropy rate",
+        "explanation": "It extends the AEP from i.i.d. sources to ergodic ones, with convergence almost surely."
+      }
+    ],
+    "17": [
+      {
+        "question": "Which statement is the log sum inequality for nonnegative ai and bi, with a = Σai and b = Σbi?",
+        "options": [
+          "Σ ai log(ai/bi) ≥ a log(a/b)",
+          "log Σ(ai/bi) ≥ Σ log(ai/bi)",
+          "Σ ai log(ai/bi) ≤ a log(a/b)",
+          "Σ ai log(bi/ai) ≥ a log(a/b)"
+        ],
+        "correctAnswer": "Σ ai log(ai/bi) ≥ a log(a/b)",
+        "explanation": "Equality holds when ai/bi is constant. It follows from the convexity of t log t."
+      },
+      {
+        "question": "For a convex function f and a random variable X, what does Jensen's inequality say?",
+        "options": [
+          "E f(X) ≤ f(E X)",
+          "E f(X) = f(E X)",
+          "f(E X) ≥ E X",
+          "E f(X) ≥ f(E X)"
+        ],
+        "correctAnswer": "E f(X) ≥ f(E X)",
+        "explanation": "The average of a convex function is at least the function of the average."
+      },
+      {
+        "question": "Han's inequality concerns the average joint entropy per element of random k-element subsets. How does it change as k grows?",
+        "options": [
+          "It remains constant",
+          "It is nonincreasing",
+          "It is nondecreasing",
+          "It doubles with each k"
+        ],
+        "correctAnswer": "It is nonincreasing",
+        "explanation": "Larger subsets share more dependence, so the average entropy per element cannot rise."
+      },
+      {
+        "question": "Which is the entropy power inequality for independent n-vectors X and Y with densities (h in bits)?",
+        "options": [
+          "h(X+Y) ≥ h(X) + h(Y) for every such pair",
+          "2^(h(X+Y)) = 2^(h(X)) × 2^(h(Y)) in all cases",
+          "2^(2h(X+Y)/n) ≤ 2^(2h(X)/n) + 2^(2h(Y)/n)",
+          "2^(2h(X+Y)/n) ≥ 2^(2h(X)/n) + 2^(2h(Y)/n)"
+        ],
+        "correctAnswer": "2^(2h(X+Y)/n) ≥ 2^(2h(X)/n) + 2^(2h(Y)/n)",
+        "explanation": "Entropy powers are superadditive, with equality for Gaussians with proportional covariances."
+      },
+      {
+        "question": "Which geometric result is closely parallel to the entropy power inequality?",
+        "options": [
+          "The Brunn-Minkowski inequality",
+          "The Pythagorean theorem of triangles",
+          "The triangle inequality for sides",
+          "The Cauchy integral theorem"
+        ],
+        "correctAnswer": "The Brunn-Minkowski inequality",
+        "explanation": "Brunn-Minkowski bounds the volume of a sum of sets, as the EPI bounds the entropy of a sum of variables."
+      },
+      {
+        "question": "What does Hadamard's inequality say about a positive definite covariance matrix K?",
+        "options": [
+          "|K| ≤ product of its diagonal entries",
+          "|K| = largest of its diagonal entries",
+          "|K| ≥ product of its diagonal entries",
+          "|K| ≤ sum of its diagonal entries"
+        ],
+        "correctAnswer": "|K| ≤ product of its diagonal entries",
+        "explanation": "It follows from h(X1..Xn) ≤ Σ h(Xi) for a Gaussian vector."
+      },
+      {
+        "question": "Which fact about positive definite matrices follows from the maximum entropy property of the Gaussian?",
+        "options": [
+          "|K| is linear in K",
+          "log |K| is convex in K",
+          "log |K| is concave in K",
+          "trace of K is log-convex"
+        ],
+        "correctAnswer": "log |K| is concave in K",
+        "explanation": "Mixing two Gaussians and using that conditioning reduces entropy gives Ky Fan's result."
+      },
+      {
+        "question": "What does de Bruijn's identity relate, for X plus independent Gaussian noise of variance t?",
+        "options": [
+          "The code length to the number of source symbols",
+          "The mutual information to the channel error rate",
+          "The entropy of X to its Kolmogorov complexity",
+          "The rate of change of entropy to Fisher information"
+        ],
+        "correctAnswer": "The rate of change of entropy to Fisher information",
+        "explanation": "d/dt h_e(X + √t Z) = J(X + √t Z)/2."
+      },
+      {
+        "question": "For a random variable with variance σ² and a smooth density, which bound holds for its Fisher information J(X)?",
+        "options": [
+          "J(X) ≥ σ²",
+          "J(X) ≤ 1/σ²",
+          "J(X) ≥ 1/σ²",
+          "J(X) ≤ σ"
+        ],
+        "correctAnswer": "J(X) ≥ 1/σ²",
+        "explanation": "This is the Cramér-Rao bound for a location parameter, with equality for the Gaussian."
+      },
+      {
+        "question": "About how large is the binomial coefficient C(n, k), to first order in the exponent, with p = k/n?",
+        "options": [
+          "n^(H(p))",
+          "2^(n H(p))",
+          "2^(H(p))",
+          "2^(n p)"
+        ],
+        "correctAnswer": "2^(n H(p))",
+        "explanation": "Its exact size lies within polynomial factors of 2^(nH(p))."
+      },
+      {
+        "question": "As the order r of the Rényi entropy tends to 1, what is obtained?",
+        "options": [
+          "The Fisher information",
+          "The log support size",
+          "The Shannon entropy",
+          "The relative entropy"
+        ],
+        "correctAnswer": "The Shannon entropy",
+        "explanation": "Order 0 gives the log of the support size, and order 1 recovers the usual entropy."
+      },
+      {
+        "question": "Two distributions on the same fixed finite alphabet are very close in L1 distance. What can be said about their entropies?",
+        "options": [
+          "Their entropies must be exactly equal to each other",
+          "Their sum is bounded by the L1 distance itself",
+          "Their difference is also bounded by a small amount",
+          "Their difference can be as large as log |X|"
+        ],
+        "correctAnswer": "Their difference is also bounded by a small amount",
+        "explanation": "|H(p) - H(q)| ≤ -L1 log(L1/|X|) on a finite alphabet, so entropy is continuous there."
+      },
+      {
+        "question": "Which bound links relative entropy (in bits) and L1 distance?",
+        "options": [
+          "D(p||q) ≤ (1/(2 ln 2))·L1²",
+          "D(p||q) ≥ (1/(2 ln 2))·L1²",
+          "D(p||q) ≥ 2·L1",
+          "D(p||q) ≤ L1 / 2"
+        ],
+        "correctAnswer": "D(p||q) ≥ (1/(2 ln 2))·L1²",
+        "explanation": "A small relative entropy therefore forces the distributions to be close. There is no such upper bound in general."
+      },
+      {
+        "question": "X and Y are independent with entropy powers 3 and 5 (both scalar, with densities). What is the best lower bound for the entropy power of X + Y from the entropy power inequality?",
+        "options": [
+          "8",
+          "5",
+          "15",
+          "4"
+        ],
+        "correctAnswer": "8",
+        "explanation": "The entropy power inequality gives N(X+Y) ≥ N(X) + N(Y) = 8."
+      },
+      {
+        "question": "For a positive definite Toeplitz covariance matrix, how does |Kn|^(1/n) behave as n increases?",
+        "options": [
+          "It is nondecreasing",
+          "It stays at one",
+          "It has no pattern",
+          "It is nonincreasing"
+        ],
+        "correctAnswer": "It is nonincreasing",
+        "explanation": "It matches the decreasing per-symbol entropy of a stationary Gaussian process."
+      }
+    ]
+  }
+}

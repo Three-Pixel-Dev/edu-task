@@ -1,0 +1,1174 @@
+{
+  "subjectId": "computer-organization-design",
+  "chapters": {
+    "1": [
+      {
+        "question": "In a Turing machine, what acts as the memory that holds both the input and the results?",
+        "options": [
+          "A tape divided into squares, each holding a symbol",
+          "A random-access array addressed by the program counter",
+          "A small set of registers inside the control unit",
+          "A stack on which only the top symbol can be read"
+        ],
+        "correctAnswer": "A tape divided into squares, each holding a symbol",
+        "explanation": "The Turing machine reads and writes symbols on a tape, moving one square at a time under the direction of its control unit."
+      },
+      {
+        "question": "A problem is called unsolvable (undecidable) when which of these is true?",
+        "options": [
+          "Its input is too large for any memory that can be built today",
+          "Every known algorithm for it needs exponential time",
+          "No algorithm can exist that solves every instance of it",
+          "Mathematicians have not yet found an algorithm for it"
+        ],
+        "correctAnswer": "No algorithm can exist that solves every instance of it",
+        "explanation": "Unsolvability is a proven limit: no Turing machine, however fast, can solve it. The halting problem is the classic example."
+      },
+      {
+        "question": "An algorithm takes time proportional to n². A new computer is 100 times faster. In the same running time, the largest solvable problem size grows by what factor?",
+        "options": [
+          "50",
+          "100",
+          "10",
+          "10,000"
+        ],
+        "correctAnswer": "10",
+        "explanation": "The work done can grow 100 times, so the new size m satisfies m² = 100n², which gives m = 10n."
+      },
+      {
+        "question": "An algorithm takes time proportional to 2 to the power n. A computer 1024 times faster is used for the same running time. How does the largest solvable n change?",
+        "options": [
+          "It is multiplied by 1024",
+          "It increases by 32",
+          "It is multiplied by 10",
+          "It increases by 10"
+        ],
+        "correctAnswer": "It increases by 10",
+        "explanation": "2^m = 1024 × 2^n = 2^(n+10), so only 10 is added to the problem size."
+      },
+      {
+        "question": "A delivery company must visit 40 cities by the shortest route. Listing every possible tour would take far too long. What is the usual practical approach?",
+        "options": [
+          "Use a heuristic that quickly finds a good, though maybe not best, route",
+          "Store the answers to all possible city maps in advance in main memory",
+          "Run the exhaustive search on a Turing machine instead of a real one",
+          "Declare the problem unsolvable, since no computer can ever answer it"
+        ],
+        "correctAnswer": "Use a heuristic that quickly finds a good, though maybe not best, route",
+        "explanation": "The problem is solvable but intractable by brute force, so approximation or heuristic methods are used to get good answers in reasonable time."
+      },
+      {
+        "question": "Which mechanical machine was designed to be general-purpose, with a store for numbers, a mill for arithmetic and control by punched cards?",
+        "options": [
+          "Leibniz's calculating machine",
+          "Babbage's Analytical Engine",
+          "Babbage's Difference Engine",
+          "Pascal's mechanical calculator"
+        ],
+        "correctAnswer": "Babbage's Analytical Engine",
+        "explanation": "The Analytical Engine separated storage from processing and followed programs on punched cards. The Difference Engine only tabulated polynomials."
+      },
+      {
+        "question": "What is the main idea of the stored-program concept?",
+        "options": [
+          "Results are saved permanently before the next job starts",
+          "Instructions are held in the same memory as data",
+          "Programs are wired into the machine with plugs and switches",
+          "Each program has its own special-purpose processor"
+        ],
+        "correctAnswer": "Instructions are held in the same memory as data",
+        "explanation": "With instructions in memory, a computer can change programs quickly and can even treat instructions as data."
+      },
+      {
+        "question": "In the IAS computer, one memory word is 40 bits and an instruction is 20 bits with an 8-bit opcode. How many bits remain for the address, and how many locations can it select?",
+        "options": [
+          "12 bits, 2048 locations",
+          "32 bits, about 4 billion locations",
+          "12 bits, 4096 locations",
+          "20 bits, 1,048,576 locations"
+        ],
+        "correctAnswer": "12 bits, 4096 locations",
+        "explanation": "20 − 8 = 12 address bits, and 2^12 = 4096. Two such instructions fit in one 40-bit word."
+      },
+      {
+        "question": "The IAS fetches two instructions at once from memory. Where is the second instruction kept while the first one runs?",
+        "options": [
+          "In the multiplier-quotient register MQ",
+          "In the memory address register AR",
+          "In the accumulator AC",
+          "In the instruction buffer register IBR"
+        ],
+        "correctAnswer": "In the instruction buffer register IBR",
+        "explanation": "IBR buffers the second instruction, so it can be executed later without another memory access."
+      },
+      {
+        "question": "Which technology is mainly associated with second-generation electronic computers?",
+        "options": [
+          "Integrated circuits",
+          "Very large scale integration",
+          "Discrete transistors",
+          "Vacuum tubes"
+        ],
+        "correctAnswer": "Discrete transistors",
+        "explanation": "The first generation used vacuum tubes, the second used transistors and the third used integrated circuits."
+      },
+      {
+        "question": "Compare one-address (accumulator) and zero-address (stack) instructions. Where does a stack machine find the operands of ADD?",
+        "options": [
+          "In the top two positions of the stack",
+          "In two general registers named in the instruction",
+          "In the two memory addresses written in the instruction",
+          "In the accumulator and one address written in the instruction"
+        ],
+        "correctAnswer": "In the top two positions of the stack",
+        "explanation": "A zero-address ADD takes its operands implicitly from the top of the stack and leaves the sum there."
+      },
+      {
+        "question": "A stack machine runs: PUSH 6, PUSH 2, PUSH 3, ADD, MULTIPLY. What is left on top of the stack?",
+        "options": [
+          "20",
+          "15",
+          "36",
+          "30"
+        ],
+        "correctAnswer": "30",
+        "explanation": "ADD replaces 2 and 3 with 5. MULTIPLY then computes 6 × 5 = 30."
+      },
+      {
+        "question": "Which feature is typical of a RISC processor?",
+        "options": [
+          "Complex instructions that take many clock cycles each",
+          "A large set of instruction formats of very different lengths",
+          "Many instructions combine arithmetic with memory access",
+          "Only load and store instructions access memory"
+        ],
+        "correctAnswer": "Only load and store instructions access memory",
+        "explanation": "RISCs keep instructions simple and use a load/store design, which makes pipelining easier."
+      },
+      {
+        "question": "What is the role of a cache memory in a computer?",
+        "options": [
+          "A read-only memory that holds the control unit's opcodes",
+          "A small fast memory between the CPU and main memory",
+          "A set of ports that connects input/output devices to the bus",
+          "A large slow memory that keeps files when power is off"
+        ],
+        "correctAnswer": "A small fast memory between the CPU and main memory",
+        "explanation": "The cache holds recently used instructions and data so the CPU can reach them faster than in main memory."
+      },
+      {
+        "question": "What is the key difference between a shared-memory and a distributed-memory machine?",
+        "options": [
+          "In the second, processors have private memory and pass messages",
+          "In the second, all processors reach one common memory by a fast bus",
+          "The first has one CPU, while the second has many separate CPUs",
+          "The first runs stored programs, while the second is wired by hand"
+        ],
+        "correctAnswer": "In the second, processors have private memory and pass messages",
+        "explanation": "Shared-memory processors communicate through common memory. Distributed-memory processors send messages over an interconnection or I/O system."
+      }
+    ],
+    "2": [
+      {
+        "question": "In design methodology, what does a purely structural description of a system tell you?",
+        "options": [
+          "Which output it produces for every possible input",
+          "Which components it has and how they are connected",
+          "How much it costs to manufacture in large numbers",
+          "How long each operation takes from start to finish"
+        ],
+        "correctAnswer": "Which components it has and how they are connected",
+        "explanation": "Structure names the components and their connections, like a block diagram. Behavior describes the function from inputs to outputs."
+      },
+      {
+        "question": "A designer views a computer at the gate, register and processor levels. What information unit does the register level mainly process?",
+        "options": [
+          "Blocks of words",
+          "Words",
+          "Single bits",
+          "Analog voltages"
+        ],
+        "correctAnswer": "Words",
+        "explanation": "Gate-level parts process bits, register-level parts process words and processor-level parts handle blocks of words."
+      },
+      {
+        "question": "In a top-down design of a complex system, what is done first?",
+        "options": [
+          "Choose the individual logic gates and wire them together",
+          "Lay out the transistors of each flip-flop on the chip",
+          "Specify the system structure using high-level components",
+          "Minimize the Boolean expression for every output signal"
+        ],
+        "correctAnswer": "Specify the system structure using high-level components",
+        "explanation": "Top-down design starts at the processor level, then designs each component at the register level and finally at the gate level."
+      },
+      {
+        "question": "Which set of gate types is functionally complete on its own?",
+        "options": [
+          "{NAND}",
+          "{AND, OR}",
+          "{AND}",
+          "{OR}"
+        ],
+        "correctAnswer": "{NAND}",
+        "explanation": "NAND gates alone can build NOT, AND and OR. AND and OR without NOT cannot produce complementation."
+      },
+      {
+        "question": "The sum output of a full adder has inputs X, Y and carry-in C. Which expression is correct?",
+        "options": [
+          "XY + XC + YC",
+          "(X + Y) ⊕ C",
+          "X ⊕ Y + XC",
+          "X ⊕ Y ⊕ C"
+        ],
+        "correctAnswer": "X ⊕ Y ⊕ C",
+        "explanation": "The sum is 1 when an odd number of inputs are 1. XY + XC + YC is the carry output."
+      },
+      {
+        "question": "A 4-bit ripple-carry adder is built from full adders, and each full adder needs 2 ns to produce its carry. About how long can it take for the final carry to be ready?",
+        "options": [
+          "16 ns",
+          "4 ns",
+          "2 ns",
+          "8 ns"
+        ],
+        "correctAnswer": "8 ns",
+        "explanation": "In the worst case the carry passes through all four stages one after another: 4 × 2 ns."
+      },
+      {
+        "question": "How many select lines does a multiplexer need to choose one of 16 data sources?",
+        "options": [
+          "8",
+          "16",
+          "4",
+          "3"
+        ],
+        "correctAnswer": "4",
+        "explanation": "k select lines can name 2^k sources, and 2^4 = 16."
+      },
+      {
+        "question": "A decoder receives a 3-bit input code and is enabled. How many of its output lines are active at one time?",
+        "options": [
+          "All 8 together",
+          "Exactly 3 of 8",
+          "Exactly 1 of 8",
+          "Exactly 1 of 3"
+        ],
+        "correctAnswer": "Exactly 1 of 8",
+        "explanation": "A 1-out-of-2^n decoder activates the single output selected by the input code, which suits address decoding."
+      },
+      {
+        "question": "An edge-triggered D flip-flop requires a setup time. What does this mean?",
+        "options": [
+          "The clock must stay high for a long time before D is read",
+          "D must stay at 0 for a short time after each reset signal",
+          "Q must be stable for a short time before D may be changed",
+          "D must be stable for a short time before the clock edge"
+        ],
+        "correctAnswer": "D must be stable for a short time before the clock edge",
+        "explanation": "Data must be steady just before the triggering edge, otherwise the stored value may be wrong."
+      },
+      {
+        "question": "How does a PLA differ from a ROM of the same number of inputs?",
+        "options": [
+          "A PLA can realize one output function; a ROM can realize several at once",
+          "A PLA generates chosen product terms; a ROM decodes every input combination",
+          "A PLA has a fixed OR plane; a ROM lets both planes be programmed freely",
+          "A PLA holds a state in flip-flops; a ROM loses its data after every read"
+        ],
+        "correctAnswer": "A PLA generates chosen product terms; a ROM decodes every input combination",
+        "explanation": "A ROM stores the full truth table, while a PLA stores a minimized set of product terms feeding an OR plane."
+      },
+      {
+        "question": "A ROM is used to build a full adder with inputs X, Y and carry-in, and outputs sum and carry-out. What size ROM is needed?",
+        "options": [
+          "4 words of 2 bits",
+          "8 words of 2 bits",
+          "3 words of 8 bits",
+          "8 words of 3 bits"
+        ],
+        "correctAnswer": "8 words of 2 bits",
+        "explanation": "Three inputs give 2^3 = 8 addresses, and each stored word holds the two output bits."
+      },
+      {
+        "question": "In a simple shift-and-add binary multiplier, what happens when the current multiplier bit is 0?",
+        "options": [
+          "Nothing is added and the partial product is shifted",
+          "The multiplicand is added and no shift takes place",
+          "The multiplicand is subtracted and the result is shifted",
+          "The partial product is cleared before the next step"
+        ],
+        "correctAnswer": "Nothing is added and the partial product is shifted",
+        "explanation": "A 0 bit contributes zero to the product, so only the shift is needed to line up the next partial product."
+      },
+      {
+        "question": "A program executes 2 × 10^9 instructions with an average CPI of 1.5 on a 1 GHz processor. What is its execution time?",
+        "options": [
+          "3 s",
+          "30 s",
+          "1.33 s",
+          "0.75 s"
+        ],
+        "correctAnswer": "3 s",
+        "explanation": "Time = N × CPI / f = 2×10^9 × 1.5 / 10^9 = 3 s."
+      },
+      {
+        "question": "A server receives 8 tasks per second and can serve 10 per second, following the M/M/1 model. What is the mean time a task spends in the system (waiting plus service)?",
+        "options": [
+          "0.5 s",
+          "0.4 s",
+          "4 s",
+          "0.1 s"
+        ],
+        "correctAnswer": "0.5 s",
+        "explanation": "For M/M/1, the time in the system is 1/(μ − λ) = 1/(10 − 8) = 0.5 s."
+      },
+      {
+        "question": "Processor-level design usually starts in which way?",
+        "options": [
+          "Derive the whole system from one Boolean expression",
+          "Build every possible structure and test each one fully",
+          "Minimize the number of gates with an exact algorithm",
+          "Take a prototype of known performance and modify it"
+        ],
+        "correctAnswer": "Take a prototype of known performance and modify it",
+        "explanation": "There is little formal theory at this level, so designers adapt an existing design and evaluate it by simulation or measurement."
+      }
+    ],
+    "3": [
+      {
+        "question": "What is the 8-bit twos-complement representation of −20?",
+        "options": [
+          "11101011",
+          "11101000",
+          "10010100",
+          "11101100"
+        ],
+        "correctAnswer": "11101100",
+        "explanation": "+20 is 00010100. Inverting gives 11101011 and adding 1 gives 11101100."
+      },
+      {
+        "question": "What range of integers can an 8-bit twos-complement number hold?",
+        "options": [
+          "−128 to +128",
+          "−128 to +127",
+          "0 to 255",
+          "−127 to +127"
+        ],
+        "correctAnswer": "−128 to +127",
+        "explanation": "An n-bit twos-complement word covers −2^(n−1) to 2^(n−1) − 1."
+      },
+      {
+        "question": "Two 8-bit twos-complement numbers 01100100 (100) and 00110010 (50) are added. What happens?",
+        "options": [
+          "A carry leaves the word, and the result reads as 22",
+          "Overflow occurs, and the result reads as the value −22",
+          "Overflow occurs, and the 8-bit result reads as −106",
+          "No overflow occurs, and the result reads correctly as 150"
+        ],
+        "correctAnswer": "Overflow occurs, and the 8-bit result reads as −106",
+        "explanation": "The sum is 10010110. Two positive operands gave a negative sign bit, and 150 − 256 = −106."
+      },
+      {
+        "question": "Which fields make up the 32-bit IEEE 754 single-precision format?",
+        "options": [
+          "1 sign, 8 exponent and 23 fraction bits",
+          "1 sign, 7 exponent and 24 fraction bits",
+          "8 sign, 8 exponent and 16 fraction bits",
+          "1 sign, 11 exponent and 20 fraction bits"
+        ],
+        "correctAnswer": "1 sign, 8 exponent and 23 fraction bits",
+        "explanation": "Single precision uses a sign bit, an 8-bit biased exponent and a 23-bit fraction with a hidden leading 1."
+      },
+      {
+        "question": "An IEEE 754 single-precision number has sign 0, stored exponent 10000001 and fraction 100...0. What is its value?",
+        "options": [
+          "12.0",
+          "6.0",
+          "5.0",
+          "3.0"
+        ],
+        "correctAnswer": "6.0",
+        "explanation": "The exponent is 129 − 127 = 2 and the significand is 1.1 in binary (1.5), so the value is 1.5 × 4 = 6."
+      },
+      {
+        "question": "Which 8-bit word (7 data bits followed by a parity bit) has correct even parity?",
+        "options": [
+          "10110010",
+          "11100000",
+          "01111100",
+          "10110011"
+        ],
+        "correctAnswer": "10110010",
+        "explanation": "Even parity needs an even total number of 1s. 10110010 has four, while the others have five or three."
+      },
+      {
+        "question": "A 32-bit word 0A0B0C0D (hex) is stored at address 100 on a big-endian machine. What byte is at address 100?",
+        "options": [
+          "A0",
+          "0A",
+          "0B",
+          "0D"
+        ],
+        "correctAnswer": "0A",
+        "explanation": "Big-endian order puts the most significant byte at the lowest address."
+      },
+      {
+        "question": "In base-plus-offset addressing, a base register holds 2000 and the instruction's offset field holds 36. What is the effective address?",
+        "options": [
+          "2000",
+          "2036",
+          "The contents of location 2036",
+          "36"
+        ],
+        "correctAnswer": "2036",
+        "explanation": "The effective address is the register contents plus the offset, 2000 + 36."
+      },
+      {
+        "question": "Which addressing mode places the operand value itself inside the instruction?",
+        "options": [
+          "Immediate",
+          "Direct",
+          "Register indirect",
+          "Indexed"
+        ],
+        "correctAnswer": "Immediate",
+        "explanation": "With immediate addressing no memory or register lookup is needed to obtain the operand."
+      },
+      {
+        "question": "A fixed 32-bit instruction has an 8-bit opcode and three register fields of 4 bits each. How many bits remain, and how many registers can each field name?",
+        "options": [
+          "8 bits remain; 32 registers",
+          "20 bits remain; 16 registers",
+          "12 bits remain; 16 registers",
+          "12 bits remain; 4 registers"
+        ],
+        "correctAnswer": "12 bits remain; 16 registers",
+        "explanation": "32 − 8 − 12 = 12 bits remain, and a 4-bit field names 2^4 = 16 registers."
+      },
+      {
+        "question": "How many distinct opcodes can a 6-bit opcode field encode?",
+        "options": [
+          "32",
+          "6",
+          "128",
+          "64"
+        ],
+        "correctAnswer": "64",
+        "explanation": "Six bits give 2^6 = 64 different patterns."
+      },
+      {
+        "question": "Which three-address sequence computes X := (A + B) × C, using T as a temporary?",
+        "options": [
+          "MULTIPLY T,B,C then ADD X,A,T",
+          "ADD T,A,C then MULTIPLY X,T,B",
+          "ADD X,A,B then MULTIPLY T,X,C",
+          "ADD T,A,B then MULTIPLY X,T,C"
+        ],
+        "correctAnswer": "ADD T,A,B then MULTIPLY X,T,C",
+        "explanation": "With the destination written first, T gets A + B, and then X gets T × C."
+      },
+      {
+        "question": "What do CPU status flags such as zero and carry mainly allow a program to do?",
+        "options": [
+          "Detect which input/output device has the fastest data rate",
+          "Increase the number of general registers the program can name",
+          "Keep the program counter unchanged during a subroutine call",
+          "Make decisions based on the result of an earlier operation"
+        ],
+        "correctAnswer": "Make decisions based on the result of an earlier operation",
+        "explanation": "Conditional branches (and on ARM, conditional execution) test the flags set by previous instructions."
+      },
+      {
+        "question": "When a CPU calls a subroutine, why is the return address often saved on a stack?",
+        "options": [
+          "Nested calls then return in the reverse order of calling",
+          "It removes the need for a program counter in the CPU",
+          "The stack is stored faster than any CPU register can be",
+          "It lets all subroutines share a single return location"
+        ],
+        "correctAnswer": "Nested calls then return in the reverse order of calling",
+        "explanation": "A last-in, first-out store naturally matches nested and recursive calls."
+      },
+      {
+        "question": "What is the \"semantic gap\"?",
+        "options": [
+          "The difference in speed between the CPU registers and the main memory",
+          "The range of numbers that fall between two floating-point values",
+          "The difference between high-level language operations and machine instructions",
+          "The delay between fetching an instruction and fetching its data from memory"
+        ],
+        "correctAnswer": "The difference between high-level language operations and machine instructions",
+        "explanation": "Compilers and assemblers bridge the gap between problem-oriented languages and the instruction set."
+      }
+    ],
+    "4": [
+      {
+        "question": "How can one parallel adder also subtract Y from X in twos-complement code?",
+        "options": [
+          "Invert each bit of Y and set the input carry to 1",
+          "Keep Y unchanged and invert every bit of the sum",
+          "Invert each bit of X and set the input carry to 0",
+          "Set the sign bit of Y to 1 and set the input carry to 0"
+        ],
+        "correctAnswer": "Invert each bit of Y and set the input carry to 1",
+        "explanation": "X − Y = X + (NOT Y) + 1. A row of XOR gates can invert Y, and the same control line supplies the carry."
+      },
+      {
+        "question": "In a twos-complement adder, which condition signals overflow?",
+        "options": [
+          "The sum has a 1 in its least significant bit position",
+          "Both operands have different signs before the addition",
+          "There is any carry out of the most significant position",
+          "Carry into the sign position differs from carry out of it"
+        ],
+        "correctAnswer": "Carry into the sign position differs from carry out of it",
+        "explanation": "Overflow is the XOR of the two carries at the sign stage. A carry out alone is not overflow."
+      },
+      {
+        "question": "In a carry-lookahead adder, when does bit position i generate a carry by itself?",
+        "options": [
+          "When at least one of x and y is 1",
+          "When the incoming carry to the stage is 1",
+          "When both input bits x and y are 1",
+          "When exactly one of x and y is 1"
+        ],
+        "correctAnswer": "When both input bits x and y are 1",
+        "explanation": "Generate is g = x·y. The propagate signal tells whether an incoming carry is passed on."
+      },
+      {
+        "question": "A lookahead stage has g0 = 0, p0 = 1 and input carry c0 = 1. What is the carry c1?",
+        "options": [
+          "0, because g0 and c0 have different values",
+          "1, because the incoming carry is propagated",
+          "It cannot be known until the sum bit is formed",
+          "0, because this stage did not generate a carry"
+        ],
+        "correctAnswer": "1, because the incoming carry is propagated",
+        "explanation": "c1 = g0 + p0·c0 = 0 + 1·1 = 1."
+      },
+      {
+        "question": "Booth's algorithm scans the multiplier 00111100 from the right, with an extra 0 at the start. How many additions or subtractions of the multiplicand does it perform?",
+        "options": [
+          "2",
+          "8",
+          "4",
+          "6"
+        ],
+        "correctAnswer": "2",
+        "explanation": "The run of 1s becomes one subtraction at its start and one addition just past its end, since 60 = 64 − 4."
+      },
+      {
+        "question": "In Booth's algorithm, what is done when the current multiplier bit is 1 and the bit to its right is 0?",
+        "options": [
+          "Subtract the multiplicand, then shift",
+          "Shift without adding or subtracting",
+          "Add the multiplicand, then shift",
+          "Clear the accumulator, then shift"
+        ],
+        "correctAnswer": "Subtract the multiplicand, then shift",
+        "explanation": "The pair 10 marks the start of a run of 1s, which calls for subtraction. The pair 01 calls for addition."
+      },
+      {
+        "question": "In restoring division, what happens after a trial subtraction gives a negative result?",
+        "options": [
+          "The divisor is added back and the quotient bit is 0",
+          "The result is kept and the quotient bit is set to 0",
+          "The division stops and reports an overflow condition",
+          "The divisor is added back and the quotient bit is 1"
+        ],
+        "correctAnswer": "The divisor is added back and the quotient bit is 0",
+        "explanation": "A negative result means the divisor did not fit, so the old partial remainder is restored."
+      },
+      {
+        "question": "How does nonrestoring division differ from restoring division?",
+        "options": [
+          "It works only when the divisor is an exact power of two",
+          "After a negative remainder it adds the divisor in the next step",
+          "It restores the remainder twice after every negative result",
+          "It produces two quotient bits without using any subtraction"
+        ],
+        "correctAnswer": "After a negative remainder it adds the divisor in the next step",
+        "explanation": "Instead of undoing the subtraction at once, nonrestoring division compensates by adding in the following step."
+      },
+      {
+        "question": "What is the main advantage of a combinational array multiplier over a sequential shift-and-add multiplier?",
+        "options": [
+          "Exact results for numbers of unlimited word length",
+          "No need for any adder circuits inside the structure",
+          "Higher speed, at the cost of much more hardware",
+          "Less hardware, at the cost of many more clock cycles"
+        ],
+        "correctAnswer": "Higher speed, at the cost of much more hardware",
+        "explanation": "An array forms and adds the partial products in one pass through many cells instead of over many clock cycles."
+      },
+      {
+        "question": "In floating-point addition, what must be done before the two mantissas are added?",
+        "options": [
+          "Multiply both mantissas by the value of the base",
+          "Make the mantissas equal by changing one exponent",
+          "Add the two exponents and subtract the bias value",
+          "Make the exponents equal by shifting one mantissa"
+        ],
+        "correctAnswer": "Make the exponents equal by shifting one mantissa",
+        "explanation": "The number with the smaller exponent has its mantissa shifted right until the exponents match."
+      },
+      {
+        "question": "An add of two normalized binary floating-point numbers gives the mantissa 10.110 (binary) with exponent 5. What is the normalized result?",
+        "options": [
+          "0.10110 × 2^5",
+          "10.110 × 2^5",
+          "1.0110 × 2^6",
+          "1.0110 × 2^4"
+        ],
+        "correctAnswer": "1.0110 × 2^6",
+        "explanation": "Shift the point one place left and add 1 to the exponent."
+      },
+      {
+        "question": "A 4-stage pipeline with a 10 ns stage time processes 100 operand sets. How long does it take in total?",
+        "options": [
+          "1000 ns",
+          "4000 ns",
+          "1040 ns",
+          "1030 ns"
+        ],
+        "correctAnswer": "1030 ns",
+        "explanation": "The first result needs 4 cycles and the other 99 need one each: 103 × 10 = 1030 ns."
+      },
+      {
+        "question": "An ideal m-stage pipeline processes a very large number of tasks. What value does its speedup over a nonpipelined unit approach?",
+        "options": [
+          "2m",
+          "m",
+          "m²",
+          "1"
+        ],
+        "correctAnswer": "m",
+        "explanation": "Speedup is nm/(m + n − 1), which tends to m as n grows."
+      },
+      {
+        "question": "A 16-bit ALU is built from bit-sliced 4-bit chips. How many chips are needed, and how are they usually joined?",
+        "options": [
+          "Two, linked through a common data register",
+          "Four, linked through their carry signals",
+          "Sixteen, linked through a shared multiplexer",
+          "Four, each handling a different operation"
+        ],
+        "correctAnswer": "Four, linked through their carry signals",
+        "explanation": "Each slice processes 4 bits of the same operation, and carries (and shift bits) pass between slices."
+      },
+      {
+        "question": "What best describes a systolic array?",
+        "options": [
+          "Many CPUs that each run a different program on shared memory",
+          "One large ALU that is shared by all the registers in turn",
+          "A single bus that connects every cell to one control memory",
+          "Uniform cells that pass data rhythmically between neighbours"
+        ],
+        "correctAnswer": "Uniform cells that pass data rhythmically between neighbours",
+        "explanation": "Data flow in step through identical cells, and partial results are completed by the time they leave the array."
+      }
+    ],
+    "5": [
+      {
+        "question": "What is the main job of a control unit?",
+        "options": [
+          "To convert high-level language statements into machine code",
+          "To issue signals that select and sequence datapath operations",
+          "To perform the arithmetic on the operands held in registers",
+          "To store programs and data until the CPU asks for them"
+        ],
+        "correctAnswer": "To issue signals that select and sequence datapath operations",
+        "explanation": "The datapath processes data. The control unit tells it which operation to perform and when."
+      },
+      {
+        "question": "A hardwired controller has 12 states. How many flip-flops are needed by the classical (minimum) method and by the one-hot method?",
+        "options": [
+          "3 classical, 12 one-hot",
+          "4 classical, 24 one-hot",
+          "4 classical, 12 one-hot",
+          "12 classical, 4 one-hot"
+        ],
+        "correctAnswer": "4 classical, 12 one-hot",
+        "explanation": "The classical method needs ⌈log2 12⌉ = 4 flip-flops. One-hot uses one per state."
+      },
+      {
+        "question": "What is a main benefit of the one-hot method?",
+        "options": [
+          "It stores the control signals in a memory that can be rewritten",
+          "It uses the smallest possible number of flip-flops for the states",
+          "The next-state logic is simple and mirrors the state behavior",
+          "It removes the need for a clock signal in the control circuit"
+        ],
+        "correctAnswer": "The next-state logic is simple and mirrors the state behavior",
+        "explanation": "Each state has its own flip-flop, so the equations follow directly from the state transitions."
+      },
+      {
+        "question": "In a microprogrammed control unit, where are the control signals to be activated stored?",
+        "options": [
+          "In fixed gates that are wired between the flip-flops",
+          "In microinstructions held in a control memory",
+          "In the flag bits of the processor status register",
+          "In the fields of the program's machine instructions"
+        ],
+        "correctAnswer": "In microinstructions held in a control memory",
+        "explanation": "A sequence of microinstructions, a microprogram, is read from control memory to carry out each instruction."
+      },
+      {
+        "question": "Which is typical of a horizontal microinstruction format?",
+        "options": [
+          "Short words with heavy encoding and little parallelism",
+          "Short words that each control many parallel operations",
+          "Long words with little encoding and much parallelism",
+          "Long words that specify exactly one microoperation each"
+        ],
+        "correctAnswer": "Long words with little encoding and much parallelism",
+        "explanation": "Horizontal microinstructions give nearly direct control of many points at once. Vertical ones are short and encoded."
+      },
+      {
+        "question": "Seven control signals are mutually exclusive, and \"no signal\" must also be possible. What is the smallest encoded field?",
+        "options": [
+          "7 bits",
+          "3 bits",
+          "8 bits",
+          "2 bits"
+        ],
+        "correctAnswer": "3 bits",
+        "explanation": "There are 8 cases to code (7 signals plus none), and 2^3 = 8."
+      },
+      {
+        "question": "A control memory has 512 words. How many address bits does its address register need?",
+        "options": [
+          "9",
+          "10",
+          "8",
+          "512"
+        ],
+        "correctAnswer": "9",
+        "explanation": "Nine address bits can select 2^9 = 512 different words."
+      },
+      {
+        "question": "What does it mean for a computer to emulate another instruction set?",
+        "options": [
+          "Its operating system runs two programs at the same moment",
+          "Its compiler translates source code into two machine languages",
+          "Its hardwired gates are rebuilt each time a program is loaded",
+          "Its microprograms interpret that other set of instructions"
+        ],
+        "correctAnswer": "Its microprograms interpret that other set of instructions",
+        "explanation": "Placing an emulator in control memory lets the machine execute programs written for a different instruction set."
+      },
+      {
+        "question": "A classic instruction pipeline is used mainly to increase which of these?",
+        "options": [
+          "The number of instructions completed per unit time",
+          "The number of registers an instruction can address",
+          "The time available to execute each single instruction",
+          "The amount of data stored in the instruction cache"
+        ],
+        "correctAnswer": "The number of instructions completed per unit time",
+        "explanation": "Stages work on different instructions at once, which raises throughput."
+      },
+      {
+        "question": "A pipelined CPU has a base CPI of 1. Branches are 20% of instructions and each branch adds 2 stall cycles. What is the CPI?",
+        "options": [
+          "1.4",
+          "3.0",
+          "2.4",
+          "1.2"
+        ],
+        "correctAnswer": "1.4",
+        "explanation": "CPI = 1 + 0.2 × 2 = 1.4."
+      },
+      {
+        "question": "LOAD R1 is followed at once by ADD R2,R1. In a simple pipeline, why may the ADD have to wait?",
+        "options": [
+          "Arithmetic instructions are not allowed to follow loads",
+          "The ADD and the LOAD use different operation codes",
+          "The program counter cannot be increased during a LOAD",
+          "R1 has not yet received its value from memory"
+        ],
+        "correctAnswer": "R1 has not yet received its value from memory",
+        "explanation": "This is a data dependency: the ADD needs a result that the LOAD has not yet delivered."
+      },
+      {
+        "question": "What is a delayed branch?",
+        "options": [
+          "The branch target is computed by software while the CPU is halted",
+          "The branch is held until every other instruction has completed",
+          "The CPU discards each instruction that follows a branch statement",
+          "The instruction after the branch runs before the jump takes effect"
+        ],
+        "correctAnswer": "The instruction after the branch runs before the jump takes effect",
+        "explanation": "The compiler places a useful instruction, or a NOP, in the delay slot."
+      },
+      {
+        "question": "A pipeline stage is needed by two instructions in the same clock cycle. What is this situation called?",
+        "options": [
+          "An arithmetic overflow",
+          "A page fault",
+          "A nonmaskable interrupt",
+          "A collision (resource conflict)"
+        ],
+        "correctAnswer": "A collision (resource conflict)",
+        "explanation": "Two tasks competing for one stage conflict, so one must be delayed."
+      },
+      {
+        "question": "Which feature lets a processor achieve a CPI below 1?",
+        "options": [
+          "Replacing its hardwired controller with microprograms",
+          "Issuing several instructions per cycle to several units",
+          "Using one long pipeline that issues one instruction a cycle",
+          "Storing its control signals in a larger control memory"
+        ],
+        "correctAnswer": "Issuing several instructions per cycle to several units",
+        "explanation": "A superscalar processor fetches, decodes and executes more than one instruction at once."
+      },
+      {
+        "question": "Why do processors keep a branch history table?",
+        "options": [
+          "To predict the direction of branches from past behavior",
+          "To record which cache blocks were replaced most lately",
+          "To hold the microprogram that implements each branch",
+          "To save the return addresses of all active subroutines"
+        ],
+        "correctAnswer": "To predict the direction of branches from past behavior",
+        "explanation": "Good prediction lets the pipeline keep fetching along the likely path and waste fewer cycles."
+      }
+    ],
+    "6": [
+      {
+        "question": "Which list orders memory levels from fastest access to slowest?",
+        "options": [
+          "Magnetic disk, main memory, cache, CPU registers",
+          "CPU registers, main memory, cache, magnetic disk",
+          "CPU registers, cache, main memory, magnetic disk",
+          "Cache, CPU registers, main memory, magnetic disk"
+        ],
+        "correctAnswer": "CPU registers, cache, main memory, magnetic disk",
+        "explanation": "Speed and cost per bit fall, and capacity grows, as we move away from the CPU."
+      },
+      {
+        "question": "Why must a dynamic RAM be refreshed?",
+        "options": [
+          "Each read permanently changes the row address decoder",
+          "The data must be moved regularly to secondary memory",
+          "The cells are flip-flops that lose power between clocks",
+          "The charge that stores each bit leaks away over time"
+        ],
+        "correctAnswer": "The charge that stores each bit leaks away over time",
+        "explanation": "A DRAM cell holds a bit as charge on a capacitor, which must be restored periodically."
+      },
+      {
+        "question": "A disk rotates at 6000 revolutions per minute. What is its average rotational latency?",
+        "options": [
+          "50 ms",
+          "5 ms",
+          "2.5 ms",
+          "10 ms"
+        ],
+        "correctAnswer": "5 ms",
+        "explanation": "6000 rpm is 100 revolutions per second, so one turn takes 10 ms and the average wait is half a turn."
+      },
+      {
+        "question": "What is the purpose of interleaving main memory across several banks?",
+        "options": [
+          "To give each program a separate and protected address space",
+          "To remove the need to refresh the dynamic memory cells used",
+          "To let consecutive addresses be accessed in overlapping cycles",
+          "To keep a duplicate copy of each word in case one bank fails"
+        ],
+        "correctAnswer": "To let consecutive addresses be accessed in overlapping cycles",
+        "explanation": "Consecutive addresses fall in different banks, so their accesses can overlap and raise bandwidth."
+      },
+      {
+        "question": "A two-level memory has a cache access time of 10 ns and a main memory access time of 100 ns. With hit ratio 0.9, what is the average access time, using t = H·t1 + (1 − H)·t2?",
+        "options": [
+          "55 ns",
+          "91 ns",
+          "11 ns",
+          "19 ns"
+        ],
+        "correctAnswer": "19 ns",
+        "explanation": "0.9 × 10 + 0.1 × 100 = 19 ns."
+      },
+      {
+        "question": "In virtual memory, what does address translation do?",
+        "options": [
+          "It changes a decimal number into its binary equivalent",
+          "It converts a symbolic label into a machine instruction",
+          "It moves the program counter to the next subroutine call",
+          "It maps a program's logical address to a physical address"
+        ],
+        "correctAnswer": "It maps a program's logical address to a physical address",
+        "explanation": "Programs use virtual addresses, and the MMU translates them using tables kept by the system."
+      },
+      {
+        "question": "Pages are 4 KB. Virtual address 3A7F (hex) lies in virtual page 3, which the page table maps to frame 9. What is the physical address?",
+        "options": [
+          "9A7F",
+          "A97F",
+          "3A79",
+          "397F"
+        ],
+        "correctAnswer": "9A7F",
+        "explanation": "The 12-bit offset A7F is unchanged, and the page number 3 is replaced by frame number 9."
+      },
+      {
+        "question": "What is the main role of a translation look-aside buffer (TLB)?",
+        "options": [
+          "To store whole pages that were removed from main memory",
+          "To hold recently used address translations in fast memory",
+          "To queue disk requests until the read-write head arrives",
+          "To hold the most recently executed machine instructions"
+        ],
+        "correctAnswer": "To hold recently used address translations in fast memory",
+        "explanation": "A TLB hit avoids an extra main memory access to read the page table."
+      },
+      {
+        "question": "Which problem of pure segmentation does paging help to remove?",
+        "options": [
+          "Each segment needs one large contiguous region of memory",
+          "Segments cannot reflect the logical structure of a program",
+          "Segments cannot be given different access protection rights",
+          "Each segment must have exactly the same length as the rest"
+        ],
+        "correctAnswer": "Each segment needs one large contiguous region of memory",
+        "explanation": "A paged segment can be placed in any free page frames, which need not be next to each other."
+      },
+      {
+        "question": "A memory has three page frames, all empty. The page references are 1, 2, 3, 1, 4, 1. How many page faults occur with LRU replacement?",
+        "options": [
+          "5",
+          "3",
+          "4",
+          "6"
+        ],
+        "correctAnswer": "4",
+        "explanation": "Pages 1, 2 and 3 fault. Reference 1 hits, 4 replaces page 2 (least recently used), and the last 1 hits."
+      },
+      {
+        "question": "A direct-mapped cache holds 1 KB with 16-byte lines, and addresses are 16 bits. How are the address bits divided into tag, index and offset?",
+        "options": [
+          "8, 4 and 4",
+          "6, 6 and 4",
+          "6, 4 and 6",
+          "4, 8 and 4"
+        ],
+        "correctAnswer": "6, 6 and 4",
+        "explanation": "The offset needs 4 bits, there are 1024 / 16 = 64 lines (6 index bits), and the tag is 16 − 10 = 6 bits."
+      },
+      {
+        "question": "In a fully associative cache, where may a block from main memory be placed?",
+        "options": [
+          "In the first line, after shifting the others down",
+          "In any line of one set chosen by its address",
+          "In one fixed line chosen by its address",
+          "In any line of the cache"
+        ],
+        "correctAnswer": "In any line of the cache",
+        "explanation": "Associative mapping allows any position, so all tags must be compared."
+      },
+      {
+        "question": "In a four-way set-associative cache, how many tags are compared to find a block?",
+        "options": [
+          "4",
+          "16",
+          "1",
+          "One for every line in the cache"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The index picks one set, and the four tags in that set are compared in parallel."
+      },
+      {
+        "question": "What does a write-back cache do when the CPU writes to a cached word?",
+        "options": [
+          "It updates the cache and main memory in the same cycle",
+          "It updates the cache and writes the line to memory later",
+          "It updates main memory and leaves the cache unchanged",
+          "It updates main memory and removes the line from cache"
+        ],
+        "correctAnswer": "It updates the cache and writes the line to memory later",
+        "explanation": "The modified line is marked and copied to main memory when it is replaced."
+      },
+      {
+        "question": "A cache has separate parts for instructions and for data. What is one benefit?",
+        "options": [
+          "Every memory reference is then guaranteed to be a hit",
+          "The two parts remove the need for address translation",
+          "An instruction fetch and a data access can occur together",
+          "A program no longer needs any space in the main memory"
+        ],
+        "correctAnswer": "An instruction fetch and a data access can occur together",
+        "explanation": "A split cache provides two independent paths, which suits pipelined processors."
+      }
+    ],
+    "7": [
+      {
+        "question": "Why is serial transmission preferred over parallel transmission for long distances?",
+        "options": [
+          "Serial links allow any number of bus masters to drive them at once",
+          "Serial links need no agreement on timing between the two ends",
+          "Serial links cost less, are more reliable and are easier to control",
+          "Serial links send a whole word on separate wires at the same time"
+        ],
+        "correctAnswer": "Serial links cost less, are more reliable and are easier to control",
+        "explanation": "One bit path avoids the cost and timing skew of many long parallel wires."
+      },
+      {
+        "question": "In asynchronous bus transfer with handshaking, what does the acknowledge signal do?",
+        "options": [
+          "It selects which unit will be the next bus master in turn",
+          "It tells the CPU that a page is missing from main memory",
+          "It gives all units a common clock that times each transfer",
+          "It tells the sender that the receiver has taken the data"
+        ],
+        "correctAnswer": "It tells the sender that the receiver has taken the data",
+        "explanation": "The reply line lets the source wait for a slow destination, so data is not lost."
+      },
+      {
+        "question": "In daisy-chain bus arbitration, which requesting unit wins?",
+        "options": [
+          "The one chosen at random by the bus controller",
+          "The one that has been waiting for the longest time",
+          "The one that receives the bus grant signal first",
+          "The one with the largest block of data to transfer"
+        ],
+        "correctAnswer": "The one that receives the bus grant signal first",
+        "explanation": "The grant passes serially from unit to unit, and the first requester blocks it from going further."
+      },
+      {
+        "question": "A bus uses independent requesting for 8 devices. How many request and grant lines are needed in total for arbitration?",
+        "options": [
+          "8",
+          "2",
+          "16",
+          "3"
+        ],
+        "correctAnswer": "16",
+        "explanation": "Each device has its own request line and its own grant line: 2 × 8 = 16."
+      },
+      {
+        "question": "In programmed IO, who controls the transfer of each word?",
+        "options": [
+          "The CPU, by executing instructions",
+          "An IO processor with its own program",
+          "The IO device, by writing to the cache",
+          "A DMA controller, without the CPU"
+        ],
+        "correctAnswer": "The CPU, by executing instructions",
+        "explanation": "The CPU runs a program that checks status and moves the data itself."
+      },
+      {
+        "question": "A DMA controller takes the system bus for one word transfer at a time, between CPU uses. What is this called?",
+        "options": [
+          "Daisy chaining",
+          "Burst (block) transfer",
+          "Programmed polling",
+          "Cycle stealing"
+        ],
+        "correctAnswer": "Cycle stealing",
+        "explanation": "Cycle stealing spreads the transfer out so the CPU is delayed only briefly each time."
+      },
+      {
+        "question": "What is the main benefit of interrupt-driven IO over repeated status checking?",
+        "options": [
+          "No processor state has to be saved when service is needed",
+          "Data moves to memory without any instruction being executed",
+          "The CPU can do other work until the device needs service",
+          "The device can be connected without any interface circuits"
+        ],
+        "correctAnswer": "The CPU can do other work until the device needs service",
+        "explanation": "The device signals when it is ready, so the CPU does not waste time in a waiting loop."
+      },
+      {
+        "question": "In a vectored interrupt system, what does the interrupting source supply?",
+        "options": [
+          "A new set of general registers for the CPU to use",
+          "Information that identifies where its handler starts",
+          "The number of clock cycles that the transfer will need",
+          "A complete copy of the program that was interrupted"
+        ],
+        "correctAnswer": "Information that identifies where its handler starts",
+        "explanation": "The vector leads the CPU directly to the right service routine, without polling every device."
+      },
+      {
+        "question": "What does a nonmaskable interrupt mean?",
+        "options": [
+          "One that does not need any handler routine",
+          "One that is raised by arithmetic instructions",
+          "One that is served after all other requests",
+          "One that the CPU cannot be set to ignore"
+        ],
+        "correctAnswer": "One that the CPU cannot be set to ignore",
+        "explanation": "It is used for urgent events such as power failure."
+      },
+      {
+        "question": "Why is an indivisible test-and-set instruction useful?",
+        "options": [
+          "It gives the highest priority to the fastest input device",
+          "It stops two processors from both claiming a free resource",
+          "It checks each memory word for parity errors while reading",
+          "It moves a whole block of data without using the system bus"
+        ],
+        "correctAnswer": "It stops two processors from both claiming a free resource",
+        "explanation": "Testing and setting a flag in one uninterruptible step gives mutual exclusion."
+      },
+      {
+        "question": "In Flynn's classification, what is a typical multiprocessor?",
+        "options": [
+          "SISD",
+          "MIMD",
+          "SIMD",
+          "MISD"
+        ],
+        "correctAnswer": "MIMD",
+        "explanation": "Several CPUs each execute their own instruction stream on their own data."
+      },
+      {
+        "question": "In a hypercube of 64 processors, what is the largest number of links on a shortest path between two nodes?",
+        "options": [
+          "6",
+          "32",
+          "63",
+          "8"
+        ],
+        "correctAnswer": "6",
+        "explanation": "64 = 2^6, so node addresses have 6 bits and each link changes one bit."
+      },
+      {
+        "question": "What is a main weakness of a single shared bus in a multiprocessor?",
+        "options": [
+          "Processors contend for it, which limits how many can be added",
+          "It forces each processor to run exactly the same instruction",
+          "It needs a number of switches that grows with the square of size",
+          "It prevents the processors from using a common main memory"
+        ],
+        "correctAnswer": "Processors contend for it, which limits how many can be added",
+        "explanation": "A bus carries one transfer at a time and becomes a bottleneck."
+      },
+      {
+        "question": "In a triple modular redundancy system, when is the output still correct?",
+        "options": [
+          "When at least two of the three modules give the right result",
+          "When all three modules fail at the same time in the same way",
+          "When the voter fails but the three modules still work properly",
+          "When at least one of the three modules gives the right result"
+        ],
+        "correctAnswer": "When at least two of the three modules give the right result",
+        "explanation": "A majority voter masks one faulty module."
+      },
+      {
+        "question": "In a TMR system each module works with probability 0.9, independently, and the voter is perfect. What is the system reliability?",
+        "options": [
+          "0.729",
+          "0.900",
+          "0.999",
+          "0.972"
+        ],
+        "correctAnswer": "0.972",
+        "explanation": "With p = 0.9, system reliability is 3p² − 2p³ = 2.43 − 1.458 = 0.972."
+      }
+    ]
+  }
+}

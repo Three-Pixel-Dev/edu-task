@@ -17,7 +17,7 @@ cp .env.example .env        # fill in your Firebase web app config
 npx expo start -c           # scan the QR code with Expo Go
 ```
 
-The first time, follow the **setup checklist in [`docs/firebase.md`](docs/firebase.md)**: create the project, enable Email/Password, create Firestore, deploy rules and indexes, then seed the subjects and questions. Without a config the app opens a "Connect Firebase" screen listing what's missing.
+The first time, follow the **setup checklist in [`docs/firebase.md`](docs/firebase.md)**: create the project, enable Email/Password, create Firestore, deploy rules and indexes, then seed the subjects (questions ship inside the app). Without a config the app opens a "Connect Firebase" screen listing what's missing.
 
 | Command | |
 | --- | --- |
@@ -27,7 +27,8 @@ The first time, follow the **setup checklist in [`docs/firebase.md`](docs/fireba
 | `npm run typecheck` | `tsc --noEmit` (strict) |
 | `npm run lint` | ESLint (Expo config + React hooks rules) |
 | `firebase deploy --only firestore` | Deploy rules + indexes |
-| `cd tools/firestore-seed && npm run validate` / `npm run seed -- --project <id>` | Check / load academic content (admin only) |
+| `cd tools/firestore-seed && npm run validate` / `npm run seed -- --project <id>` | Check all content / load fields and subjects (admin only) |
+| `cd tools/firestore-seed && npm run sync:questions` | Copy all questions into the app after editing them |
 
 ## Web (Netlify)
 
@@ -41,9 +42,9 @@ EduTask is configured for static hosting on Netlify via [`netlify.toml`](netlify
 
 - **Auth:** register (also creates `users/{uid}`), login, logout, password reset, and sessions that survive app restarts. The splash screen stays up while Firebase restores the session, so the login screen never flashes.
 - **Two practice types**, each with its own tab (mobile) / sidebar item (web):
-  - **Multiple choice** — the original A–D questions (`questions` collection).
-  - **Quiz** — True / False statements bundled from `tools/firestore-seed/data/true-false/` (`npm run sync:true-false`). Plan: [`docs/true-false-question-plan.md`](docs/true-false-question-plan.md).
-- **Practice flow (both types):** Field → Subject → Chapter → 5–15 questions → Result. Fields, subjects and Multiple choice come from Firestore; Quiz (True / False) loads from the local JSON bank.
+  - **Multiple choice** — the original A–D questions, bundled from `tools/firestore-seed/data/questions/`.
+  - **Quiz** — True / False statements bundled from `tools/firestore-seed/data/true-false/` (`npm run sync:questions` syncs both). Plan: [`docs/true-false-question-plan.md`](docs/true-false-question-plan.md).
+- **Practice flow (both types):** Field → Subject → Chapter → 5–15 questions → Result. Fields and subjects come from Firestore; all questions are inside the app (`src/data/questionBank.ts`).
   - The chapter list is `tools/firestore-seed/data/chapters.json`. An attempt uses every question of the chapter, in random order.
   - Subjects without a chapter list (Project Management & Practice, Computer Forensics) keep levels 1–15 with 10 questions each.
   - With too few questions the app shows *"Not enough questions are available for this chapter yet"* plus the current count.

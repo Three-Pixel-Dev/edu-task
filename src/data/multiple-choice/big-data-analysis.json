@@ -1,0 +1,1710 @@
+{
+  "subjectId": "big-data-analysis",
+  "chapters": {
+    "1": [
+      {
+        "question": "A retailer collects clickstream logs, product photos, voice calls and sales tables. Which big data characteristic does this mix mainly show?",
+        "options": [
+          "Veracity",
+          "Volume",
+          "Velocity",
+          "Variety"
+        ],
+        "correctAnswer": "Variety",
+        "explanation": "Variety means the data comes in many formats, both structured and unstructured."
+      },
+      {
+        "question": "A bank checks whether incoming sensor and card data are genuine and trustworthy before loading them. Which characteristic is it dealing with?",
+        "options": [
+          "Veracity",
+          "Velocity",
+          "Volume",
+          "Variety"
+        ],
+        "correctAnswer": "Veracity",
+        "explanation": "Veracity concerns the correctness and trustworthiness of data."
+      },
+      {
+        "question": "Which of these is the best example of semi-structured data?",
+        "options": [
+          "A relational table with fixed, typed columns",
+          "An XML file whose tags label each data element",
+          "A scanned photograph of a handwritten letter",
+          "A raw video recording from a security camera"
+        ],
+        "correctAnswer": "An XML file whose tags label each data element",
+        "explanation": "Semi-structured data has no fixed fields but uses tags or markers to separate elements."
+      },
+      {
+        "question": "Which feature best describes a data stream such as network traffic?",
+        "options": [
+          "A fixed table that is loaded once a month and queried many times",
+          "A small set of records that users edit and update in place",
+          "A sorted archive that can be re-read from disk without any limit",
+          "An ordered sequence processed in one pass with limited memory"
+        ],
+        "correctAnswer": "An ordered sequence processed in one pass with limited memory",
+        "explanation": "Stream items arrive continuously and in order, so they are usually seen once using limited storage and computing."
+      },
+      {
+        "question": "What is a main difficulty of the traditional warehouse approach when data sits in many separate source systems?",
+        "options": [
+          "Each source system must first be replaced by a Hadoop cluster",
+          "Copying it all to one central place and keeping it current is hard",
+          "Relational tables are unable to record any customer transactions",
+          "Warehouses can only hold images and other unstructured content"
+        ],
+        "correctAnswer": "Copying it all to one central place and keeping it current is hard",
+        "explanation": "Sources use different definitions and hold large volumes, so central copying and updating is slow and costly."
+      },
+      {
+        "question": "An organization has a constant, predictable workload of structured transactions. Which choice usually suits it best?",
+        "options": [
+          "A stream processor with no storage",
+          "A large Hadoop batch cluster",
+          "A traditional relational database",
+          "A graph store for social links"
+        ],
+        "correctAnswer": "A traditional relational database",
+        "explanation": "Traditional databases serve steady, predictable workloads well. Hadoop pays off when data demands keep growing."
+      },
+      {
+        "question": "Which tool is mainly used to move bulk data between relational databases and Hadoop?",
+        "options": [
+          "ZooKeeper",
+          "Mahout",
+          "Sqoop",
+          "Hive"
+        ],
+        "correctAnswer": "Sqoop",
+        "explanation": "Sqoop imports data from relational databases into Hadoop and exports results back."
+      },
+      {
+        "question": "In clickstream analytics, what is the raw data that gets analyzed?",
+        "options": [
+          "Records of visitors' actions as they use a website",
+          "Printed survey forms returned by retail customers",
+          "Monthly salary records kept by the HR department",
+          "Source code of the pages stored on the web server"
+        ],
+        "correctAnswer": "Records of visitors' actions as they use a website",
+        "explanation": "Clickstream data is generated as visitors interact with a site, showing paths, clicks and behavior."
+      }
+    ],
+    "2": [
+      {
+        "question": "What does Hadoop provide?",
+        "options": [
+          "Distributed storage and processing on clusters of commodity machines",
+          "A relational database that guarantees transactions on one large server",
+          "A compiler that turns Java programs into code for graphics processors",
+          "A web crawler that only indexes pages for a single search engine"
+        ],
+        "correctAnswer": "Distributed storage and processing on clusters of commodity machines",
+        "explanation": "Apache Hadoop is a framework for storing and processing large data sets across many ordinary computers."
+      },
+      {
+        "question": "Which assumption does Hadoop's design make about hardware?",
+        "options": [
+          "The cluster will always consist of exactly three servers",
+          "Machines will fail often, so software must handle it",
+          "Machines are expensive and are designed never to fail",
+          "Every node has shared memory with all of the others"
+        ],
+        "correctAnswer": "Machines will fail often, so software must handle it",
+        "explanation": "With many cheap machines, failure is normal. Hadoop detects it and recovers automatically."
+      },
+      {
+        "question": "In HDFS, what does the NameNode keep?",
+        "options": [
+          "The actual contents of every data block in the whole cluster",
+          "The intermediate key-value pairs produced by each map task",
+          "File system metadata, such as which blocks make up each file",
+          "A copy of the source code of each job submitted by users"
+        ],
+        "correctAnswer": "File system metadata, such as which blocks make up each file",
+        "explanation": "The NameNode manages the namespace and block locations; DataNodes hold the block contents."
+      },
+      {
+        "question": "A 500 MB file is stored in HDFS with a block size of 128 MB. How many blocks does it occupy?",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "8"
+        ],
+        "correctAnswer": "4",
+        "explanation": "500 / 128 is about 3.9, so there are three full blocks and one partial block of 116 MB."
+      },
+      {
+        "question": "A 300 MB file is stored with replication factor 3. About how much raw disk space do its blocks use?",
+        "options": [
+          "384 MB",
+          "600 MB",
+          "300 MB",
+          "900 MB"
+        ],
+        "correctAnswer": "900 MB",
+        "explanation": "Each block is kept three times, and a partial last block uses only its real size: 3 × 300 MB = 900 MB."
+      },
+      {
+        "question": "One DataNode in a cluster with replication factor 3 stops sending heartbeats. What does HDFS do?",
+        "options": [
+          "Re-creates the missing replicas on other DataNodes from surviving copies",
+          "Moves the NameNode metadata onto the failed node when it restarts",
+          "Stops the whole cluster until an operator repairs or replaces that node",
+          "Deletes the affected files, since one of their replicas has been lost"
+        ],
+        "correctAnswer": "Re-creates the missing replicas on other DataNodes from surviving copies",
+        "explanation": "The NameNode treats the silent node as dead and restores the replication level from the other copies."
+      },
+      {
+        "question": "What is the real role of the Secondary NameNode?",
+        "options": [
+          "It stores the second replica of every data block in the cluster",
+          "It runs the reduce tasks while the primary handles map tasks",
+          "It takes over instantly whenever the primary NameNode crashes",
+          "It periodically merges the edit log into the file system image"
+        ],
+        "correctAnswer": "It periodically merges the edit log into the file system image",
+        "explanation": "It is a checkpointing helper, not a hot standby. High availability needs a separate standby NameNode."
+      },
+      {
+        "question": "In classic MapReduce (Hadoop 1), which daemon schedules jobs and monitors their tasks across the cluster?",
+        "options": [
+          "NameNode",
+          "DataNode",
+          "TaskTracker",
+          "JobTracker"
+        ],
+        "correctAnswer": "JobTracker",
+        "explanation": "The JobTracker assigns tasks to TaskTrackers, which run them on the worker nodes."
+      },
+      {
+        "question": "What main change did YARN bring to MapReduce 1?",
+        "options": [
+          "Removing the map phase so that every job consists of reducers only",
+          "Replacing HDFS with a single relational database shared by all nodes",
+          "Splitting resource management from per-job scheduling and monitoring",
+          "Merging the JobTracker and NameNode into one larger master daemon"
+        ],
+        "correctAnswer": "Splitting resource management from per-job scheduling and monitoring",
+        "explanation": "YARN has a cluster-wide ResourceManager and a separate ApplicationMaster for each application."
+      },
+      {
+        "question": "In YARN, which component manages containers and reports resource use on one worker machine?",
+        "options": [
+          "ApplicationMaster",
+          "ResourceManager",
+          "NodeManager",
+          "NameNode"
+        ],
+        "correctAnswer": "NodeManager",
+        "explanation": "Each worker runs a NodeManager. The ResourceManager allocates resources for the whole cluster."
+      },
+      {
+        "question": "An analyst who knows SQL wants to query large files stored in HDFS. Which tool fits best?",
+        "options": [
+          "Sqoop",
+          "ZooKeeper",
+          "Hive",
+          "Oozie"
+        ],
+        "correctAnswer": "Hive",
+        "explanation": "Hive offers HiveQL, an SQL-like language whose queries run as distributed jobs."
+      },
+      {
+        "question": "A team must run a chain of Hadoop jobs in a set order with dependencies. Which tool is designed for this?",
+        "options": [
+          "Mahout",
+          "Oozie",
+          "HBase",
+          "HCatalog"
+        ],
+        "correctAnswer": "Oozie",
+        "explanation": "Oozie is a workflow scheduler for Hadoop jobs."
+      },
+      {
+        "question": "Why does Hadoop try to run a map task on a node that already holds its input block?",
+        "options": [
+          "Only that node has the permission needed to open and read the block",
+          "The NameNode can then delete the other replicas to save disk space",
+          "Reducers are unable to receive data from any node other than that one",
+          "Moving computation is cheaper than moving large data over the network"
+        ],
+        "correctAnswer": "Moving computation is cheaper than moving large data over the network",
+        "explanation": "Data locality cuts network traffic, which is a main bottleneck with big data."
+      },
+      {
+        "question": "Which workload is Hadoop (HDFS with MapReduce) poorly suited for?",
+        "options": [
+          "A nightly batch summary of a year of sales records",
+          "Millions of tiny files needing low-latency random reads",
+          "Building an index from a large crawl of web pages",
+          "Counting words across many terabytes of log files"
+        ],
+        "correctAnswer": "Millions of tiny files needing low-latency random reads",
+        "explanation": "Many small files burden NameNode memory, and Hadoop is built for high-throughput batch work, not low latency."
+      }
+    ],
+    "3": [
+      {
+        "question": "What does the name NoSQL usually stand for?",
+        "options": [
+          "Not only SQL",
+          "No use of SQL",
+          "New open SQL",
+          "Non-serial SQL"
+        ],
+        "correctAnswer": "Not only SQL",
+        "explanation": "NoSQL systems are not limited to the relational model, and some still offer SQL-like queries."
+      },
+      {
+        "question": "According to the CAP theorem, what must a distributed store choose between when a network partition occurs?",
+        "options": [
+          "Atomicity and isolation",
+          "Availability and latency",
+          "Consistency and durability",
+          "Consistency and availability"
+        ],
+        "correctAnswer": "Consistency and availability",
+        "explanation": "During a partition, a system cannot both return the latest data everywhere and answer every request."
+      },
+      {
+        "question": "A shopping cart service keeps accepting writes on both sides of a network split and reconciles them later. Which property has it given up for now?",
+        "options": [
+          "Availability",
+          "Horizontal scaling",
+          "Partition tolerance",
+          "Strong consistency"
+        ],
+        "correctAnswer": "Strong consistency",
+        "explanation": "It stays available under the partition, so replicas may temporarily disagree."
+      },
+      {
+        "question": "Which NoSQL pattern stores an opaque value that is looked up only by its unique identifier?",
+        "options": [
+          "Key-value store",
+          "Column-family store",
+          "Graph store",
+          "Document store"
+        ],
+        "correctAnswer": "Key-value store",
+        "explanation": "A key-value store works like a large dictionary and does not normally search inside values."
+      },
+      {
+        "question": "An application stores product records as JSON-like objects with differing fields and queries them by field. Which store fits best?",
+        "options": [
+          "Key-value store",
+          "Document store",
+          "Relational store",
+          "Graph store"
+        ],
+        "correctAnswer": "Document store",
+        "explanation": "Document stores keep flexible nested records and can index and query their fields."
+      },
+      {
+        "question": "A service must find friends of friends and shortest paths between users. Which store is the most natural choice?",
+        "options": [
+          "A column-family store such as BigTable",
+          "A graph store such as Neo4j",
+          "A key-value store such as DynamoDB",
+          "A document store such as MongoDB"
+        ],
+        "correctAnswer": "A graph store such as Neo4j",
+        "explanation": "Graph stores keep nodes and relationships directly, so traversing links is efficient."
+      },
+      {
+        "question": "In a column-family store such as BigTable, how is a cell mainly located?",
+        "options": [
+          "By walking pointers from one node to its neighbouring nodes",
+          "By row key, column family and column, often with a timestamp",
+          "By scanning every row of the table until a value matches",
+          "By a single opaque key with no notion of columns or families"
+        ],
+        "correctAnswer": "By row key, column family and column, often with a timestamp",
+        "explanation": "The data is a sparse map indexed by row, column (grouped into families) and version."
+      },
+      {
+        "question": "Which system is correctly matched with its type?",
+        "options": [
+          "Neo4j: key-value store",
+          "DynamoDB: graph store",
+          "MongoDB: document store",
+          "BigTable: graph store"
+        ],
+        "correctAnswer": "MongoDB: document store",
+        "explanation": "MongoDB is document oriented, Neo4j is a graph database and BigTable is a wide-column store."
+      },
+      {
+        "question": "What is sharding?",
+        "options": [
+          "Joining several tables into one wide table before queries",
+          "Copying the entire data set onto every server in a group",
+          "Compressing old records into a single archive file",
+          "Splitting rows of a data set across different servers"
+        ],
+        "correctAnswer": "Splitting rows of a data set across different servers",
+        "explanation": "Sharding is horizontal partitioning, so each server holds only part of the data."
+      },
+      {
+        "question": "What is the main advantage of consistent hashing when a node joins a cluster?",
+        "options": [
+          "No keys move, so the new node stays empty",
+          "Every key is rehashed to give a fresh layout",
+          "Only a small share of the keys has to move",
+          "All keys are moved onto the newest node"
+        ],
+        "correctAnswer": "Only a small share of the keys has to move",
+        "explanation": "Keys and nodes are placed on a hash ring, so a new node takes over only a neighbouring range."
+      },
+      {
+        "question": "In master-slave replication, where do writes go?",
+        "options": [
+          "To the master, which then passes changes to the slaves",
+          "To any slave, which then forces the master to accept them",
+          "To a slave chosen at random for each separate transaction",
+          "To all nodes independently, with no node in charge of them"
+        ],
+        "correctAnswer": "To the master, which then passes changes to the slaves",
+        "explanation": "One node holds the authoritative copy. Slaves mainly serve reads."
+      },
+      {
+        "question": "What is a key benefit of peer-to-peer replication over master-slave replication?",
+        "options": [
+          "Strong consistency is obtained with no coordination",
+          "No single node is required for writes to succeed",
+          "Write conflicts between replicas can no longer occur",
+          "Only one copy of the data needs to be stored at all"
+        ],
+        "correctAnswer": "No single node is required for writes to succeed",
+        "explanation": "Every node can accept writes, which removes the single point of failure but allows conflicts."
+      },
+      {
+        "question": "In a shared-nothing architecture, what do the nodes share?",
+        "options": [
+          "One large main memory, while each keeps its own disks",
+          "Both a common memory and a common disk for every node",
+          "One central disk array, while each keeps its own memory",
+          "Neither memory nor disk; they communicate over a network"
+        ],
+        "correctAnswer": "Neither memory nor disk; they communicate over a network",
+        "explanation": "Each node is independent, which allows scaling by adding nodes."
+      },
+      {
+        "question": "How do many NoSQL systems reduce network traffic when processing large data?",
+        "options": [
+          "By joining tables from distant nodes at read time",
+          "By storing every record on one central query server",
+          "By sending the query to the node that holds the data",
+          "By copying all of the data to the client before querying"
+        ],
+        "correctAnswer": "By sending the query to the node that holds the data",
+        "explanation": "A query is small compared with the data, so it is cheaper to move the query."
+      },
+      {
+        "question": "An application's reads are growing much faster than its writes. Which change most directly helps?",
+        "options": [
+          "Force every read to go through the single master node",
+          "Remove replicas so that fewer copies have to be updated",
+          "Add read replicas and spread read requests across them",
+          "Move all of the data onto one server with a larger disk"
+        ],
+        "correctAnswer": "Add read replicas and spread read requests across them",
+        "explanation": "Replication scales reads because several copies can answer requests in parallel."
+      }
+    ],
+    "4": [
+      {
+        "question": "In a word count job, what does the Map function typically emit for the input line \"to be or to be\"?",
+        "options": [
+          "(1,to), (2,be), (3,or), (4,to), (5,be)",
+          "(to,2), (be,2), (or,1) only after sorting all files",
+          "(to,1), (be,1), (or,1), (to,1), (be,1)",
+          "(to be or to be, 5) as a single key-value pair"
+        ],
+        "correctAnswer": "(to,1), (be,1), (or,1), (to,1), (be,1)",
+        "explanation": "A basic mapper emits one pair with value 1 for every word occurrence. Totals are formed in Reduce."
+      },
+      {
+        "question": "What happens between the Map phase and the Reduce phase?",
+        "options": [
+          "Each mapper sends its full input split to every reducer",
+          "The NameNode adds up the values before reducers start",
+          "The system groups all values that share the same key",
+          "The user manually sorts the output files on the master"
+        ],
+        "correctAnswer": "The system groups all values that share the same key",
+        "explanation": "Grouping by key (shuffle and sort) is done automatically by the framework."
+      },
+      {
+        "question": "A job has 4 Reduce tasks. How is the Reduce task for an intermediate key usually chosen?",
+        "options": [
+          "By hashing the key to a number from 0 to 3",
+          "By the order in which the map tasks happened to finish",
+          "By the size in bytes of the value attached to the key",
+          "By picking whichever reducer is idle for each pair"
+        ],
+        "correctAnswer": "By hashing the key to a number from 0 to 3",
+        "explanation": "Hash partitioning sends every pair with the same key to the same reducer."
+      },
+      {
+        "question": "What does a Combiner do?",
+        "options": [
+          "Joins the final output files of all reducers into one sorted file",
+          "Partly aggregates map output locally before it is sent over the network",
+          "Restarts map tasks on another node when a worker stops responding",
+          "Splits each input block into smaller records before mapping begins"
+        ],
+        "correctAnswer": "Partly aggregates map output locally before it is sent over the network",
+        "explanation": "A combiner acts like a small local reducer and reduces the data shuffled."
+      },
+      {
+        "question": "A job computes the average temperature per city. Which combiner design gives correct results?",
+        "options": [
+          "Divide each value by the number of map tasks used",
+          "Average the values locally, then average those averages",
+          "Emit (sum, count) pairs and divide only in the reducer",
+          "Emit the local maximum and let the reducer halve it"
+        ],
+        "correctAnswer": "Emit (sum, count) pairs and divide only in the reducer",
+        "explanation": "Averaging averages is wrong when groups differ in size. Sums and counts can be safely added."
+      },
+      {
+        "question": "A worker running Map tasks fails after some of them have completed, before the job ends. What is normally done?",
+        "options": [
+          "The whole job is cancelled and must be submitted again by hand",
+          "Only the Reduce tasks are rerun, using the same lost Map output",
+          "Nothing, since completed Map output is already stored in HDFS",
+          "Those Map tasks are rerun, as their output was on the failed node"
+        ],
+        "correctAnswer": "Those Map tasks are rerun, as their output was on the failed node",
+        "explanation": "Intermediate Map output is kept on the worker's local disk, so it is lost with the machine."
+      },
+      {
+        "question": "How can a selection on a relation (keep tuples satisfying a condition) be computed?",
+        "options": [
+          "Map emits one key for the whole relation so one reducer sorts it",
+          "Map emits every tuple; Reduce counts them without any filtering",
+          "Map emits only matching tuples; Reduce can simply pass them on",
+          "Reduce joins the relation with itself and drops unmatched rows"
+        ],
+        "correctAnswer": "Map emits only matching tuples; Reduce can simply pass them on",
+        "explanation": "Each tuple can be tested on its own, so the work is done in the Map step."
+      },
+      {
+        "question": "Why is a Reduce step needed for projection in relational algebra?",
+        "options": [
+          "To remove duplicate tuples created by dropping attributes",
+          "To match tuples from two relations on a shared attribute",
+          "To test the selection condition on every input tuple again",
+          "To add back the attributes that the Map step has removed"
+        ],
+        "correctAnswer": "To remove duplicate tuples created by dropping attributes",
+        "explanation": "Different tuples can become identical after projection, and grouping by the new tuple removes the copies."
+      },
+      {
+        "question": "To compute R − S, each Map output is (tuple, relation name). When does Reduce output tuple t?",
+        "options": [
+          "When the list for t contains only R",
+          "When the list for t has any name at all",
+          "When the list for t contains only S",
+          "When the list for t contains both R and S"
+        ],
+        "correctAnswer": "When the list for t contains only R",
+        "explanation": "R − S keeps tuples that are in R and not in S."
+      },
+      {
+        "question": "In a natural join of R(A, B) with S(B, C), what key should the Map function emit?",
+        "options": [
+          "The pair (A, C)",
+          "The value of C",
+          "The value of A",
+          "The value of B"
+        ],
+        "correctAnswer": "The value of B",
+        "explanation": "Tuples that can join share the same B value, so they meet at the same reducer."
+      },
+      {
+        "question": "R has tuples (a1,b1) and (a2,b1). S has tuples (b1,c1), (b1,c2) and (b1,c3). How many tuples does the join on B give?",
+        "options": [
+          "6",
+          "5",
+          "2",
+          "3"
+        ],
+        "correctAnswer": "6",
+        "explanation": "Each of the 2 R tuples matches each of the 3 S tuples: 2 × 3 = 6."
+      },
+      {
+        "question": "For matrix-vector multiplication x = Mv with v small enough to keep in memory, what does Map emit for element mij?",
+        "options": [
+          "(i × j, mij)",
+          "(i, mij × vj)",
+          "(vj, mij × i)",
+          "(j, mij + vj)"
+        ],
+        "correctAnswer": "(i, mij × vj)",
+        "explanation": "Each product belongs to row i of the result, and Reduce sums the products for that row."
+      },
+      {
+        "question": "In a one-pass MapReduce for the matrix product C = AB, which key collects everything needed for one result element?",
+        "options": [
+          "The index i + k",
+          "The index j",
+          "The pair (j, j)",
+          "The pair (i, k)"
+        ],
+        "correctAnswer": "The pair (i, k)",
+        "explanation": "c(i,k) is the sum over j of a(i,j) × b(j,k), so all terms are grouped under (i, k)."
+      },
+      {
+        "question": "A grouping query computes SUM(B) grouped by A on relation R(A, B, C). What should Map emit?",
+        "options": [
+          "(a, c)",
+          "(a, b)",
+          "(b, a)",
+          "(c, b)"
+        ],
+        "correctAnswer": "(a, b)",
+        "explanation": "The grouping attribute is the key and the value to aggregate is the value. C is not needed."
+      },
+      {
+        "question": "In classic Hadoop, how does the JobTracker know that a TaskTracker is still alive?",
+        "options": [
+          "The NameNode forwards every finished record to it",
+          "The TaskTracker sends it periodic heartbeat messages",
+          "Each reducer writes a status line into the input file",
+          "The client polls each TaskTracker and reports back to it"
+        ],
+        "correctAnswer": "The TaskTracker sends it periodic heartbeat messages",
+        "explanation": "Heartbeats show liveness and also signal readiness for new tasks."
+      }
+    ],
+    "5": [
+      {
+        "question": "What is the Jaccard similarity of A = {1, 2, 3, 4} and B = {3, 4, 5, 6, 7}?",
+        "options": [
+          "2/5",
+          "2/9",
+          "2/7",
+          "5/7"
+        ],
+        "correctAnswer": "2/7",
+        "explanation": "The intersection {3, 4} has 2 elements and the union has 7."
+      },
+      {
+        "question": "Two sets have Jaccard similarity 0.3. What is their Jaccard distance?",
+        "options": [
+          "0.3",
+          "0.09",
+          "0.7",
+          "1.3"
+        ],
+        "correctAnswer": "0.7",
+        "explanation": "Jaccard distance is 1 minus Jaccard similarity."
+      },
+      {
+        "question": "What is the Euclidean distance between the points (1, 2) and (4, 6)?",
+        "options": [
+          "25",
+          "7",
+          "4",
+          "5"
+        ],
+        "correctAnswer": "5",
+        "explanation": "The differences are 3 and 4, so the distance is the square root of 9 + 16 = 5."
+      },
+      {
+        "question": "What is the Manhattan (L1) distance between the points (2, 7) and (5, 3)?",
+        "options": [
+          "1",
+          "7",
+          "5",
+          "25"
+        ],
+        "correctAnswer": "7",
+        "explanation": "Add the absolute differences: |2 − 5| + |7 − 3| = 3 + 4 = 7."
+      },
+      {
+        "question": "What is the angle between the vectors (1, 1, 0) and (1, 0, 1)?",
+        "options": [
+          "60 degrees",
+          "90 degrees",
+          "45 degrees",
+          "30 degrees"
+        ],
+        "correctAnswer": "60 degrees",
+        "explanation": "The cosine is 1 / (√2 × √2) = 0.5, which corresponds to 60 degrees."
+      },
+      {
+        "question": "Using only insertions and deletions, what is the edit distance between \"abcde\" and \"acfde\"?",
+        "options": [
+          "1",
+          "4",
+          "2",
+          "3"
+        ],
+        "correctAnswer": "2",
+        "explanation": "The longest common subsequence is \"acde\", so 5 + 5 − 2 × 4 = 2."
+      },
+      {
+        "question": "What is the Hamming distance between the bit strings 10110 and 11100?",
+        "options": [
+          "4",
+          "3",
+          "1",
+          "2"
+        ],
+        "correctAnswer": "2",
+        "explanation": "The strings differ in the second and fourth positions."
+      },
+      {
+        "question": "A system compares documents by word-count vectors and should ignore document length. Which measure suits best?",
+        "options": [
+          "Manhattan distance",
+          "Cosine distance",
+          "Hamming distance",
+          "Euclidean distance"
+        ],
+        "correctAnswer": "Cosine distance",
+        "explanation": "The angle between vectors does not change when one vector is scaled up."
+      },
+      {
+        "question": "Which property is required of every distance metric?",
+        "options": [
+          "d(x, x) > 0 for every point x",
+          "d(x, y) = 1 − d(y, x) for all x, y",
+          "d(x, y) ≤ d(x, z) + d(z, y)",
+          "d(x, y) ≥ d(x, z) + d(z, y)"
+        ],
+        "correctAnswer": "d(x, y) ≤ d(x, z) + d(z, y)",
+        "explanation": "This is the triangle inequality. A metric is also non-negative, symmetric and zero only for identical points."
+      },
+      {
+        "question": "An online shop wants to find customers with similar tastes from the sets of items they bought. What is this approach called?",
+        "options": [
+          "Stream sampling",
+          "Collaborative filtering",
+          "Plagiarism detection",
+          "Link spamming"
+        ],
+        "correctAnswer": "Collaborative filtering",
+        "explanation": "Collaborative filtering recommends items liked by users whose behaviour is similar."
+      },
+      {
+        "question": "A news site wants to group reports of the same event from many publishers. Which task is this?",
+        "options": [
+          "Finding near-duplicate or highly similar documents",
+          "Ranking pages by the number of incoming hyperlinks",
+          "Counting frequent pairs of products in shop baskets",
+          "Estimating distinct visitors in a stream of requests"
+        ],
+        "correctAnswer": "Finding near-duplicate or highly similar documents",
+        "explanation": "News aggregators compare articles and group those with much shared content."
+      },
+      {
+        "question": "A plagiarism checker finds that a student essay shares several long passages with a source. Why is a similarity measure better than exact file matching?",
+        "options": [
+          "Similarity measures prove who wrote the original passage first",
+          "Exact matching cannot compare two files that use the same language",
+          "Exact matching is only possible for numeric and tabular data",
+          "Copied parts can be found even when the whole documents differ"
+        ],
+        "correctAnswer": "Copied parts can be found even when the whole documents differ",
+        "explanation": "Plagiarism often copies portions or changes words, which exact matching of whole files misses."
+      },
+      {
+        "question": "In nearest neighbor search, what is being looked for?",
+        "options": [
+          "The stored objects closest to a given query object",
+          "The objects that appear most often in a data stream",
+          "The shortest chain of hyperlinks between two pages",
+          "The largest set of items bought together in baskets"
+        ],
+        "correctAnswer": "The stored objects closest to a given query object",
+        "explanation": "Given a query, it returns the items with the smallest distance or highest similarity."
+      },
+      {
+        "question": "Users rate films from 1 to 5. One user rates everything high and another everything low. What helps compare their tastes?",
+        "options": [
+          "Subtracting each user's average rating before using cosine",
+          "Removing the films that both of these users have rated",
+          "Replacing every rating with 1 and every blank with a 5",
+          "Adding up all ratings and comparing only the two totals"
+        ],
+        "correctAnswer": "Subtracting each user's average rating before using cosine",
+        "explanation": "Centring ratings removes personal bias, so above and below average opinions can be compared."
+      },
+      {
+        "question": "For sets A = {a, b, c} and B = {a, b, c}, what are the Jaccard similarity and distance?",
+        "options": [
+          "Similarity 0, distance 1",
+          "Similarity 1, distance 0",
+          "Similarity 3, distance 0",
+          "Similarity 1, distance 1"
+        ],
+        "correctAnswer": "Similarity 1, distance 0",
+        "explanation": "Identical sets have equal intersection and union."
+      }
+    ],
+    "6": [
+      {
+        "question": "What makes stream processing different from querying a traditional database?",
+        "options": [
+          "Data consists only of text files that are sorted before loading",
+          "Data is always small enough to be held in the computer's memory",
+          "Data is fixed in advance and queries run only once each night",
+          "Data arrives continuously and cannot all be stored and revisited"
+        ],
+        "correctAnswer": "Data arrives continuously and cannot all be stored and revisited",
+        "explanation": "Streams are unbounded and fast, so they are processed on arrival using limited memory."
+      },
+      {
+        "question": "A query is registered once and keeps producing results as new stock prices arrive. What kind of query is it?",
+        "options": [
+          "A continuous (standing) query",
+          "A nightly batch query",
+          "A blocking sort query",
+          "A one-time ad hoc query"
+        ],
+        "correctAnswer": "A continuous (standing) query",
+        "explanation": "A continuous query is evaluated repeatedly as data arrives."
+      },
+      {
+        "question": "Reservoir sampling keeps 100 items. With what probability is the 500th arriving item placed into the sample?",
+        "options": [
+          "1/100",
+          "1/500",
+          "1/4",
+          "1/5"
+        ],
+        "correctAnswer": "1/5",
+        "explanation": "Item n (with n > s) enters with probability s/n = 100/500."
+      },
+      {
+        "question": "In reservoir sampling, what happens when a new item is chosen to enter a full reservoir?",
+        "options": [
+          "It is appended, so the reservoir grows by one position",
+          "It replaces the item with the smallest numeric value",
+          "It replaces the item that has been in the sample longest",
+          "It replaces a reservoir item chosen uniformly at random"
+        ],
+        "correctAnswer": "It replaces a reservoir item chosen uniformly at random",
+        "explanation": "Random replacement keeps every item seen so far equally likely to be in the sample."
+      },
+      {
+        "question": "To study how often users repeat searches, only 1/10 of the data can be kept. What is the best way to sample?",
+        "options": [
+          "Keep the first tenth of the searches that arrive each day",
+          "Keep each search independently with probability one tenth",
+          "Hash the user ID into 10 buckets and keep all searches of one bucket",
+          "Keep every tenth search in the order in which they arrive"
+        ],
+        "correctAnswer": "Hash the user ID into 10 buckets and keep all searches of one bucket",
+        "explanation": "Sampling by key keeps the whole history of the chosen users, so repeats can be measured."
+      },
+      {
+        "question": "A Bloom filter reports that an email address is in the allowed set. What can be concluded?",
+        "options": [
+          "It is certainly not in the set, because the bits were set",
+          "It is probably in the set, but it may be a false positive",
+          "It is certainly in the set, since the filter stores the keys",
+          "It may be a false negative and must be inserted once again"
+        ],
+        "correctAnswer": "It is probably in the set, but it may be a false positive",
+        "explanation": "Other keys may have set the same bits. A \"no\" answer, however, is certain."
+      },
+      {
+        "question": "A Bloom filter has 8 bits, h1(x) = x mod 8 and h2(x) = 3x mod 8. After inserting 5 and 10, what is reported for 13?",
+        "options": [
+          "Present, although 13 was never inserted",
+          "Absent, because bit h2(13) is still zero",
+          "Present, because 13 was one of the keys",
+          "Absent, because bit h1(13) is still zero"
+        ],
+        "correctAnswer": "Present, although 13 was never inserted",
+        "explanation": "Keys 5 and 10 set bits 5, 7, 2 and 6. Key 13 maps to bits 5 and 7, so it is a false positive."
+      },
+      {
+        "question": "A Bloom filter has m bits, n inserted keys and k hash functions. Which expression approximates the false positive rate?",
+        "options": [
+          "(1 − e^(−m/kn))^n",
+          "k × n / 2^m",
+          "e^(−kn/m)",
+          "(1 − e^(−kn/m))^k"
+        ],
+        "correctAnswer": "(1 − e^(−kn/m))^k",
+        "explanation": "A given bit is 1 with probability about 1 − e^(−kn/m), and all k checked bits must be 1."
+      },
+      {
+        "question": "In the Flajolet-Martin method, hash values in binary are 1100, 1010, 1000 and 0111. What is the estimate of distinct elements?",
+        "options": [
+          "4",
+          "3",
+          "8",
+          "16"
+        ],
+        "correctAnswer": "8",
+        "explanation": "The longest run of trailing zeros is R = 3 (in 1000), so the estimate is 2^3 = 8."
+      },
+      {
+        "question": "Why does the Flajolet-Martin method usually combine many hash functions?",
+        "options": [
+          "To remove the need for any memory while the stream is read",
+          "To make it possible to store every distinct element exactly",
+          "To reduce the large error of a single power-of-two estimate",
+          "To turn the count of distinct elements into a count of ones"
+        ],
+        "correctAnswer": "To reduce the large error of a single power-of-two estimate",
+        "explanation": "One estimate is crude. Grouping estimates and taking medians and averages improves it."
+      },
+      {
+        "question": "In the DGIM method, what must every bucket size be?",
+        "options": [
+          "A power of 2",
+          "The window length N",
+          "A prime number",
+          "A multiple of 10"
+        ],
+        "correctAnswer": "A power of 2",
+        "explanation": "A bucket's size is the number of 1s in it, restricted to 1, 2, 4, 8 and so on."
+      },
+      {
+        "question": "DGIM buckets covering a query have sizes 1, 1, 2, 4, 4 and 8, the 8 being the oldest and only partly inside. What is the estimate?",
+        "options": [
+          "16",
+          "18",
+          "12",
+          "20"
+        ],
+        "correctAnswer": "16",
+        "explanation": "Add the full buckets (1+1+2+4+4 = 12) and half of the oldest (4), giving 16."
+      },
+      {
+        "question": "DGIM bucket sizes from oldest to newest are 4, 2, 2, 1, 1. A new 1 arrives. What are the sizes after merging?",
+        "options": [
+          "8, 2, 1",
+          "4, 4, 2, 1",
+          "4, 2, 2, 1, 1, 1",
+          "4, 2, 2, 2, 1"
+        ],
+        "correctAnswer": "4, 4, 2, 1",
+        "explanation": "Three buckets of size 1 merge the two oldest into a 2; then three 2s merge the two oldest into a 4."
+      },
+      {
+        "question": "A decaying window has score 20 and decay constant c = 0.5. A new element with value 1 arrives. What is the new score?",
+        "options": [
+          "20.5",
+          "11",
+          "10.5",
+          "21"
+        ],
+        "correctAnswer": "11",
+        "explanation": "Multiply the old score by 1 − c and add the new value: 20 × 0.5 + 1 = 11."
+      },
+      {
+        "question": "Which operator is called blocking in stream processing?",
+        "options": [
+          "One that filters each tuple as soon as that tuple has arrived",
+          "One that needs its whole input before giving any output, such as sort",
+          "One that drops fields from every tuple while passing it onwards",
+          "One that keeps only the largest value seen so far in the stream"
+        ],
+        "correctAnswer": "One that needs its whole input before giving any output, such as sort",
+        "explanation": "A stream may never end, so blocking operators are usually applied over windows or replaced by approximations."
+      }
+    ],
+    "7": [
+      {
+        "question": "What is term spam?",
+        "options": [
+          "Repeating the same search query to slow down a search engine",
+          "Creating many pages that only link to one chosen target page",
+          "Sending unwanted advertising e-mails again and again to a large list of addresses",
+          "Adding misleading words to a page so it ranks for unrelated searches"
+        ],
+        "correctAnswer": "Adding misleading words to a page so it ranks for unrelated searches",
+        "explanation": "Term spam manipulates page text. Link spam instead manipulates the hyperlink structure."
+      },
+      {
+        "question": "In the random surfer model, what does the PageRank of a page represent?",
+        "options": [
+          "The number of times that the keywords of the page appear in queries",
+          "The long-run probability that the surfer is at that page",
+          "The number of outgoing links that are placed on the page",
+          "The time the surfer needs to download and read the page"
+        ],
+        "correctAnswer": "The long-run probability that the surfer is at that page",
+        "explanation": "A surfer who keeps following random links spends more time on important pages."
+      },
+      {
+        "question": "Page j has 4 outgoing links, one of which goes to page i. What is the entry M(i, j) of the transition matrix?",
+        "options": [
+          "0",
+          "4",
+          "1/4",
+          "1"
+        ],
+        "correctAnswer": "1/4",
+        "explanation": "The surfer at j chooses each of its 4 links with equal probability."
+      },
+      {
+        "question": "Links are A→B, A→C, B→C and C→A. Starting at 1/3 each, what are (A, B, C) after one PageRank step without taxation?",
+        "options": [
+          "(1/3, 1/3, 1/3)",
+          "(1/3, 1/6, 1/2)",
+          "(1/2, 1/6, 1/3)",
+          "(1/6, 1/3, 1/2)"
+        ],
+        "correctAnswer": "(1/3, 1/6, 1/2)",
+        "explanation": "A gets C's 1/3, B gets half of A, and C gets half of A plus all of B: 1/6 + 1/3."
+      },
+      {
+        "question": "Links are A→B, A→C, B→C and C→A. What are the steady PageRank values (A, B, C) without taxation?",
+        "options": [
+          "(0.4, 0.4, 0.2)",
+          "(0.3, 0.3, 0.4)",
+          "(0.5, 0.2, 0.3)",
+          "(0.4, 0.2, 0.4)"
+        ],
+        "correctAnswer": "(0.4, 0.2, 0.4)",
+        "explanation": "The equations A = C, B = A/2 and C = A/2 + B, with A + B + C = 1, give these values."
+      },
+      {
+        "question": "Links are A→B, A→C, B→C and C→A. With β = 0.8 and all ranks 1/3, what is B's rank after one step with taxation?",
+        "options": [
+          "0.20",
+          "0.33",
+          "0.13",
+          "0.17"
+        ],
+        "correctAnswer": "0.20",
+        "explanation": "B = 0.8 × (1/3)/2 + 0.2/3 = 0.133 + 0.067 = 0.2."
+      },
+      {
+        "question": "What is a dead end in a web graph?",
+        "options": [
+          "A page that is removed by its owner",
+          "A page with no outgoing links",
+          "A page that links only to itself",
+          "A page with no incoming links"
+        ],
+        "correctAnswer": "A page with no outgoing links",
+        "explanation": "A surfer cannot leave it, so without a fix probability leaks out of the system."
+      },
+      {
+        "question": "A group of pages links only among itself, but other pages link into it. What happens in basic PageRank?",
+        "options": [
+          "The group loses its rank and drops to exactly zero",
+          "The computation stops after one complete iteration",
+          "The group gradually collects almost all of the rank",
+          "The rank stays equally divided over every web page"
+        ],
+        "correctAnswer": "The group gradually collects almost all of the rank",
+        "explanation": "This is a spider trap: surfers can enter but cannot leave."
+      },
+      {
+        "question": "How does taxation (teleporting) help PageRank?",
+        "options": [
+          "The surfer is made to return to the previous page each time",
+          "Every link that leaves a popular page is deleted from the graph",
+          "Pages with no visitors are charged a fixed rank penalty",
+          "With some probability the surfer jumps to a random page"
+        ],
+        "correctAnswer": "With some probability the surfer jumps to a random page",
+        "explanation": "Random jumps let the surfer escape spider traps and dead ends."
+      },
+      {
+        "question": "Why is the web's transition matrix usually stored as lists of out-links for each page?",
+        "options": [
+          "The matrix cannot be multiplied by a vector in any form",
+          "The lists remove the need to iterate more than one time",
+          "The matrix is very sparse, since pages link to few others",
+          "The matrix is dense, so lists avoid rounding of values"
+        ],
+        "correctAnswer": "The matrix is very sparse, since pages link to few others",
+        "explanation": "Storing only the non-zero entries, with each page's out-degree, saves a huge amount of space."
+      },
+      {
+        "question": "In MapReduce PageRank, what does the Reduce step for a page mainly do?",
+        "options": [
+          "Downloads the page and extracts the words that it contains",
+          "Sums the rank shares received and applies the teleport term",
+          "Sorts all pages by rank and deletes the lowest ones",
+          "Splits the page's rank equally among its outgoing links"
+        ],
+        "correctAnswer": "Sums the rank shares received and applies the teleport term",
+        "explanation": "Map distributes a page's rank along its links; Reduce adds up what each page receives."
+      },
+      {
+        "question": "What is changed in topic-sensitive PageRank?",
+        "options": [
+          "The surfer teleports only to a set of pages on the topic",
+          "Each page receives the same rank within every topic",
+          "All of the links between pages on different topics are removed",
+          "The outgoing links are ignored and only words are used"
+        ],
+        "correctAnswer": "The surfer teleports only to a set of pages on the topic",
+        "explanation": "Teleporting into a chosen topic set favours pages close to that topic."
+      },
+      {
+        "question": "What is a spam farm designed to do?",
+        "options": [
+          "Raise a target page's rank through many artificial supporting pages",
+          "Block search engine crawlers from reading the pages of a rival",
+          "Lower the rank of the owner's own page to avoid heavy traffic",
+          "Collect e-mail addresses from the pages that a crawler visits"
+        ],
+        "correctAnswer": "Raise a target page's rank through many artificial supporting pages",
+        "explanation": "The spammer creates pages linking to and from the target to trap rank around it."
+      },
+      {
+        "question": "A page's PageRank is high but its TrustRank is very low. What does this suggest?",
+        "options": [
+          "It is a dead end that cannot be ranked at all",
+          "It is certainly a highly trusted government page",
+          "It is likely to be gaining rank from link spam",
+          "It has no incoming links from any other web page"
+        ],
+        "correctAnswer": "It is likely to be gaining rank from link spam",
+        "explanation": "A large share of rank that does not come from trusted pages (high spam mass) is suspicious."
+      },
+      {
+        "question": "Hub H1 links to A1 and A2, and hub H2 links to A1. With hub scores 1, what are the authority scores before normalizing?",
+        "options": [
+          "A1 = 2, A2 = 1",
+          "A1 = 1, A2 = 2",
+          "A1 = 1, A2 = 1",
+          "A1 = 3, A2 = 2"
+        ],
+        "correctAnswer": "A1 = 2, A2 = 1",
+        "explanation": "A page's authority is the sum of the hub scores of pages linking to it."
+      }
+    ],
+    "8": [
+      {
+        "question": "In the market-basket model, what is the support of an itemset?",
+        "options": [
+          "The number of items in the largest basket of the data",
+          "The total price of the items over every basket sold",
+          "The number of baskets that contain all items of the set",
+          "The number of baskets that contain at least one of the items"
+        ],
+        "correctAnswer": "The number of baskets that contain all items of the set",
+        "explanation": "A set is frequent when this count reaches the support threshold."
+      },
+      {
+        "question": "Of 100 baskets, 40 contain bread and 20 contain both bread and butter. What is the confidence of bread → butter?",
+        "options": [
+          "0.4",
+          "2.0",
+          "0.2",
+          "0.5"
+        ],
+        "correctAnswer": "0.5",
+        "explanation": "Confidence = 20 / 40: the share of bread baskets that also have butter."
+      },
+      {
+        "question": "A rule bread → butter has confidence 0.5, and butter is in 30 of 100 baskets. What is its interest?",
+        "options": [
+          "0.2",
+          "0.8",
+          "0.15",
+          "0.3"
+        ],
+        "correctAnswer": "0.2",
+        "explanation": "Interest is confidence minus the fraction of all baskets containing butter: 0.5 − 0.3."
+      },
+      {
+        "question": "What does the monotonicity property state?",
+        "options": [
+          "Every superset of a frequent itemset is also frequent",
+          "Every subset of a frequent itemset is also frequent",
+          "Every pair of frequent items forms a frequent pair",
+          "Larger itemsets always have larger support than smaller ones"
+        ],
+        "correctAnswer": "Every subset of a frequent itemset is also frequent",
+        "explanation": "Each basket containing the whole set also contains every subset."
+      },
+      {
+        "question": "The frequent pairs are {A,B}, {A,C}, {B,C} and {B,D}. Which triple is a candidate in Apriori?",
+        "options": [
+          "{B,C,D}",
+          "{A,B,D}",
+          "{A,B,C}",
+          "{A,C,D}"
+        ],
+        "correctAnswer": "{A,B,C}",
+        "explanation": "A candidate needs all its pairs frequent. {A,D} and {C,D} are not."
+      },
+      {
+        "question": "What does the first pass of the Apriori algorithm do?",
+        "options": [
+          "Finds rules with the highest confidence values",
+          "Counts every possible pair of items in the data",
+          "Sorts the baskets by the date of each purchase",
+          "Counts single items to find which are frequent"
+        ],
+        "correctAnswer": "Counts single items to find which are frequent",
+        "explanation": "Only frequent items are then used to form candidate pairs in the second pass."
+      },
+      {
+        "question": "There are 1,000 frequent items. How many candidate pairs does Apriori count in its second pass?",
+        "options": [
+          "999,000",
+          "499,500",
+          "1,000,000",
+          "500,500"
+        ],
+        "correctAnswer": "499,500",
+        "explanation": "The number of pairs is 1000 × 999 / 2."
+      },
+      {
+        "question": "With 4-byte integers, when is storing (i, j, count) triples better than a triangular matrix for pair counts?",
+        "options": [
+          "When more than two thirds of the possible pairs occur",
+          "When the number of distinct items is smaller than three",
+          "When every one of the possible pairs occurs at least once",
+          "When fewer than one third of possible pairs actually occur"
+        ],
+        "correctAnswer": "When fewer than one third of possible pairs actually occur",
+        "explanation": "A triple costs about 12 bytes against 4 bytes per matrix cell, ignoring index overhead."
+      },
+      {
+        "question": "What extra work does the PCY algorithm do during its first pass?",
+        "options": [
+          "Hashes each pair to a bucket and counts the buckets",
+          "Stores every basket permanently in main memory",
+          "Counts all triples that contain a frequent item",
+          "Builds association rules from the single items"
+        ],
+        "correctAnswer": "Hashes each pair to a bucket and counts the buckets",
+        "explanation": "Spare memory holds bucket counts, which later prune candidate pairs."
+      },
+      {
+        "question": "In PCY, when is a pair {i, j} counted in the second pass?",
+        "options": [
+          "Both items are frequent and the pair hashes to a frequent bucket",
+          "Both items are infrequent but the bucket count is very high",
+          "The pair was seen in the first basket of the input data file",
+          "Either item is frequent or the pair hashes to an empty bucket"
+        ],
+        "correctAnswer": "Both items are frequent and the pair hashes to a frequent bucket",
+        "explanation": "Both conditions are necessary for a pair to be frequent."
+      },
+      {
+        "question": "How does the Multihash algorithm differ from the Multistage algorithm?",
+        "options": [
+          "It keeps the full baskets in memory on every pass",
+          "It skips counting the single items altogether",
+          "It adds a third pass to apply a second hash function",
+          "It uses several hash tables in the same first pass"
+        ],
+        "correctAnswer": "It uses several hash tables in the same first pass",
+        "explanation": "Multistage applies further hashes in extra passes; Multihash splits memory among tables in one pass."
+      },
+      {
+        "question": "In the SON algorithm, which itemsets become candidates for the second pass?",
+        "options": [
+          "Those that appear exactly once in the first chunk only",
+          "Those frequent in at least one chunk at a lowered threshold",
+          "Those infrequent in all chunks at the lowered threshold",
+          "Those frequent in every chunk at the original threshold"
+        ],
+        "correctAnswer": "Those frequent in at least one chunk at a lowered threshold",
+        "explanation": "An itemset frequent overall must be frequent in at least one chunk relative to its size."
+      },
+      {
+        "question": "A simple random sample of 1% of the baskets is mined. The full-data threshold is s = 5000. What sample threshold matches it?",
+        "options": [
+          "50",
+          "5000",
+          "5",
+          "500"
+        ],
+        "correctAnswer": "50",
+        "explanation": "The threshold is scaled by the sample fraction: 0.01 × 5000 = 50."
+      },
+      {
+        "question": "In Toivonen's algorithm, what is the negative border?",
+        "options": [
+          "Sets that never appear in any basket of either the sample or the data",
+          "Infrequent sets whose immediate subsets are all frequent in the sample",
+          "Frequent sets whose immediate supersets are all frequent in the sample",
+          "Rules in the sample that have negative interest and low confidence"
+        ],
+        "correctAnswer": "Infrequent sets whose immediate subsets are all frequent in the sample",
+        "explanation": "If no border set turns out to be frequent in the full data, the answer obtained is exact."
+      },
+      {
+        "question": "Why is frequent itemset mining on a data stream harder than on a stored file?",
+        "options": [
+          "A stream can be sorted only after it has fully arrived",
+          "A stream contains no items, only unrelated numeric values",
+          "Items can usually be read only once and the stream has no end",
+          "Support cannot be defined for data that arrives over time"
+        ],
+        "correctAnswer": "Items can usually be read only once and the stream has no end",
+        "explanation": "Methods use sampling or decaying windows to give approximate, current results."
+      }
+    ],
+    "9": [
+      {
+        "question": "What is the goal of clustering?",
+        "options": [
+          "To group objects so that those in the same group are alike",
+          "To assign objects to classes learned from labelled examples",
+          "To find the item sets that very often occur together in shopping baskets",
+          "To predict a numeric value for each new object from past ones"
+        ],
+        "correctAnswer": "To group objects so that those in the same group are alike",
+        "explanation": "Clustering finds natural groups in unlabelled data using a similarity or distance measure."
+      },
+      {
+        "question": "How does agglomerative hierarchical clustering proceed?",
+        "options": [
+          "It draws random lines through the space to separate the points",
+          "It starts with single points and repeatedly merges close clusters",
+          "It starts with one big cluster and repeatedly splits the largest one in two",
+          "It picks k centroids and moves them until they stop changing"
+        ],
+        "correctAnswer": "It starts with single points and repeatedly merges close clusters",
+        "explanation": "Agglomerative methods work bottom-up. Divisive methods work top-down."
+      },
+      {
+        "question": "Clusters are {1, 3} and {8, 12} on a line. What is their distance under single linkage (closest pair)?",
+        "options": [
+          "5",
+          "11",
+          "8",
+          "7"
+        ],
+        "correctAnswer": "5",
+        "explanation": "The closest points are 3 and 8, so the distance is 5."
+      },
+      {
+        "question": "In one dimension, k-means starts with centroids 1 and 9 on points 1, 2, 9, 10, 11. What are the new centroids after one update?",
+        "options": [
+          "1 and 9",
+          "2 and 10.5",
+          "1.5 and 9.5",
+          "1.5 and 10"
+        ],
+        "correctAnswer": "1.5 and 10",
+        "explanation": "Points {1, 2} go to the first centroid and {9, 10, 11} to the second; their means are 1.5 and 10."
+      },
+      {
+        "question": "What must be chosen before running the k-means algorithm?",
+        "options": [
+          "The exact size of each cluster",
+          "The full tree of cluster merges",
+          "The number of clusters k",
+          "The label of every data point"
+        ],
+        "correctAnswer": "The number of clusters k",
+        "explanation": "K-means is a partitioning method that needs k in advance."
+      },
+      {
+        "question": "In a non-Euclidean space, what is used to represent a cluster instead of a centroid?",
+        "options": [
+          "A bit vector that marks which buckets are frequent",
+          "The arithmetic mean of the coordinates of all member points",
+          "A clustroid, an actual point central to the cluster",
+          "The point that is farthest from all other members"
+        ],
+        "correctAnswer": "A clustroid, an actual point central to the cluster",
+        "explanation": "Averages may be undefined, so a real member with small distances to the others is chosen."
+      },
+      {
+        "question": "In high-dimensional space, what tends to be true of random points?",
+        "options": [
+          "Most pairs of their vectors become parallel",
+          "Each point gets one very obvious neighbor",
+          "Their pairwise distances become close to zero",
+          "Their pairwise distances become almost the same"
+        ],
+        "correctAnswer": "Their pairwise distances become almost the same",
+        "explanation": "This curse of dimensionality makes \"near\" and \"far\" hard to tell apart. Random vectors also tend to be nearly orthogonal."
+      },
+      {
+        "question": "A BFR-style summary of a 1-D cluster has N = 4, SUM = 20 and SUMSQ = 120. What are the mean and variance?",
+        "options": [
+          "Mean 20, variance 6",
+          "Mean 4, variance 10",
+          "Mean 5, variance 5",
+          "Mean 5, variance 30"
+        ],
+        "correctAnswer": "Mean 5, variance 5",
+        "explanation": "Mean = 20/4 = 5 and variance = SUMSQ/N − mean² = 30 − 25 = 5."
+      },
+      {
+        "question": "In the BFR algorithm, what is the discard set?",
+        "options": [
+          "Small mini-clusters that are not close to any main cluster",
+          "Points still held in memory because they fit no cluster yet",
+          "Outlier points that are permanently deleted before any clustering starts",
+          "Points assigned to a cluster and kept only as summary statistics"
+        ],
+        "correctAnswer": "Points assigned to a cluster and kept only as summary statistics",
+        "explanation": "Their details are folded into N, SUM and SUMSQ, so the points themselves can leave memory."
+      },
+      {
+        "question": "Why does CURE use several representative points for each cluster?",
+        "options": [
+          "To remove the need for an initial sample of the data set",
+          "To capture clusters that have irregular, non-spherical shapes",
+          "To avoid computing any distance between points and clusters",
+          "To force every cluster to end up with exactly the same number of points"
+        ],
+        "correctAnswer": "To capture clusters that have irregular, non-spherical shapes",
+        "explanation": "One centroid describes round clusters well, but scattered representatives can follow odd shapes."
+      },
+      {
+        "question": "In CURE, what is done to the representative points after they are chosen?",
+        "options": [
+          "They are replaced by the centroid, which is then used alone",
+          "They are moved a fixed fraction of the way toward the centroid",
+          "They are deleted so that the remaining points can be merged",
+          "They are moved a fixed fraction away from the centroid to widen the cluster"
+        ],
+        "correctAnswer": "They are moved a fixed fraction of the way toward the centroid",
+        "explanation": "Shrinking reduces the effect of outliers, for example by 20% of the distance."
+      },
+      {
+        "question": "In the final assignment step of CURE, to which cluster does a point go?",
+        "options": [
+          "The one with the representative point nearest to it",
+          "The one that contains the largest number of points",
+          "The one whose centroid is farthest from the point",
+          "The one that was created first from the sample"
+        ],
+        "correctAnswer": "The one with the representative point nearest to it",
+        "explanation": "Each point is compared with the representatives of all clusters."
+      },
+      {
+        "question": "Which is a main drawback of hierarchical clustering for very large data sets?",
+        "options": [
+          "It can only be applied to points that have exactly two dimensions",
+          "It requires the number of clusters to be fixed before any merging",
+          "Its running time grows at least quadratically with the number of points",
+          "It gives a different result each time, due to random centroids"
+        ],
+        "correctAnswer": "Its running time grows at least quadratically with the number of points",
+        "explanation": "Comparing and merging clusters needs at least O(m²) work and heavy disk input/output."
+      },
+      {
+        "question": "In stream clustering with timestamped buckets, what happens to older data?",
+        "options": [
+          "All points are reclustered from the start when each one arrives",
+          "Every point is kept forever in main memory with its own label",
+          "Only the first bucket is kept and later points are all ignored",
+          "Buckets are merged into larger ones, and very old ones are dropped"
+        ],
+        "correctAnswer": "Buckets are merged into larger ones, and very old ones are dropped",
+        "explanation": "Keeping bucket summaries in growing sizes limits memory while still covering recent windows."
+      },
+      {
+        "question": "Which of these is a typical business use of clustering?",
+        "options": [
+          "Segmenting customers into groups with similar behavior",
+          "Encrypting customer records before they are stored",
+          "Proving that a certain product causes higher sales",
+          "Checking that each transaction obeys integrity rules"
+        ],
+        "correctAnswer": "Segmenting customers into groups with similar behavior",
+        "explanation": "Customer segmentation supports target marketing."
+      }
+    ],
+    "10": [
+      {
+        "question": "What problem does a recommender system mainly address?",
+        "options": [
+          "Encrypting payment details during an online purchase",
+          "Compressing item images so that web pages load faster",
+          "Storing product records safely against hardware failure",
+          "Helping users find relevant items among too many choices"
+        ],
+        "correctAnswer": "Helping users find relevant items among too many choices",
+        "explanation": "It estimates relevance and ranks items, reducing information overload."
+      },
+      {
+        "question": "What does a utility matrix record?",
+        "options": [
+          "Storage blocks used by each item on the data nodes",
+          "The number of links between every pair of web pages",
+          "Known degrees of preference of users for items",
+          "Network distances between users and web servers"
+        ],
+        "correctAnswer": "Known degrees of preference of users for items",
+        "explanation": "Most entries are unknown, and the system tries to predict them."
+      },
+      {
+        "question": "How does user-based collaborative filtering predict a rating?",
+        "options": [
+          "From the price of the item compared with other items on sale",
+          "From the number of web pages that link to the page of the item",
+          "From the words that appear in the written description of the item",
+          "From ratings given to the item by users similar to the target user"
+        ],
+        "correctAnswer": "From ratings given to the item by users similar to the target user",
+        "explanation": "It relies on the behaviour of like-minded neighbors rather than item features."
+      },
+      {
+        "question": "Which system is content-based?",
+        "options": [
+          "One suggesting films with the same genre and actors as films you liked",
+          "One suggesting films chosen at random from the whole catalogue",
+          "One showing the same list of best-selling films to every visitor",
+          "One suggesting films that people with ratings like yours enjoyed"
+        ],
+        "correctAnswer": "One suggesting films with the same genre and actors as films you liked",
+        "explanation": "Content-based filtering compares item features with the user's profile."
+      },
+      {
+        "question": "Your average rating is 4. Neighbor P (similarity 0.8) gave an item 1 above P's average; neighbor R (0.2) gave it 1 below R's. What is predicted?",
+        "options": [
+          "4.6",
+          "5.0",
+          "3.4",
+          "4.0"
+        ],
+        "correctAnswer": "4.6",
+        "explanation": "Weighted deviation = (0.8×1 − 0.2×1) / (0.8 + 0.2) = 0.6, added to your average of 4."
+      },
+      {
+        "question": "Why does the Pearson correlation suit comparing two users' ratings?",
+        "options": [
+          "It requires every rating to be either zero or one only",
+          "It measures ratings relative to each user's own average",
+          "It ignores the items that both of these users have rated",
+          "It counts only how many items the two users have bought"
+        ],
+        "correctAnswer": "It measures ratings relative to each user's own average",
+        "explanation": "Subtracting means corrects for generous and strict raters. Its value lies between −1 and 1."
+      },
+      {
+        "question": "A word occurs 5 times in a document; the most frequent other word occurs 20 times. It is in 16 of 1024 documents. What is TF × IDF (log base 2)?",
+        "options": [
+          "6",
+          "0.25",
+          "30",
+          "1.5"
+        ],
+        "correctAnswer": "1.5",
+        "explanation": "TF = 5/20 = 0.25 and IDF = log2(1024/16) = 6, so the product is 1.5."
+      },
+      {
+        "question": "A word appears in every document of a collection. What is its IDF, using log(N/n)?",
+        "options": [
+          "100",
+          "1",
+          "0",
+          "N"
+        ],
+        "correctAnswer": "0",
+        "explanation": "N/n = 1 and log 1 = 0, so the word does not help to tell documents apart."
+      },
+      {
+        "question": "A new item has just been added and nobody has rated it. Which method can still recommend it?",
+        "options": [
+          "User-based collaborative filtering only",
+          "Content-based filtering using its features",
+          "Item-item filtering on co-ratings only",
+          "Ranking items by their average rating only"
+        ],
+        "correctAnswer": "Content-based filtering using its features",
+        "explanation": "Collaborative methods need ratings (the cold-start problem); features are available at once."
+      },
+      {
+        "question": "How can a content-based system build a profile for a user?",
+        "options": [
+          "By listing every item that the user has not yet seen",
+          "By aggregating the features of the items the user liked",
+          "By copying the ratings of a randomly chosen other user",
+          "By counting the servers that the user's requests pass through"
+        ],
+        "correctAnswer": "By aggregating the features of the items the user liked",
+        "explanation": "For example, a weighted average of item feature vectors, comparable with items by cosine."
+      },
+      {
+        "question": "A system treats recommendation as machine learning. What could it do for each user?",
+        "options": [
+          "Sort all items alphabetically and recommend the first few",
+          "Cluster the web servers that hold the user's browsing history",
+          "Train a classifier on rated items to predict ratings of others",
+          "Delete all unrated items from the utility matrix for good"
+        ],
+        "correctAnswer": "Train a classifier on rated items to predict ratings of others",
+        "explanation": "Item profiles are the features and the user's ratings are the labels, for example with a decision tree."
+      }
+    ],
+    "11": [
+      {
+        "question": "In a social network graph of friendships, what do nodes and edges represent?",
+        "options": [
+          "Nodes are people and edges are friendships between them",
+          "Nodes are servers and edges are the cables joining them",
+          "Nodes are messages and edges are the words they contain",
+          "Nodes are friendships and edges are people who share them"
+        ],
+        "correctAnswer": "Nodes are people and edges are friendships between them",
+        "explanation": "Entities are nodes and relationships between them are edges."
+      },
+      {
+        "question": "Which graph is most naturally directed?",
+        "options": [
+          "Who has shared a classroom with whom",
+          "Who is a mutual friend of whom",
+          "Who has co-written a paper with whom",
+          "Who follows whom on Twitter"
+        ],
+        "correctAnswer": "Who follows whom on Twitter",
+        "explanation": "Following is one-way. The other relationships are symmetric."
+      },
+      {
+        "question": "What does the locality property of social networks mean?",
+        "options": [
+          "All nodes of the network have exactly the same degree",
+          "Connected nodes tend to cluster into closely knit groups",
+          "Each pair of users is equally likely to be connected",
+          "Every user is connected only to users in the same city"
+        ],
+        "correctAnswer": "Connected nodes tend to cluster into closely knit groups",
+        "explanation": "Social graphs are not random: friends of a person are likely to be connected to each other."
+      },
+      {
+        "question": "What does the betweenness of an edge measure?",
+        "options": [
+          "The number of node pairs whose shortest path runs along it",
+          "The physical distance between the two users that the edge joins",
+          "The number of nodes that are directly joined to both of its ends",
+          "The number of triangles in which the edge takes part in the graph"
+        ],
+        "correctAnswer": "The number of node pairs whose shortest path runs along it",
+        "explanation": "If a pair has several shortest paths, only the fraction of them that uses the edge is counted for that pair."
+      },
+      {
+        "question": "Two triangles are joined by a single edge. What is the betweenness of that joining edge?",
+        "options": [
+          "15",
+          "6",
+          "9",
+          "1"
+        ],
+        "correctAnswer": "9",
+        "explanation": "Each of 3 nodes on one side reaches each of 3 on the other only through it: 3 × 3 = 9."
+      },
+      {
+        "question": "In the path A − B − C − D, what is the betweenness of the edge B − C?",
+        "options": [
+          "2",
+          "3",
+          "6",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "The pairs A–C, A–D, B–C and B–D use this edge."
+      },
+      {
+        "question": "What does the Girvan-Newman algorithm do at each step?",
+        "options": [
+          "Removes the edges with the highest betweenness",
+          "Merges the two nodes joined by the busiest edge",
+          "Adds edges between the two closest communities",
+          "Removes the nodes that have the lowest degree"
+        ],
+        "correctAnswer": "Removes the edges with the highest betweenness",
+        "explanation": "Edges between communities carry many shortest paths, so removing them separates the groups."
+      },
+      {
+        "question": "Why does ordinary distance-based clustering work poorly on an unweighted social graph?",
+        "options": [
+          "A social graph cannot be stored in the memory of any computer system",
+          "Nodes in a social graph never form any group with dense connections",
+          "Clustering methods accept only points that have exactly two features",
+          "Distances from edge presence alone are coarse and have little meaning"
+        ],
+        "correctAnswer": "Distances from edge presence alone are coarse and have little meaning",
+        "explanation": "With only \"edge\" or \"no edge\", many ties occur and merges can easily cross community boundaries."
+      },
+      {
+        "question": "In the Clique Percolation Method, when are two k-cliques adjacent?",
+        "options": [
+          "When they have equal node degrees",
+          "When they share exactly 1 node",
+          "When they share k − 1 nodes",
+          "When they share no nodes at all"
+        ],
+        "correctAnswer": "When they share k − 1 nodes",
+        "explanation": "A community is the union of k-cliques reachable through such adjacency."
+      },
+      {
+        "question": "What is the main advantage of clique percolation over simple graph partitioning?",
+        "options": [
+          "It needs no cliques to be found in the graph",
+          "A node can belong to more than one community",
+          "It can be used only on graphs with no edges",
+          "It runs in constant time on any large graph"
+        ],
+        "correctAnswer": "A node can belong to more than one community",
+        "explanation": "It finds overlapping communities, which is natural for people."
+      },
+      {
+        "question": "What is the basic idea of SimRank?",
+        "options": [
+          "An object is important if many words appear on its page",
+          "Two objects are similar if their names use the same letters",
+          "Two objects are similar if similar objects are linked to them",
+          "Two objects are similar only if an edge joins them directly"
+        ],
+        "correctAnswer": "Two objects are similar if similar objects are linked to them",
+        "explanation": "SimRank measures structural similarity, often computed with a random walk that can restart at the source node."
+      },
+      {
+        "question": "How many triangles are in a complete graph on 4 nodes?",
+        "options": [
+          "12",
+          "3",
+          "6",
+          "4"
+        ],
+        "correctAnswer": "4",
+        "explanation": "Any 3 of the 4 nodes form a triangle, giving 4 choices."
+      },
+      {
+        "question": "Why might an analyst count triangles in a social network?",
+        "options": [
+          "To find the fastest route between two web servers",
+          "To measure how closely connected a community is",
+          "To compute the total storage used by all profiles",
+          "To decide the order in which messages are stored"
+        ],
+        "correctAnswer": "To measure how closely connected a community is",
+        "explanation": "Many more triangles than in a random graph indicate clustering, which tends to grow as a community matures."
+      },
+      {
+        "question": "In the efficient triangle algorithm on a graph with m edges, which nodes are treated as heavy hitters?",
+        "options": [
+          "Nodes with degree at most 2",
+          "Nodes that joined the graph last",
+          "Nodes with degree at least √m",
+          "Nodes with degree at least m/2"
+        ],
+        "correctAnswer": "Nodes with degree at least √m",
+        "explanation": "There can be at most 2√m such nodes, which keeps their triangles cheap to count."
+      },
+      {
+        "question": "What is the running time of the efficient triangle counting algorithm on a graph with m edges?",
+        "options": [
+          "O(m^(3/2))",
+          "O(m³)",
+          "O(m²)",
+          "O(m log m)"
+        ],
+        "correctAnswer": "O(m^(3/2))",
+        "explanation": "Handling heavy-hitter and other triangles separately gives O(m^(3/2))."
+      }
+    ]
+  }
+}
